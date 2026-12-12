@@ -1,5 +1,60 @@
 {
   "schemaVersion": 1,
   "c2nVersion": "1.0.36",
-  "starterVersion": 1
+  "starterVersion": 1,
+  "playwrightVersion": "1.63.0",
+  "axeVersion": "4.14.1",
+  "complexity": {
+    "simple": {
+      "requirements": [
+        3,
+        5
+      ],
+      "minMustRequirements": 3,
+      "minRoles": 1,
+      "minSeedRecords": 0,
+      "persistence": false,
+      "testKinds": [
+        "unit",
+        "build"
+      ],
+      "guidance": "One primary user role and one core workflow; 3-5 requirements; frontend-only is usual (backend and database may be none); small seed data; no concurrency concerns."
+    },
+    "medium": {
+      "requirements": [
+        5,
+        8
+      ],
+      "minMustRequirements": 5,
+      "minRoles": 2,
+      "minSeedRecords": 200,
+      "persistence": true,
+      "testKinds": [
+        "unit",
+        "browser",
+        "accessibility",
+        "build"
+      ],
+      "guidance": "Two or more roles with a role-dependent workflow (e.g. create and review); 5-8 requirements including list filtering/sorting, validation and derived totals or summaries; data persisted across reload (local storage, API or database); hundreds of records; keyboard and 375px mobile journeys."
+    },
+    "complex": {
+      "requirements": [
+        8,
+        14
+      ],
+      "minMustRequirements": 8,
+      "minRoles": 3,
+      "minSeedRecords": 5000,
+      "persistence": true,
+      "testKinds": [
+        "unit",
+        "integration",
+        "browser",
+        "accessibility",
+        "performance",
+        "build"
+      ],
+      "guidance": "Three or more roles with permissions; 8-14 requirements spanning several screens; server backend and database; thousands of records with pagination or virtualization; concurrent edits or real-time updates; explicit p95 targets measured with a repeatable workload."
+    }
+  }
 }

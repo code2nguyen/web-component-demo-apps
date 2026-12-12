@@ -17,6 +17,14 @@ $c2n-benchmark expense-v1 assisted
 
 `docs` permits c2n package types, README and public documentation. `assisted` also permits the official `c2n-components` skill and c2n MCP. The benchmark skill itself is available in both conditions. Record the exact tools available; never claim an unavailable tool was used.
 
+## Trial catalog
+
+Completed and blocked trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
+
+| Trial | Case | Complexity | Mode | Agent / model | c2n | First attempt | Final | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| _none yet_ | | | | | | | | |
+
 ## Repository layout
 
 | Path | Purpose |
@@ -26,6 +34,8 @@ $c2n-benchmark expense-v1 assisted
 | `tools/trial.mjs` | Allocate, checkpoint and validate trials |
 | `tools/results.mjs` | Summarize and compare completed trials |
 | `templates/REPORT.md` | Detailed feedback report template |
+| `templates/starter/` | Playwright config and axe smoke test copied into apps whose case needs browser or accessibility tests |
+| `benchmark.config.json` | Pinned c2n, Playwright and axe versions, and the machine-checked complexity rubric |
 | `BASELINE.md` | Verified build baseline for the minimal starter |
 | `.agents/skills/c2n-benchmark/` | Codex benchmark skill |
 | `.claude/skills/c2n-benchmark/` | Claude Code benchmark skill |
@@ -37,7 +47,7 @@ The starter is intentionally small. The Product Owner chooses a frontend framewo
 
 `cases/expense-v1.json` is a fixed example for controlled comparisons. It defines a product, scale, architecture, requirements and test journeys. It is not the only scenario and is not automatically selected when you request a complexity level.
 
-For `$c2n-benchmark medium`, the Product Owner agent chooses a new product and writes a new case with a unique ID. The case records the original short request, the Product Owner's detailed specification and acceptance journeys. `trial.mjs start` validates that every requirement has a journey, then renders `apps/<trial-id>/PROMPT.md`. This is the full developer prompt; its hash is stored and validated so later fixes or paired test conditions cannot quietly change it. The AI creates the scenario; the CLI freezes and checks it.
+For `$c2n-benchmark medium`, the Product Owner agent chooses a new product and writes a new case with a unique ID, sized by the complexity rubric in `.agents/roles/product-owner.md` (enforced by `trial.mjs start` from `benchmark.config.json`). The case records the original short request, the Product Owner's detailed specification and acceptance journeys. `trial.mjs start` validates that every requirement has a journey, then renders `apps/<trial-id>/PROMPT.md`. This is the full developer prompt; its hash is stored and validated so later fixes or paired test conditions cannot quietly change it. The AI creates the scenario; the CLI freezes and checks it.
 
 ## Trial protocol
 
@@ -52,7 +62,7 @@ The CLI can also be used directly:
 
 ```bash
 node tools/trial.mjs start --case expense-v1 --mode docs --agent codex --model gpt-6
-node tools/trial.mjs check <trial-id> --phase first
+node tools/trial.mjs check <trial-id> --phase first   # build, npm test, npm run test:e2e when present; --timeout <s>
 node tools/trial.mjs checkpoint <trial-id>
 node tools/trial.mjs check <trial-id> --phase final
 node tools/trial.mjs measure <trial-id>
@@ -66,7 +76,7 @@ For a new request such as `medium`, the agent creates a new case and freezes it 
 
 ## Measurement rules
 
-Measure requirements at first attempt and final result separately. Use the same case for cross-agent or tool comparisons. Capture build and test commands, exit codes, logs and dates. Distinguish observed failures from inferred problems. Do not invent token counts, elapsed time, p95 latency or MCP usage; report `null` when the host does not expose them. Record the c2n version used by each app and note version drift before comparing results. See the skill for the complete workflow and report contract.
+Measure requirements at first attempt and final result separately. Use the same case for cross-agent or tool comparisons. Capture build and test commands, exit codes, logs and dates. The starter's `test` script fails until real tests replace it, so a first checkpoint can never record a pass from tests that did not run. Distinguish observed failures from inferred problems. Do not invent token counts, elapsed time, p95 latency or MCP usage; report `null` when the host does not expose them. Record the c2n version used by each app and note version drift before comparing results. See the skill for the complete workflow and report contract.
 
 Each finished trial includes at least one evidence-backed c2n improvement proposal and a concrete improvement to the agent's own process. The generated `SUMMARY.md` presents both; `REPORT.md` supplies reproduction and verification details.
 
