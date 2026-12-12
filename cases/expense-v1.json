@@ -76,8 +76,10 @@
       "A health endpoint reporting database and service connectivity",
       "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
       "Server-side input validation, security headers and rate limiting on sign-in",
-      "README.md with prerequisites, setup, run, seed, test and reset instructions"
-    ]
+      "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
+    ],
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered."
   },
   "users": {
     "roles": [

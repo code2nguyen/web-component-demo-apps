@@ -29,10 +29,10 @@ if (rows.length === 0) {
   process.exit(0)
 }
 
-console.log('| Trial | Case | Stack (frontend / backend / db) | Agent / model | Mode | c2n | First attempt | Final | PO acceptance | Verdict | Corrections |')
-console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
+console.log('| Trial | Case | Stack (frontend / backend / db) | Agent / model | Mode | c2n | First attempt | Final | PO acceptance | Verdict | Corrections | App lines (custom) |')
+console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
 for (const ai of rows) {
-  console.log(`| ${[ai.trialId, ai.caseId, stackOf(ai), `${ai.agent} / ${ai.model}`, ai.mode, ai.c2nVersion, rate(ai.requirements, 'firstAttempt'), rate(ai.requirements, 'final'), rate(ai.requirements, 'acceptance'), ai.reviewer.verdict, ai.correctionCycles].map(cell).join(' | ')} |`)
+  console.log(`| ${[ai.trialId, ai.caseId, stackOf(ai), `${ai.agent} / ${ai.model}`, ai.mode, ai.c2nVersion, rate(ai.requirements, 'firstAttempt'), rate(ai.requirements, 'final'), rate(ai.requirements, 'acceptance'), ai.reviewer.verdict, ai.correctionCycles, `${ai.metrics?.finalCodeSize?.appLines ?? '—'} (${(ai.customImplementations ?? []).length})`].map(cell).join(' | ')} |`)
 }
 
 const keys = new Map()

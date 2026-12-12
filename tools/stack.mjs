@@ -105,6 +105,7 @@ async function manifests(app) {
   const npm = new Map()
   const python = new Map()
   const add = (map, name, file) => { const id = name.toLowerCase(); if (!map.has(id)) map.set(id, file) }
+  const npmDirs = new Map()
   async function visit(path) {
     for (const entry of await readdir(path, { withFileTypes: true })) {
       if (entry.isDirectory()) { if (!skipDirs.has(entry.name)) await visit(join(path, entry.name)); continue }
@@ -112,7 +113,7 @@ async function manifests(app) {
       const rel = relative(app, file)
       if (entry.name === 'package.json') {
         const pkg = JSON.parse(await readFile(file, 'utf8'))
-        for (const field of ['dependencies', 'devDependencies', 'optionalDependencies']) for (const name of Object.keys(pkg[field] ?? {})) add(npm, name, rel)
+        for (const field of ['dependencies', 'devDependencies', 'optionalDependencies']) for (const name of Object.keys(pkg[field] ?? {})) { add(npm, name, rel); if (!npmDirs.has(name)) npmDirs.set(name, path) }
       } else if (/^requirements.*\.txt$/.test(entry.name)) {
         for (const line of (await readFile(file, 'utf8')).split('\n')) {
           const name = line.trim().match(/^([A-Za-z0-9][A-Za-z0-9._-]*)/)?.[1]
@@ -126,14 +127,53 @@ async function manifests(app) {
     }
   }
   await visit(app)
-  return { npm, python }
+  return { npm, python, npmDirs }
+}
+
+async function licenseOf(app, dir, name) {
+  for (let base = dir; base.startsWith(app); base = join(base, '..')) {
+    try {
+      const pkg = JSON.parse(await readFile(join(base, 'node_modules', name, 'package.json'), 'utf8'))
+      return typeof pkg.license === 'string' ? pkg.license : pkg.license?.type ?? (Array.isArray(pkg.licenses) ? pkg.licenses.map(l => l.type ?? l).join(' OR ') : 'UNKNOWN')
+    } catch {}
+    if (base === app) break
+  }
+  return null
+}
+
+const codeExtensions = /\.(m?[jt]sx?|cjs|svelte|vue|astro|py|css|scss|html)$/
+const testPath = /(^|\/)(tests?|__tests__|e2e|spec)(\/|$)|\.(test|spec)\.[^/]+$/
+
+// Hand-written source size, split into app code and test code, to compare how much each trial wrote itself.
+export async function codeSize(app) {
+  const size = { appLines: 0, testLines: 0, files: 0 }
+  async function visit(path) {
+    for (const entry of await readdir(path, { withFileTypes: true })) {
+      const file = join(path, entry.name)
+      if (entry.isDirectory()) { if (!skipDirs.has(entry.name) && entry.name !== 'acceptance' && entry.name !== 'review' && !entry.name.startsWith('.')) await visit(file); continue }
+      if (!codeExtensions.test(entry.name) || /\.(config|d)\.[^/]+$/.test(entry.name) || /lock/.test(entry.name)) continue
+      const rel = relative(app, file)
+      if (rel.startsWith('migrations/') || rel.includes('/migrations/') || rel.includes('/drizzle/')) continue
+      const lines = (await readFile(file, 'utf8')).split('\n').filter(line => line.trim()).length
+      size.files++
+      if (testPath.test(rel)) size.testLines += lines
+      else size.appLines += lines
+    }
+  }
+  await visit(app)
+  return size
+}
+
+function concernsFor(caseData, config) {
+  const kinds = new Set((caseData.services ?? []).map(service => service.kind))
+  return Object.entries(config.libraries?.concerns ?? {}).filter(([, concern]) => concern.when === 'always' || (concern.when.startsWith('service:') && kinds.has(concern.when.slice(8))))
 }
 
 const harness = new Set(['@c2n/components', '@playwright/test', '@axe-core/playwright', 'playwright'])
 
 export async function detectStack(app, caseData, config) {
   const { stack: settings, entries } = catalog(config)
-  const { npm, python } = await manifests(app)
+  const { npm, python, npmDirs } = await manifests(app)
   const frameworkPackages = Object.values(settings.frontends).flatMap(item => item.npm)
   const matched = new Set()
   const layers = {}
@@ -160,7 +200,20 @@ export async function detectStack(app, caseData, config) {
     python: [...python.keys()].filter(name => !matched.has(`python:${name}`)).sort()
   }
   const c2nManifests = [...(await manifestsWithC2n(app))]
-  return { layers, additionalDependencies: additional, c2nManifests, compose: await composeOf(app) }
+  const stackChoices = new Set(Object.values(caseData.stack ?? {}).map(item => item.choice))
+  const concerns = {}
+  for (const [name, concern] of concernsFor(caseData, config)) {
+    const packages = [...(concern.npm ?? []).filter(dep => npm.has(dep)).map(dep => `npm:${dep}`), ...(concern.python ?? []).filter(dep => python.has(dep)).map(dep => `python:${dep}`)]
+    const framework = (concern.providedBy ?? []).filter(choice => stackChoices.has(choice) || npm.has(choice) || python.has(choice))
+    concerns[name] = { status: packages.length ? 'library' : framework.length ? 'framework' : 'missing', packages, framework, examples: concern.examples }
+  }
+  const acceptable = new Set(config.libraries?.acceptableLicenses ?? [])
+  const licenses = {}
+  for (const [name, dir] of npmDirs) {
+    const license = await licenseOf(app, dir, name)
+    if (license) licenses[name] = { license, acceptable: license.split(/\s+(?:OR|AND)\s+|[()]/).filter(Boolean).some(part => acceptable.has(part.trim())) }
+  }
+  return { layers, additionalDependencies: additional, c2nManifests, compose: await composeOf(app), concerns, licenses, codeSize: await codeSize(app) }
 }
 
 async function composeOf(app) {
@@ -186,9 +239,19 @@ async function manifestsWithC2n(app) {
   return found
 }
 
-export function stackErrors(detected) {
+export function stackErrors(detected, customImplementations = []) {
   const errors = []
   const warnings = []
+  const justified = new Set()
+  for (const item of customImplementations) {
+    if (typeof item !== 'object' || !item?.concern?.trim() || !item.reason?.trim() || !item.files?.length || !Array.isArray(item.librariesConsidered)) { errors.push('Each ai.json customImplementations entry needs concern, reason, files and librariesConsidered'); continue }
+    if (detected.concerns?.[item.concern] && !item.librariesConsidered.length) { errors.push(`Custom ${item.concern} must list the open-source libraries considered and why they did not fit`); continue }
+    justified.add(item.concern)
+  }
+  for (const [name, concern] of Object.entries(detected.concerns ?? {})) {
+    if (concern.status === 'missing' && !justified.has(name)) errors.push(`No open-source library found for ${name} (for example ${concern.examples}); use one, rely on a framework feature, or justify custom code in ai.json.customImplementations`)
+  }
+  for (const [name, item] of Object.entries(detected.licenses ?? {})) if (!item.acceptable) warnings.push(`Dependency ${name} has license ${item.license}; prefer an OSI-approved open-source license or explain it in REPORT.md`)
   for (const [layer, item] of Object.entries(detected.layers)) {
     if (item.status !== 'missing') continue
     const message = `Stack ${layer}=${item.choice} not found in the app (${item.evidence})`

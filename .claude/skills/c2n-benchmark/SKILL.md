@@ -20,6 +20,8 @@ Run `node tools/trial.mjs plan --complexity <level> [--stack "<the user's stack 
 - `productOwnerChooses`: required layers still open (`frontend`, `backend`, `database`, `auth`). The Product Owner chooses each with `source: "ai"` and a rationale.
 - `scaffold`: the official generator command for the frontend.
 
+**Prefer open-source libraries over hand-written code.** Write custom code only for domain logic, glue and c2n gaps. Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and the client of every supporting service) must come from a maintained, OSI-licensed library or a framework feature; `trial.mjs stack` shows which concerns are covered. A custom implementation needs an `ai.json.customImplementations` entry `{ concern, reason, files, librariesConsidered }`, otherwise `validate` fails. For UI, use c2n first; when c2n lacks something, record the gap and prefer a web-component-friendly library to custom code. The runner records hand-written line counts (`metrics.firstCodeSize`, `metrics.finalCodeSize`) and dependency licenses.
+
 Beyond the stack in the case, the developer may add any dependency that serves the requirements (ORM, validation, auth, styling, test tools, a Python backend such as FastAPI). Do not ask the user about these. The runner detects every dependency and records it in `ai.json.stack`; explain each significant choice in REPORT.md.
 
 ## 1. Product Owner and frozen case

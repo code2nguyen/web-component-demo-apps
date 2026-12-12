@@ -686,14 +686,20 @@
       "A health endpoint reporting database and service connectivity",
       "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
       "Server-side input validation, security headers and rate limiting on sign-in",
-      "README.md with prerequisites, setup, run, seed, test and reset instructions"
-    ]
+      "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
+    ],
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered."
   },
   "review": {
     "checks": [
       {
         "id": "clean-checkout",
         "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone"
+      },
+      {
+        "id": "library-use",
+        "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)"
       },
       {
         "id": "api-unauthenticated",
@@ -722,5 +728,333 @@
         "when": "services"
       }
     ]
+  },
+  "libraries": {
+    "policy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "acceptableLicenses": [
+      "MIT",
+      "ISC",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "0BSD",
+      "MPL-2.0",
+      "BlueOak-1.0.0",
+      "Unlicense",
+      "CC0-1.0",
+      "Python-2.0",
+      "PSF-2.0",
+      "LGPL-3.0",
+      "LGPL-2.1"
+    ],
+    "concerns": {
+      "validation": {
+        "when": "always",
+        "npm": [
+          "zod",
+          "valibot",
+          "yup",
+          "joi",
+          "ajv",
+          "@sinclair/typebox",
+          "arktype",
+          "superstruct",
+          "class-validator",
+          "@vinejs/vine"
+        ],
+        "python": [
+          "pydantic",
+          "marshmallow",
+          "cerberus"
+        ],
+        "providedBy": [
+          "django"
+        ],
+        "examples": "zod, valibot, pydantic"
+      },
+      "migrations": {
+        "when": "always",
+        "npm": [
+          "drizzle-kit",
+          "prisma",
+          "knex",
+          "node-pg-migrate",
+          "umzug",
+          "kysely-ctl",
+          "typeorm",
+          "@mikro-orm/migrations",
+          "dbmate",
+          "postgrator",
+          "sequelize-cli"
+        ],
+        "python": [
+          "alembic",
+          "yoyo-migrations"
+        ],
+        "providedBy": [
+          "django",
+          "prisma"
+        ],
+        "examples": "drizzle-kit, prisma migrate, knex, alembic"
+      },
+      "logging": {
+        "when": "always",
+        "npm": [
+          "pino",
+          "winston",
+          "bunyan",
+          "@logtape/logtape",
+          "consola",
+          "loglevel"
+        ],
+        "python": [
+          "structlog",
+          "loguru"
+        ],
+        "providedBy": [
+          "django"
+        ],
+        "examples": "pino, winston, structlog"
+      },
+      "rate-limiting": {
+        "when": "always",
+        "npm": [
+          "express-rate-limit",
+          "@fastify/rate-limit",
+          "rate-limiter-flexible",
+          "hono-rate-limiter",
+          "@nestjs/throttler",
+          "limiter",
+          "sveltekit-rate-limiter",
+          "next-rate-limit"
+        ],
+        "python": [
+          "slowapi",
+          "django-ratelimit",
+          "fastapi-limiter",
+          "limits"
+        ],
+        "providedBy": [
+          "better-auth"
+        ],
+        "examples": "rate-limiter-flexible, express-rate-limit, slowapi"
+      },
+      "security-headers": {
+        "when": "always",
+        "npm": [
+          "helmet",
+          "@fastify/helmet",
+          "hono",
+          "secure-headers",
+          "next-safe",
+          "@nestjs/helmet"
+        ],
+        "python": [
+          "secure",
+          "django-csp"
+        ],
+        "providedBy": [
+          "django",
+          "nextjs-server",
+          "sveltekit-server"
+        ],
+        "examples": "helmet, framework header config"
+      },
+      "csrf": {
+        "when": "always",
+        "npm": [
+          "csrf-csrf",
+          "@fastify/csrf-protection",
+          "csurf",
+          "tiny-csrf",
+          "@edge-csrf/nextjs",
+          "lusca"
+        ],
+        "python": [
+          "fastapi-csrf-protect",
+          "starlette-csrf",
+          "flask-wtf"
+        ],
+        "providedBy": [
+          "django",
+          "sveltekit-server",
+          "nextjs-server",
+          "better-auth",
+          "auth.js",
+          "nuxt-server"
+        ],
+        "examples": "framework CSRF protection, csrf-csrf"
+      },
+      "email": {
+        "when": "service:email",
+        "npm": [
+          "nodemailer",
+          "@react-email/components",
+          "mjml",
+          "emailjs",
+          "react-email"
+        ],
+        "python": [
+          "aiosmtplib",
+          "fastapi-mail",
+          "emails"
+        ],
+        "providedBy": [
+          "django"
+        ],
+        "examples": "nodemailer, fastapi-mail"
+      },
+      "object-storage": {
+        "when": "service:object-storage",
+        "npm": [
+          "@aws-sdk/client-s3",
+          "minio"
+        ],
+        "python": [
+          "boto3",
+          "minio",
+          "aioboto3"
+        ],
+        "providedBy": [],
+        "examples": "@aws-sdk/client-s3, boto3"
+      },
+      "queue": {
+        "when": "service:queue",
+        "npm": [
+          "bullmq",
+          "bull",
+          "pg-boss",
+          "graphile-worker",
+          "bee-queue",
+          "amqplib"
+        ],
+        "python": [
+          "celery",
+          "rq",
+          "arq",
+          "dramatiq",
+          "procrastinate"
+        ],
+        "providedBy": [],
+        "examples": "bullmq, pg-boss, celery"
+      },
+      "search": {
+        "when": "service:search",
+        "npm": [
+          "meilisearch",
+          "typesense",
+          "@opensearch-project/opensearch",
+          "minisearch",
+          "flexsearch"
+        ],
+        "python": [
+          "meilisearch",
+          "typesense",
+          "opensearch-py"
+        ],
+        "providedBy": [],
+        "examples": "meilisearch client"
+      },
+      "cache": {
+        "when": "service:cache",
+        "npm": [
+          "ioredis",
+          "redis",
+          "@keyv/redis",
+          "keyv",
+          "lru-cache"
+        ],
+        "python": [
+          "redis",
+          "cachetools"
+        ],
+        "providedBy": [],
+        "examples": "ioredis, redis-py"
+      },
+      "identity-provider": {
+        "when": "service:identity-provider",
+        "npm": [
+          "openid-client",
+          "arctic",
+          "oauth4webapi",
+          "passport-openidconnect"
+        ],
+        "python": [
+          "authlib",
+          "python-keycloak"
+        ],
+        "providedBy": [
+          "better-auth",
+          "auth.js",
+          "keycloak"
+        ],
+        "examples": "openid-client, Auth.js providers"
+      },
+      "payments": {
+        "when": "service:payments",
+        "npm": [
+          "stripe"
+        ],
+        "python": [
+          "stripe"
+        ],
+        "providedBy": [],
+        "examples": "stripe SDK against stripe-mock"
+      },
+      "realtime": {
+        "when": "service:realtime",
+        "npm": [
+          "ws",
+          "socket.io",
+          "@socket.io/redis-adapter",
+          "centrifuge",
+          "sse.js",
+          "better-sse"
+        ],
+        "python": [
+          "websockets",
+          "python-socketio",
+          "sse-starlette"
+        ],
+        "providedBy": [
+          "nextjs-server",
+          "sveltekit-server"
+        ],
+        "examples": "ws, socket.io, SSE helpers"
+      },
+      "scheduler": {
+        "when": "service:scheduler",
+        "npm": [
+          "node-cron",
+          "croner",
+          "bree",
+          "@nestjs/schedule",
+          "toad-scheduler"
+        ],
+        "python": [
+          "apscheduler",
+          "celery"
+        ],
+        "providedBy": [
+          "pg-boss",
+          "graphile-worker",
+          "bullmq"
+        ],
+        "examples": "croner, pg-boss schedules"
+      },
+      "observability": {
+        "when": "service:observability",
+        "npm": [
+          "@opentelemetry/api",
+          "@opentelemetry/sdk-node"
+        ],
+        "python": [
+          "opentelemetry-api",
+          "opentelemetry-sdk"
+        ],
+        "providedBy": [],
+        "examples": "OpenTelemetry SDK"
+      }
+    }
   }
 }

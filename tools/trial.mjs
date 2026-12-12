@@ -119,7 +119,7 @@ function renderServices(caseData) {
   return `## Supporting services\n\n${list}\n\n`
 }
 
-const realAppBaseline = config => `## Full stack, run locally\n\n${config.realApp.rule}\n\nEvery app includes this production baseline:\n${config.realApp.baseline.map(item => `- ${item}`).join('\n')}\n\n`
+const realAppBaseline = config => `## Full stack, run locally\n\n${config.realApp.rule}\n\nEvery app includes this production baseline:\n${config.realApp.baseline.map(item => `- ${item}`).join('\n')}\n\n${config.realApp.libraryPolicy ? `## Use open-source libraries\n\n${config.realApp.libraryPolicy}\n\n- Use c2n components for UI. When c2n lacks something, record the gap, then prefer an open-source library that works with web components over writing your own.\n- Choose maintained libraries with an OSI-approved license, recent releases and wide use; check the package before adding it.\n- For every custom implementation of common infrastructure, add \`{ concern, reason, files, librariesConsidered }\` to ai.json.customImplementations. \`trial.mjs validate\` fails when a required concern has neither a library, a framework feature nor such an entry.\n\n` : ''}`
 
 function renderAuth(caseData) {
   const auth = caseData.auth
@@ -204,7 +204,7 @@ async function start(options) {
       reviewer: { independent: false, verdict: 'pending', evidence: null }, reviewRounds: [],
       correctionCycles: 0, humanInterventions: [], apiMistakes: [], documentationLookups: [], componentsUsed: [], customImplementations: [],
       improvementProposals: [], workflowImprovements: [],
-      metrics: { inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null },
+      metrics: { firstCodeSize: null, finalCodeSize: null, inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null },
       measurementNotes: []
     })
   } catch (error) {
@@ -248,6 +248,7 @@ async function check(id, options) {
   results.at = new Date().toISOString()
   ai.checks[phase] = results
   ai.stack = await detectStack(app, await json(join(app, 'case.json')), await loadConfig())
+  ai.metrics[phase === 'first' ? 'firstCodeSize' : 'finalCodeSize'] = ai.stack.codeSize
   await save(join(app, 'ai.json'), ai)
   console.log(JSON.stringify(results, null, 2))
 }
@@ -330,7 +331,7 @@ async function validate(id, { complete = false } = {}) {
   const composed = (spec.services ?? []).filter(service => service.runsWith === 'docker-compose')
   if (composed.length && !detected.compose) errors.push('Services run with docker-compose but no docker-compose.yml or compose.yaml exists')
   for (const service of composed) if (detected.compose && !detected.compose.images.some(image => image.toLowerCase().includes(service.local.toLowerCase()))) console.warn(`warning: no compose image matches ${service.kind} service ${service.local}`)
-  const stackCheck = stackErrors(detected)
+  const stackCheck = stackErrors(detected, ai.customImplementations ?? [])
   errors.push(...stackCheck.errors)
   for (const warning of stackCheck.warnings) console.warn(`warning: ${warning}`)
   if (!pkg.scripts?.test || pkg.scripts.test.includes(placeholderTest)) errors.push('App needs a real test script, not the starter placeholder')

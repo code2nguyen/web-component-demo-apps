@@ -67,6 +67,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     pkg.scripts.test = 'node --test'
     pkg.scripts.dev = 'node server.js'
     pkg.scripts.seed = 'node seed.js'
+    pkg.dependencies = { ...pkg.dependencies, zod: '4.0.0', 'drizzle-kit': '1.0.0', 'rate-limiter-flexible': '7.0.0', helmet: '8.0.0', 'csrf-csrf': '4.0.0', bcrypt: '6.0.0' }
     await writeFile(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`)
     const ai = JSON.parse(await readFile(aiPath, 'utf8'))
     ai.checks.first = { build: { exitCode: 1 }, test: { exitCode: 0 }, e2e: { exitCode: 1 } }
@@ -82,7 +83,16 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     after.improvementProposals = [{ priority: 'P2', summary: 'Improve one documented API', evidence: 'REPORT.md#proposal' }]
     after.workflowImprovements = ['Check package exports before writing markup.']
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
-    assert.match(run('validate', id).stderr, /Missing review\.json/)
+    let checked = run('validate', id).stderr
+    assert.match(checked, /Missing review\.json/)
+    assert.match(checked, /No open-source library found for logging \(for example pino/)
+    assert.doesNotMatch(checked, /library found for (validation|migrations|rate-limiting|security-headers|csrf)/)
+    after.customImplementations = [{ concern: 'logging', reason: 'console only', files: ['server.js'], librariesConsidered: [] }]
+    await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
+    assert.match(run('validate', id).stderr, /Custom logging must list the open-source libraries considered/)
+    after.customImplementations[0].librariesConsidered = ['pino: fine, but stdout JSON lines from node:util suffice for a 20-line fixture']
+    await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
+    assert.doesNotMatch(run('validate', id).stderr, /logging/)
     assert.equal(run('review-start', id).status, 0)
     await fillReview(app)
     await writeFile(join(app, '.env.example'), 'DATABASE_URL=file:./dev.db\n')
@@ -257,6 +267,8 @@ test('every case is a real app with server-side data and authentication', async 
     assert.match(prompt, /email: .*Local: \*\*mailpit\*\* \(docker-compose\)\. Exercised by R8/)
     assert.match(prompt, /## Full stack, run locally/)
     assert.match(prompt, /versioned migrations/)
+    assert.match(prompt, /## Use open-source libraries/)
+    assert.match(prompt, /librariesConsidered/)
   } finally { await rm(root, { recursive: true, force: true }) }
 })
 
@@ -284,8 +296,8 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
     const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
     assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'])
-    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services'])
-    assert.equal(opened.baseline.length, 8)
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services'])
+    assert.equal(opened.baseline.length, 9)
     assert.match(run('review-start', id).stderr, /review\.json is open/)
     assert.match(run('review', id).stderr, /Run check --phase final/)
     await finalCheck()

@@ -4,6 +4,10 @@
 
 TODO: State the product, users, feature scope, frontend, backend, database, data volume and why those choices fit the frozen case.
 
+## Libraries and custom code
+
+TODO: List the main open-source libraries per concern with version, license and why each was chosen. List every custom implementation with its reason and the libraries considered. Give hand-written app and test line counts from ai.json metrics.
+
 ## Local services and production baseline
 
 TODO: List each supporting service, its local substitute and how it starts. Confirm every realApp baseline item with a file or command as evidence, and give the clean-checkout steps that start the app.

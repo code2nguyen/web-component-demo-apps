@@ -30,6 +30,16 @@ Each trial builds the stack a production app of its kind would really have, so c
 
 Integration tests call the API and local services directly (401/403 responses, mail in Mailpit), and browser tests sign in through the c2n UI. `trial.mjs start` rejects a case that misses any of this, and `validate` checks the baseline files and scripts.
 
+## Open-source libraries first
+
+Trials should look like real projects, which assemble maintained libraries rather than rewriting them. Custom code is for domain logic, glue and c2n gaps.
+
+- Every case requires these concerns: validation, migrations, logging, rate limiting, security headers and CSRF, plus the client of each supporting service (email, object storage, queue, search, cache, identity provider…). `benchmark.config.json` → `libraries.concerns` lists the libraries and framework features that satisfy each, such as zod, drizzle-kit, pino, rate-limiter-flexible, helmet, nodemailer, @aws-sdk/client-s3, bullmq or alembic.
+- `trial.mjs stack <id>` reports each concern as `library`, `framework` or `missing`, the license of each npm dependency, and hand-written line counts.
+- `validate` fails on a missing concern unless `ai.json.customImplementations` has `{ concern, reason, files, librariesConsidered }` for it, and warns on non-OSI licenses.
+- The Product Owner's `library-use` check reads the source for unjustified rewrites that package detection cannot see (hand-made date pickers, CSV parsers, crypto and so on).
+- For UI, c2n comes first. A missing c2n capability is a finding to record; a library that works with web components is preferred over writing a custom widget.
+
 ## Product Owner acceptance
 
 The Product Owner agent does not accept an app by reading the developer's logs. It runs it:
@@ -68,9 +78,9 @@ Non-vanilla apps keep a small root `package.json` contract (`build`, `test`, `te
 
 Completed and blocked trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
 
-| Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| _none yet_ | | | | | | | | | | |
+| Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| _none yet_ | | | | | | | | | | | |
 
 ## Repository layout
 
