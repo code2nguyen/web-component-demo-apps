@@ -19,9 +19,20 @@ import { headings } from '../lib/markdown.js'
 
 const KINDS = [['intake', 'Intake'], ['review', 'Review'], ['inspection', 'Inspection'], ['public_notice', 'Public notice'], ['decision', 'Decision']]
 
+// The key settings of each kind, placed in the inspector's own two-column layout; every other schema
+// property (including ones added to the schema later) renders below them through c2-json-field scope="*".
+const KEY_FIELDS = {
+  intake: ['checklistComplete', 'acceptOnline'],
+  review: ['reviewFocus', 'secondOpinion'],
+  inspection: ['inspectionType', 'requiredCertification'],
+  public_notice: ['noticeDays', 'publicationChannel'],
+  decision: ['outcome', 'letterTemplate']
+}
+
 export function createInspector({ getNode, getKinds, getTypeId, onApply, onChange }) {
   let selected = null
   let draft = null
+  let base = null // the node as it was when the user started editing; canvas edits made since then flow into untouched fields
   let teamName = ''
   let sections = null
   let errors = {}
@@ -30,7 +41,14 @@ export function createInspector({ getNode, getKinds, getTypeId, onApply, onChang
   const node = () => (selected ? getNode(selected) : null)
   const fromNode = n => n ? { label: n.label, kind: n.kind, teamId: n.teamId ?? null, slaDays: n.slaDays ?? null, handbookSection: n.handbookSection ?? null, settings: structuredClone(n.settings ?? {}) } : null
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
-  const dirty = () => !!(draft && node() && !same(draft, fromNode(node())))
+  // Keeps the draft in step with changes made on the canvas (rename, kind…) for every field the user has not edited.
+  function sync() {
+    const current = fromNode(node())
+    if (!current || !draft || !base || same(current, base)) return
+    for (const k of Object.keys(current)) if (same(draft[k], base[k])) draft[k] = structuredClone(current[k])
+    base = current
+  }
+  const dirty = () => { sync(); return !!(draft && node() && !same(draft, fromNode(node()))) }
 
   async function loadTeamName(id) {
     teamName = ''
@@ -49,6 +67,7 @@ export function createInspector({ getNode, getKinds, getTypeId, onApply, onChang
   function select(id) {
     selected = id
     draft = fromNode(node())
+    base = fromNode(node())
     errors = {}
     settingsValid = true
     loadTeamName(draft?.teamId)
@@ -76,18 +95,21 @@ export function createInspector({ getNode, getKinds, getTypeId, onApply, onChang
     }
     onApply(selected, { ...draft, label: draft.label.trim() })
     draft = fromNode({ ...node(), ...draft, label: draft.label.trim() })
+    base = structuredClone(draft)
     onChange()
   }
-  function discard() { draft = fromNode(node()); errors = {}; onChange() }
+  function discard() { draft = fromNode(node()); base = fromNode(node()); errors = {}; onChange() }
 
   function render() {
+    sync()
     const n = node()
     if (!n || !draft) {
       return html`<div class="inspector empty-inspector"><c2-status-panel heading="Select a step" heading-level="2" description="Select a step on the diagram to edit its name, team, service-level target, handbook section and settings. With the keyboard: Tab to the diagram, arrow keys to move between steps and Enter to select."></c2-status-panel></div>`
     }
     const kind = getKinds().find(k => k.kind === draft.kind)
     const props = Object.keys(kind?.schema?.properties ?? {})
-    const placed = props.slice(0, 2)
+    const placed = (KEY_FIELDS[draft.kind] ?? []).filter(p => props.includes(p))
+    if (!placed.length) placed.push(...props.slice(0, 2))
     const slaError = errors.slaDays
     return html`<div class="inspector" data-testid="inspector">
       <c2-scroll-area class="inspector-scroll" label="Step settings">

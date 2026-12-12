@@ -81,7 +81,7 @@ export default function settingsView(root) {
           </c2-form-field>
         </c2-card>
       </div>
-      <c2-save-bar ?open=${dirty()} ?saving=${saving} warn-on-leave shortcut @save=${save} @discard=${discard} data-testid="save-bar"></c2-save-bar>`, root)
+      <c2-save-bar .open=${dirty()} .saving=${saving} warn-on-leave shortcut @save=${save} @discard=${discard} data-testid="save-bar"></c2-save-bar>`, root)
   }
   draw()
   return () => { destroyed = true; removeGuard(); render(nothing, root) }

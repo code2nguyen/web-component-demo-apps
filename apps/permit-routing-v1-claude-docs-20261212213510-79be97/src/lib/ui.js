@@ -4,7 +4,9 @@ import { html } from 'lit'
 import { confirm } from '@c2n/components/confirm-dialog'
 import { addGuard } from './router.js'
 
-export const toastRegion = () => document.querySelector('c2-toast-region')
+// A modal c2-sheet makes the page's toast region inert (documented by c2-toast-region), so while the
+// application drawer is open its own inline region takes the toasts and their Undo buttons stay usable.
+export const toastRegion = () => document.querySelector('c2-sheet[open] c2-toast-region[inline]') ?? document.querySelector('c2-toast-region:not([inline])')
 export function toast(message, options = {}) {
   return toastRegion()?.show({ message, variant: 'success', duration: 4000, dismissible: true, ...options })
 }

@@ -9,6 +9,8 @@ export default defineConfig({
   testDir: './e2e',
   outputDir: './test-results',
   // The runner sets C2N_E2E_JSON to map each acceptance scenario to its tests; keep this reporter.
+  // One worker: the workflows share one seeded database and several check exact queue counts.
+  workers: 1,
   reporter: process.env.C2N_E2E_JSON ? [['list'], ['json', { outputFile: process.env.C2N_E2E_JSON }]] : [['list']],
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'off', launchOptions: chromium },
   // serve:e2e in the root package.json must serve the whole app (backend and database included) on port 4173.

@@ -112,7 +112,7 @@ function simpleGraph(i, longNames = false) {
   }
 }
 const handbookFor = (name, graph, ja = false) => {
-  const lines = [`# ${name}`, '', 'This handbook tells reviewers what to check at each step. Text such as <script>alert(1)</script> and <b>bold</b> is shown literally.', '']
+  const lines = [`# ${name}`, '', 'This handbook tells reviewers what to check at each step. Text such as \\<script>alert(1)\\</script> and \\<b>bold\\</b> is shown literally, and so is `<img src=x onerror=alert(1)>` in code.', '']
   for (const n of graph.nodes) {
     const slug = n.handbookSection ?? n.id
     lines.push(`## ${ja && n.kind === 'review' ? '審査の手順 ' : ''}${n.label}`.slice(0, 200), '', `Checks for the ${n.label.slice(0, 60)} step.`, '', '- Confirm the applicant and the property', '- Compare the plans with the zoning rules', '- Record the outcome in the activity history', '', '- [ ] Site plan reviewed', '- [ ] Ownership proven', '', `> Reviewers read this section beside applications in this step (${slug}).`, '')

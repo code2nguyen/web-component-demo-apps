@@ -119,14 +119,17 @@ export default function newApplication(root) {
         <c2-fieldset legend="Applicant" class="span-all">
           <div class="field-grid">
             <c2-form-field label="Permit type" class="span-all">
+              <span slot="error" data-match="valueMissing">Choose the permit type.</span>
               <c2-select name="permitTypeId" required searchable placeholder="Choose a permit type" data-testid="permit-type">
                 ${s.types.map(t => html`<c2-list-item value=${String(t.id)} title=${t.name}>${t.name}</c2-list-item>`)}
               </c2-select>
             </c2-form-field>
             <c2-form-field label="Applicant name" counter>
+              <span slot="error" data-match="valueMissing">Enter the applicant's name.</span>
               <c2-text-field name="applicantName" required maxlength="200" autocomplete="off" data-testid="applicant-name"></c2-text-field>
             </c2-form-field>
             <c2-form-field label="Email" hint="Optional.">
+              <span slot="error" data-match="typeMismatch">Enter an email address like name@example.com, or leave it empty.</span>
               <c2-text-field name="applicantEmail" type="email" maxlength="200" autocomplete="off"></c2-text-field>
             </c2-form-field>
             <c2-form-field label="Phone" hint="Optional. Pick the country code, then type the number.">
@@ -140,11 +143,12 @@ export default function newApplication(root) {
               <c2-address-field name="address" country="FR" required data-testid="address"></c2-address-field>
             </c2-form-field>
             <c2-form-field label="District" hint="Type part of the district name and pick it from the list.">
+              <span slot="error" data-match="valueMissing">Choose the district from the list.</span>
               <c2-autocomplete name="district" required label-field="name" item-key="id" min-query-length="1" max-results="30" placeholder="Search 350 districts"
                 .dataSource=${(q, signal) => api(`/api/districts?q=${encodeURIComponent(q)}&limit=30`, { signal })}
                 .renderItem=${({ item }) => html`<span class="option-text" title=${item.name}>${item.name}</span>`}
                 @suggestion-select=${e => { s.district = e.detail.item ?? e.detail.suggestion; form()?.setErrors?.({ district: null }) }}
-                @input=${e => { if (s.district && e.target.value !== s.district.name) s.district = null }}
+                @input=${e => { if (s.district && ![s.district.name, String(s.district.id)].includes(String(e.target.value))) s.district = null }}
                 data-testid="district"></c2-autocomplete>
             </c2-form-field>
           </div>
@@ -152,6 +156,7 @@ export default function newApplication(root) {
         <c2-fieldset legend="Project" class="span-all">
           <div class="field-grid">
             <c2-form-field label="Date on the paper form" hint="Day, month and year as written on the form. Not in the future.">
+              <span slot="error" data-match="valueMissing">Enter the date written on the paper form.</span>
               <c2-date-fields name="paperDate" required max=${today()} min="1900-01-01" order="dmy" data-testid="paper-date"></c2-date-fields>
             </c2-form-field>
             <c2-form-field label="Declared project value" hint="In euros, from 0.00 to 10,000,000,000.00. Optional.">

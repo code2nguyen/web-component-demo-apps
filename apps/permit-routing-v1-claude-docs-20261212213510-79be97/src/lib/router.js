@@ -70,16 +70,22 @@ export function start(handler) {
   window.addEventListener('beforeunload', event => {
     if ([...guards].some(g => g.dirty?.())) { event.preventDefault(); event.returnValue = '' }
   })
+  // Links are intercepted in the capture phase: c2n link hosts (c2-list-item href, c2-link-button,
+  // c2-bottom-nav-item) navigate the document themselves, which would skip the unsaved-changes guards.
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    const a = event.composedPath().find(n => n instanceof HTMLAnchorElement || (n.localName === 'a' && n.href))
-    if (!a || a.target === '_blank' || a.hasAttribute('download')) return
-    const url = new URL(a.href, location.origin)
+    const path = event.composedPath()
+    const a = path.find(n => n instanceof Element && (n.localName === 'a' || n.localName.startsWith('c2-')) && n.getAttribute?.('href'))
+    if (!a || a.getAttribute('target') === '_blank' || a.hasAttribute('download')) return
+    const href = a.getAttribute('href')
+    if (href.startsWith('#')) return
+    const url = new URL(href, location.origin)
     if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return
     if (url.pathname === location.pathname && url.hash && url.search === location.search) return
     event.preventDefault()
+    event.stopPropagation()
     navigate(url.pathname + url.search + url.hash)
-  })
+  }, true)
   const origPush = history.pushState.bind(history)
   history.pushState = (...args) => { origPush(...args); lastPath = location.pathname }
   const origReplace = history.replaceState.bind(history)

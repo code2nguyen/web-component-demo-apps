@@ -1,3 +1,4 @@
+import crypto from 'node:crypto'
 // Fastify JSON API: sessions from better-auth, role rules, JSON-schema request validation,
 // security headers, CSRF and sign-in rate limiting. Domain logic stays in SQL and graph.mjs.
 import Fastify from 'fastify'
@@ -103,7 +104,7 @@ export async function buildApp({ logger = true } = {}) {
     }
     try {
       const result = await work()
-      await q('update idempotency_keys set response = $2 where key = $1', [k, result])
+      await q('update idempotency_keys set response = $2::jsonb where key = $1', [k, JSON.stringify(result ?? null)])
       return result
     } catch (error) {
       await q('delete from idempotency_keys where key = $1', [k])
@@ -139,7 +140,10 @@ export async function buildApp({ logger = true } = {}) {
     const term = String(req.query.q ?? '').trim()
     const ids = String(req.query.ids ?? '').split(',').map(Number).filter(Boolean)
     if (ids.length) return (await q(`select id, name from ${table} where id = any($1::int[])`, [ids])).rows
-    const { rows } = await q(`select id, name from ${table} ${extra} where f_unaccent(lower(name)) like '%' || f_unaccent(lower($1)) || '%' order by (f_unaccent(lower(name)) like f_unaccent(lower($1)) || '%') desc, name limit $2`, [term, Math.min(100, Number(req.query.limit ?? 50))])
+    // Every word typed must appear (accent- and case-insensitive): "north resid" finds "North District – Residential 3".
+    const words = term.split(/\s+/).filter(Boolean).slice(0, 8)
+    const { rows } = await q(`select id, name from ${table} ${extra} where f_unaccent(lower(name)) like all (select '%' || f_unaccent(lower(w)) || '%' from unnest($3::text[]) w)
+      order by (f_unaccent(lower(name)) like f_unaccent(lower($1)) || '%') desc, length(name), name limit $2`, [term, Math.min(100, Number(req.query.limit ?? 50)), words.length ? words : ['']])
     return rows
   }
   app.get('/api/teams', search('teams'))
@@ -181,7 +185,7 @@ export async function buildApp({ logger = true } = {}) {
   })
   app.post('/api/permit-types', { ...designer, schema: { body: { type: 'object', required: ['name'], additionalProperties: false, properties: { name: { type: 'string', minLength: 1, maxLength: 200 }, description: { type: 'string', maxLength: 2000 }, key: { type: 'string' } } } } }, async req => once(req, req.body.key, async () => {
     const { rows: [{ n }] } = await q('select count(*)::int + 1 n from permit_types')
-    const { rows } = await q('insert into permit_types(code, name, description) values ($1,$2,$3) returning id, code, name', [`PT-${String(n).padStart(2, '0')}-${Date.now().toString(36).slice(-4).toUpperCase()}`, req.body.name.trim(), req.body.description ?? null])
+    const { rows } = await q('insert into permit_types(code, name, description) values ($1,$2,$3) returning id, code, name', [`PT-${String(n).padStart(2, '0')}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`, req.body.name.trim(), req.body.description ?? null])
     return rows[0]
   }))
   app.patch('/api/permit-types/:id', { ...designer, schema: { body: { type: 'object', additionalProperties: false, properties: { name: { type: 'string', minLength: 1, maxLength: 200 }, description: { type: ['string', 'null'], maxLength: 2000 } } } } }, async req => {

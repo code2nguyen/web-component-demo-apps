@@ -137,7 +137,7 @@ export default function handbookView(root, params, { pattern }) {
         ${hb?.version ? html`<c2-badge tone="success" data-testid="published-badge">Published v${hb.version}</c2-badge>` : html`<c2-badge tone="neutral">Not published</c2-badge>`}
         ${unpublished ? html`<c2-badge tone="warning" data-testid="draft-badge">Draft with unpublished changes</c2-badge>` : nothing}
       </span>
-      <div slot="meta" data-testid="status-slot">${statusLine()}</div>
+      <div slot="meta" data-testid="status-slot"></div>
       ${edit && (s.content !== null || s.started) ? html`<c2-button slot="actions" primary @click=${publish} ?running=${s.publishing} ?disabled=${s.publishing} data-testid="publish">Publish</c2-button>`
         : !edit && session.isDesigner ? html`<c2-button slot="actions" primary @click=${() => navigate(`/handbook/${params.id}/edit`)}>Edit draft</c2-button>` : nothing}
     </c2-page-header>`
@@ -178,6 +178,7 @@ export default function handbookView(root, params, { pattern }) {
     if (!edit && session.isReviewer && s.hb?.published) notices.push(html`<c2-banner variant="neutral" message="Read-only: this is the published handbook."></c2-banner>`)
     void lastContentRendered
     render(html`${header()}<div class="notices">${notices}</div>${body()}`, root)
+    drawStatus()
   }
 
   const mq = matchMedia('(max-width: 720px)')

@@ -50,7 +50,7 @@ export function closeDrawer() {
 
 export function openDrawer({ id, onClose, onMove, onChanged }) {
   ensureHost()
-  state = { id, onClose, onMove, onChanged, app: null, error: null, handbook: null, handbookError: null, moving: false, tab: 'details' }
+  state = { id, onClose, onMove, onChanged, app: null, error: null, handbook: null, handbookError: null, moving: false, tab: 'tab-details' }
   draw()
   requestAnimationFrame(() => host.querySelector('c2-sheet')?.show?.())
   load()
@@ -83,8 +83,9 @@ async function loadHandbook(s) {
   } catch (error) { if (state === s) { s.handbookError = error; draw() } }
 }
 
-async function route(transition) {
+async function route(edge) {
   const s = state
+  const transition = { label: edge.label, refusal: edge.refusal, target: edge.targetLabel ?? edge.target }
   if (!s || s.moving) return
   let reason
   if (transition.refusal) {
@@ -225,15 +226,15 @@ function draw() {
   if (!s) { render(nothing, host); return }
   render(html`
     <c2-sheet side="right" label=${s.app ? `Application ${s.app.reference}` : 'Application'} class="app-drawer" data-testid="drawer"
-      @close=${() => { if (state === s && !s.closing) { state = null; s.onClose?.() } }}>
+      @close=${() => { if (state === s && !s.closing) { state = null; render(nothing, host); s.onClose?.() } }}>
       <div slot="title" class="drawer-title">
         ${s.app ? html`<c2-truncate style="--c2-truncate__content--line-clamp: 2" title=${s.app.applicant_name}><span dir="auto">${s.app.reference} · ${s.app.applicant_name}</span></c2-truncate>` : html`<c2-skeleton variant="text" style="width: 240px"></c2-skeleton>`}
       </div>
       ${body(s)}
-      <div slot="footer">${footer(s)}</div>
+      <div slot="footer" class="drawer-footer">${footer(s)}<c2-toast-region inline label="Drawer notifications" max-visible="2" data-testid="drawer-toasts"></c2-toast-region></div>
     </c2-sheet>
     <c2-confirm-dialog id="refusal-dialog" heading="Refuse the application" message="Give the reason for the refusal. The applicant receives it with the decision." confirm-label="Refuse" destructive>
-      <c2-textarea slot="input" label="Reason for the refusal" required rows="4"></c2-textarea>
+      <c2-textarea slot="input" label="Reason for the refusal" help="Required. The applicant receives this reason." required rows="4"></c2-textarea>
     </c2-confirm-dialog>`, host)
 }
 

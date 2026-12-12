@@ -30,7 +30,7 @@ const addDays = (s, n) => { const d = new Date(`${s}T00:00:00`); d.setDate(d.get
 const defaultRange = () => { const to = iso(new Date()); return { from: addDays(to, -83), to } }
 
 export default function insightsView(root) {
-  const s = { data: null, error: null, loading: true, types: [], pending: null }
+  const s = { data: null, error: null, loading: true, types: [], pending: null, cursor: null }
   let destroyed = false
   const run = latest()
   document.title = 'Insights – Permit routing studio'
@@ -47,6 +47,7 @@ export default function insightsView(root) {
     s.error = null
     draw()
     try {
+      s.cursor = null
       s.data = await run(signal => api(`/api/insights?from=${p.from}&to=${p.to}${p.type ? `&type=${p.type}` : ''}`, { signal }))
     } catch (error) { if (isAbort(error)) return; s.error = error }
     s.loading = false
@@ -94,14 +95,34 @@ export default function insightsView(root) {
         <c2-button slot="actions" @click=${() => setQuery({ from: null, to: null })}>Back to the last 12 weeks</c2-button>
       </c2-status-panel>`
     }
-    const data = weeks.map(w => ({ t: Date.parse(`${w.week}T00:00:00Z`), week: w.week, received: w.received, decided: w.decided }))
-    return html`<c2-area-chart class="insights-chart" x-type="time" x-field="t" fill-opacity="0.25" curve="linear" points="always" tooltip="axis" legend="top"
+    const data = weeks.map(w => ({ Week: Date.parse(`${w.week}T00:00:00Z`), week: w.week, received: w.received, decided: w.decided }))
+    const cur = s.cursor !== null && s.cursor < data.length ? data[s.cursor] : null
+    // c2-area-chart has no keyboard model of its own (only a hidden table), so the wrapper is one tab stop:
+    // arrows move a week cursor drawn as a chart annotation, Enter opens the queue for that week.
+    const onKey = e => {
+      if (!data.length) return
+      const last = data.length - 1
+      const at = s.cursor ?? -1
+      const next = { ArrowRight: Math.min(last, at + 1), ArrowLeft: Math.max(0, at < 0 ? last : at - 1), Home: 0, End: last }[e.key]
+      if (next !== undefined) { e.preventDefault(); s.cursor = next; draw() }
+      else if ((e.key === 'Enter' || e.key === ' ') && cur) { e.preventDefault(); openWeek(cur.week) }
+      else if (e.key === 'Escape' && s.cursor !== null) { s.cursor = null; draw() }
+    }
+    const readout = w => html`<strong>Week of ${fmtDate(`${w.week}T00:00:00`)}</strong>: <c2-format-number .value=${w.received} locale=${getLocale()}></c2-format-number> received, <c2-format-number .value=${w.decided} locale=${getLocale()}></c2-format-number> decided`
+    return html`<div class="chart-kbd" tabindex="0" role="group" data-testid="chart-keyboard"
+        aria-label="Weekly chart. Use the left and right arrow keys to move between weeks, Enter to open the queue for the week."
+        @keydown=${onKey}>
+      <c2-area-chart class="insights-chart" x-type="time" x-field="Week" fill-opacity="0.25" curve="linear" points="always" tooltip="axis" legend="top"
         aria-label="Applications received and decided per week" locale=${getLocale()} ?loading=${s.loading && !s.data}
-        .data=${data} @point-click=${e => { const w = data[e.detail.index]; if (w) openWeek(w.week) }} data-testid="insights-chart">
-      <c2-chart-series field="received" label="Received"></c2-chart-series>
-      <c2-chart-series field="decided" label="Decided"></c2-chart-series>
-    </c2-area-chart>
-    <p class="muted small">Select a week to open the queue filtered to the applications received that week.</p>`
+        .annotations=${cur ? [{ x: cur.Week, label: `Week of ${fmtDate(`${cur.week}T00:00:00`)}`, tone: 'primary', id: cur.week }] : []}
+        .data=${data} @point-click=${e => { const w = data[e.detail.index]; if (w) openWeek(w.week) }}
+        @point-hover=${e => { const i = e.detail?.index; if (i !== undefined && i !== s.cursor) { s.cursor = i; draw() } }}
+        @annotation-click=${e => openWeek(e.detail.annotation.id)} data-testid="insights-chart">
+        <c2-chart-series field="received" label="Received"></c2-chart-series>
+        <c2-chart-series field="decided" label="Decided"></c2-chart-series>
+      </c2-area-chart>
+    </div>
+    <p class="week-readout" aria-live="polite" data-testid="week-readout">${cur ? readout(cur) : html`<span class="muted">Hover a week or focus the chart and use the arrow keys to read a week. Select a week to open the queue filtered to the applications received that week.</span>`}</p>`
   }
 
   function table() {
@@ -124,7 +145,7 @@ export default function insightsView(root) {
         <p slot="description" class="muted">Applications received and decided per week, with the change against the previous period of the same length.</p>
       </c2-page-header>
       <div class="toolbar">
-        <c2-button id="period-trigger" class="secondary" popovertarget="period-overlay" data-testid="period-trigger" aria-label=${`Period: ${fmtDate(`${p.from}T00:00:00`)} to ${fmtDate(`${p.to}T00:00:00`)}. Change the period`}>
+        <c2-button id="period-trigger" class="secondary" commandfor="period-overlay" command="toggle-popover" aria-haspopup="dialog" data-testid="period-trigger" aria-label=${`Period: ${fmtDate(`${p.from}T00:00:00`)} to ${fmtDate(`${p.to}T00:00:00`)}. Change the period`}>
           ${fmtDate(`${p.from}T00:00:00`)} – ${fmtDate(`${p.to}T00:00:00`)}
         </c2-button>
         <c2-overlay id="period-overlay" anchor="period-trigger" placement="bottom-start">
