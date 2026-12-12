@@ -2,6 +2,14 @@
 
 Independent applications built with [`@c2n/components`](https://github.com/code2nguyen/web-components) to measure how effectively AI coding agents can use c2n and to produce actionable library feedback.
 
+## Fix c2n from a report
+
+In this repo, say **fix c2n** or invoke `$c2n-fix` in Codex or `/c2n-fix` in Claude Code. Name a trial, case or app to select it. For example, `$c2n-fix Repair Desk` covers the report’s upstream recommendations, while `$c2n-fix repair-desk-v1 only autocomplete accessibility` narrows the scope. Without a selector, the skill uses the trial in context or the latest completed trial.
+
+The [skill](.agents/skills/c2n-fix/SKILL.md) reads the evidence, checks out [web-components](https://github.com/code2nguyen/web-components) separately and verifies each finding against current develop. It implements and tests fixes, opens or reuses an upstream PR and publishes the verified link under **Upstream pull requests** in the original report. Reruns preserve benchmark measurements and avoid duplicate links. No merge or release is performed.
+
+Use `node tools/c2n-fix.mjs list` to find trial IDs. To resume just the link step after a PR exists, use `node tools/c2n-fix.mjs link "<trial-id>" "<pr-url>" "<findings addressed>"` with authenticated GitHub CLI access. The helper edits the local report. The skill handles validation, commit and push.
+
 ## Run a trial
 
 In a fresh Codex session, invoke `$c2n-benchmark simple`, `$c2n-benchmark medium`, or `$c2n-benchmark complex`. In Claude Code, use `/c2n-benchmark` with the same argument. The agent chooses the product, users, feature set, architecture, data, performance targets and tests, then builds one app at a time. It records a first-attempt checkpoint before corrections, validates the final app, and writes reports.
