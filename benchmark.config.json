@@ -23,7 +23,8 @@
       "guidance": "One or two roles and one core workflow behind sign-in; 3-6 requirements including sign up or seeded sign-in, sign out and a protected route; small server API and database; no concurrency concerns.",
       "requiredAreas": [
         "authentication"
-      ]
+      ],
+      "minServices": 0
     },
     "medium": {
       "requirements": [
@@ -40,11 +41,12 @@
         "accessibility",
         "build"
       ],
-      "guidance": "Two or more roles with a role-dependent workflow (e.g. create and review) enforced on the server; 6-9 requirements including authentication, role-based authorization, create-with-server-validation, list filtering/sorting and derived totals or summaries; database-backed; hundreds of records; keyboard and 375px mobile journeys.",
+      "guidance": "Two or more roles with a role-dependent workflow (e.g. create and review) enforced on the server; 6-9 requirements including authentication, role-based authorization, create-with-server-validation, list filtering/sorting and derived totals or summaries; database-backed; hundreds of records; keyboard and 375px mobile journeys. At least one supporting service, typically email notifications through a local mail catcher.",
       "requiredAreas": [
         "authentication",
         "authorization"
-      ]
+      ],
+      "minServices": 1
     },
     "complex": {
       "requirements": [
@@ -62,12 +64,13 @@
         "performance",
         "build"
       ],
-      "guidance": "Three or more roles with a permission matrix; 9-15 requirements across several screens including account lifecycle (invite or registration, password reset, session expiry) and an audit trail; thousands of records with pagination or virtualization; concurrent edits or real-time updates; explicit p95 targets measured with a repeatable workload.",
+      "guidance": "Three or more roles with a permission matrix; 9-15 requirements across several screens including account lifecycle (invite or registration, password reset, session expiry) and an audit trail; thousands of records with pagination or virtualization; concurrent edits or real-time updates; explicit p95 targets measured with a repeatable workload. At least two supporting services, for example email plus object storage, a job queue or search.",
       "requiredAreas": [
         "authentication",
         "authorization",
         "account-lifecycle"
-      ]
+      ],
+      "minServices": 2
     }
   },
   "stack": {
@@ -601,12 +604,89 @@
       "oauth",
       "oidc-sso"
     ],
-    "localMethods": [
-      "email-password",
-      "username-password",
-      "passkey",
-      "magic-link"
+    "note": "Any method is allowed; providers outside the app (OAuth, SSO) must run locally as an identity-provider service, and email-based flows need an email service.",
+    "needsService": {
+      "oauth": "identity-provider",
+      "oidc-sso": "identity-provider",
+      "magic-link": "email"
+    },
+    "areaNeedsService": {
+      "account-lifecycle": "email"
+    }
+  },
+  "services": {
+    "runsWith": [
+      "docker-compose",
+      "process",
+      "in-process"
     ],
-    "note": "At least one method must work offline in tests; external OAuth/SSO providers may be added but cannot be the only way in."
+    "kinds": {
+      "email": [
+        "mailpit",
+        "mailhog",
+        "maildev",
+        "smtp4dev"
+      ],
+      "object-storage": [
+        "minio",
+        "localstack",
+        "local-filesystem"
+      ],
+      "queue": [
+        "redis",
+        "valkey",
+        "postgres",
+        "rabbitmq"
+      ],
+      "cache": [
+        "redis",
+        "valkey",
+        "in-memory"
+      ],
+      "search": [
+        "meilisearch",
+        "typesense",
+        "opensearch",
+        "postgres-fts"
+      ],
+      "identity-provider": [
+        "keycloak",
+        "dex",
+        "mock-oauth2-server",
+        "authelia"
+      ],
+      "payments": [
+        "stripe-mock"
+      ],
+      "realtime": [
+        "in-process",
+        "redis",
+        "centrifugo"
+      ],
+      "scheduler": [
+        "in-process",
+        "postgres",
+        "redis"
+      ],
+      "observability": [
+        "otel-collector",
+        "jaeger",
+        "grafana-lgtm"
+      ]
+    },
+    "note": "Every integration a production app would call over the internet runs locally. Known substitutes are listed per kind; another local substitute is allowed with a rationale."
+  },
+  "realApp": {
+    "rule": "Build the full stack a production app of this kind would have. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "baseline": [
+      "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "Configuration from environment variables, with every variable and its local default in .env.example",
+      "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "A health endpoint reporting database and service connectivity",
+      "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "Server-side input validation, security headers and rate limiting on sign-in",
+      "README.md with prerequisites, setup, run, seed, test and reset instructions"
+    ]
   }
 }

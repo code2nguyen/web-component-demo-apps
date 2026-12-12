@@ -25,6 +25,8 @@ test('a trial keeps its case and first attempt frozen through final review', asy
       architecture: { rationale: 'A single static page needs no server.' },
       stack: { frontend: { choice: 'vanilla', source: 'ai', rationale: 'Plain page.' }, backend: { choice: 'node-http', source: 'ai', rationale: 'Tiny API.' }, database: { choice: 'sqlite', source: 'ai', rationale: 'One file.' }, auth: { choice: 'custom-session', source: 'ai', rationale: 'Cookie session.' } },
       auth: { methods: ['email-password'], session: 'cookie session', seedAccounts: [{ role: 'tester', login: 'tester@example.test' }] },
+      services: [],
+      realApp: JSON.parse(await readFile(join(source, 'benchmark.config.json'), 'utf8')).realApp,
       users: { roles: ['tester'], expectedUsers: 2, concurrentUsers: 1 }, data: { seedRecords: 20 },
       constraints: ['Use @c2n/components'],
       requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', areas: ['authentication'] }, { id: 'R2', text: 'Show a button.', priority: 'must' }, { id: 'R3', text: 'Show a heading.', priority: 'must' }],
@@ -46,6 +48,8 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     assert.match(pkg.scripts.test, /no app tests yet/)
     assert.equal(pkg.scripts['test:e2e'], 'playwright test')
     pkg.scripts.test = 'node --test'
+    pkg.scripts.dev = 'node server.js'
+    pkg.scripts.seed = 'node seed.js'
     await writeFile(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`)
     const ai = JSON.parse(await readFile(aiPath, 'utf8'))
     ai.checks.first = { build: { exitCode: 1 }, test: { exitCode: 0 }, e2e: { exitCode: 1 } }
@@ -64,6 +68,8 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await writeFile(join(app, 'REPORT.md'), '# Report\n\nThis contains a substantive test fixture report with observations and evidence for the final review.\n')
     await writeFile(join(app, 'README.md'), '# Fixture app\n\nThis test fixture describes the app, its frozen specification, how to install dependencies, and how to run tests and build it.\n')
     assert.equal(run('summary', id).status, 0)
+    assert.match(run('validate', id).stderr, /\.env\.example is missing/)
+    await writeFile(join(app, '.env.example'), 'DATABASE_URL=file:./dev.db\n')
     assert.match(run('validate', id).stderr, /First-attempt result changed/)
     after.requirements[0].firstAttempt = 'fail'
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
@@ -95,7 +101,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const spec = JSON.parse(await readFile(join(root, 'cases', 'expense-v1.json'), 'utf8'))
-    const tooSmall = { ...spec, id: 'too-small', requirements: spec.requirements.slice(0, 4), testScenarios: spec.testScenarios.slice(0, 4) }
+    const tooSmall = { ...spec, id: 'too-small', services: [{ ...spec.services[0], requirementIds: ['R1'] }], requirements: spec.requirements.slice(0, 4), testScenarios: spec.testScenarios.slice(0, 4) }
     await writeFile(join(root, 'cases', 'too-small.json'), JSON.stringify(tooSmall))
     assert.match(run('start', '--case', 'too-small', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /medium case needs 6-9 requirements/)
     const noBrowser = { ...spec, id: 'no-browser', acceptance: { testKinds: ['unit', 'build'] } }
@@ -198,7 +204,18 @@ test('every case is a real app with server-side data and authentication', async 
     await attempt(spec => { spec.stack.backend.choice = 'none' }, /needs a backend/)
     await attempt(spec => { spec.stack.database.choice = 'localstorage' }, /client-side only/)
     await attempt(spec => { delete spec.auth }, /auth\.methods/)
-    await attempt(spec => { spec.auth.methods = ['oauth'] }, /works offline/)
+    await attempt(spec => { spec.auth.methods = ['oauth'] }, /oauth needs a local identity-provider service/)
+    await attempt(spec => { spec.auth.methods = ['email-password', 'magic-link']; spec.services = [] }, /at least 1 supporting service/)
+    await attempt(spec => { spec.services[0].local = 'sendgrid' }, /not a known local substitute/)
+    await attempt(spec => { delete spec.services[0].runsWith }, /runsWith/)
+    await attempt(spec => { spec.services[0].requirementIds = ['R99'] }, /requirementIds/)
+    await attempt(spec => { spec.realApp = { ...spec.realApp, baseline: spec.realApp.baseline.slice(1) } }, /realApp differs/)
+    const oidc = await attempt(spec => {
+      spec.auth.methods = ['oidc-sso']
+      spec.services.push({ kind: 'identity-provider', purpose: 'Company SSO.', local: 'keycloak', runsWith: 'docker-compose', requirementIds: ['R6'] })
+    })
+    assert.equal(oidc.status, 0, oidc.stderr)
+    await rm(join(root, 'tools', 'trial-lock.json'))
     await attempt(spec => { spec.auth.seedAccounts = spec.auth.seedAccounts.filter(a => a.role !== 'reviewer') }, /login for role reviewer/)
     await attempt(spec => { spec.auth.seedAccounts[0].password = 'x' }, /Do not put passwords/)
     await attempt(spec => { for (const r of spec.requirements) r.areas = (r.areas ?? []).filter(a => a !== 'authorization') }, /areas \["authorization"\]/)
@@ -209,5 +226,8 @@ test('every case is a real app with server-side data and authentication', async 
     assert.match(prompt, /reviewer: reviewer@example.test/)
     assert.match(prompt, /auth: \*\*custom-session\*\*/)
     assert.match(prompt, /refused \(403\)/)
+    assert.match(prompt, /email: .*Local: \*\*mailpit\*\* \(docker-compose\)\. Exercised by R8/)
+    assert.match(prompt, /## Full stack, run locally/)
+    assert.match(prompt, /versioned migrations/)
   } finally { await rm(root, { recursive: true, force: true }) }
 })

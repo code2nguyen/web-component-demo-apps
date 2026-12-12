@@ -44,6 +44,8 @@ function validateCase(caseData, config) {
   if (!caseData.origin?.request?.trim() || !caseData.title?.trim() || !caseData.problem?.trim()) fail('Case needs its original request, title and problem')
   if (!caseData.architecture?.rationale?.trim()) fail('Case needs architecture.rationale')
   for (const requirement of caseData.requirements) if (requirement.areas !== undefined && (!Array.isArray(requirement.areas) || requirement.areas.some(area => typeof area !== 'string' || !area.trim()))) fail(`Requirement ${requirement.id} areas must be a list of names`)
+  if (config?.realApp && (!caseData.realApp?.rule?.trim() || !caseData.realApp?.baseline?.length)) fail('Case needs realApp (rule and baseline); copy it from trial.mjs plan')
+  validateServices(caseData, config)
   validateAuth(caseData, config)
   validateStack(caseData, config)
   if (!caseData.users?.roles?.length || !Number.isInteger(caseData.users.expectedUsers) || !Number.isInteger(caseData.users.concurrentUsers)) fail('Case needs user roles and scale')
@@ -77,15 +79,46 @@ function validateAuth(caseData, config) {
   const settings = config?.auth
   if (!settings) return
   if (!auth?.methods?.length || auth.methods.some(method => !settings.methods.includes(method))) fail(`Case needs auth.methods from: ${settings.methods.join(', ')}`)
-  if (!auth.methods.some(method => settings.localMethods.includes(method))) fail(`auth.methods needs one method that works offline in tests (${settings.localMethods.join(', ')}); ${settings.note}`)
+  const kinds = new Set((caseData.services ?? []).map(service => service.kind))
+  for (const method of auth.methods) {
+    const needed = settings.needsService?.[method]
+    if (needed && !kinds.has(needed)) fail(`auth method ${method} needs a local ${needed} service in services; ${settings.note}`)
+  }
+  for (const [area, needed] of Object.entries(settings.areaNeedsService ?? {})) {
+    if (caseData.requirements.some(r => r.areas?.includes(area)) && !kinds.has(needed)) fail(`Requirements in area ${area} need a local ${needed} service in services`)
+  }
   if (!auth.session?.trim()) fail('Case needs auth.session (for example "httpOnly cookie session, 8h idle expiry")')
   if (!Array.isArray(auth.seedAccounts) || !auth.seedAccounts.length) fail('Case needs auth.seedAccounts with one test account per role')
   for (const role of caseData.users.roles) if (!auth.seedAccounts.some(account => account.role === role && account.login?.trim())) fail(`auth.seedAccounts needs a login for role ${role}`)
   if (auth.seedAccounts.some(account => 'password' in account)) fail('Do not put passwords in the case; the app documents its dev seed passwords')
 }
 
+function validateServices(caseData, config) {
+  const settings = config?.services
+  if (!settings) return
+  const services = caseData.services ?? fail('Case needs a services list (empty when the product needs no supporting service)')
+  if (!Array.isArray(services)) fail('services must be a list')
+  const ids = new Set(caseData.requirements.map(r => r.id))
+  for (const service of services) {
+    const label = service?.kind ?? 'service'
+    if (!settings.kinds[service?.kind]) fail(`Service kind must be one of: ${Object.keys(settings.kinds).join(', ')}`)
+    if (!service.local?.trim() || !settings.runsWith.includes(service.runsWith) || !service.purpose?.trim()) fail(`Service ${label} needs purpose, local (a substitute that runs on this machine) and runsWith (${settings.runsWith.join('|')})`)
+    if (!settings.kinds[service.kind].includes(service.local) && !service.rationale?.trim()) fail(`Service ${label} uses ${service.local}, which is not a known local substitute (${settings.kinds[service.kind].join(', ')}); add a rationale`)
+    if (!service.requirementIds?.length || service.requirementIds.some(id => !ids.has(id))) fail(`Service ${label} needs requirementIds naming the requirements that exercise it`)
+  }
+  const minimum = config.complexity?.[caseData.complexity]?.minServices ?? 0
+  if (services.length < minimum) fail(`A ${caseData.complexity} case needs at least ${minimum} supporting service(s), such as email, object storage, a queue or search`)
+}
+
 const loadConfig = () => json(join(root, 'benchmark.config.json'))
 const needsBrowser = spec => (spec.acceptance?.testKinds ?? []).some(kind => browserKinds.includes(kind))
+
+function renderServices(caseData) {
+  const list = (caseData.services ?? []).map(s => `- ${s.kind}: ${s.purpose} Local: **${s.local}** (${s.runsWith}). Exercised by ${s.requirementIds.join(', ')}.${s.rationale ? ` ${s.rationale}` : ''}`).join('\n') || '- None beyond the stack layers above.'
+  return `## Supporting services\n\n${list}\n\n`
+}
+
+const realAppBaseline = config => `## Full stack, run locally\n\n${config.realApp.rule}\n\nEvery app includes this production baseline:\n${config.realApp.baseline.map(item => `- ${item}`).join('\n')}\n\n`
 
 function renderAuth(caseData) {
   const auth = caseData.auth
@@ -98,7 +131,7 @@ function renderPrompt(caseData) {
   const bullets = values => values.map(value => `- ${value}`).join('\n')
   const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}): ${r.text}`).join('\n')
   const scenarios = caseData.testScenarios.map(s => `### ${s.id} — ${s.requirementIds.join(', ')}\n${s.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected: ${s.expected}`).join('\n\n')
-  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderStack(caseData)}\n${renderAuth(caseData)}\n## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
+  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
 }
 
 async function writeStarter(app, trialId, caseData, c2nVersion, config) {
@@ -106,7 +139,8 @@ async function writeStarter(app, trialId, caseData, c2nVersion, config) {
   const todo = what => `node -e "console.error('c2n-benchmark: ${what}'); process.exit(1)"`
   const scripts = vanilla
     ? { dev: 'vite --host 0.0.0.0', build: 'vite build', preview: 'vite preview --port 4173 --strictPort' }
-    : { build: todo(`scaffold ${caseData.stack.frontend.choice} and wire the build script`) }
+    : { dev: todo('start every service and the app with one command'), build: todo(`scaffold ${caseData.stack.frontend.choice} and wire the build script`) }
+  scripts.seed = todo('add an idempotent seed script for the case seed accounts and records')
   scripts.test = todo('no app tests yet; replace the test script with real app tests')
   const devDependencies = vanilla ? { vite: '^7.3.0' } : {}
   if (needsBrowser(caseData)) {
@@ -146,6 +180,7 @@ async function start(options) {
   const config = await loadConfig()
   validateCase(caseData, config)
   if (caseData.id !== caseId) fail('Case filename and ID differ')
+  if (JSON.stringify(caseData.realApp) !== JSON.stringify(config.realApp)) fail('Case realApp differs from benchmark.config.json; copy the current realApp from trial.mjs plan')
   const c2nVersion = options['c2n-version'] ?? config.c2nVersion
   if (!/^\d+\.\d+\.\d+$/.test(c2nVersion)) fail('c2n version must be exact, such as 1.0.36')
   const id = `${caseId}-${agent}-${mode}-${new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}-${randomBytes(3).toString('hex')}`
@@ -296,6 +331,12 @@ async function validate(id, { complete = false } = {}) {
   const c2n = [...detected.c2nManifests]
   if (!c2n.length) errors.push('No package.json in the app depends on @c2n/components')
   for (const [file, version] of c2n) if (version !== ai.c2nVersion) errors.push(`${file} pins @c2n/components ${version}; recorded version is ${ai.c2nVersion}`)
+  const exists = name => stat(join(app, name)).then(() => true, () => false)
+  if (!await exists('.env.example')) errors.push('Real-app baseline: .env.example is missing')
+  for (const script of ['dev', 'seed']) if (!pkg.scripts?.[script] || pkg.scripts[script].includes('c2n-benchmark:')) errors.push(`Real-app baseline: root package.json needs a working ${script} script`)
+  const composed = (spec.services ?? []).filter(service => service.runsWith === 'docker-compose')
+  if (composed.length && !detected.compose) errors.push('Services run with docker-compose but no docker-compose.yml or compose.yaml exists')
+  for (const service of composed) if (detected.compose && !detected.compose.images.some(image => image.toLowerCase().includes(service.local.toLowerCase()))) console.warn(`warning: no compose image matches ${service.kind} service ${service.local}`)
   const stackCheck = stackErrors(detected)
   errors.push(...stackCheck.errors)
   for (const warning of stackCheck.warnings) console.warn(`warning: ${warning}`)

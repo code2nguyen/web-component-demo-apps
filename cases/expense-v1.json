@@ -34,6 +34,51 @@
       "rationale": "Email and password with a hashed password and an httpOnly cookie session is enough for 25 internal users and exposes c2n form controls on the sign-in screen."
     }
   },
+  "services": [
+    {
+      "kind": "email",
+      "purpose": "Send submission and decision notifications over SMTP.",
+      "local": "mailpit",
+      "runsWith": "docker-compose",
+      "requirementIds": [
+        "R8"
+      ]
+    }
+  ],
+  "auth": {
+    "methods": [
+      "email-password"
+    ],
+    "session": "httpOnly SameSite=Lax cookie session, 8 hour idle expiry, sign-out invalidates it on the server",
+    "seedAccounts": [
+      {
+        "role": "employee",
+        "login": "employee@example.test"
+      },
+      {
+        "role": "employee",
+        "login": "employee2@example.test"
+      },
+      {
+        "role": "reviewer",
+        "login": "reviewer@example.test"
+      }
+    ],
+    "notes": "There is no self-registration; accounts are seeded."
+  },
+  "realApp": {
+    "rule": "Build the full stack a production app of this kind would have. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "baseline": [
+      "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "Configuration from environment variables, with every variable and its local default in .env.example",
+      "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "A health endpoint reporting database and service connectivity",
+      "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "Server-side input validation, security headers and rate limiting on sign-in",
+      "README.md with prerequisites, setup, run, seed, test and reset instructions"
+    ]
+  },
   "users": {
     "roles": [
       "employee",
@@ -108,6 +153,14 @@
       "priority": "must",
       "areas": [
         "authorization"
+      ]
+    },
+    {
+      "id": "R8",
+      "text": "Submitting an expense emails every reviewer, and an approval or rejection emails the employee who submitted it, with the amount, category and new status.",
+      "priority": "must",
+      "areas": [
+        "notifications"
       ]
     }
   ],
@@ -194,6 +247,19 @@
         "Sign in as the reviewer and list all expenses."
       ],
       "expected": "Employees see only their own records; the employee approve call returns 403 and the status stays pending; the cross-employee read returns 403 or 404; the reviewer sees every employee's records."
+    },
+    {
+      "id": "S8",
+      "requirementIds": [
+        "R8"
+      ],
+      "steps": [
+        "Clear the local mailbox.",
+        "Sign in as an employee and submit an expense of 42.50 EUR.",
+        "Sign in as the reviewer and approve it.",
+        "Read the local mailbox through its API."
+      ],
+      "expected": "The reviewer received one submission email and the employee received one approval email, each naming the amount, category and status; no message left the machine."
     }
   ],
   "performance": {
@@ -210,26 +276,5 @@
       "build"
     ],
     "notes": "Exercise every requirement with representative and invalid data; prove authentication and authorization through direct API calls as well as the UI."
-  },
-  "auth": {
-    "methods": [
-      "email-password"
-    ],
-    "session": "httpOnly SameSite=Lax cookie session, 8 hour idle expiry, sign-out invalidates it on the server",
-    "seedAccounts": [
-      {
-        "role": "employee",
-        "login": "employee@example.test"
-      },
-      {
-        "role": "employee",
-        "login": "employee2@example.test"
-      },
-      {
-        "role": "reviewer",
-        "login": "reviewer@example.test"
-      }
-    ],
-    "notes": "There is no self-registration; accounts are seeded."
   }
 }

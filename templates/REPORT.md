@@ -4,6 +4,10 @@
 
 TODO: State the product, users, feature scope, frontend, backend, database, data volume and why those choices fit the frozen case.
 
+## Local services and production baseline
+
+TODO: List each supporting service, its local substitute and how it starts. Confirm every realApp baseline item with a file or command as evidence, and give the clean-checkout steps that start the app.
+
 ## Authentication and security
 
 TODO: Describe sign-in methods, session handling, password hashing, CSRF protection, how roles are enforced on the server, how seed accounts are created, and the integration tests that prove 401 and 403 responses. Note any c2n gap met in auth screens.

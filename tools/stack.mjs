@@ -69,6 +69,9 @@ export async function plan({ complexity, stackText }, config, appsDir) {
   return {
     complexity,
     rubric: config.complexity?.[complexity] ?? null,
+    realApp: config.realApp,
+    services: config.services,
+    auth: config.auth,
     origin: { stackRequest: stackText?.trim() || null, stackPins: pins },
     stack,
     productOwnerChooses: config.stack.requiredLayers.filter(layer => !stack[layer]),
@@ -157,7 +160,15 @@ export async function detectStack(app, caseData, config) {
     python: [...python.keys()].filter(name => !matched.has(`python:${name}`)).sort()
   }
   const c2nManifests = [...(await manifestsWithC2n(app))]
-  return { layers, additionalDependencies: additional, c2nManifests }
+  return { layers, additionalDependencies: additional, c2nManifests, compose: await composeOf(app) }
+}
+
+async function composeOf(app) {
+  for (const name of ['docker-compose.yml', 'docker-compose.yaml', 'compose.yaml', 'compose.yml']) {
+    const text = await readFile(join(app, name), 'utf8').catch(() => null)
+    if (text !== null) return { file: name, images: [...text.matchAll(/^\s*image:\s*["']?([^\s"'#]+)/gm)].map(match => match[1]) }
+  }
+  return null
 }
 
 async function manifestsWithC2n(app) {

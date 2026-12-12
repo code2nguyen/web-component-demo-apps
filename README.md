@@ -17,9 +17,18 @@ $c2n-benchmark expense-v1 assisted
 
 `docs` permits c2n package types, README and public documentation. `assisted` also permits the official `c2n-components` skill and c2n MCP. The benchmark skill itself is available in both conditions. Record the exact tools available; never claim an unavailable tool was used.
 
-## Real applications
+## Full-stack applications, run locally
 
-Each trial builds a product a team could deploy, not a UI demo, so c2n is exercised in the flows where real gaps appear: sign-in and session expiry, server validation errors, loading and empty states, role-dependent screens and permission errors. At every complexity the case must have a server backend, a server-side database and authentication (`stack.auth` plus an `auth` section with sign-in methods, session rules and one seed account per role). Medium adds server-enforced role authorization and complex adds account lifecycle. Integration tests call the API directly to prove 401 and 403 responses, and browser tests sign in through the c2n UI. `trial.mjs start` rejects a case that misses any of this.
+Each trial builds the stack a production app of its kind would really have, so c2n is exercised in the flows where real gaps appear: sign-in and session expiry, server validation errors, notifications, uploads, loading and empty states, role-dependent screens and permission errors. **The only limit is that everything runs on one machine**: external services are replaced by local substitutes, started by `npm run dev` and Docker Compose.
+
+| Concern | Required | Local substitute examples |
+| --- | --- | --- |
+| Backend, database, auth | Every level (`stack`), never `none` or browser-only | PostgreSQL / SQLite, Better Auth / Auth.js / custom sessions |
+| Supporting services | `services` in the case: ≥1 for medium, ≥2 for complex | Mailpit (email), MinIO (S3), Keycloak or Dex (OAuth/SSO), Redis (queues, cache), Meilisearch (search), stripe-mock (payments) |
+| Authorization | Server-enforced roles from medium, account lifecycle for complex | — |
+| Production baseline | `realApp` in every case, checked at validation | Migrations, seed script, `.env.example`, one-command `dev`, health endpoint, logs, error handling, security headers, rate limiting, README |
+
+Integration tests call the API and local services directly (401/403 responses, mail in Mailpit), and browser tests sign in through the c2n UI. `trial.mjs start` rejects a case that misses any of this, and `validate` checks the baseline files and scripts.
 
 ## Choosing the technical stack
 
