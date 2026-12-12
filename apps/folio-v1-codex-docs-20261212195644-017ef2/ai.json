@@ -1371,7 +1371,7 @@
     {
       "priority": "high",
       "summary": "Document dynamic c2-select trigger naming and test visible labels against accessible names in both empty and selected states.",
-      "evidence": "web/src/lib/Catalog.svelte"
+      "evidence": "evidence/lender-audit.json"
     }
   ],
   "componentProposals": [],
@@ -1436,7 +1436,7 @@
       "exitCode": 0,
       "durationMs": 220601,
       "log": "evidence/perf-6.txt",
-      "samplesFile": null,
+      "samplesFile": "evidence/perf-6.jsonl",
       "datasetRecords": 100000,
       "results": [
         {
@@ -1909,7 +1909,7 @@
         "exitCode": 0,
         "durationMs": 188703,
         "log": "evidence/perf.txt",
-        "samplesFile": null,
+        "samplesFile": "evidence/perf.jsonl",
         "datasetRecords": 100000,
         "results": [
           {
@@ -2383,7 +2383,7 @@
         "exitCode": 1,
         "durationMs": 160040,
         "log": "evidence/perf-2.txt",
-        "samplesFile": null,
+        "samplesFile": "evidence/perf-2.jsonl",
         "datasetRecords": 100000,
         "results": [
           {
@@ -2835,7 +2835,7 @@
         "exitCode": 0,
         "durationMs": 184057,
         "log": "evidence/perf-3.txt",
-        "samplesFile": null,
+        "samplesFile": "evidence/perf-3.jsonl",
         "datasetRecords": 100000,
         "results": [
           {
@@ -3550,7 +3550,7 @@
         "exitCode": 0,
         "durationMs": 223705,
         "log": "evidence/perf-5.txt",
-        "samplesFile": null,
+        "samplesFile": "evidence/perf-5.jsonl",
         "datasetRecords": 100000,
         "results": [
           {
@@ -4021,6 +4021,7 @@
     ]
   },
   "measurementNotes": [
-    "Token counts and active model runtime are unavailable. Session timestamps include waiting for tools."
+    "Token counts and active model runtime are unavailable. Session timestamps include waiting for tools.",
+    "Run 4 produced no samples because PostgREST could not bind its port. See evidence/perf-4.txt. The separate interrupted run in evidence/interrupted-perf.jsonl is incomplete and excluded from scoring."
   ]
 }

@@ -5,7 +5,7 @@
 - Agent / model: codex / gpt-6
 - Condition: docs; c2n 1.0.36
 - Product Owner verdict: accepted (independent)
-- First-attempt success: 0/13
+- First-attempt success: 0/13 (13 untested)
 - Final success (developer tests): 13/13
 - Product Owner acceptance (blind tests, round 2): 13/13
 - Correction cycles: 7
@@ -38,8 +38,9 @@ Museum teams need to find objects across a large multilingual collection, assemb
 - CSS bundle, gzip: 2843 bytes
 - Dataset: 100000 records; 4x CPU throttling on AMD EPYC 9V45 96-Core Processor
 - Budgets met: 12/12
+- [Raw measurements](evidence/perf-6.jsonl)
 
-| ID | Kind | Result | Measured (p95) | Budget |
+| ID | Kind | Result | Measurements | Budget |
 | --- | --- | --- | --- | --- |
 | P1 | load | pass | lcpP95Ms 320, clsMax 0.028, tbtP95Ms 46, usableP95Ms 342 | lcpP95Ms ≤ 2500, clsMax ≤ 0.1, usableP95Ms ≤ 3000 |
 | P2 | filter | pass | completeP50Ms 77.1, completeP95Ms 95.2, inpP95Ms 64, blockingP95Ms 0, maxFrameP95Ms 50.1, droppedPct 11.1, shiftAfterDoneMax 0, forcedLayoutP95Ms 0, layoutP95Ms 8.2, styleP95Ms 26.6 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 300 |
@@ -56,7 +57,7 @@ Museum teams need to find objects across a large multilingual collection, assemb
 
 ## c2n recommendations
 
-- **high:** Document dynamic c2-select trigger naming and test visible labels against accessible names in both empty and selected states. (web/src/lib/Catalog.svelte)
+- **high:** Document dynamic c2-select trigger naming and test visible labels against accessible names in both empty and selected states. (evidence/lender-audit.json)
 
 ## Proposed c2n components
 

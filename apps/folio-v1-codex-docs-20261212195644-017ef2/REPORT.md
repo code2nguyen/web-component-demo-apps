@@ -1,23 +1,27 @@
 # Folio engineering report
 
+**Accepted in round two.** The developer and independent Product Owner each verified all 13 requirements. The [first run](evidence/first-e2e.txt) stopped before any requirement was verified, so the first-attempt score of 0/13 means all 13 were untested. The final developer and independent runs each met 12/12 performance targets. The independent drawer animation passed on a second measurement at the longest-frame limit. [Timing details](#drawer-animation)
+
 ## Scope and implementation
 
 Folio is a museum exhibition planner for viewers, curators and directors. The frozen brief targets 60 users, 12 concurrent users and 100,000 objects. The interaction benchmarks use one browser worker. They do not measure throughput under 12 simultaneous sessions.
 
-SvelteKit serves the client and JSON endpoints on one origin. Better Auth uses its own PostgreSQL schema, eight-hour database sessions and single-use password links. The director invitation creates a viewer with a random password and uses the same password setup flow. Mailpit captures Nodemailer messages locally. Nodemailer uses MIT-0, a permissive license outside the runner's default list. Sign-in failures consume rate-limiter-flexible points. The handler checks JSON content type and origin, validates requests with Zod, logs server exceptions with Pino, and maps errors to readable responses.
+SvelteKit serves the client and JSON endpoints on one origin. Better Auth uses its own PostgreSQL schema, eight-hour database sessions and single-use password links. The director invitation creates a viewer with a random password and uses the same password setup flow. Mailpit captures Nodemailer messages locally. Nodemailer uses MIT-0, a permissive license outside the runner's default list. Sign-in failures consume rate-limiter-flexible points. For POST requests the handler requires JSON and rejects a mismatched Origin header when present. It validates requests with Zod, logs server exceptions with Pino, and maps errors to readable responses.
 
-The launcher uses embedded-postgres with loopback binding and postgres-migrations for ordered SQL. Better Auth migrates identity tables. The migration detector misses this package, so ai.json records the exception. PostgREST 13.0.7 exposes only gallery and requires a role token signed with jose. The service runs from a local release binary. The server calls it with @supabase/postgrest-js. The API pin is outside the detector's catalog. Check web/run.js, /api/health and scenario S2 to verify it. Each show stores its small ordered room lists together. Every mutation compares the expected version in the same SQL update. This simplifies atomic changes at the cost of rewriting the JSON document on reorder. The fixtures derive provenance events from the database view and lender names from deterministic IDs.
+The [launcher](web/run.js) starts embedded-postgres on loopback and sets DATABASE_URL unless development supplies an external connection. Test mode always uses the local database. The postgres-migrations package runs ordered SQL. Better Auth migrates identity tables. The migration detector misses this package, so ai.json records the exception. PostgREST 13.0.7 exposes only gallery and requires a role token signed with jose. The service runs from a local release binary. The server calls it with @supabase/postgrest-js. The API pin is outside the detector's catalog. The [stack scan](review/r2/stack.txt) marks the API as unverified. The [installer](install.sh) pins the binary, the [health check](review/r2/health.txt) confirms connectivity and [S2](e2e/workflows.spec.js) checks that direct anonymous requests fail.
+
+Each exhibition stores its ordered room lists in one JSON document. Reordering rewrites the document. Updates compare the expected version in the same SQL statement. Draft creation uses a client UUID so retries can reuse the same ID. The fixtures derive provenance events from the database view and lender names from deterministic IDs.
 
 The runner classified approximately four fifths of the application lines as UI. The UI uses client rendering to register the custom elements before rendering interactive forms. Public HTML is a shell. Every private data fetch requires a session. The embedded cluster, seeded accounts, SMTP capture and service credentials are for a disposable single-machine benchmark.
 
 ## Workflow evidence and controls
 
 - [Account](evidence/account.png) uses c2-text-field for email and c2-password-field for visibility and password entry. S1–S3 cover login, revocation, invitations, reset, permissions and direct PostgREST denial.
-- [Catalog](evidence/catalog.png) uses c2-search-field, searchable c2-select, c2-list-item, c2-checkbox, c2-button, c2-pagination, c2-toast and c2-skeleton. Requests are cancelled on filter or route changes. A bounded list of matches keeps the 600 lenders searchable. The URL stores all filters and the accession. S4, S7, S11 and E1–E3 exercise the grid, retries, bulk actions and a ten-second undo.
-- [Mobile object details](evidence/drawer.png) use c2-modal, bidirectional titles, localized currency and a ten-event UTC page. S5 and E8–E10 cover Escape, history, resizing and boundaries.
+- [Catalog](evidence/catalog.png) uses c2-search-field, searchable c2-select, c2-list-item, c2-checkbox, c2-button, c2-pagination, c2-toast and c2-skeleton. Requests are cancelled on filter or route changes. A bounded list of matches keeps the 600 lenders searchable. The URL stores filters and the numeric object ID. S4, S7, S11, E1, E2, E6 and E9 exercise filtering, bulk actions, undo, retries, loading placeholders and pagination boundaries.
+- [Mobile object details](evidence/drawer.png) use c2-modal, bidirectional titles, localized currency and a ten-event UTC page. S5, E8 and E10 cover Escape, history and resizing.
 - Wizard.svelte uses c2-date-input, c2-checkbox and c2-textarea with an explicit review step. S6, E5, E7 and E12 cover validation, retries with the same UUID and session recovery.
 - Studio.svelte combines a 12-row window, drag, keyboard and touch move buttons, inline labels, status-dependent actions, and a ten-second refresh with a manual equivalent. S8, S12, S13, E4 and E11 cover ordering, review and conflicts. The exit from a conflict is an explicit choice to accept the current server copy.
-- [Overview](evidence/overview.png) and navigation in +page.svelte use the interactive c2-bar-list for labelled counts and c2-command inside c2-modal. S9–S10 exercise keyboard drilldown, browser Back, command filtering and accession lookup.
+- [Overview](evidence/overview.png) and navigation in +page.svelte use the interactive c2-bar-list for labelled counts and c2-command inside c2-modal. S9, S10 and E3 cover keyboard drilldown, browser Back, command filtering, accession lookup and switching views during loading.
 
 ## Component decisions
 
@@ -35,15 +39,21 @@ The header, wizard and provenance pager implement different focus and state tran
 
 ## Corrections and recommendations
 
-The first production build passed. The first workflow run was interrupted after repeated timeouts targeting the host with an anchored text expression. The rendered accessible button was present. Using the button role and accessible name fixed the selector. The initial result records each unverified requirement as untested. Another interrupted run reused an older server after a rebuild. The workflow runner now starts a fresh server. The first-attempt file is frozen and subsequent runs are retained in ai.json.
+The [first production build](evidence/first-build.txt) passed with warnings. The first workflow run was interrupted after repeated timeouts targeting the host with an anchored text expression. The rendered accessible button was present. Using the button role and accessible name fixed the selector. The initial result records each unverified requirement as untested. Another interrupted run reused an older server after a rebuild. The workflow runner now starts a fresh server. The first-attempt file is frozen and subsequent runs are retained in ai.json.
 
-The mobile axe audit exposed a label-content-name mismatch when the lender trigger showed “All lenders” but its accessible name was “Lender”. Catalog.svelte now carries the visible option label into aria-label. To reproduce, render a searchable select with those two strings and run axe against its trigger. A c2-select example should demonstrate naming the trigger across empty and selected states and keeping the field context available. Verify the default state and a selected accented lender with axe. A nested search field also consumed Escape with a nonempty query. The palette uses c2-command and handles dismissal in capture.
+### High priority · Document accessible names for searchable selects
+
+The lender filter in [Catalog.svelte](web/src/lib/Catalog.svelte) binds the accessible name to the current visible label. The original static label “Lender” omitted “All lenders”, which can prevent speech control users from targeting the button by its visible text. The application supplied that label. The evidence supports a documentation change to c2-select.
+
+The [follow-up audit](evidence/lender-audit.json) ran axe 4.14.1 at 375 × 740 in Chromium. To reproduce it, sign in as a curator and run the `label-content-name-mismatch` rule on the catalog’s c2-select. Temporarily set the host’s aria-label to “Lender” in the browser, then restore “All lenders” and select L-002 with the keyboard. The default and selected states passed. Only the simulated static label failed. This was a targeted check, separate from the original S11 accessibility scan.
+
+Add a binding example to the searchable select documentation. Verify the default state, a selected lender and the state after clearing. Include an accented option in future coverage. For the command palette, the page handles Escape during capture so a nested search field with a nonempty query cannot consume dismissal.
 
 ## Product Owner review
 
-Round one passed the functional journeys and rejected the component substitutions and interaction performance. The developer run measured drawer opening at 164.1 ms p95, compared with a 150 ms limit. Forced layout reached 82.9 ms on the drawer and 61.8 ms on the command palette against 50 ms. The animation probe did not observe the keyframes applied to the modal shadow part. The independent clean-copy run also missed P4, P8 and P11.
+Round one passed the functional journeys and rejected the component substitutions and interaction performance. The developer run measured drawer opening at 164.1 ms p95, compared with a 150 ms limit. Forced layout reached 82.9 ms on the drawer and 61.8 ms on the command palette against 50 ms. The animation probe did not observe the keyframes applied to the modal shadow part. The [independent clean-copy run](review/rounds/perf-score-1.txt) also missed P4, P8 and P11.
 
-The revision loads the tokens and individual @c2n/theme component mappings instead of the full 397 KB theme. Catalog.svelte immediately renders the available title from the selected record, then fills in its provenance. The animation runs on the slotted drawer content and respects reduced motion. The revised server drains child processes and handles idle database disconnects on shutdown. The updated test command also checks Svelte diagnostics, with TypeScript declarations for custom elements and museum data.
+An intermediate revision replaced the full theme with tokens and individual component mappings. Catalog.svelte immediately renders the available title from the selected record, then fills in its provenance. The animation runs on the slotted drawer content and respects reduced motion. The revised server drains child processes and handles idle database disconnects on shutdown. The updated test command also checks Svelte diagnostics, with TypeScript declarations for custom elements and museum data.
 
 The second developer performance run passed 11 checks. The placement check stopped because Playwright matched both the toast host and its shadow container. The revised P10 reset targets the c2-toast host and waits for the refreshed exhibition list after Undo. This keeps the reset outside the timed placement action. [Second run log](evidence/perf-2.txt)
 
@@ -51,13 +61,35 @@ The [third run](evidence/perf-3.jsonl) measured all twelve interactions. P10 pas
 
 An environment interruption stopped a run after 21 measurements. Its [partial data](evidence/interrupted-perf.jsonl) are excluded from scoring. An orphaned PostgREST process held the local port on the [next attempt](evidence/perf-4.txt). After shutdown and restart, [the rerun](evidence/perf-5.jsonl) showed 33.3 ms p95 frame time against 20 ms. The final revision uses @c2n/theme tokens and component defaults, drops global per-component variable mappings and uses CSS scroll locking with a stable gutter while the drawer is open. The c2-modal retains focus trapping and dismissal.
 
-Round two was accepted. All 13 requirements passed the independent review, including the [56 browser checks](review/r2/accept.txt) and [additional authorization and integrity checks](review/r2/integrity.txt). The initial [animation run](review/r2/initial-perf.jsonl) included browser role lookup and measured 33.3 ms p95 and 66.7 ms longest frame at p95. The reviewer positioned the pointer before timing the click and the entire slide. Across eight samples the [independent result](review/r2/perf-score.txt) was 16.8 ms and 50 ms respectively. The latter equals the limit. Results are sensitive to browser workload. Stopping the review stack with Ctrl+C ended the services with status 1 and a PostgreSQL 57P01 disconnect warning.
+Round two passed [56 independent browser tests](review/r2/accept.txt) and [one additional API scenario on both viewports](review/r2/integrity.txt). Stopping the review stack with Ctrl+C ended the services with status 1 and a PostgreSQL 57P01 disconnect warning.
+
+### Drawer animation
+
+P8 measures the full slide. P4 measures time to the drawer title. The P8 limits are 20 ms for frame time at p95 and 50 ms for the longest frame at p95.
+
+| Run | Samples | Frame p95 | Longest frame p95 | Result |
+| --- | ---: | ---: | ---: | --- |
+| [Developer desktop](evidence/perf-6.jsonl) | 20 | 16.8 ms | 33.4 ms | Pass |
+| [Developer mobile](evidence/perf-6.jsonl) | 20 | 16.8 ms | 50 ms | Within limits |
+| [Independent desktop, original](review/r2/initial-perf.jsonl) | 5 | 33.3 ms | 66.7 ms | Fail |
+| [Independent desktop, revised](review/r2/perf.jsonl) | 8 | 16.8 ms | 50 ms | Pass at limit |
+
+The initial round-two measurement included resolving the button by role and positioning the pointer. The [revised test](acceptance/tests/performance.spec.js) moved those steps before timing and retained the click, fetch and slide. The sample count also changed. These runs cannot isolate the cause of the difference. The scorer uses the last matching measurement per project and interaction, so the [initial score](review/r2/initial-score.txt) was 11/12 and the [accepted score](review/r2/perf-score.txt) was 12/12. Both results remain available.
 
 ## Measurement
 
 The [final developer run](evidence/perf-6.jsonl) met 12 of 12 desktop budgets. At p95 the catalog was usable in 342 ms, sorting took 156.9 ms, and the drawer opened in 44 ms. The animation measured 16.8 ms p95 per frame on both viewports. The longest frame at p95 was 33.4 ms on desktop and 50 ms on mobile. The production bundle totals 160,198 bytes of compressed JavaScript and 2,843 bytes of compressed CSS. The [workflow run](evidence/final-6-e2e.txt) passed all 56 tests.
 
-Run the README commands and then use the repository runner's check, measure and perf commands for this trial. The browser checks run desktop and 375px projects. Bundle totals sum separately gzipped production JS and CSS under dist. Performance uses Chromium at 4× throttling, 15 interaction samples, eight navigation or refresh samples, three loads and twenty animation runs per viewport. Interaction samples allow 300 ms of settling. P7 activates the same refresh function as the timer after another request changes the notes. S12 separately waits for the real poll. P10 measures optimistic count feedback, while S7 checks persistence. The runner scores desktop and records mobile separately. Token counts and active model time were unavailable.
+For a fresh run, follow the [setup and test instructions](README.md) in a separate checkout. To verify the saved results without starting services, run the following from the trial directory. The output goes under evidence to keep the independent review intact.
+
+```sh
+id=$(basename "$PWD")
+node ../../tools/trial.mjs validate "$id"
+node ../../tools/trial.mjs perf-check "$id" --file evidence/perf-6.jsonl --out evidence/rescore.json
+node ../../tools/trial.mjs perf-check "$id" --file review/r2/perf.jsonl --out evidence/rescore-review.json
+```
+
+The developer checks cover desktop and 375px viewports. Bundle totals sum separately gzipped production JS and CSS under dist. Performance uses Chromium at 4× throttling, 15 interaction samples, eight navigation or refresh samples, three loads and twenty animation runs per viewport. Interaction samples allow 300 ms of settling. P7 activates the same refresh function as the timer after another request changes the notes. S12 separately waits for the real poll. P10 measures optimistic count feedback, while S7 checks persistence. The runner scores desktop and records mobile separately. Token counts and active model time were unavailable.
 
 <!-- c2n-tooling:start -->
 ## Skill and MCP improvements

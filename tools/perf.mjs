@@ -64,7 +64,7 @@ const metricKeys = {
   load: ['lcpP95Ms', 'clsMax', 'tbtP95Ms', 'usableP95Ms']
 }
 
-export async function evaluatePerformance(file, caseData, config) {
+export async function evaluatePerformance(file, caseData, config, samplesFile = null) {
   const settings = config.performance
   const lines = (await readFile(file, 'utf8').catch(() => '')).split('\n').filter(Boolean).map(line => JSON.parse(line))
   const results = []
@@ -92,5 +92,5 @@ export async function evaluatePerformance(file, caseData, config) {
     const values = results.filter(r => types.includes(settings.kinds[r.kind].type) && r.measured?.[key] != null).map(r => r.measured[key])
     return values.length ? Math.max(...values) : null
   }
-  return { results, environment, allPassed: results.length > 0 && results.every(r => r.pass), interactionP95Ms: worst(['interaction'], 'completeP95Ms'), loadingInputDelayP95Ms: worst(['during-load'], 'probeDelayP95Ms'), worstFrameP95Ms: worst(['interaction', 'during-load', 'animation'], 'maxFrameP95Ms'), initialLoadP95Ms: worst(['load'], 'usableP95Ms'), samplesFile: null }
+  return { results, environment, allPassed: results.length > 0 && results.every(r => r.pass), interactionP95Ms: worst(['interaction'], 'completeP95Ms'), loadingInputDelayP95Ms: worst(['during-load'], 'probeDelayP95Ms'), worstFrameP95Ms: worst(['interaction', 'during-load', 'animation'], 'maxFrameP95Ms'), initialLoadP95Ms: worst(['load'], 'usableP95Ms'), samplesFile: lines.length ? samplesFile : null }
 }

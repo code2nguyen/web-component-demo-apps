@@ -553,13 +553,17 @@ test('performance budgets are declared, measured on the reviewed source and enfo
     assert.equal(run('perf', id).status, 0)
     ai = JSON.parse(await readFile(join(app, 'ai.json'), 'utf8'))
     assert.equal(ai.metrics.performanceHistory.length, 1)
+    assert.equal(ai.metrics.performanceHistory[0].samplesFile, 'evidence/perf.jsonl')
+    assert.equal(ai.metrics.performance.samplesFile, 'evidence/perf-2.jsonl')
     assert.deepEqual(ai.metrics.performance.results.find(r => r.id === 'P7').problems, ['not measured on the desktop project'])
     assert.match(run('validate', id).stderr, /Performance interaction P7 was not measured/)
     await mkdir(join(app, 'review'), { recursive: true })
     await writeFile(join(app, 'review', 'perf.jsonl'), lines + '\n')
     const scored = run('perf-check', id, '--file', 'review/perf.jsonl')
     assert.match(scored.stdout, /FAIL P7 bulk/)
-    assert.equal(JSON.parse(await readFile(join(app, 'review', 'perf-results.json'), 'utf8')).results.length, 10)
+    const review = JSON.parse(await readFile(join(app, 'review', 'perf-results.json'), 'utf8'))
+    assert.equal(review.results.length, 10)
+    assert.equal(review.samplesFile, 'review/perf.jsonl')
   } finally { await rm(root, { recursive: true, force: true }) }
 })
 
