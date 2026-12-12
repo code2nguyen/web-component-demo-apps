@@ -1,0 +1,37 @@
+import { test, expect } from '@playwright/test'
+import { passwordFor, snap, expectNoHorizontalScroll } from './helpers.js'
+
+test('Dedicated password and search controls preserve application state', async ({
+  page,
+}, info) => {
+  await page.goto('/')
+  const password = page.locator('c2-password-field')
+  const input = password.locator('input')
+  await page.getByRole('textbox', { name: 'Email' }).fill('mechanic@example.test')
+  await input.fill('Visibility-check')
+  await expect(input).toHaveAttribute('type', 'password')
+  await password.getByRole('button').press('Enter')
+  await expect(input).toHaveAttribute('type', 'text')
+  await expect(input).toHaveValue('Visibility-check')
+  await snap(page, info, 'controls', 'revealed')
+  await password.getByRole('button').press('Space')
+  await expect(input).toHaveAttribute('type', 'password')
+  await expect(input).toHaveValue('Visibility-check')
+  await expectNoHorizontalScroll(page)
+  await input.fill(passwordFor('mechanic'))
+  await page.getByRole('button', { name: 'Sign in' }).press('Enter')
+  const search = page.locator('c2-search-field')
+  const query = search.locator('input')
+  await query.fill('cafe velo')
+  await expect(page).toHaveURL(/q=cafe/)
+  await expect(page.locator('.repair').first()).toContainText('Café Vélo')
+  await expect(page.locator('#count')).not.toContainText('240')
+  await snap(page, info, 'controls', 'filtered')
+  await search.getByRole('button', { name: /clear/i }).press('Enter')
+  await expect(query).toHaveValue('')
+  await expect(page).not.toHaveURL(/q=/)
+  await expect(page.locator('#count')).toContainText('240')
+  await expect(page.locator('.repair')).toHaveCount(20)
+  await expectNoHorizontalScroll(page)
+  await snap(page, info, 'controls', 'cleared')
+})

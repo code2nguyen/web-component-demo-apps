@@ -1,0 +1,85 @@
+
+> test
+> playwright test --grep-invert P1–P7
+
+
+Running 40 tests using 1 worker
+
+(node:25169) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Open 80
+Ready 80
+Approved 80
+  ✓   1 [desktop] › tests/00-seed.spec.js:3:1 › Seed coverage in fresh checkout (452ms)
+  ✓   2 [desktop] › tests/workshop.js:25:3 › E1 (1.8s)
+  ✓   3 [desktop] › tests/workshop.js:25:3 › E2 (1.3s)
+  ✓   4 [desktop] › tests/workshop.js:25:3 › E3 (562ms)
+  ✓   5 [desktop] › tests/workshop.js:25:3 › E4 (560ms)
+  ✓   6 [desktop] › tests/workshop.js:25:3 › E5 (1.0s)
+loading-empty-error-states []
+  ✓   7 [desktop] › tests/workshop.js:25:3 › E6 (2.5s)
+  ✓   8 [desktop] › tests/workshop.js:25:3 › E7 (343ms)
+  ✓   9 [desktop] › tests/workshop.js:25:3 › E8 (618ms)
+  ✓  10 [desktop] › tests/workshop.js:25:3 › E9 (848ms)
+  ✓  11 [desktop] › tests/escape.spec.js:4:1 › Escape clears the query and reloads the full queue (447ms)
+  ✓  12 [desktop] › tests/health.spec.js:5:3 › Sign in and health › anonymous visitor is sent to sign-in and the health endpoint answers (472ms)
+responsive-navigation []
+  ✓  13 [desktop] › tests/workshop.js:25:3 › S1 (1.2s)
+unicode []
+data-grid []
+  ✓  14 [desktop] › tests/workshop.js:25:3 › S2 (1.6s)
+date-edges []
+dialog-drawer-long-text []
+missing-optional-master-detail []
+markup-like-extreme-numbers []
+  ✓  15 [desktop] › tests/workshop.js:25:3 › S3 (2.6s)
+complex-form-errors []
+long-model []
+combobox-typeahead-large-option-lists []
+  ✓  16 [desktop] › tests/workshop.js:25:3 › S4 (2.4s)
+optimistic-undo-toasts-notifications []
+  ✓  17 [desktop] › tests/workshop.js:25:3 › S5 (824ms)
+error []
+empty []
+  ✓  18 [desktop] › tests/workshop.js:25:3 › S6 (1.3s)
+  ✓  19 [desktop] › tests/workshop.js:25:3 › S7 (483ms)
+  ✓  20 [desktop] › tests/selection.spec.js:4:1 › Dedicated password and search controls preserve application state (765ms)
+(node:25583) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  21 [mobile-375] › tests/00-seed.spec.js:3:1 › Seed coverage in fresh checkout
+  ✓  22 [mobile-375] › tests/workshop.js:25:3 › E1 (2.0s)
+  ✓  23 [mobile-375] › tests/workshop.js:25:3 › E2 (1.2s)
+  ✓  24 [mobile-375] › tests/workshop.js:25:3 › E3 (525ms)
+  ✓  25 [mobile-375] › tests/workshop.js:25:3 › E4 (556ms)
+  ✓  26 [mobile-375] › tests/workshop.js:25:3 › E5 (980ms)
+loading-empty-error-states []
+  ✓  27 [mobile-375] › tests/workshop.js:25:3 › E6 (2.5s)
+  ✓  28 [mobile-375] › tests/workshop.js:25:3 › E7 (275ms)
+  ✓  29 [mobile-375] › tests/workshop.js:25:3 › E8 (573ms)
+  ✓  30 [mobile-375] › tests/workshop.js:25:3 › E9 (825ms)
+  ✓  31 [mobile-375] › tests/escape.spec.js:4:1 › Escape clears the query and reloads the full queue (441ms)
+  ✓  32 [mobile-375] › tests/health.spec.js:5:3 › Sign in and health › anonymous visitor is sent to sign-in and the health endpoint answers (489ms)
+responsive-navigation []
+  ✓  33 [mobile-375] › tests/workshop.js:25:3 › S1 (1.3s)
+unicode []
+data-grid []
+  ✓  34 [mobile-375] › tests/workshop.js:25:3 › S2 (1.5s)
+date-edges []
+dialog-drawer-long-text []
+missing-optional-master-detail []
+markup-like-extreme-numbers []
+  ✓  35 [mobile-375] › tests/workshop.js:25:3 › S3 (2.5s)
+complex-form-errors []
+long-model []
+combobox-typeahead-large-option-lists []
+  ✓  36 [mobile-375] › tests/workshop.js:25:3 › S4 (2.3s)
+optimistic-undo-toasts-notifications []
+  ✓  37 [mobile-375] › tests/workshop.js:25:3 › S5 (741ms)
+error []
+empty []
+  ✓  38 [mobile-375] › tests/workshop.js:25:3 › S6 (1.3s)
+  ✓  39 [mobile-375] › tests/workshop.js:25:3 › S7 (480ms)
+  ✓  40 [mobile-375] › tests/selection.spec.js:4:1 › Dedicated password and search controls preserve application state (636ms)
+
+  1 skipped
+  39 passed (44.5s)

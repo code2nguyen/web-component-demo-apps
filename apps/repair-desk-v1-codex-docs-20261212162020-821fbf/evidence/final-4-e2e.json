@@ -1,0 +1,1410 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 18000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 18000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/evidence/final-4-e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": {
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 8000
+      },
+      "command": "npm run serve:e2e",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true,
+      "timeout": 180000
+    }
+  },
+  "suites": [
+    {
+      "title": "desk.spec.js",
+      "file": "desk.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1 staff session and revocation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1025,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:42.509Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-9e4f725eefe76872e0b7",
+          "file": "desk.spec.js",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "S2 accents, filters, stable order and columns",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 752,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:43.597Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-6167bac755e8aa4e12c2",
+          "file": "desk.spec.js",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "S3 keyboard modal, axe and overflow",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1392,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:44.385Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-a3138b0af204742b402f",
+          "file": "desk.spec.js",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "S4 validate and persist edits then mark ready",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1968,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:45.786Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-d5a00fb083df11ac45ad",
+          "file": "desk.spec.js",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "title": "S5 flag, undo and persist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1416,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:47.759Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-a66db8974f62cb00bf8a",
+          "file": "desk.spec.js",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "S6 retry, clear and refresh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:49.182Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-c39da88d70623be6b36d",
+          "file": "desk.spec.js",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "title": "S7 lead approval and server permissions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1599,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:49.908Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-e2c7e973de8b68c2f3d5",
+          "file": "desk.spec.js",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "title": "E1 latest search wins",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:51.514Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-fc0c85abb3aaa5e71b5d",
+          "file": "desk.spec.js",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "E2 churn filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:52.701Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-9db01fe6aea135abd54c",
+          "file": "desk.spec.js",
+          "line": 209,
+          "column": 1
+        },
+        {
+          "title": "E3 account while pending",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:53.160Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-39200c652cdba1755ad1",
+          "file": "desk.spec.js",
+          "line": 220,
+          "column": 1
+        },
+        {
+          "title": "E4 refresh preserves draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 477,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:53.684Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-bc4dd078f8b6bc5d4c87",
+          "file": "desk.spec.js",
+          "line": 233,
+          "column": 1
+        },
+        {
+          "title": "E5 one delayed save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1605,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:54.166Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-1b64c22f0e995dc5b9c3",
+          "file": "desk.spec.js",
+          "line": 246,
+          "column": 1
+        },
+        {
+          "title": "E6 sized placeholders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3580,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:55.778Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-84a224d0c359f6fd3699",
+          "file": "desk.spec.js",
+          "line": 257,
+          "column": 1
+        },
+        {
+          "title": "E7 rollback and retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:02:59.364Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-75fc909f8064fbc8d116",
+          "file": "desk.spec.js",
+          "line": 265,
+          "column": 1
+        },
+        {
+          "title": "E8 queue history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:00.292Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-4068a7cd62fa3a6dacf9",
+          "file": "desk.spec.js",
+          "line": 280,
+          "column": 1
+        },
+        {
+          "title": "E9 boundaries",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1300,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:00.874Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-b32529c09bc96e9c1d7b",
+          "file": "desk.spec.js",
+          "line": 296,
+          "column": 1
+        },
+        {
+          "title": "S1 staff session and revocation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 771,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:03.086Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-7f53f68fa68d7d2e4740",
+          "file": "desk.spec.js",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "S2 accents, filters, stable order and columns",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 772,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:03.921Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-1792681b235be21b40a6",
+          "file": "desk.spec.js",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "S3 keyboard modal, axe and overflow",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1028,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:04.699Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-e82b592d955eb7c849ca",
+          "file": "desk.spec.js",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "S4 validate and persist edits then mark ready",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1941,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:05.732Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-210d1a4dbd891094f34b",
+          "file": "desk.spec.js",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "title": "S5 flag, undo and persist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1256,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:07.684Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-e5ad1ecb0cf56e1378a7",
+          "file": "desk.spec.js",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "S6 retry, clear and refresh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 716,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:08.945Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-44257087022e46c83129",
+          "file": "desk.spec.js",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "title": "S7 lead approval and server permissions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1570,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:09.666Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-5cce58b07416ac8234bb",
+          "file": "desk.spec.js",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "title": "E1 latest search wins",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1159,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:11.241Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-845fd77a9ddbb31b652d",
+          "file": "desk.spec.js",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "E2 churn filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 474,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:12.406Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-90148d95ba6a31431f5a",
+          "file": "desk.spec.js",
+          "line": 209,
+          "column": 1
+        },
+        {
+          "title": "E3 account while pending",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:12.886Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-62852a5e66e44078daa2",
+          "file": "desk.spec.js",
+          "line": 220,
+          "column": 1
+        },
+        {
+          "title": "E4 refresh preserves draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 486,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:13.275Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-0d4b65d7971c42f73b1b",
+          "file": "desk.spec.js",
+          "line": 233,
+          "column": 1
+        },
+        {
+          "title": "E5 one delayed save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2099,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:13.767Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-3ff99019d7625496b597",
+          "file": "desk.spec.js",
+          "line": 246,
+          "column": 1
+        },
+        {
+          "title": "E6 sized placeholders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3575,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:15.870Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-f13bedcae7b2e0c19f95",
+          "file": "desk.spec.js",
+          "line": 257,
+          "column": 1
+        },
+        {
+          "title": "E7 rollback and retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 898,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:19.450Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-1f133b36debbc60cf219",
+          "file": "desk.spec.js",
+          "line": 265,
+          "column": 1
+        },
+        {
+          "title": "E8 queue history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 540,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:20.352Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-c99d8f6f68483a68e3ff",
+          "file": "desk.spec.js",
+          "line": 280,
+          "column": 1
+        },
+        {
+          "title": "E9 boundaries",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1323,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:20.901Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8074e1259f63eca8872d-23b4f65914eac1552bf0",
+          "file": "desk.spec.js",
+          "line": 296,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.js",
+      "file": "smoke.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 374,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:02.184Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-01104440fda7b1c41a1e",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 104,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:02.564Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-79c3413ac81989de3c3a",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 104,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:02.676Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-ded8b26ed024309c7763",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 420,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:22.234Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-aba406f741f75952fc9a",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 107,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:22.658Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-68318f4ba6509bec11d3",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 18000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 109,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T17:03:22.772Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-cf7e680c2db0a625eadd",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T17:02:41.307Z",
+    "duration": 41635.674,
+    "expected": 38,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

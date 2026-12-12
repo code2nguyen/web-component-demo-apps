@@ -1,0 +1,15 @@
+
+> test
+> playwright test escape.spec.js --reporter=list --output ../review/escape-run
+
+
+Running 2 tests using 1 worker
+
+(node:21735) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/escape.spec.js:4:1 › Escape clears the query and reloads the full queue (520ms)
+(node:21813) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [mobile-375] › tests/escape.spec.js:4:1 › Escape clears the query and reloads the full queue (469ms)
+
+  2 passed (2.0s)

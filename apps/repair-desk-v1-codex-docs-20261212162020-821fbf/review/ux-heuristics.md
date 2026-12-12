@@ -22,3 +22,15 @@ A separate clean checkout installed both dependency trees, ran migrations, launc
 The seed check runs once before desktop and mobile edits. Its mobile duplicate is intentionally skipped because both projects share the same database. All seven business workflows and nine adverse interaction journeys run separately at each width. The screenshots in review/screenshots capture the repeat walkthrough after allowing open animations to settle. The remaining minor concern is whether screen readers will announce the model suggestions clearly.
 
 At 5,000 records the 375px interaction check exercised refresh, drawer editing and rotation. The screen fit on return to portrait. Desktop animation used transform alone, with 16.8 ms p95 frame time and 33.4 ms worst frame in the 4× run. The seven measured interactions passed.
+
+## Round 3
+
+The independent workflows passed on the updated controls at both widths. Keyboard reveal and conceal kept the password value, and both clearing methods restored the full queue and URL. The desktop and phone sign-in, queue, account and drawer screens remained usable. No new major heuristic finding. One animation sample at 4× CPU missed the maximum frame budget. See score3.log. The separate component selection audit found two unsupported substitutions.
+
+## Round 4
+
+The 375px footer and desktop pager now use the same keyboard-operable control. The date validation link reaches the intended editor. Both changes passed across widths. The sign-in, queue, drawer and account journeys completed without overflow or major new issues. The full queue can be restored by Escape or Clear, and switching password visibility did not affect authentication. The model suggestion concern from round 1 remains minor.
+
+The README commands, health probe, source comparison and library inspection confirmed the previous server findings on the current checkout. The headers and Origin exceptions remain documented. See commands4.log, health4.log, server4.log and stack4.log.
+
+All seven clean performance measurements met the frozen budgets on 5,000 tickets. The drawer opened in 41.4 ms at p95. Animation frame p95 was 16.8 ms and the slowest measured frame took 33.4 ms, within the 50 ms limit. The phone refresh, draft and rotation check passed.

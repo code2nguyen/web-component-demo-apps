@@ -6,13 +6,29 @@ A mechanic finds a booking, adjusts the model, due date and estimate, and record
 
 SvelteKit serves the UI and same-origin JSON endpoints from one adapter-node process. The queue requests 20 rows at a time. PostgreSQL orders by ISO calendar date with ascending ID as the tiebreaker. Precomputed normalized names support accent-insensitive substring search. Sequence numbers prevent late results overwriting newer views. The drawer uses a separate draft, so a refresh replaces only queue data. Conditional SQL updates enforce role-specific state transitions at write time. Parameterized pg queries keep this small schema explicit. The optional ORM layer was omitted.
 
+## Component selection
+
+The original implementation stopped at the generic text field’s supported input types. That missed two dedicated entries in the 1.0.36 catalog. This rerun keeps the original case, prompt, version and first-attempt checkpoint. It changes the controls and adds coverage for their behavior in S1 and S2.
+
+| Task in web/src/routes/+page.svelte | Selection and verification |
+|---|---|
+| Staff password | c2-password-field with current-password autocomplete. S1 toggles visibility twice, submits invalid credentials and signs in. |
+| Queue search | c2-search-field owns the 125 ms debounce and clear action. Input invalidates older responses immediately. The search event commits the latest query. S2 clears with Escape and checks the count and URL. E1 exercises stale responses. |
+| Email, model and notes | c2-text-field preserves native email semantics and username autofill. c2-autocomplete accepts async results and c2-textarea preserves line breaks. S1 and S4 exercise these fields. |
+| Estimate | Keep c2-text-field for a raw decimal draft. c2-money-input serializes minor units and c2-number-input uses native number parsing, which can sanitize invalid input before the linked summary can explain it. S4 must preserve invalid drafts. |
+| Due date | c2-date-input exposes the native calendar with ISO values. S4 follows the error link to the inner editor and saves the corrected date. |
+| Queue and pagination | c2-pagination in simple mode provides Previous and Next around the page count. S2 and E9 cover navigation and the last page. The responsive grid reflows records into two lines with the date under the customer and the price under the badge. A scrolling c2-table would lose that layout. |
+| Drawer and Undo | Native dialog keeps the modal focus boundary and a single transform-only animation under application control. The queue retains its selection through browser history. The action stays inside the modal because c2-toast-region outside a modal is inert even when visible. A second status location preserves Undo when the drawer closes. S3, S5 and E8 exercise these interactions. |
+
+The [round three audit](evidence/round-3-component-selection.md) demonstrated that the date field supported focus and the simple pager fit at 375px. Both replaced earlier fallbacks. Round three also [recorded a 66.7 ms animation frame](review/score3.log) against the 50 ms limit. The mechanic editor now mounts in the closed dialog. Opening it updates the field values without creating the entire set of shadow roots. Closing resets the draft. The animation uses the same timing and measurement thresholds.
+
 ## Interface and component findings
 
-- Sign-in uses c2-text-field with email and password types, a submit c2-button and a c2-banner inside an alert. Account shows the verified role and a sign-out button.
-- Queue combines c2-button status filters, sort and pagination with c2-checkbox column visibility and a c2-text-field search. A CSS grid reorganizes each ticket into two lines on phones. Ellipses have titles and full details. There are sized placeholders, retry and clear-filter actions. See the [375px queue](evidence/desk.png).
-- The master-detail drawer uses a native modal dialog for top-layer focus and Escape, plus a transform-only slide and explicit edge-of-dialog Tab handling. Browser history restores the selected ticket. A native date input keeps calendar values as ISO strings, avoiding timezone shifts. The async c2-autocomplete dataSource receives a query and AbortSignal. suggestion-select supplies the model object. The [model picker](evidence/drawer.png) wraps long labels. A c2-textarea counter tracks notes. Error links focus their controls. Flags update optimistically with a ten-second status message, rollback and a c2-button Undo action.
+- Sign-in uses c2-text-field for email and c2-password-field for the current password, a submit c2-button and a c2-banner inside an alert. Account shows the verified role and a sign-out button.
+- Queue combines c2-button status filters and sort, c2-pagination with c2-checkbox column visibility and a c2-search-field. A CSS grid reorganizes each ticket into two lines on phones. Ellipses have titles and full details. There are sized placeholders, retry and clear-filter actions. See the [375px queue](evidence/desk.png).
+- The master-detail drawer uses a native modal dialog for top-layer focus and Escape, plus a transform-only slide and explicit edge-of-dialog Tab handling. Browser history restores the selected ticket. The c2-date-input editor keeps calendar values as ISO strings, avoiding timezone shifts. The async c2-autocomplete dataSource receives a query and AbortSignal. suggestion-select supplies the model object. The [model picker](evidence/drawer.png) wraps long labels. A c2-textarea counter tracks notes. Error links focus their controls. Flags update optimistically with a ten-second status message, rollback and a c2-button Undo action.
 
-The screenshots above are development checks. Independent review evidence is under review/. The docs condition used the package README, custom-elements.json and the public declarations for button, text-field, textarea and autocomplete. No authoring skill or component MCP was used. The declared input types on c2-text-field omit date. A native date field was the simplest way to retain browser calendar validation. Playwright pierces shadow roots automatically. The performance helper instead applies a selector separately in each root, so a combined host and descendant selector timed out during exploration. The corrected probe observes the textarea directly.
+The screenshots above are historical development checks from before the field replacements. Independent review evidence is under review/. The docs condition used the package README, custom-elements.json and the public declarations for button, text-field, textarea and autocomplete. No authoring skill or component MCP was used. Playwright pierces shadow roots automatically. The performance helper instead applies a selector separately in each root, so a combined host and descendant selector timed out during exploration. The corrected probe observes the textarea directly.
 
 ## Local services, security and reset
 
@@ -30,7 +46,7 @@ Corrections included generating an ephemeral secret, using loopback TCP without 
 
 ## Recommendations
 
-1. **P1 for c2n**. Run npm test in a SvelteKit consumer with a clickable c2-button. Svelte diagnoses the custom host as noninteractive and asks for a keyboard handler and ARIA role, even though its inner button already implements native activation. See [the warnings](evidence/final-test.txt) and S1/S3. Publish a typed Svelte action or wrapper and an example that delegates activation exactly once. Verify keyboard activation, disabled state and form submission at both widths without warnings.
+1. **P1 for c2n**. Run npm test in a SvelteKit consumer with a clickable c2-button. Svelte diagnoses the custom host as noninteractive and asks for a keyboard handler and ARIA role, even though its inner button already implements native activation. See [the warnings](evidence/final-4-test.txt) and S1/S3. Publish a typed Svelte action or wrapper and an example that delegates activation exactly once. Verify keyboard activation, disabled state and form submission at both widths without warnings.
 2. **P2 for the runner**. Document that deep selectors run independently per shadow root. Add a preflight for a local ephemeral key, PostgreSQL socket length and graceful shutdown. Reset mutable fixtures per project or record all prior transitions. Clear the staging copy of dist before remeasuring after a rebuild to avoid counting old hashed assets.
 
 No complex c2n composition required a new element. Repeated buttons use the existing action API. The primary authoring issue was integration with the Svelte compiler.
@@ -40,9 +56,9 @@ The first independent review identified a data coverage error missed by the deve
 
 ## Measured results
 
-The runner counted 1241 application lines (1098 UI, 143 server) and 804 test lines. UI share was 88%. The classification is path-based and includes shared UI logic. Total gzip size of the clean adapter client directory was 93428 bytes of JS and 30075 bytes of CSS. This sums all client assets, including lazy chunks.
+The runner counted 1255 application lines (1112 UI, 143 server) and 813 test lines. UI share was 89%. The classification is path-based and includes shared UI logic. Total gzip size of the clean adapter client directory was 155783 bytes of JS and 30061 bytes of CSS. This sums all client assets, including lazy chunks.
 
-From the repository root, run node tools/trial.mjs check repair-desk-v1-codex-docs-20261212162020-821fbf --phase final to execute npm run build, npm test and npm run test:e2e. The original first check and checkpoint are immutable. The final build and diagnostics passed with the Svelte warnings described above. All 38 Chromium runs passed, covering seven scenarios, nine edge cases and three smoke checks per viewport. The workflow report is [evidence/final-2-e2e.json](evidence/final-2-e2e.json).
+From the repository root, run node tools/trial.mjs check repair-desk-v1-codex-docs-20261212162020-821fbf --phase final to execute npm run build, npm test and npm run test:e2e. The original first check and checkpoint are immutable. The final build and diagnostics passed with the Svelte warnings described above. All 38 Chromium runs passed, covering seven scenarios, nine edge cases and three smoke checks per viewport. The workflow report is [evidence/final-4-e2e.json](evidence/final-4-e2e.json).
 
 | Requirement | First | Final | Workflows at both widths |
 |---|---|---|---|
@@ -55,19 +71,21 @@ From the repository root, run node tools/trial.mjs check repair-desk-v1-codex-do
 | R7 | untested | pass | S1 |
 | R8 | untested | pass | S4, S7 |
 
-Run npm run seed:perf in the app, then node tools/trial.mjs perf repair-desk-v1-codex-docs-20261212162020-821fbf from the repository root. Chromium 153 ran at 4× CPU throttling on AMD EPYC 9V45 96-Core Processor with a 5,000-repair dataset. The benchmark scores 1366×768 desktop. The 375×740 column is a secondary measurement. Times are milliseconds. Load uses time to usable and animation uses frame duration. The [complete samples](evidence/perf-2.jsonl) include both projects and the full counters.
+Run npm run seed:perf in the app, then node tools/trial.mjs perf repair-desk-v1-codex-docs-20261212162020-821fbf from the repository root. Chromium 153 ran at 4× CPU throttling on AMD EPYC 9V45 96-Core Processor with a 5,000-repair dataset. The benchmark scores 1366×768 desktop. The 375×740 column is a secondary measurement. Times are milliseconds. Load uses time to usable and animation uses frame duration. The [complete samples](evidence/perf-4.jsonl) include both projects and the full counters.
 
 | Interaction | Samples | Desktop p50 | Desktop p95 | Limit | Mobile p95 | Input to paint | Longest frame p95 | Probe delay | Forced layout | Shift |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| P1 load | 3 | — | 222 | 3000 | 165 | — | — | — | — | 0 |
-| P2 filter | 15 | 40.1 | 45.3 | 300 | 54.1 | 32 | 16.8 | — | 0 | 0 |
-| P3 open | 15 | 42.3 | 52.1 | 150 | 46.7 | 64 | 33.4 | — | 25.3 | 0 |
-| P4 input | 15 | 6.3 | 38.2 | 50 | 14.8 | 48 | 33.3 | — | 0 | 0 |
-| P5 navigate | 8 | 53.9 | 63.3 | 1000 | 56.8 | 32 | 16.8 | 24.8 | 0 | 0 |
-| P6 refresh | 8 | 32.9 | 36.4 | 1500 | 34 | 16 | 16.8 | 14.4 | 0 | 0 |
-| P7 animation | 5 | — | 16.8 | 20 | 16.8 | — | 33.3 | — | — | — |
+| P1 load | 3 | — | 199 | 3000 | 174 | — | — | — | — | 0 |
+| P2 filter | 15 | 39.6 | 59.7 | 300 | 47.4 | 32 | 16.8 | — | 0 | 0 |
+| P3 open | 15 | 31.6 | 52.5 | 150 | 62.9 | 56 | 33.3 | — | 33.3 | 0 |
+| P4 input | 15 | 8.9 | 18.3 | 50 | 17 | 32 | 16.8 | — | 0 | 0 |
+| P5 navigate | 8 | 45.7 | 56.8 | 1000 | 75.4 | 40 | 16.8 | 20.5 | 0 | 0 |
+| P6 refresh | 8 | 33.3 | 35.1 | 1500 | 47.1 | 24 | 16.8 | 11.1 | 0 | 0 |
+| P7 animation | 5 | — | 16.8 | 20 | 16.8 | — | 16.8 | — | — | — |
 
-Desktop LCP was 216 ms. The drawer animated transform with 0% dropped frames and 0 layout animations. All seven desktop budgets passed. Dashes indicate metrics the helper does not report for that kind. The small sample counts make the slowest sample important when interpreting p95.
+Desktop LCP was 184 ms. The drawer animated transform with 0% dropped frames and 0 layout animations. All seven desktop budgets passed. Dashes indicate metrics the helper does not report for that kind. The small sample counts make the slowest sample important when interpreting p95.
+
+Compared with the preceding accepted build, gzip JavaScript increased by 62,355 bytes (93,428 to 155,783) across the four component replacements. CSS decreased from 30,075 to 30,061 bytes. These totals count all emitted client files, including lazy chunks.
 
 ## Dependencies
 
@@ -89,4 +107,6 @@ Desktop LCP was 216 ms. The drawer animated transform with 0% dropped frames and
 
 ## Independent review
 
-Round 1 passed every journey but failed the minimum approved ticket count. Round 2 confirmed 80 tickets per status and accepted all eight requirements. The reviewer ran all 16 journeys at both widths, plus health and sign-in checks and a seed regression test. The [workflow results](review/workflow-results2.json) include 35 passes and one skip for a duplicate seed check on mobile. All seven [independent measurements](review/score2.log) passed. There were no serious or critical axe findings on the tested screens. The autocomplete semantics concern remains open. See [the recorded review](review.json) and [UX findings](review/ux-heuristics.md).
+Round 1 passed every journey but failed the minimum approved ticket count. Round 2 confirmed 80 tickets per status and accepted all eight requirements. The reviewer ran all 16 journeys at both widths, plus health and sign-in checks and a seed regression test. The [workflow results](review/workflow-results2.json) include 35 passes and one skip for a duplicate seed check on mobile. All seven [independent measurements](review/score2.log) passed. There were no serious or critical axe findings on the tested screens. The autocomplete semantics concern remains open. See [the round two review](review/rounds/round-2.json) and [UX findings](review/ux-heuristics.md).
+
+[Round 3](review/rounds/round-3.json) rejected the date and pager fallbacks and the animation frame overrun. [Round 4](review.json) accepted the corrections. The [component audit](review/component-selection.md) covers the four dedicated controls and the remaining fallback decisions. The [clean-copy suite](review/round4.log) passed 39 applicable checks with one duplicate seed check skipped on mobile. All [seven performance checks](review/score4.log) passed independently, including 16.8 ms p95 animation frame duration, a 33.4 ms maximum and 1.7% dropped frames. Svelte diagnostics still report 28 warnings about custom button hosts. The autocomplete option semantics finding remains open.

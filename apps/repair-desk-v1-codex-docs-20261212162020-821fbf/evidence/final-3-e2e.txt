@@ -1,0 +1,88 @@
+$ npm run test:e2e
+exit: 0
+
+
+> c2n-trial-repair-desk-v1-codex-docs-20261212162020-821fbf@0.1.0 test:e2e
+> npm run seed && playwright test
+
+
+> c2n-trial-repair-desk-v1-codex-docs-20261212162020-821fbf@0.1.0 seed
+> node --env-file-if-exists=.env web/run.mjs seed
+
+2026-12-12 16:55:37.756 UTC [17049] LOG:  starting PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-12 16:55:37.756 UTC [17049] LOG:  listening on IPv4 address "127.0.0.1", port 55473
+
+2026-12-12 16:55:37.758 UTC [17054] LOG:  database system was shut down at 2026-12-12 16:55:18 UTC
+
+2026-12-12 16:55:37.759 UTC [17049] LOG:  database system is ready to accept connections
+
+No migrations to run!
+{"level":30,"time":1797094537819,"pid":17024,"hostname":"ae5c3bdad3ac","tickets":240,"msg":"Seeded"}
+2026-12-12 16:55:37.819 UTC [17049] LOG:  received fast shutdown request
+
+2026-12-12 16:55:37.820 UTC [17049] LOG:  aborting any active transactions
+
+2026-12-12 16:55:37.821 UTC [17049] LOG:  background worker "logical replication launcher" (PID 17057) exited with exit code 1
+
+2026-12-12 16:55:37.821 UTC [17052] LOG:  shutting down
+
+2026-12-12 16:55:37.821 UTC [17052] LOG:  checkpoint starting: shutdown fast
+
+2026-12-12 16:55:37.828 UTC [17052] LOG:  checkpoint complete: shutdown fast: wrote 52 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.005 s, total=0.008 s; sync files=8, longest=0.003 s, average=0.001 s; distance=342 kB, estimate=342 kB; lsn=0/0280BEE8, redo lsn=0/0280BEE8
+
+2026-12-12 16:55:37.831 UTC [17049] LOG:  database system is shut down
+
+
+Running 38 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/desk.spec.js:38:1 › S1 staff session and revocation (1.1s)
+  ✓   2 [desktop] › e2e/desk.spec.js:62:1 › S2 accents, filters, stable order and columns (717ms)
+  ✓   3 [desktop] › e2e/desk.spec.js:101:1 › S3 keyboard modal, axe and overflow (1.4s)
+  ✓   4 [desktop] › e2e/desk.spec.js:115:1 › S4 validate and persist edits then mark ready (1.9s)
+  ✓   5 [desktop] › e2e/desk.spec.js:156:1 › S5 flag, undo and persist (1.4s)
+  ✓   6 [desktop] › e2e/desk.spec.js:168:1 › S6 retry, clear and refresh (698ms)
+  ✓   7 [desktop] › e2e/desk.spec.js:178:1 › S7 lead approval and server permissions (1.9s)
+  ✓   8 [desktop] › e2e/desk.spec.js:198:1 › E1 latest search wins (1.3s)
+  ✓   9 [desktop] › e2e/desk.spec.js:209:1 › E2 churn filters (545ms)
+  ✓  10 [desktop] › e2e/desk.spec.js:220:1 › E3 account while pending (484ms)
+  ✓  11 [desktop] › e2e/desk.spec.js:233:1 › E4 refresh preserves draft (432ms)
+  ✓  12 [desktop] › e2e/desk.spec.js:246:1 › E5 one delayed save (1.5s)
+  ✓  13 [desktop] › e2e/desk.spec.js:257:1 › E6 sized placeholders (3.6s)
+  ✓  14 [desktop] › e2e/desk.spec.js:265:1 › E7 rollback and retry (1.0s)
+  ✓  15 [desktop] › e2e/desk.spec.js:280:1 › E8 queue history (548ms)
+  ✓  16 [desktop] › e2e/desk.spec.js:296:1 › E9 boundaries (1.4s)
+  ✓  17 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (480ms)
+  ✓  18 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (112ms)
+  ✓  19 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (125ms)
+  ✓  20 [mobile-375] › e2e/desk.spec.js:38:1 › S1 staff session and revocation (959ms)
+  ✓  21 [mobile-375] › e2e/desk.spec.js:62:1 › S2 accents, filters, stable order and columns (673ms)
+  ✓  22 [mobile-375] › e2e/desk.spec.js:101:1 › S3 keyboard modal, axe and overflow (1.2s)
+  ✓  23 [mobile-375] › e2e/desk.spec.js:115:1 › S4 validate and persist edits then mark ready (2.0s)
+  ✓  24 [mobile-375] › e2e/desk.spec.js:156:1 › S5 flag, undo and persist (1.3s)
+  ✓  25 [mobile-375] › e2e/desk.spec.js:168:1 › S6 retry, clear and refresh (733ms)
+  ✓  26 [mobile-375] › e2e/desk.spec.js:178:1 › S7 lead approval and server permissions (1.7s)
+  ✓  27 [mobile-375] › e2e/desk.spec.js:198:1 › E1 latest search wins (1.1s)
+  ✓  28 [mobile-375] › e2e/desk.spec.js:209:1 › E2 churn filters (433ms)
+  ✓  29 [mobile-375] › e2e/desk.spec.js:220:1 › E3 account while pending (400ms)
+  ✓  30 [mobile-375] › e2e/desk.spec.js:233:1 › E4 refresh preserves draft (432ms)
+  ✓  31 [mobile-375] › e2e/desk.spec.js:246:1 › E5 one delayed save (1.6s)
+  ✓  32 [mobile-375] › e2e/desk.spec.js:257:1 › E6 sized placeholders (3.6s)
+  ✓  33 [mobile-375] › e2e/desk.spec.js:265:1 › E7 rollback and retry (959ms)
+  ✓  34 [mobile-375] › e2e/desk.spec.js:280:1 › E8 queue history (654ms)
+  ✓  35 [mobile-375] › e2e/desk.spec.js:296:1 › E9 boundaries (1.4s)
+  ✓  36 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (450ms)
+  ✓  37 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (108ms)
+  ✓  38 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (139ms)
+
+  38 passed (42.6s)
+.env not found. Continuing without it.
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:17085) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:17110) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-12T16:55:39.880Z WARN [Better Auth]: Invalid password
+(node:17476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-12T16:56:01.103Z WARN [Better Auth]: Invalid password

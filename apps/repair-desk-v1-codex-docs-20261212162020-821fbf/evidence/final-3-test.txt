@@ -1,0 +1,342 @@
+$ npm test
+exit: 0
+
+
+> c2n-trial-repair-desk-v1-codex-docs-20261212162020-821fbf@0.1.0 test
+> npm --prefix web run check
+
+
+> web@0.0.1 check
+> svelte-kit sync && svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web
+Getting Svelte diagnostics...
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:353:7
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+      {@render brand()}
+      <c2-button class:active={!account} onclick={() => navigate(false)}>Queue</c2-button>
+      <c2-button class:active={account} onclick={() => navigate(true)}>Account</c2-button>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:353:7
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+      {@render brand()}
+      <c2-button class:active={!account} onclick={() => navigate(false)}>Queue</c2-button>
+      <c2-button class:active={account} onclick={() => navigate(true)}>Account</c2-button>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:354:7
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+      <c2-button class:active={!account} onclick={() => navigate(false)}>Queue</c2-button>
+      <c2-button class:active={account} onclick={() => navigate(true)}>Account</c2-button>
+    </nav>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:354:7
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+      <c2-button class:active={!account} onclick={() => navigate(false)}>Queue</c2-button>
+      <c2-button class:active={account} onclick={() => navigate(true)}>Account</c2-button>
+    </nav>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:364:9
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+        <p>Role · {user.role}</p>
+        <c2-button onclick={logout}>Sign out</c2-button>{message}
+      </section>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:364:9
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+        <p>Role · {user.role}</p>
+        <c2-button onclick={logout}>Sign out</c2-button>{message}
+      </section>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:372:9
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+        </div>
+        <c2-button id="refresh" disabled={loading} onclick={() => load(true)}>
+          {loading ? 'Updating…' : '↻ Refresh'}
+        </c2-button>
+      </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:372:9
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+        </div>
+        <c2-button id="refresh" disabled={loading} onclick={() => load(true)}>
+          {loading ? 'Updating…' : '↻ Refresh'}
+        </c2-button>
+      </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:389:15
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+            {#each ['', 'Open', 'Ready', 'Approved'] as s}
+              <c2-button
+                class:active={s === status}
+                onclick={() => {
+                  status = s
+                  filter()
+                }}
+              >
+                {s || 'All'}
+              </c2-button>
+            {/each}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:389:15
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+            {#each ['', 'Open', 'Ready', 'Approved'] as s}
+              <c2-button
+                class:active={s === status}
+                onclick={() => {
+                  status = s
+                  filter()
+                }}
+              >
+                {s || 'All'}
+              </c2-button>
+            {/each}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:410:37
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+        {#if failure}<div role="alert">
+            Could not load repairs. <c2-button onclick={restore}>Retry</c2-button>
+          </div>{/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:410:37
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+        {#if failure}<div role="alert">
+            Could not load repairs. <c2-button onclick={restore}>Retry</c2-button>
+          </div>{/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:414:72
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+          <div class="row heading">
+            <span>Ticket</span><span>Customer</span><span>Status</span><c2-button
+              id="sort"
+              onclick={() => {
+                sort = sort === 'asc' ? 'desc' : 'asc'
+                filter()
+              }}
+            >
+              Due {sort === 'asc' ? '↑' : '↓'}
+            </c2-button>{#if prices}<span>Estimate</span>{/if}
+          </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:414:72
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+          <div class="row heading">
+            <span>Ticket</span><span>Customer</span><span>Status</span><c2-button
+              id="sort"
+              onclick={() => {
+                sort = sort === 'asc' ? 'desc' : 'asc'
+                filter()
+              }}
+            >
+              Due {sort === 'asc' ? '↑' : '↓'}
+            </c2-button>{#if prices}<span>Estimate</span>{/if}
+          </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:431:15
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+            >
+              <c2-button id={'row' + r.id} class="ticket" onclick={() => openTicket(r)}>
+                #{r.id}
+              </c2-button>
+              <span class="customer" title={r.customer}>{r.flagged ? '⚑ ' : ''}{r.customer}</span>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:431:15
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+            >
+              <c2-button id={'row' + r.id} class="ticket" onclick={() => openTicket(r)}>
+                #{r.id}
+              </c2-button>
+              <span class="customer" title={r.customer}>{r.flagged ? '⚑ ' : ''}{r.customer}</span>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:441:35
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+            {:else if !failure}<div class="empty">
+                No repairs found. <c2-button
+                  onclick={() => {
+                    status = ''
+                    query = ''
+                    filter()
+                  }}
+                >
+                  Clear filters
+                </c2-button>
+              </div>{/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:441:35
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+            {:else if !failure}<div class="empty">
+                No repairs found. <c2-button
+                  onclick={() => {
+                    status = ''
+                    query = ''
+                    filter()
+                  }}
+                >
+                  Clear filters
+                </c2-button>
+              </div>{/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:454:11
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+        <div class="line footer">
+          <c2-button disabled={page <= 1 || loading} onclick={() => filter(page - 1)}>
+            Previous
+          </c2-button>
+          <span>{page} / {Math.ceil(count / 20) || 1}</span><c2-button
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:454:11
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+        <div class="line footer">
+          <c2-button disabled={page <= 1 || loading} onclick={() => filter(page - 1)}>
+            Previous
+          </c2-button>
+          <span>{page} / {Math.ceil(count / 20) || 1}</span><c2-button
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:457:61
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+          </c2-button>
+          <span>{page} / {Math.ceil(count / 20) || 1}</span><c2-button
+            disabled={page * 20 >= count || loading}
+            onclick={() => filter(page + 1)}
+          >
+            Next
+          </c2-button>
+        </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:457:61
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+          </c2-button>
+          <span>{page} / {Math.ceil(count / 20) || 1}</span><c2-button
+            disabled={page * 20 >= count || loading}
+            onclick={() => filter(page + 1)}
+          >
+            Next
+          </c2-button>
+        </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:470:26
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+      {toast}
+      {#if undo !== null}<c2-button disabled={flagging} onclick={() => flag(undo, true)}>
+          Undo
+        </c2-button>{/if}
+    </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:470:26
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+      {toast}
+      {#if undo !== null}<c2-button disabled={flagging} onclick={() => flag(undo, true)}>
+          Undo
+        </c2-button>{/if}
+    </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:485:45
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+      <div class="line">
+        <small>TICKET #{selected.id}</small><c2-button onclick={() => close()}>Close</c2-button>
+      </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:485:45
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+      <div class="line">
+        <small>TICKET #{selected.id}</small><c2-button onclick={() => close()}>Close</c2-button>
+      </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:490:45
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+        <span class={'pill ' + selected.status}>{selected.status}</span>
+        {#if selected.status !== 'Approved'}<c2-button
+            disabled={saving || flagging}
+            onclick={() => flag(!selected.flagged)}
+          >
+            {selected.flagged ? '⚑ Unflag' : 'Flag for attention'}
+          </c2-button>{/if}
+      </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:490:45
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+        <span class={'pill ' + selected.status}>{selected.status}</span>
+        {#if selected.status !== 'Approved'}<c2-button
+            disabled={saving || flagging}
+            onclick={() => flag(!selected.flagged)}
+          >
+            {selected.flagged ? '⚑ Unflag' : 'Flag for attention'}
+          </c2-button>{/if}
+      </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:499:30
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+        {#if toast}{toast}
+          {#if undo !== null}<c2-button disabled={flagging} onclick={() => flag(undo, true)}>
+              Undo
+            </c2-button>{/if}{/if}
+      </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:499:30
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+        {#if toast}{toast}
+          {#if undo !== null}<c2-button disabled={flagging} onclick={() => flag(undo, true)}>
+              Undo
+            </c2-button>{/if}{/if}
+      </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:568:66
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+        <p class="notes">{selected.notes || 'No work notes'}</p>
+        {#if user.role === 'lead' && selected.status === 'Ready'}<c2-button
+            class="primary"
+            id="save"
+            disabled={saving || flagging}
+            onclick={save}
+          >
+            Approve pickup
+          </c2-button>{/if}
+      {/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:568:66
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+        <p class="notes">{selected.notes || 'No work notes'}</p>
+        {#if user.role === 'lead' && selected.status === 'Ready'}<c2-button
+            class="primary"
+            id="save"
+            disabled={saving || flagging}
+            onclick={save}
+          >
+            Approve pickup
+          </c2-button>{/if}
+      {/if}
+
+====================================
+svelte-check found 0 errors and 32 warnings in 1 file

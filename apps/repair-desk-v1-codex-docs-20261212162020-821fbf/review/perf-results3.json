@@ -1,0 +1,213 @@
+{
+  "results": [
+    {
+      "id": "P1",
+      "kind": "load",
+      "type": "load",
+      "budget": {
+        "lcpP95Ms": 2500,
+        "clsMax": 0.1,
+        "usableP95Ms": 3000
+      },
+      "measured": {
+        "lcpP95Ms": 156,
+        "clsMax": 0,
+        "tbtP95Ms": 0,
+        "usableP95Ms": 164
+      },
+      "samples": 3,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P2",
+      "kind": "filter",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 300
+      },
+      "measured": {
+        "completeP50Ms": 46.6,
+        "completeP95Ms": 75,
+        "inpP95Ms": 40,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 50,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 0,
+        "layoutP95Ms": 12.2,
+        "styleP95Ms": 32
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P3",
+      "kind": "open",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 150
+      },
+      "measured": {
+        "completeP50Ms": 43.8,
+        "completeP95Ms": 52.6,
+        "inpP95Ms": 56,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 33.4,
+        "droppedPct": 14.3,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 23.5,
+        "layoutP95Ms": 2.2,
+        "styleP95Ms": 45.6
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P4",
+      "kind": "input",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 50
+      },
+      "measured": {
+        "completeP50Ms": 8.7,
+        "completeP95Ms": 17,
+        "inpP95Ms": 24,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 16.8,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 0,
+        "layoutP95Ms": 2.8,
+        "styleP95Ms": 0.9
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P5",
+      "kind": "navigate",
+      "type": "during-load",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 150,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 1000,
+        "probeDelayP95Ms": 100
+      },
+      "measured": {
+        "completeP50Ms": 52.9,
+        "completeP95Ms": 59.1,
+        "inpP95Ms": 32,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 16.8,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 0,
+        "layoutP95Ms": 6.6,
+        "styleP95Ms": 18.8,
+        "probeDelayP95Ms": 23.7,
+        "probeDelayMaxMs": 28.3
+      },
+      "samples": 8,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P6",
+      "kind": "refresh",
+      "type": "during-load",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 100,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 1500,
+        "probeDelayP95Ms": 50
+      },
+      "measured": {
+        "completeP50Ms": 31.8,
+        "completeP95Ms": 50.1,
+        "inpP95Ms": 32,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 16.7,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 0,
+        "layoutP95Ms": 2.9,
+        "styleP95Ms": 4.7,
+        "probeDelayP95Ms": 13.1,
+        "probeDelayMaxMs": 27
+      },
+      "samples": 8,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P7",
+      "kind": "animation",
+      "type": "animation",
+      "budget": {
+        "frameP95Ms": 20,
+        "maxFrameP95Ms": 50,
+        "droppedPct": 5,
+        "layoutAnimations": 0
+      },
+      "measured": {
+        "frameP95Ms": 16.8,
+        "maxFrameP95Ms": 66.7,
+        "droppedPct": 1.7,
+        "layoutAnimations": 0,
+        "layoutAnimated": [],
+        "paintAnimated": [],
+        "animated": [
+          "transform"
+        ],
+        "layoutsPerFrameP95": 0
+      },
+      "samples": 5,
+      "mobile": null,
+      "pass": false,
+      "problems": [
+        "maxFrameP95Ms 66.7 > 50"
+      ]
+    }
+  ],
+  "environment": {
+    "cpuThrottle": 4,
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "allPassed": false,
+  "interactionP95Ms": 75,
+  "loadingInputDelayP95Ms": 23.7,
+  "worstFrameP95Ms": 66.7,
+  "initialLoadP95Ms": 164,
+  "samplesFile": null
+}

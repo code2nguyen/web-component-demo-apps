@@ -7,13 +7,14 @@ journey(
     const n = mobile ? 52 : 49
     await open(n)
     const money = field(/Estimate/),
-      date = field('Due date')
+      date = p.locator('c2-date-input input[type=date]')
     await money.fill('-1')
     await date.fill('')
     await save()
     await shot('complex-form-errors')
     await expect(d.getByRole('alert')).toBeVisible()
     await d.getByRole('alert').getByRole('link').first().press('Enter')
+    await expect(date).toBeFocused()
     expect(
       String(
         await post(n + '/edit', {

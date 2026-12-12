@@ -8,6 +8,7 @@ journey('E2', 'lead', async ({ p, list, hit, rows }) => {
   await expect(p.getByRole('button', { name: /Due/ })).toBeEnabled()
   await hit(/Due/)
   await expect(p.getByRole('button', { name: 'Next' })).toBeEnabled()
+  await expect(p.locator('c2-pagination')).toBeVisible()
   await hit('Next')
   await p.waitForTimeout(600)
   await expect(p).toHaveURL(/Ready/)

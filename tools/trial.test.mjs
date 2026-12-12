@@ -14,6 +14,11 @@ async function fillReview(app, overrides = {}) {
   await mkdir(join(app, 'review'), { recursive: true })
   await writeFile(join(app, 'review', 'evidence.txt'), 'observed\n')
   for (const item of [...review.scenarios, ...review.requirements, ...review.baseline, ...review.checks]) Object.assign(item, { result: 'pass', evidence: ['review/evidence.txt'] })
+  const selection = review.checks.find(c => c.id === 'component-selection')
+  if (selection) {
+    await writeFile(join(app, 'review', 'component-selection.md'), 'Checked task-specific controls against the catalog.\n')
+    selection.evidence = ['review/component-selection.md']
+  }
   Object.assign(review, {
     reviewer: { agent: 'subagent c2n-product-owner', independent: true },
     cleanCheckout: { path: '/tmp/clean', commands: [{ command: 'npm install', exitCode: 0, log: 'review/evidence.txt' }] },
@@ -347,13 +352,22 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
     const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
     assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10'])
-    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'component-selection', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
     assert.equal(opened.baseline.length, 9)
     assert.match(run('review-start', id).stderr, /review\.json is open/)
     assert.match(run('review', id).stderr, /Run check --phase final/)
     await finalCheck()
     assert.match(run('review', id).stderr, /result must be pass\|fail\|blocked/)
 
+    await fillReview(app, { change: review => {
+      review.checks.find(c => c.id === 'component-selection').evidence = ['review/evidence.txt']
+    } })
+    assert.match(run('review', id).stderr, /cite review\/component-selection.md/)
+    await fillReview(app, { change: review => {
+      review.checks = review.checks.filter(c => c.id !== 'component-selection')
+    } })
+    assert.match(run('review', id).stderr, /checks misses component-selection/)
+    await writeFile(join(app, 'review.json'), JSON.stringify(opened))
     await fillReview(app, { change: review => { review.scenarios.find(s => s.id === 'S7').result = 'fail' } })
     let result = run('review', id)
     assert.match(result.stderr, /R7 passes but scenario S7 did not/)
@@ -373,12 +387,19 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     assert.match(run('review', id).stderr, /already recorded/)
 
     await mkdir(join(app, 'src'), { recursive: true })
+    // A rerun may have frozen its configuration before the component audit existed.
+    const configPath = join(app, 'benchmark.config.json')
+    const frozen = JSON.parse(await readFile(configPath, 'utf8'))
+    frozen.review.checks = frozen.review.checks.filter(c => c.id !== 'component-selection')
+    await writeFile(configPath, JSON.stringify(frozen))
     await writeFile(join(app, 'src', 'fix.js'), 'export const fixed = true\n')
     assert.match(run('validate', id).stderr, /source changed after the Product Owner review/)
     await finalCheck()
     assert.equal(run('review-start', id).status, 0)
     await readFile(join(app, 'review', 'rounds', 'round-1.json'))
-    assert.equal(JSON.parse(await readFile(join(app, 'review.json'), 'utf8')).round, 2)
+    const reopened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
+    assert.equal(reopened.round, 2)
+    assert.equal(reopened.checks.filter(c => c.id === 'component-selection').length, 1)
     await fillReview(app)
     assert.equal(run('review', id).status, 0)
     ai = JSON.parse(await readFile(aiPath, 'utf8'))

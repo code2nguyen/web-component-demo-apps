@@ -4,6 +4,10 @@
   import '@c2n/components/theme.css'
   import '@c2n/components/button'
   import '@c2n/components/text-field'
+  import '@c2n/components/password-field'
+  import '@c2n/components/search-field'
+  import '@c2n/components/date-input'
+  import '@c2n/components/pagination'
   import '@c2n/components/textarea'
   import '@c2n/components/checkbox'
   import '@c2n/components/autocomplete'
@@ -26,8 +30,11 @@
     account = $state(false),
     prices = $state(true),
     revision = $state(0)
+  // Pre-mount the mechanic's controls in the closed dialog. Opening it then
+  // updates field values without creating a new set of Lit shadow roots.
+  const blankDraft = () => ({ label: '', due: '', estimate: '', notes: '', ready: false })
   let selected = $state(/** @type {any} */ (null)),
-    draft = $state(/** @type {any} */ ({})),
+    draft = $state(/** @type {any} */ (blankDraft())),
     dialog = $state(),
     errors = $state({}),
     saving = $state(false),
@@ -37,7 +44,7 @@
     undo = $state(/** @type {boolean|null} */ (null)),
     timer,
     sequence = 0,
-    searchTimer
+    pendingSearch = false
   let editable = $derived(user?.role === 'mechanic' && selected?.status === 'Open')
   const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
   async function api(path, body, signal) {
@@ -119,7 +126,7 @@
   }
   async function restore() {
     if (!user) return
-    clearTimeout(searchTimer)
+    pendingSearch = false
     const p = new URLSearchParams(location.search)
     query = p.get('q') || ''
     status = p.get('status') || ''
@@ -152,19 +159,22 @@
     return () => window.removeEventListener('popstate', restore)
   })
   function filter(next = 1) {
-    clearTimeout(searchTimer)
+    pendingSearch = false
     page = next
     sync()
     load()
   }
-  function search(e) {
+  function editQuery(e) {
     query = e.target.value
+    // Invalidate in-flight responses immediately, before the field's debounce expires.
     sequence++
-    clearTimeout(searchTimer)
-    searchTimer = setTimeout(() => filter(), 125)
+    pendingSearch = true
+  }
+  function runSearch(e) {
+    if (pendingSearch && e.detail.value === query) filter()
   }
   function navigate(value) {
-    clearTimeout(searchTimer)
+    pendingSearch = false
     sequence++
     account = value
     sync()
@@ -185,6 +195,7 @@
     const id = selected?.id
     dialog.close()
     selected = null
+    draft = blankDraft()
     if (undo === null) toast = ''
     if (write) sync(true)
     document
@@ -232,7 +243,7 @@
     if (e.key !== 'Tab' || !dialog?.open) return
     const stops = Array.from(
       dialog.querySelectorAll(
-        'c2-button:not([disabled]),a,input,c2-checkbox,c2-autocomplete,c2-text-field,c2-textarea',
+        'c2-button:not([disabled]),a,c2-date-input,c2-checkbox,c2-autocomplete,c2-text-field,c2-textarea',
       ),
     )
     const first = stops[0],
@@ -328,13 +339,13 @@
         value={email}
         oninput={(e) => (email = e.target.value)}
       ></c2-text-field>
-      <span>Password</span><c2-text-field
+      <span>Password</span><c2-password-field
         aria-label="Password"
-        type="password"
+        name="password"
         autocomplete="current-password"
         value={password}
         oninput={(e) => (password = e.target.value)}
-      ></c2-text-field>
+      ></c2-password-field>
       {#if message}<div role="alert"><c2-banner {message}></c2-banner></div>{/if}
       <c2-button type="submit" class="primary" disabled={busy}>
         {busy ? 'Signing in…' : 'Sign in'}
@@ -370,14 +381,15 @@
       </div>
       <section class="panel queue">
         <div class="filters">
-          <c2-text-field
+          <c2-search-field
             id="search"
             aria-label="Search tickets"
             placeholder="Search customer or ticket ID"
-            type="search"
+            debounce={125}
             value={query}
-            oninput={search}
-          ></c2-text-field>
+            oninput={editQuery}
+            onsearch={runSearch}
+          ></c2-search-field>
           <div class="statuses">
             {#each ['', 'Open', 'Ready', 'Approved'] as s}
               <c2-button
@@ -444,16 +456,17 @@
               </div>{/if}
           {/each}
         </div>
-        <div class="line footer">
-          <c2-button disabled={page <= 1 || loading} onclick={() => filter(page - 1)}>
-            Previous
-          </c2-button>
-          <span>{page} / {Math.ceil(count / 20) || 1}</span><c2-button
-            disabled={page * 20 >= count || loading}
-            onclick={() => filter(page + 1)}
-          >
-            Next
-          </c2-button>
+        <div class="footer">
+          <c2-pagination
+            variant="simple"
+            {page}
+            page-size="20"
+            total-items={count}
+            previous-label="Previous"
+            next-label="Next"
+            disabled={loading}
+            onpage-change={(e) => filter(e.detail.page)}
+          ></c2-pagination>
         </div>
       </section>
     {/if}
@@ -507,67 +520,73 @@
             </a>
           {/each}
         </div>{/if}
-      {#if editable}
-        <form
-          onsubmit={(e) => {
-            e.preventDefault()
-            save()
+    {/if}
+    {#if editable || (!selected && user.role === 'mechanic')}
+      <form
+        onsubmit={(e) => {
+          e.preventDefault()
+          save()
+        }}
+      >
+        <span>Bike model</span>
+        <c2-autocomplete
+          id="model"
+          aria-label="Bike model"
+          dataSource={models}
+          label-field="label"
+          value={draft.label}
+          oninput={(e) => (draft.label = e.target.value)}
+          onsuggestion-select={(e) => {
+            draft.model = e.detail.item.code
+            draft.chosen = draft.label = e.detail.item.label
           }}
+        ></c2-autocomplete>
+        <div class="full">{draft.label}</div>
+        <label for="due">Due date</label>
+        <c2-date-input
+          id="due"
+          aria-label="Due date"
+          value={draft.due}
+          oninput={(e) => (draft.due = e.target.value)}
+        ></c2-date-input>
+        <span>Estimate (USD)</span><c2-text-field
+          id="estimate"
+          aria-label="Estimate (USD)"
+          value={draft.estimate}
+          oninput={(e) => (draft.estimate = e.target.value)}
+        ></c2-text-field>
+        <span>Work notes</span><c2-textarea
+          id="notes"
+          aria-label="Work notes"
+          rows="3"
+          value={draft.notes}
+          oninput={(e) => (draft.notes = e.target.value)}
+        ></c2-textarea>
+        <small id="length">{draft.notes.length} / 500</small>
+        <c2-checkbox checked={draft.ready} onchange={(e) => (draft.ready = e.target.checked)}>
+          Mark ready
+        </c2-checkbox>
+        <c2-button id="save" type="submit" class="primary" disabled={saving || flagging}>
+          {saving ? 'Saving…' : 'Save changes'}
+        </c2-button>
+      </form>
+    {:else if selected}
+      <h3>Bike model</h3>
+      {selected.label}
+      <h3>Due date</h3>
+      {selected.due}
+      <h3>Estimate</h3>
+      {dollars.format(selected.estimate)}
+      <h3>Work notes</h3>
+      <p class="notes">{selected.notes || 'No work notes'}</p>
+      {#if user.role === 'lead' && selected.status === 'Ready'}<c2-button
+          class="primary"
+          id="save"
+          disabled={saving || flagging}
+          onclick={save}
         >
-          <span>Bike model</span>
-          <c2-autocomplete
-            id="model"
-            aria-label="Bike model"
-            dataSource={models}
-            label-field="label"
-            value={draft.label}
-            oninput={(e) => (draft.label = e.target.value)}
-            onsuggestion-select={(e) => {
-              draft.model = e.detail.item.code
-              draft.chosen = draft.label = e.detail.item.label
-            }}
-          ></c2-autocomplete>
-          <div class="full">{draft.label}</div>
-          <label for="due">Due date</label><input id="due" type="date" bind:value={draft.due} />
-          <span>Estimate (USD)</span><c2-text-field
-            id="estimate"
-            aria-label="Estimate (USD)"
-            value={draft.estimate}
-            oninput={(e) => (draft.estimate = e.target.value)}
-          ></c2-text-field>
-          <span>Work notes</span><c2-textarea
-            id="notes"
-            aria-label="Work notes"
-            rows="3"
-            value={draft.notes}
-            oninput={(e) => (draft.notes = e.target.value)}
-          ></c2-textarea>
-          <small id="length">{draft.notes.length} / 500</small>
-          <c2-checkbox checked={draft.ready} onchange={(e) => (draft.ready = e.target.checked)}>
-            Mark ready
-          </c2-checkbox>
-          <c2-button id="save" type="submit" class="primary" disabled={saving || flagging}>
-            {saving ? 'Saving…' : 'Save changes'}
-          </c2-button>
-        </form>
-      {:else}
-        <h3>Bike model</h3>
-        {selected.label}
-        <h3>Due date</h3>
-        {selected.due}
-        <h3>Estimate</h3>
-        {dollars.format(selected.estimate)}
-        <h3>Work notes</h3>
-        <p class="notes">{selected.notes || 'No work notes'}</p>
-        {#if user.role === 'lead' && selected.status === 'Ready'}<c2-button
-            class="primary"
-            id="save"
-            disabled={saving || flagging}
-            onclick={save}
-          >
-            Approve pickup
-          </c2-button>{/if}
-      {/if}
+          Approve pickup
+        </c2-button>{/if}
     {/if}
   </dialog>
 {/if}

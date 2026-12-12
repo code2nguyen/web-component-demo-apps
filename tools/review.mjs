@@ -39,19 +39,24 @@ export async function sourceDigest(app) {
 // developer and the Product Owner test through the UI.
 export const journeys = spec => [...spec.testScenarios, ...(spec.edgeCases ?? [])]
 
-function requiredChecks(spec, config) {
+function requiredChecks(spec, config, version = 2) {
   const areas = new Set(spec.requirements.flatMap(r => r.areas ?? []))
   const applies = when => when === 'services' ? (spec.services ?? []).length > 0
     : when === 'performance' ? Boolean(spec.performance?.interactions?.length)
     : when === 'realism' ? Boolean(spec.data?.traits?.length || spec.edgeCases?.length)
     : areas.has(when)
-  return (config.review?.checks ?? []).filter(check => !check.when || applies(check.when))
+  const checks = (config.review?.checks ?? []).filter(check => !check.when || applies(check.when))
+  // New reviews of older trials also audit selection. Preserve already stamped v1 reviews.
+  if (version >= 2 && !checks.some(c => c.id === 'component-selection')) {
+    checks.push({ id: 'component-selection', text: 'Verify specialized c2n controls and document exceptions against the pinned component catalog.' })
+  }
+  return checks
 }
 
 function skeleton(id, round, spec, config) {
   const item = extra => ({ ...extra, result: 'pending', evidence: [], notes: '' })
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     trialId: id,
     round,
     reviewer: { agent: 'TODO: subagent c2n-product-owner, or self', independent: false },
@@ -121,11 +126,14 @@ export async function reviewErrors(app, review, spec, config, { digest, stamped 
   coverage('scenarios', journeys(spec).map(s => s.id), review.scenarios, 'id')
   coverage('requirements', spec.requirements.map(r => r.id), review.requirements, 'id')
   coverage('baseline', spec.realApp?.baseline ?? [], review.baseline, 'item')
-  coverage('checks', requiredChecks(spec, config).map(c => c.id), review.checks, 'id')
+  coverage('checks', requiredChecks(spec, config, stamped ? review.schemaVersion : 2).map(c => c.id), review.checks, 'id')
   for (const item of [...(review.scenarios ?? []), ...(review.requirements ?? []), ...(review.baseline ?? []), ...(review.checks ?? [])]) {
     const label = item.id ?? item.item
     if (!results.includes(item.result)) { errors.push(`review.json ${label}: result must be ${results.join('|')}`); continue }
     if (!item.evidence?.length) errors.push(`review.json ${label}: needs evidence files`)
+    if (item.id === 'component-selection' && item.result === 'pass' && !item.evidence?.includes('review/component-selection.md')) {
+      errors.push('review.json component-selection: cite review/component-selection.md for a passing audit')
+    }
     if (item.result !== 'pass' && !item.notes?.trim()) errors.push(`review.json ${label}: a ${item.result} result needs notes`)
     await evidenceMissing(item)
   }

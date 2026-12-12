@@ -87,6 +87,8 @@ Trials should look like real projects, which assemble maintained libraries rathe
 - The Product Owner's `library-use` check reads the source for unjustified rewrites that package detection cannot see (hand-made date pickers, CSV parsers, crypto and so on).
 - For UI, c2n comes first. A missing c2n capability is a finding to record; a library that works with web components is preferred over writing a custom widget.
 
+**Prefer specialized c2n components.** Before choosing a generic field, native control or custom composition, inspect the pinned package's public component catalog and types for a control designed for the task. Use it when it meets the case, including keyboard, touch and accessibility needs. For example, prefer `c2-password-field` for passwords and `c2-search-field` for search over changing the type of `c2-text-field`. Exercise the specialized behavior in a workflow. For each fallback, record the candidate, specific unmet requirement or reproducible issue, source location and chosen alternative in `REPORT.md`.
+
 ## Product Owner acceptance
 
 The Product Owner agent does not accept an app by reading the developer's logs. It runs it:
@@ -95,7 +97,8 @@ The Product Owner agent does not accept an app by reading the developer's logs. 
 2. It writes **blind acceptance tests** in `acceptance/` (Playwright UI and API tests, one per scenario) from `case.json` alone, without reading the developer's tests.
 3. `trial.mjs review-copy` gives it a **clean copy** without dependencies, env files, databases or evidence; it installs, starts services, migrates, seeds and runs the app from the README only.
 4. It runs its tests and **probes** anonymous and wrong-role API access, keyboard-only and 375px journeys, axe accessibility and local services (Mailpit and so on), saving logs and screenshots in `review/`.
-5. `trial.mjs review` checks that every item has a result and existing evidence, derives the verdict (`accepted` only if everything passes), binds it to the hash of the source from the developer's last final check, and records per-requirement `acceptance` in `ai.json`.
+5. The reviewer audits specialized controls and fallback decisions against the installed package and the running UI, recording evidence for `component-selection`. An unjustified generic substitute fails the check.
+6. `trial.mjs review` checks that every item has a result and existing evidence, derives the verdict (`accepted` only if everything passes), binds it to the hash of the source from the developer's last final check, and records per-requirement `acceptance` in `ai.json`.
 
 `validate` fails without a recorded review, if the source changed after it, or if the review covers code other than the last final check. A rejection counts as a correction cycle and needs a new round. Each trial therefore reports two success rates: the developer's tests (**Final**) and the Product Owner's blind run (**PO acceptance**). The gap shows misunderstood or untested requirements. In Claude Code the Product Owner is a subagent in the same workspace, so blindness relies on its instructions; run it in a separate session for stronger isolation.
 
@@ -127,7 +130,7 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 
 | Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) | UI share |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1241 (2) | 88% |
+| [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1255 (2) | 89% |
 
 ## Repository layout
 

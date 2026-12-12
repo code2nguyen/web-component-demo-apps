@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 2,
+  "trialId": "repair-desk-v1-codex-docs-20261212162020-821fbf",
+  "round": 3,
+  "reviewer": {
+    "agent": "independent Codex Product Owner subagent",
+    "independent": true
+  },
+  "blind": {
+    "readDeveloperTests": false,
+    "note": "Acceptance tests were written from case.json without reading the developer tests"
+  },
+  "cleanCheckout": {
+    "path": "/tmp/c2n-review-repair-desk-v1-codex-docs-20261212162020-821fbf-a237c8",
+    "commands": [
+      {
+        "command": "npm ci",
+        "exitCode": 0,
+        "log": "review/round3_npm_ci.log"
+      },
+      {
+        "command": "npm ci --prefix web",
+        "exitCode": 0,
+        "log": "review/round3_npm_ci_--prefix_web.log"
+      },
+      {
+        "command": "npx playwright install chromium",
+        "exitCode": 0,
+        "log": "review/round3_npx_playwright_install_chromium.log"
+      },
+      {
+        "command": "npm run build",
+        "exitCode": 0,
+        "log": "review/round3_npm_run_build.log"
+      },
+      {
+        "command": "npm run seed",
+        "exitCode": 0,
+        "log": "review/round3_npm_run_seed.log"
+      },
+      {
+        "command": "npm run serve:e2e",
+        "exitCode": 0,
+        "log": "review/server3.log"
+      },
+      {
+        "command": "npm run seed:perf",
+        "exitCode": 0,
+        "log": "review/perf-seed3.log"
+      },
+      {
+        "command": "npm run serve:e2e",
+        "exitCode": 0,
+        "log": "review/perf-server3.log"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R6",
+        "R7"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R1"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R2",
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R3",
+        "R8"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R6",
+        "R8"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E1",
+      "requirementIds": [
+        "R1"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E2",
+      "requirementIds": [
+        "R1"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E3",
+      "requirementIds": [
+        "R5",
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E4",
+      "requirementIds": [
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E5",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E6",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E7",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E8",
+      "requirementIds": [
+        "R1",
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E9",
+      "requirementIds": [
+        "R1",
+        "R3"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R2",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R3",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R4",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R5",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R6",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R7",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R8",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    }
+  ],
+  "baseline": [
+    {
+      "item": "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/server3.log",
+        "review/health3.log",
+        "review/stack3.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/server3.log",
+        "review/health3.log",
+        "review/stack3.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Configuration from environment variables, with every variable and its local default in .env.example",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/server3.log",
+        "review/health3.log",
+        "review/stack3.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/server3.log",
+        "review/health3.log",
+        "review/stack3.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "A health endpoint reporting database and service connectivity",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/server3.log",
+        "review/health3.log",
+        "review/stack3.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/server3.log",
+        "review/health3.log",
+        "review/stack3.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Server-side input validation, security headers and rate limiting on sign-in",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/server3.log",
+        "review/health3.log",
+        "review/stack3.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/server3.log",
+        "review/health3.log",
+        "review/stack3.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/server3.log",
+        "review/health3.log",
+        "review/stack3.log"
+      ],
+      "notes": ""
+    }
+  ],
+  "checks": [
+    {
+      "id": "clean-checkout",
+      "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "library-use",
+      "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ui-patterns",
+      "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md",
+        "review/screenshots/E6-desktop-loading-empty-error-states.png",
+        "review/screenshots/E6-mobile-375-loading-empty-error-states.png",
+        "review/screenshots/P-mobile-375-large.png",
+        "review/screenshots/S0-desktop-sign-in.png",
+        "review/screenshots/S0-mobile-375-sign-in.png",
+        "review/screenshots/S1-desktop-responsive-navigation.png",
+        "review/screenshots/S1-mobile-375-responsive-navigation.png",
+        "review/screenshots/S2-desktop-data-grid.png",
+        "review/screenshots/S2-desktop-unicode.png",
+        "review/screenshots/S2-mobile-375-data-grid.png",
+        "review/screenshots/S2-mobile-375-unicode.png",
+        "review/screenshots/S3-desktop-date-edges.png",
+        "review/screenshots/S3-desktop-dialog-drawer-long-text.png",
+        "review/screenshots/S3-desktop-markup-like-extreme-numbers.png",
+        "review/screenshots/S3-desktop-missing-optional-master-detail.png",
+        "review/screenshots/S3-mobile-375-date-edges.png",
+        "review/screenshots/S3-mobile-375-dialog-drawer-long-text.png",
+        "review/screenshots/S3-mobile-375-markup-like-extreme-numbers.png",
+        "review/screenshots/S3-mobile-375-missing-optional-master-detail.png",
+        "review/screenshots/S4-desktop-combobox-typeahead-large-option-lists.png",
+        "review/screenshots/S4-desktop-complex-form-errors.png",
+        "review/screenshots/S4-desktop-long-model.png",
+        "review/screenshots/S4-mobile-375-combobox-typeahead-large-option-lists.png",
+        "review/screenshots/S4-mobile-375-complex-form-errors.png",
+        "review/screenshots/S4-mobile-375-long-model.png",
+        "review/screenshots/S5-desktop-optimistic-undo-toasts-notifications.png",
+        "review/screenshots/S5-mobile-375-optimistic-undo-toasts-notifications.png",
+        "review/screenshots/S6-desktop-empty.png",
+        "review/screenshots/S6-desktop-error.png",
+        "review/screenshots/S6-mobile-375-empty.png",
+        "review/screenshots/S6-mobile-375-error.png",
+        "review/screenshots/controls-desktop-cleared.png",
+        "review/screenshots/controls-desktop-filtered.png",
+        "review/screenshots/controls-desktop-revealed.png",
+        "review/screenshots/controls-mobile-375-cleared.png",
+        "review/screenshots/controls-mobile-375-filtered.png",
+        "review/screenshots/controls-mobile-375-revealed.png"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ux-heuristics",
+      "text": "A heuristic UX review of every screen (feedback, consistency, error prevention and recovery, recognition over recall, efficiency, focus management) finds no major issue",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "api-unauthenticated",
+      "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "api-forbidden",
+      "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "keyboard",
+      "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mobile-375",
+      "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "accessibility",
+      "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "data-variance",
+      "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md",
+        "review/screenshots/E6-desktop-loading-empty-error-states.png",
+        "review/screenshots/E6-mobile-375-loading-empty-error-states.png",
+        "review/screenshots/P-mobile-375-large.png",
+        "review/screenshots/S0-desktop-sign-in.png",
+        "review/screenshots/S0-mobile-375-sign-in.png",
+        "review/screenshots/S1-desktop-responsive-navigation.png",
+        "review/screenshots/S1-mobile-375-responsive-navigation.png",
+        "review/screenshots/S2-desktop-data-grid.png",
+        "review/screenshots/S2-desktop-unicode.png",
+        "review/screenshots/S2-mobile-375-data-grid.png",
+        "review/screenshots/S2-mobile-375-unicode.png",
+        "review/screenshots/S3-desktop-date-edges.png",
+        "review/screenshots/S3-desktop-dialog-drawer-long-text.png",
+        "review/screenshots/S3-desktop-markup-like-extreme-numbers.png",
+        "review/screenshots/S3-desktop-missing-optional-master-detail.png",
+        "review/screenshots/S3-mobile-375-date-edges.png",
+        "review/screenshots/S3-mobile-375-dialog-drawer-long-text.png",
+        "review/screenshots/S3-mobile-375-markup-like-extreme-numbers.png",
+        "review/screenshots/S3-mobile-375-missing-optional-master-detail.png",
+        "review/screenshots/S4-desktop-combobox-typeahead-large-option-lists.png",
+        "review/screenshots/S4-desktop-complex-form-errors.png",
+        "review/screenshots/S4-desktop-long-model.png",
+        "review/screenshots/S4-mobile-375-combobox-typeahead-large-option-lists.png",
+        "review/screenshots/S4-mobile-375-complex-form-errors.png",
+        "review/screenshots/S4-mobile-375-long-model.png",
+        "review/screenshots/S5-desktop-optimistic-undo-toasts-notifications.png",
+        "review/screenshots/S5-mobile-375-optimistic-undo-toasts-notifications.png",
+        "review/screenshots/S6-desktop-empty.png",
+        "review/screenshots/S6-desktop-error.png",
+        "review/screenshots/S6-mobile-375-empty.png",
+        "review/screenshots/S6-mobile-375-error.png",
+        "review/screenshots/controls-desktop-cleared.png",
+        "review/screenshots/controls-desktop-filtered.png",
+        "review/screenshots/controls-desktop-revealed.png",
+        "review/screenshots/controls-mobile-375-cleared.png",
+        "review/screenshots/controls-mobile-375-filtered.png",
+        "review/screenshots/controls-mobile-375-revealed.png"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "edge-cases",
+      "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
+      "result": "pass",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "performance",
+      "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
+      "result": "fail",
+      "evidence": [
+        "review/score3.log",
+        "review/performance3.log",
+        "review/perf3.jsonl",
+        "review/perf-results3.json"
+      ],
+      "notes": "P7 maxFrameP95Ms 66.7 > 50"
+    },
+    {
+      "id": "component-selection",
+      "text": "Verify specialized c2n controls and document exceptions against the pinned component catalog.",
+      "result": "fail",
+      "evidence": [
+        "review/round3.log",
+        "review/workflow-results3.json",
+        "review/ux-heuristics.md",
+        "review/component-selection.md",
+        "review/catalog3.log",
+        "review/escape3.log",
+        "review/screenshots/controls-desktop-cleared.png",
+        "review/screenshots/controls-desktop-filtered.png",
+        "review/screenshots/controls-desktop-revealed.png",
+        "review/screenshots/controls-mobile-375-cleared.png",
+        "review/screenshots/controls-mobile-375-filtered.png",
+        "review/screenshots/controls-mobile-375-revealed.png"
+      ],
+      "notes": "The dedicated date field supports keyboard focus and the simple pager fits at 375px. Neither fallback has a demonstrated limitation."
+    }
+  ],
+  "verdict": "rejected",
+  "summary": "All 16 journeys and the dedicated password and search controls passed on desktop and at 375px. P7 maxFrameP95Ms 66.7 > 50 The dedicated date field supports keyboard focus and the simple pager fits at 375px. Neither fallback has a demonstrated limitation.",
+  "failedCriteria": [
+    "P7 maxFrameP95Ms 66.7 > 50",
+    "The dedicated date field supports keyboard focus and the simple pager fits at 375px. Neither fallback has a demonstrated limitation."
+  ],
+  "reviewedAt": "2026-12-12T17:01:48.465Z",
+  "sourceSha256": "5549a5ed1d97651529dc81124980a94f3d05ce7d2b9790685fd6763dd0e5d4ba"
+}
