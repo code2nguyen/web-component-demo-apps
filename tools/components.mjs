@@ -50,6 +50,40 @@ function validateExperience(caseData, config, catalog) {
   if (missing.length) fail(`A ${caseData.complexity} case needs ui.experience moments: ${missing.join(', ')}`)
 }
 
+// Workspace components a whole screen is built around; rotated separately from focus components.
+export const centerpieceTags = config => new Set(Object.values(config.components?.centerpieces?.items ?? {}).flatMap(item => item.tags))
+
+function validateCenterpieces(caseData, config) {
+  const settings = config.components.centerpieces
+  const count = levelOf(caseData, config)?.centerpieces ?? 0
+  if (!settings || !count) return
+  const declared = new Map((caseData.ui.components ?? []).map(entry => [entry.tag, entry]))
+  const must = new Set(caseData.requirements.filter(r => r.priority === 'must').map(r => r.id))
+  const screens = (caseData.ui.screens ?? []).filter(screen => screen.centerpiece !== undefined)
+  const used = new Set()
+  for (const screen of screens) {
+    const item = settings.items[screen.centerpiece]
+    if (!item) fail(`Screen ${screen.id} centerpiece ${screen.centerpiece} is unknown; use one of ${Object.keys(settings.items).join(', ')}`)
+    if (used.has(screen.centerpiece)) fail(`Centerpiece ${screen.centerpiece} is the centerpiece of two screens`)
+    used.add(screen.centerpiece)
+    for (const tag of item.tags) {
+      const entry = declared.get(tag)
+      if (!entry) fail(`Screen ${screen.id} is built around ${screen.centerpiece}; declare ${tag} in ui.components`)
+      if (!entry.requirementIds.some(id => must.has(id))) fail(`Centerpiece ${tag} must serve at least one must requirement, so its signature interactions are built and tested`)
+    }
+  }
+  if (used.size < count) fail(`A ${caseData.complexity} case needs ${count} screen(s) built around a centerpiece component (ui.screens centerpiece); it has ${used.size}. Centerpieces: ${Object.keys(settings.items).join(', ')}`)
+  const focus = caseData.origin?.centerpieceFocus
+  const swaps = caseData.origin?.centerpieceSwaps ?? []
+  if (!Array.isArray(focus) || focus.length !== count || focus.some(id => !settings.items[id])) fail(`origin.centerpieceFocus must list the ${count} centerpiece(s) from trial.mjs plan (components.centerpieces.focus)`)
+  if (!Array.isArray(swaps) || swaps.length > 1) fail('origin.centerpieceSwaps may swap at most one rotated centerpiece')
+  for (const swap of swaps) if (!focus.includes(swap?.from) || !settings.items[swap?.to] || focus.includes(swap.to) || !swap.rationale?.trim()) fail('A centerpieceSwaps entry needs from (a rotated centerpiece), to (another centerpiece not rotated in) and rationale')
+  for (const id of focus) {
+    const required = swaps.find(swap => swap.from === id)?.to ?? id
+    if (!used.has(required)) fail(`The plan rotated in centerpiece ${required}${required !== id ? ` (swapped for ${id})` : ''}; build a screen around it (ui.screens centerpiece) and choose the product so it needs it`)
+  }
+}
+
 export const componentRulesApply = (caseData, config) => Boolean(config?.components) && !(config.components.exemptCases ?? []).includes(caseData.id)
 const levelOf = (caseData, config) => config.complexity?.[caseData.complexity]?.components ?? null
 
@@ -93,10 +127,14 @@ export function validateComponents(caseData, config) {
     const errors = thresholdErrors(summarize(declaredComponents(caseData).map(d => d.tag), catalog), level, `A ${caseData.complexity} case declares`)
     if (errors.length) fail(errors.join('; '))
   }
+  validateCenterpieces(caseData, config)
   // Components the plan rotated in must be built, unless swapped for one of the same family.
-  const focus = caseData.origin?.componentFocus ?? []
+  const focus = caseData.origin?.componentFocus
   const swaps = caseData.origin?.componentFocusSwaps ?? []
-  if (!Array.isArray(focus) || !Array.isArray(swaps)) fail('origin.componentFocus and origin.componentFocusSwaps must be lists')
+  const size = level?.focusComponents ?? 0
+  if (!Array.isArray(focus) || focus.length !== size || !Array.isArray(swaps)) fail(`origin.componentFocus must list the ${size} focus component(s) from trial.mjs plan (components.focus); origin.componentFocusSwaps must be a list`)
+  const centerpieces = centerpieceTags(config)
+  for (const tag of focus) if (catalog.tier(tag) !== 'advanced' || (catalog.settings.focusExclude ?? []).includes(tag) || centerpieces.has(tag)) fail(`Focus component ${tag} is not one the plan rotates in (advanced, not excluded, not a centerpiece)`)
   if (swaps.length > Math.floor(focus.length / 3)) fail(`At most ${Math.floor(focus.length / 3)} of ${focus.length} focus components may be swapped`)
   for (const swap of swaps) {
     if (!focus.includes(swap?.from) || !catalog.familyOf.has(swap?.to) || catalog.familyOf.get(swap.from) !== catalog.familyOf.get(swap.to) || !swap.rationale?.trim()) fail('Each componentFocusSwaps entry needs from (a focus component), to (a component of the same family) and rationale')
@@ -122,7 +160,10 @@ export function renderComponents(caseData, config) {
   const settings = config.components?.experience
   const experience = (caseData.ui?.experience ?? []).map(e => `- **${e.moment}** — ${settings?.moments[e.moment]?.when ?? ''}. Here: ${e.where} Use ${e.components.map(tag => `\`${tag}\``).join(', ')}.`).join('\n')
   const experienceSection = experience ? `\n### Experience moments\n\nThese moments are part of the requirements even where a requirement does not name them. Build each with its c2n component wherever it occurs, not only in the first place listed, and test it in the workflow that reaches it (force slow, empty and failing responses where needed).\n\n${experience}\n` : ''
-  return `## c2n components to build with\n\nThe product is specified around these c2n components. Build each one into the workflow that names it and exercise its specialized behaviour (not only render it). A component marked focus was rotated in so the benchmark covers the whole library; give it a real role. Use any other suitable c2n component as well. If a declared component cannot meet the requirement, keep a working alternative and record \`{ tag, reason, alternative, evidence }\` in ai.json.componentFallbacks with the reproducible limitation; that gap is a benchmark finding. Do not replace a declared component with hand-written markup to save time.\n\n${lines}\n${experienceSection}\n`
+  const items = config.components?.centerpieces?.items ?? {}
+  const centerpieceScreens = (caseData.ui?.screens ?? []).filter(screen => items[screen.centerpiece]).map(screen => `- **${screen.id}** is built around ${items[screen.centerpiece].tags.map(tag => `\`${tag}\``).join(' + ')} (${items[screen.centerpiece].label.toLowerCase()}): ${screen.purpose}`).join('\n')
+  const centerpieceSection = centerpieceScreens ? `### Centerpiece screens\n\nThese screens exist to exercise c2n's workspace components. Build each screen around its component and use its signature interactions in full (create, edit, move or connect, keyboard and touch), persist its state through the backend, and do not reduce it to a read-only widget or replace it with custom markup.\n\n${centerpieceScreens}\n\n` : ''
+  return `## c2n components to build with\n\nThe product is specified around these c2n components. Build each one into the workflow that names it and exercise its specialized behaviour (not only render it). A component marked focus was rotated in so the benchmark covers the whole library; give it a real role. Use any other suitable c2n component as well. If a declared component cannot meet the requirement, keep a working alternative and record \`{ tag, reason, alternative, evidence }\` in ai.json.componentFallbacks with the reproducible limitation; that gap is a benchmark finding. Do not replace a declared component with hand-written markup to save time.\n\n${centerpieceSection}${lines}\n${experienceSection}\n`
 }
 
 // Static usage: c2- tags written in UI source (markup, JSX, templates, createElement).
@@ -208,7 +249,7 @@ export function pickFocus(counts, config, size) {
   const order = [...catalog.familyOf.keys()]
   const byFamily = new Map()
   for (const tag of order) {
-    if (catalog.tier(tag) !== 'advanced' || (catalog.settings.focusExclude ?? []).includes(tag)) continue
+    if (catalog.tier(tag) !== 'advanced' || (catalog.settings.focusExclude ?? []).includes(tag) || centerpieceTags(config).has(tag)) continue
     const family = catalog.familyOf.get(tag)
     byFamily.set(family, [...(byFamily.get(family) ?? []), tag])
   }
@@ -222,6 +263,22 @@ export function pickFocus(counts, config, size) {
       picked.push(tag)
       byFamily.get(catalog.familyOf.get(tag)).shift()
     }
+  }
+  return picked
+}
+
+// The least-tested centerpieces (a group counts as tested once all its tags were used),
+// one per kind (boards, editors, planning, conversation…) before a kind repeats.
+export function pickCenterpieces(counts, config, size) {
+  const items = Object.entries(config.components?.centerpieces?.items ?? {}).map(([id, item], index) => ({ id, kind: item.kind ?? id, n: Math.min(...item.tags.map(tag => counts[tag] ?? 0)), index }))
+  const queues = new Map()
+  for (const item of [...items].sort((a, b) => a.n - b.n || a.index - b.index)) queues.set(item.kind, [...(queues.get(item.kind) ?? []), item])
+  // Kinds whose centerpieces were exercised less go first.
+  const tested = kind => items.filter(item => item.kind === kind && item.n > 0).length
+  const kinds = [...queues.keys()].sort((a, b) => tested(a) - tested(b) || queues.get(a)[0].index - queues.get(b)[0].index)
+  const picked = []
+  while (picked.length < size && kinds.some(kind => queues.get(kind).length)) {
+    for (const kind of kinds) if (picked.length < size && queues.get(kind).length) picked.push(queues.get(kind).shift().id)
   }
   return picked
 }
@@ -242,6 +299,13 @@ export async function planComponents(complexity, config, appsDir) {
     families: Object.fromEntries(Object.entries(catalog.settings.families).map(([family, entry]) => [family, { tier: entry.tier, label: entry.label, tags: entry.tags }])),
     parts: catalog.settings.parts,
     patternCandidates: catalog.settings.patternCandidates,
+    centerpieces: catalog.settings.centerpieces ? {
+      rule: catalog.settings.centerpieces.rule,
+      count: level?.centerpieces ?? 0,
+      focus: pickCenterpieces(counts, config, level?.centerpieces ?? 0),
+      note: 'Choose the product and domain so these centerpieces are central to it. Copy focus into origin.centerpieceFocus, give one screen each a centerpiece: "<id>", declare its tags in ui.components with must requirements and scenarios that use its signature interactions. At most one may be swapped for another centerpiece through origin.centerpieceSwaps [{ from, to, rationale }].',
+      items: catalog.settings.centerpieces.items
+    } : null,
     experience: catalog.settings.experience ? { rule: catalog.settings.experience.rule, required: level?.requiredMoments ?? [], moments: catalog.settings.experience.moments } : null
   }
 }

@@ -10,7 +10,8 @@ import { sourceDigest } from './review.mjs'
 const source = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 // A simple case's component minimums: 15 components, 8 families, 3 advanced.
-const fixtureComponents = ['c2-app-shell', 'c2-header', 'c2-page-header', 'c2-side-nav', 'c2-bottom-nav', 'c2-form', 'c2-text-field', 'c2-password-field', 'c2-button', 'c2-toast', 'c2-skeleton', 'c2-badge', 'c2-money-input', 'c2-tag-input', 'c2-date-input']
+const fixtureComponents = ['c2-app-shell', 'c2-header', 'c2-page-header', 'c2-side-nav', 'c2-bottom-nav', 'c2-form', 'c2-text-field', 'c2-password-field', 'c2-button', 'c2-toast', 'c2-skeleton', 'c2-badge', 'c2-money-input', 'c2-tag-input', 'c2-date-fields', 'c2-kanban']
+const fixtureFocus = ['c2-money-input', 'c2-tag-input', 'c2-date-fields']
 
 // The simple level's experience moments, each served by one c2n component.
 const fixtureExperience = { loading: 'c2-skeleton', 'empty-state': 'c2-status-panel', 'error-recovery': 'c2-status-panel', 'action-feedback': 'c2-toast', 'destructive-confirm': 'c2-confirm-dialog', 'icon-labels': 'c2-icon-button', 'time-display': 'c2-relative-time' }
@@ -53,7 +54,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
     const spec = {
-      schemaVersion: 1, id: 'fixture', complexity: 'simple', origin: { request: 'Create a simple test app.' },
+      schemaVersion: 1, id: 'fixture', complexity: 'simple', origin: { request: 'Create a simple test app.', componentFocus: fixtureFocus, centerpieceFocus: ['kanban'] },
       title: 'Fixture app', domain: 'testing', problem: 'Test the trial runner.',
       architecture: { rationale: 'A single static page needs no server.' },
       stack: { frontend: { choice: 'vanilla', source: 'ai', rationale: 'Plain page.' }, backend: { choice: 'node-http', source: 'ai', rationale: 'Tiny API.' }, database: { choice: 'sqlite', source: 'ai', rationale: 'One file.' }, auth: { choice: 'custom-session', source: 'ai', rationale: 'Cookie session.' } },
@@ -65,7 +66,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
       constraints: ['Use @c2n/components'],
       requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', focus: 'backend', areas: ['authentication'] }, { id: 'R2', text: 'Fill a validated form.', priority: 'must', focus: 'ui' }, { id: 'R3', text: 'See loading and empty states.', priority: 'must', focus: 'ui' }, { id: 'R4', text: 'Navigate at 375px.', priority: 'must', focus: 'ui' }],
       testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3', 'R4'], steps: ['Open the page.'], expected: 'The page is visible.' }],
-      ui: { screens: [{ id: 'home', purpose: 'Form and list' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })), components: fixtureComponents.map(tag => ({ tag, use: 'Part of the fixture page.', requirementIds: ['R2'] })), experience: Object.entries(fixtureExperience).map(([moment, tag]) => ({ moment, where: 'The fixture list.', components: [tag] })) },
+      ui: { screens: [{ id: 'home', purpose: 'Form and a board of items', centerpiece: 'kanban' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })), components: fixtureComponents.map(tag => ({ tag, use: 'Part of the fixture page.', requirementIds: ['R2'], ...(fixtureFocus.includes(tag) ? { source: 'rotation' } : {}) })), experience: Object.entries(fixtureExperience).map(([moment, tag]) => ({ moment, where: 'The fixture list.', components: [tag] })) },
       acceptance: { testKinds: ['workflow', 'integration', 'accessibility', 'build'] }
     }
     await writeFile(join(root, 'cases', 'fixture.json'), `${JSON.stringify(spec)}\n`)
@@ -79,6 +80,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     assert.match(prompt, /Open the page/)
     const aiPath = join(app, 'ai.json')
     assert.match(prompt, /## c2n components to build with/)
+    assert.match(prompt, /\*\*home\*\* is built around `c2-kanban`/)
     assert.match(prompt, /\*\*icon-labels\*\* — .*Here: The fixture list\. Use `c2-icon-button`/)
     await mkdir(join(app, 'src'), { recursive: true })
     await writeFile(join(app, 'src', 'page.js'), `export const page = \`${fixtureUsed.map(tag => `<${tag}></${tag}>`).join('\n')}\`\n`)
@@ -415,7 +417,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
     const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
     assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10'])
-    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'component-selection', 'component-coverage', 'experience-moments', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'component-selection', 'component-coverage', 'centerpieces', 'experience-moments', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
     assert.equal(opened.baseline.length, 9)
     assert.match(run('review-start', id).stderr, /review\.json is open/)
     assert.match(run('review', id).stderr, /Run check --phase final/)
@@ -699,13 +701,30 @@ test('cases are specified around the c2n catalog, rotate in untested components 
     await attempt(spec => { spec.ui.experience = spec.ui.experience.filter(e => e.moment !== 'icon-labels') }, /needs ui\.experience moments: icon-labels/)
     await attempt(spec => { spec.ui.experience.find(e => e.moment === 'empty-state').components = ['c2-button'] }, /empty-state needs one of c2-status-panel/)
     await attempt(spec => { spec.ui.experience.push({ moment: 'sparkle', where: 'Everywhere.', components: ['c2-celebration'] }) }, /moment sparkle is unknown/)
-    await attempt(spec => { spec.origin.componentFocus = ['c2-gantt'] }, /rotated in c2-gantt; declare it/)
-    await attempt(spec => { spec.origin.componentFocus = ['c2-gantt']; spec.ui.components.push({ tag: 'c2-gantt', use: 'Plan reimbursements.', requirementIds: ['R11'], source: 'rotation' }) })
-    await attempt(spec => { spec.origin.componentFocus = ['c2-gantt', 'c2-kanban', 'c2-tree']; spec.origin.componentFocusSwaps = [{ from: 'c2-gantt', to: 'c2-pie-chart', rationale: 'No plan.' }] }, /same family/)
+    // Focus components: the plan's full list, each declared with source "rotation".
+    const focusWith = (spec, from, to) => { spec.origin.componentFocus = spec.origin.componentFocus.map(tag => tag === from ? to : tag) }
+    await attempt(spec => { delete spec.origin.componentFocus }, /origin\.componentFocus must list the 6 focus/)
+    await attempt(spec => focusWith(spec, 'c2-money-input', 'c2-gantt'), /Focus component c2-gantt is not one the plan rotates in/)
+    await attempt(spec => focusWith(spec, 'c2-money-input', 'c2-tree'), /rotated in c2-tree; declare it/)
+    await attempt(spec => { focusWith(spec, 'c2-money-input', 'c2-tree'); spec.ui.components.push({ tag: 'c2-tree', use: 'Category tree.', requirementIds: ['R2'], source: 'rotation' }) })
+    await attempt(spec => { spec.origin.componentFocusSwaps = [{ from: 'c2-money-input', to: 'c2-pie-chart', rationale: 'No amounts.' }] }, /same family/)
     await attempt(spec => {
-      spec.origin.componentFocus = ['c2-gantt', 'c2-kanban', 'c2-tree']
-      spec.origin.componentFocusSwaps = [{ from: 'c2-gantt', to: 'c2-scheduler', rationale: 'Reviewers book review slots, not projects.' }]
-      for (const tag of ['c2-scheduler', 'c2-kanban', 'c2-tree']) spec.ui.components.push({ tag, use: 'Focus.', requirementIds: ['R2'], source: 'rotation' })
+      spec.origin.componentFocusSwaps = [{ from: 'c2-money-input', to: 'c2-phone-input', rationale: 'Reviewers call employees about unclear amounts.' }]
+      spec.ui.components.push({ tag: 'c2-phone-input', use: 'Contact number.', requirementIds: ['R1'], source: 'rotation' })
+    })
+    // Centerpieces: screens built around workspace components the plan rotates in.
+    await attempt(spec => { delete spec.ui.screens.find(screen => screen.id === 'dashboard').centerpiece }, /needs 2 screen\(s\) built around a centerpiece component/)
+    await attempt(spec => { spec.ui.screens[0].centerpiece = 'teleporter' }, /centerpiece teleporter is unknown/)
+    await attempt(spec => { spec.origin.centerpieceFocus = ['flow', 'dashboard'] }, /rotated in centerpiece flow; build a screen around it/)
+    await attempt(spec => { spec.requirements.find(r => r.id === 'R3').priority = 'should' }, /c2-comment-thread must serve at least one must requirement/)
+    await attempt(spec => {
+      spec.origin.centerpieceSwaps = [{ from: 'comment-thread', to: 'chat', rationale: 'Reviewers and employees talk in real time.' }]
+      spec.ui.screens.find(screen => screen.id === 'expense-detail').centerpiece = 'chat'
+    }, /built around chat; declare c2-chat-message-list/)
+    await attempt(spec => {
+      spec.origin.centerpieceSwaps = [{ from: 'comment-thread', to: 'chat', rationale: 'Reviewers and employees talk in real time.' }]
+      spec.ui.screens.find(screen => screen.id === 'expense-detail').centerpiece = 'chat'
+      for (const tag of ['c2-chat-message-list', 'c2-chat-input']) spec.ui.components.push({ tag, use: 'Review chat.', requirementIds: ['R3'] })
     })
     // Cases frozen before the rule stay valid for paired reruns.
     config.components.exemptCases.push('components')
@@ -725,6 +744,11 @@ test('cases are specified around the c2n catalog, rotate in untested components 
     const next = JSON.parse(run('plan', '--complexity', 'complex').stdout).components
     assert.ok(!next.focus.includes(planned.focus[0]), 'a component an earlier trial declared rotates out')
     assert.equal(next.libraryCoverage.testedInEarlierTrials, 1)
+    // Centerpieces rotate one per kind, and a used one gives way to the next of its kind.
+    assert.deepEqual(planned.centerpieces.focus, ['flow', 'page-editor', 'week-planner'])
+    for (const tag of planned.focus) assert.ok(!Object.values(config.components.centerpieces.items).some(item => item.tags.includes(tag)), 'centerpieces are not focus components')
+    await writeFile(join(usedApp, 'case.json'), JSON.stringify({ ui: { components: [{ tag: planned.focus[0] }, { tag: 'c2-flow' }] } }))
+    assert.deepEqual(JSON.parse(run('plan', '--complexity', 'complex').stdout).components.centerpieces.focus, ['page-editor', 'week-planner', 'chat'])
 
     // Usage comes from the UI source; parts credit their parent; declared components must be used.
     const { componentErrors, declaredComponents, scanComponents } = await import('./components.mjs')

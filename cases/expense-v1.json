@@ -4,7 +4,19 @@
   "complexity": "medium",
   "origin": {
     "request": "Create a medium c2n benchmark application.",
-    "specificationMethod": "Product Owner case for controlled comparisons"
+    "specificationMethod": "Product Owner case for controlled comparisons",
+    "componentFocus": [
+      "c2-money-input",
+      "c2-facet-list",
+      "c2-view-options",
+      "c2-relative-time",
+      "c2-bar-list",
+      "c2-month-picker"
+    ],
+    "centerpieceFocus": [
+      "dashboard",
+      "comment-thread"
+    ]
   },
   "title": "Team expense tracker",
   "domain": "small business finance operations",
@@ -153,7 +165,8 @@
       },
       {
         "id": "expense-detail",
-        "purpose": "Drawer with details, review actions and history"
+        "purpose": "Drawer with details, review actions and history; a threaded review discussion with mentions and resolution",
+        "centerpiece": "comment-thread"
       },
       {
         "id": "new-expense",
@@ -161,7 +174,8 @@
       },
       {
         "id": "dashboard",
-        "purpose": "Monthly spend charts linked to the grid"
+        "purpose": "Monthly spend charts linked to the grid; reviewers rearrange and resize the chart cards, and the layout persists per user",
+        "centerpiece": "dashboard"
       },
       {
         "id": "command-palette",
@@ -288,7 +302,8 @@
         "use": "Currency-aware amount that rejects zero, negative and nonnumeric values",
         "requirementIds": [
           "R1"
-        ]
+        ],
+        "source": "rotation"
       },
       {
         "tag": "c2-select",
@@ -346,7 +361,8 @@
         "use": "Category and status filters with counts",
         "requirementIds": [
           "R2"
-        ]
+        ],
+        "source": "rotation"
       },
       {
         "tag": "c2-chip-group",
@@ -360,7 +376,8 @@
         "use": "Column visibility and density of the grid",
         "requirementIds": [
           "R2"
-        ]
+        ],
+        "source": "rotation"
       },
       {
         "tag": "c2-pagination",
@@ -411,7 +428,8 @@
         "use": "When the expense was submitted and decided",
         "requirementIds": [
           "R3"
-        ]
+        ],
+        "source": "rotation"
       },
       {
         "tag": "c2-modal",
@@ -439,7 +457,8 @@
         "use": "Per-category totals ranked by amount",
         "requirementIds": [
           "R4"
-        ]
+        ],
+        "source": "rotation"
       },
       {
         "tag": "c2-app-shell",
@@ -554,7 +573,8 @@
         "use": "Month range of the dashboard",
         "requirementIds": [
           "R11"
-        ]
+        ],
+        "source": "rotation"
       },
       {
         "tag": "c2-working-indicator",
@@ -568,6 +588,13 @@
         "use": "Confirm discarding a draft",
         "requirementIds": [
           "R12"
+        ]
+      },
+      {
+        "tag": "c2-comment-thread",
+        "use": "Threaded review discussion with mentions and resolution in the drawer",
+        "requirementIds": [
+          "R3"
         ]
       }
     ],
@@ -758,7 +785,7 @@
     },
     {
       "id": "R3",
-      "text": "A reviewer opens an expense in a detail drawer that slides in smoothly and keeps the grid context, approves it, or rejects it through a dialog that requires a reason; the new status appears immediately.",
+      "text": "A reviewer opens an expense in a detail drawer that slides in smoothly and keeps the grid context, approves it, or rejects it through a dialog that requires a reason; the new status appears immediately. The drawer holds a review discussion: employee and reviewer exchange threaded comments with mentions, and a reviewer resolves the thread when deciding; comments persist with the expense.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -831,7 +858,7 @@
     },
     {
       "id": "R11",
-      "text": "A dashboard charts monthly spend by category; selecting a bar filters the grid to that month and category, and an accessible table presents the same data.",
+      "text": "A dashboard charts monthly spend by category; selecting a bar filters the grid to that month and category, and an accessible table presents the same data. Reviewers rearrange and resize the dashboard cards by mouse, touch or keyboard, and the layout is saved per user.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -883,6 +910,7 @@
       ],
       "steps": [
         "As the reviewer, open a pending expense from the grid.",
+        "Before deciding, the reviewer asks a question in the drawer's comment thread mentioning the employee; the employee replies after signing in; the reviewer resolves the thread, and after a reload the resolved thread is still attached to the expense.",
         "Approve it; open another and choose reject without a reason, then with a reason.",
         "Close the drawer."
       ],
