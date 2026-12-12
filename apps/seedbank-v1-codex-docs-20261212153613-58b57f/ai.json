@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "trialId": "seedbank-v1-codex-docs-20261212153613-58b57f",
+  "caseId": "seedbank-v1",
+  "complexity": "medium",
+  "mode": "docs",
+  "agent": "codex",
+  "model": "gpt-6",
+  "c2nVersion": "1.0.36",
+  "caseSha256": "3fcc07a87ddab4db1c3cda68b24be9c5ba96a07f2478b19c85208feec20316ef",
+  "promptSha256": "6ea857d8581be53eeb4c3058f9308272e7c500acb4cb221621d273e4455b1384",
+  "startedAt": "2026-12-12T15:36:13.319Z",
+  "firstAttemptAt": "2026-12-12T15:39:36.794Z",
+  "finishedAt": null,
+  "status": "in_progress",
+  "availableTools": [],
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S1",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S3",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S2",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S4",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S1,S3,S4",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-browser.txt S5 wrong category",
+      "final": "pending",
+      "finalEvidence": null
+    }
+  ],
+  "checks": {
+    "first": {
+      "build": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "durationMs": 2415,
+        "log": "evidence/first-build.txt",
+        "error": null
+      },
+      "test": {
+        "command": "npm test --if-present",
+        "exitCode": 1,
+        "durationMs": 206,
+        "log": "evidence/first-test.txt",
+        "error": null
+      }
+    },
+    "final": null
+  },
+  "reviewer": {
+    "independent": false,
+    "verdict": "pending",
+    "evidence": null
+  },
+  "correctionCycles": 0,
+  "humanInterventions": [],
+  "apiMistakes": [],
+  "documentationLookups": [
+    "Package README entry imports and theme",
+    "custom-elements.json: looked for c2-input, found c2-text-field.value and prefix-icon, c2-select string[] value with c2-list-item, c2-button button part"
+  ],
+  "componentsUsed": [],
+  "customImplementations": [],
+  "improvementProposals": [],
+  "workflowImprovements": [],
+  "metrics": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "elapsedSeconds": null,
+    "bundleJsGzipBytes": null,
+    "bundleCssGzipBytes": null,
+    "interactionP95Ms": null,
+    "initialLoadP95Ms": null
+  },
+  "measurementNotes": []
+}

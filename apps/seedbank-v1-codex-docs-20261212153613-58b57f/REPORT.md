@@ -1,0 +1,29 @@
+# Engineering report — TODO: trial title
+
+## Product and architecture
+
+TODO: State the product, users, feature scope, frontend, backend, database, data volume and why those choices fit the frozen case.
+
+## Test strategy and evidence
+
+TODO: List every requirement, first-attempt and final result, exact test command, observed outcome, browser/viewport and accessibility checks. Link evidence files.
+
+## Performance and bundle
+
+TODO: State c2n version, build output, gzip bundle sizes, p95 method, sample count, hardware/browser, targets and results. Explain unavailable measurements.
+
+## c2n usage and AI experience
+
+TODO: List components used, how each was discovered, actual APIs, incorrect guesses, documentation lookups, MCP/skill usefulness, missing capabilities and workarounds.
+
+## Product Owner review
+
+TODO: Give the independent or self-review verdict, criteria, evidence, rejections and fixes.
+
+## Proposed c2n improvements
+
+TODO: Prioritize proposals. Give reproduction steps, evidence, impact, suggested fix and a verification method for each.
+
+## Improvements to the agent workflow
+
+TODO: Explain prompt quality, technical decisions, correction cycles, collaboration, wasted work and how a later trial could improve.

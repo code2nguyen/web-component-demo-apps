@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "seedbank-v1",
+  "complexity": "medium",
+  "origin": { "request": "Start c2n-benchmark medium", "specificationMethod": "Independent Product Owner specification" },
+  "title": "Seedbank",
+  "domain": "Community garden seed library",
+  "problem": "A volunteer at a garden kiosk needs to find seed varieties, record packet donations and withdrawals, and see which varieties need replenishing before the next swap.",
+  "architecture": { "frontend": "Vite browser application with localStorage", "backend": "none", "database": "none", "rationale": "One volunteer uses one browser profile on the kiosk. The small inventory fits in local storage and requires no shared server or synchronization." },
+  "users": { "roles": ["seed librarian"], "expectedUsers": 1, "concurrentUsers": 1 },
+  "data": { "seedRecords": 48, "growthRecordsPerMonth": 4 },
+  "constraints": ["Use @c2n/components for visible interactive controls", "Support keyboard operation", "Keep inventory in the current browser across reloads"],
+  "requirements": [
+    { "id": "R1", "text": "List 48 distinct named varieties on first visit across Vegetables, Herbs and Flowers. Show category, packet count and stock status per variety. Empty means 0, Low means 1 to 5, Stocked means 6 or more. Seed all three statuses.", "priority": "must" },
+    { "id": "R2", "text": "Combine case-insensitive name substring search with category and stock status filters. Explain empty results and offer a way to clear all criteria.", "priority": "must" },
+    { "id": "R3", "text": "Register a variety with trimmed unique name, category and initial packet count. Reject blank names, case-insensitive duplicates and counts outside the integers 0 through 999 with visible feedback.", "priority": "must" },
+    { "id": "R4", "text": "Receive or withdraw a positive whole number of packets per variety. Reject invalid quantities and balances outside 0 through 999 with feedback. Immediately refresh count and status on success.", "priority": "must" },
+    { "id": "R5", "text": "Show matching variety count, total packets and number needing replenishment (Empty plus Low) for the current results. Recompute after changes.", "priority": "must" },
+    { "id": "R6", "text": "Persist registrations and stock changes across reload. Support finding, registering and adjusting varieties by keyboard and at 375px width without horizontal page scrolling.", "priority": "must" }
+  ],
+  "testScenarios": [
+    { "id": "S1", "requirementIds": ["R1", "R5"], "steps": ["Open a clean browser profile.", "Compare the inventory rows with their status bands and sum the counts."], "expected": "48 unique names span all categories and statuses. Each row has the correct status and all three totals match the rows." },
+    { "id": "S2", "requirementIds": ["R3"], "steps": ["Try a whitespace name and counts -1, 1.5 and 1000 separately with otherwise valid fields.", "Register '  Aurora Mint  ' under Herbs with 5 packets.", "Try registering 'aurora mint' again."], "expected": "Each invalid entry shows feedback and adds nothing. Exactly one Aurora Mint appears, trimmed, under Herbs with 5 packets and Low status." },
+    { "id": "S3", "requirementIds": ["R2", "R5"], "steps": ["After S2 search for 'RORA mI', select Herbs and Low.", "Change category to Flowers.", "Clear all criteria."], "expected": "Only Aurora Mint matches initially with totals 1, 5, 1. Flowers yields an explained empty state and zero totals. Clearing restores all 49 varieties." },
+    { "id": "S4", "requirementIds": ["R4", "R5"], "steps": ["With only a name search for Aurora Mint after S3, try withdrawing 6 and receiving 0, 1.5, -1 and 995 separately.", "Receive 1 packet.", "Withdraw 6 packets."], "expected": "Invalid adjustments give feedback and keep 5 packets. Receiving changes the row to Stocked with totals 1, 6, 0. Withdrawal changes it to Empty with totals 1, 0, 1." },
+    { "id": "S5", "requirementIds": ["R6"], "steps": ["At 375px width in a clean profile use keyboard alone to register Aurora Mint with 5 packets under Herbs.", "Find it by name, withdraw 2 packets and reload.", "Find it again."], "expected": "Focus is visible and actions are reachable without page overflow. The single saved Herbs entry has 3 packets and Low status." }
+  ],
+  "performance": { "interactionP95Ms": 200, "initialLoadP95Ms": 2000, "datasetRecords": 48 },
+  "acceptance": { "testKinds": ["unit", "browser", "accessibility", "build"], "notes": "Check boundary values and totals, exercise S1 to S5 in a browser and measure production initial inventory render and name search through updated results over at least 20 samples each. Reserve Aurora Mint for tests." }
+}
