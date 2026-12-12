@@ -51,7 +51,12 @@
           "icon-labels",
           "time-display"
         ],
-        "centerpieces": 1
+        "centerpieces": 1,
+        "requiredSurfaces": [
+          "app-frame",
+          "page-layout",
+          "settings"
+        ]
       }
     },
     "medium": {
@@ -129,7 +134,15 @@
           "number-display",
           "copy-value"
         ],
-        "centerpieces": 2
+        "centerpieces": 2,
+        "requiredSurfaces": [
+          "app-frame",
+          "page-layout",
+          "settings",
+          "account-security",
+          "activity-audit",
+          "notifications"
+        ]
       }
     },
     "complex": {
@@ -224,7 +237,19 @@
           "onboarding",
           "live-activity"
         ],
-        "centerpieces": 3
+        "centerpieces": 3,
+        "requiredSurfaces": [
+          "app-frame",
+          "page-layout",
+          "settings",
+          "account-security",
+          "activity-audit",
+          "notifications",
+          "admin-config",
+          "integrations",
+          "help",
+          "import-export"
+        ]
       }
     }
   },
@@ -863,7 +888,7 @@
       },
       {
         "id": "component-coverage",
-        "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md",
+        "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md. Each ui.surfaces entry exists as described and uses its declared components; the application frame and page layouts are c2n layout and navigation components, not hand-written header, nav, aside or div grids, and each ai.json nativeElements justification reproduces",
         "when": "components"
       },
       {
@@ -2176,6 +2201,272 @@
             "c2-diff-viewer"
           ]
         }
+      }
+    },
+    "surfaces": {
+      "rule": "Most real products have the same supporting screens: an application frame, settings, account security, activity history, notifications, admin configuration, integrations, help and import. Generic cases leave them out, so c2n's layout, navigation, JSON, audit and security components are never used. Each level requires a set of these surfaces; the case declares ui.surfaces with where each lives and the c2n components it is built from (at least the surface's minimum, including its required components).",
+      "items": {
+        "app-frame": {
+          "when": "The frame of every signed-in screen: application shell, top bar, primary navigation that adapts down to 375px, page titles and location",
+          "components": [
+            "c2-app-shell",
+            "c2-header",
+            "c2-side-nav",
+            "c2-bottom-nav",
+            "c2-navigation-menu",
+            "c2-menubar",
+            "c2-tab-nav",
+            "c2-page-header",
+            "c2-breadcrumb",
+            "c2-skip-link",
+            "c2-navigation-progress",
+            "c2-theme-select"
+          ],
+          "min": 4,
+          "required": [
+            "c2-app-shell",
+            "c2-page-header"
+          ],
+          "requiredAny": [
+            [
+              "c2-side-nav",
+              "c2-bottom-nav",
+              "c2-navigation-menu",
+              "c2-menubar",
+              "c2-tab-nav"
+            ]
+          ]
+        },
+        "page-layout": {
+          "when": "How screens arrange content: resizable panes, list and detail, cards, collapsible sections, grouped fields, sticky bars and scroll regions",
+          "components": [
+            "c2-split-panel",
+            "c2-master-detail",
+            "c2-card",
+            "c2-accordion",
+            "c2-details",
+            "c2-fieldset",
+            "c2-separator",
+            "c2-scroll-area",
+            "c2-sticky",
+            "c2-masonry",
+            "c2-floating-panel",
+            "c2-dashboard",
+            "c2-sheet",
+            "c2-tabs"
+          ],
+          "min": 4,
+          "required": [],
+          "requiredAny": []
+        },
+        "settings": {
+          "when": "Preferences and notification choices that persist and apply immediately",
+          "components": [
+            "c2-form",
+            "c2-form-field",
+            "c2-switch",
+            "c2-choice-matrix",
+            "c2-theme-select",
+            "c2-radio-group",
+            "c2-select",
+            "c2-save-bar",
+            "c2-tabs",
+            "c2-fieldset"
+          ],
+          "min": 4,
+          "required": [],
+          "requiredAny": []
+        },
+        "account-security": {
+          "when": "Profile, password, two-factor sign-in, active sessions and personal tokens",
+          "components": [
+            "c2-password-field",
+            "c2-otp-input",
+            "c2-totp-code",
+            "c2-secret-field",
+            "c2-avatar",
+            "c2-image-cropper",
+            "c2-image-uploader",
+            "c2-copy-button",
+            "c2-confirm-dialog",
+            "c2-qr-code",
+            "c2-relative-time"
+          ],
+          "min": 3,
+          "required": [],
+          "requiredAny": []
+        },
+        "activity-audit": {
+          "when": "Who changed what and when, with the record before and after",
+          "components": [
+            "c2-timeline",
+            "c2-json-viewer",
+            "c2-diff-viewer",
+            "c2-relative-time",
+            "c2-log-viewer",
+            "c2-avatar",
+            "c2-state-timeline"
+          ],
+          "min": 3,
+          "required": [
+            "c2-timeline"
+          ],
+          "requiredAny": []
+        },
+        "notifications": {
+          "when": "An inbox of what happened, unread counts and delivery preferences",
+          "components": [
+            "c2-notification-center",
+            "c2-indicator",
+            "c2-toast",
+            "c2-switch",
+            "c2-relative-time"
+          ],
+          "min": 2,
+          "required": [
+            "c2-notification-center"
+          ],
+          "requiredAny": []
+        },
+        "admin-config": {
+          "when": "Admins configure the product without code: custom fields and forms defined as a schema, rules, tiers, labels and options",
+          "components": [
+            "c2-json-form",
+            "c2-json-field",
+            "c2-schema-tree",
+            "c2-key-value-editor",
+            "c2-filter-builder",
+            "c2-tier-editor",
+            "c2-query-input",
+            "c2-choice-matrix",
+            "c2-code-editor",
+            "c2-reorder-list"
+          ],
+          "min": 3,
+          "required": [
+            "c2-json-form"
+          ],
+          "requiredAny": []
+        },
+        "integrations": {
+          "when": "Webhooks, API keys and exports for developers: endpoints, secrets, payloads and delivery logs",
+          "components": [
+            "c2-json-viewer",
+            "c2-secret-field",
+            "c2-copy-button",
+            "c2-code-viewer",
+            "c2-key-value-editor",
+            "c2-log-viewer",
+            "c2-json-field",
+            "c2-status-light"
+          ],
+          "min": 3,
+          "required": [
+            "c2-json-viewer",
+            "c2-secret-field"
+          ],
+          "requiredAny": []
+        },
+        "help": {
+          "when": "Help in place: shortcuts, guided tours, hotspots and documentation pages",
+          "components": [
+            "c2-shortcut-sheet",
+            "c2-tour",
+            "c2-beacon",
+            "c2-table-of-contents",
+            "c2-markdown",
+            "c2-toggletip",
+            "c2-kbd"
+          ],
+          "min": 2,
+          "required": [],
+          "requiredAny": []
+        },
+        "import-export": {
+          "when": "Bringing data in and out: upload, column mapping, validation and progress",
+          "components": [
+            "c2-upload",
+            "c2-import-mapper",
+            "c2-document-checklist",
+            "c2-progress",
+            "c2-working-indicator",
+            "c2-file-preview"
+          ],
+          "min": 2,
+          "required": [],
+          "requiredAny": []
+        }
+      }
+    },
+    "nativeSubstitutes": {
+      "rule": "Native elements with a c2n equivalent in UI source (a hand-written header, nav, aside, dialog, table, select, button…) bypass the library the benchmark measures. Each element used needs an ai.json nativeElements entry { element, reason, files } explaining what the c2n equivalent could not do; validate fails otherwise. Semantic sectioning elements without a c2n equivalent (main, section, article, footer, ul, ol, label, a) are not counted.",
+      "elements": {
+        "header": [
+          "c2-header",
+          "c2-page-header"
+        ],
+        "nav": [
+          "c2-side-nav",
+          "c2-bottom-nav",
+          "c2-navigation-menu",
+          "c2-tab-nav",
+          "c2-breadcrumb"
+        ],
+        "aside": [
+          "c2-split-panel",
+          "c2-sheet",
+          "c2-side-nav"
+        ],
+        "dialog": [
+          "c2-modal",
+          "c2-sheet",
+          "c2-confirm-dialog"
+        ],
+        "details": [
+          "c2-details",
+          "c2-accordion"
+        ],
+        "fieldset": [
+          "c2-fieldset"
+        ],
+        "form": [
+          "c2-form"
+        ],
+        "table": [
+          "c2-table",
+          "c2-group-table",
+          "c2-description-list"
+        ],
+        "select": [
+          "c2-select",
+          "c2-native-select"
+        ],
+        "textarea": [
+          "c2-textarea"
+        ],
+        "input": [
+          "c2-text-field",
+          "c2-checkbox",
+          "c2-radio-group",
+          "c2-switch",
+          "c2-number-input",
+          "c2-date-input",
+          "c2-upload",
+          "c2-slider"
+        ],
+        "button": [
+          "c2-button",
+          "c2-icon-button"
+        ],
+        "progress": [
+          "c2-progress"
+        ],
+        "meter": [
+          "c2-meter"
+        ],
+        "hr": [
+          "c2-separator"
+        ]
       }
     },
     "experience": {

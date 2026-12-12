@@ -15,7 +15,9 @@ const fixtureFocus = ['c2-money-input', 'c2-tag-input', 'c2-date-fields']
 
 // The simple level's experience moments, each served by one c2n component.
 const fixtureExperience = { loading: 'c2-skeleton', 'empty-state': 'c2-status-panel', 'error-recovery': 'c2-status-panel', 'action-feedback': 'c2-toast', 'destructive-confirm': 'c2-confirm-dialog', 'icon-labels': 'c2-icon-button', 'time-display': 'c2-relative-time' }
-const fixtureUsed = [...new Set([...fixtureComponents, ...Object.values(fixtureExperience)])].sort()
+// The simple level's standard surfaces.
+const fixtureSurfaces = { 'app-frame': ['c2-app-shell', 'c2-header', 'c2-side-nav', 'c2-bottom-nav', 'c2-page-header'], 'page-layout': ['c2-card', 'c2-fieldset', 'c2-tabs', 'c2-separator'], settings: ['c2-form', 'c2-switch', 'c2-select', 'c2-save-bar'] }
+const fixtureUsed = [...new Set([...fixtureComponents, ...Object.values(fixtureExperience), ...Object.values(fixtureSurfaces).flat()])].sort()
 
 async function fillReview(app, overrides = {}) {
   const review = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
@@ -66,7 +68,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
       constraints: ['Use @c2n/components'],
       requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', focus: 'backend', areas: ['authentication'] }, { id: 'R2', text: 'Fill a validated form.', priority: 'must', focus: 'ui' }, { id: 'R3', text: 'See loading and empty states.', priority: 'must', focus: 'ui' }, { id: 'R4', text: 'Navigate at 375px.', priority: 'must', focus: 'ui' }],
       testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3', 'R4'], steps: ['Open the page.'], expected: 'The page is visible.' }],
-      ui: { screens: [{ id: 'home', purpose: 'Form and a board of items', centerpiece: 'kanban' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })), components: fixtureComponents.map(tag => ({ tag, use: 'Part of the fixture page.', requirementIds: ['R2'], ...(fixtureFocus.includes(tag) ? { source: 'rotation' } : {}) })), experience: Object.entries(fixtureExperience).map(([moment, tag]) => ({ moment, where: 'The fixture list.', components: [tag] })) },
+      ui: { screens: [{ id: 'home', purpose: 'Form and a board of items', centerpiece: 'kanban' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })), components: fixtureComponents.map(tag => ({ tag, use: 'Part of the fixture page.', requirementIds: ['R2'], ...(fixtureFocus.includes(tag) ? { source: 'rotation' } : {}) })), experience: Object.entries(fixtureExperience).map(([moment, tag]) => ({ moment, where: 'The fixture list.', components: [tag] })), surfaces: Object.entries(fixtureSurfaces).map(([surface, components]) => ({ surface, where: 'The fixture page.', components, requirementIds: ['R4'] })) },
       acceptance: { testKinds: ['workflow', 'integration', 'accessibility', 'build'] }
     }
     await writeFile(join(root, 'cases', 'fixture.json'), `${JSON.stringify(spec)}\n`)
@@ -694,13 +696,22 @@ test('cases are specified around the c2n catalog, rotate in untested components 
     await attempt(spec => { delete spec.ui.components }, /Case needs ui\.components/)
     await attempt(spec => { spec.ui.components[0].tag = 'c2-not-a-component' }, /not in the c2n catalog/)
     await attempt(spec => { spec.ui.components[0].tag = 'c2-menu-item' }, /c2-menu-item is part of c2-menu/)
-    await attempt(spec => { spec.ui.components = spec.ui.components.slice(0, 5) }, /declares \d+ distinct c2n components; the level needs at least 30/)
-    await attempt(spec => { spec.ui.components = spec.ui.components.filter(c => !['c2-table', 'c2-facet-list', 'c2-view-options'].includes(c.tag)) }, /required families: data-grids/)
+    await attempt(spec => { spec.ui.components = spec.ui.components.slice(0, 5) }, /A medium case declares \d+ (distinct|advanced) c2n components|A medium case declares \d+ advanced components; the level needs at least 10/)
+    await attempt(spec => {
+      spec.ui.components = spec.ui.components.filter(c => !['c2-table', 'c2-facet-list', 'c2-view-options'].includes(c.tag))
+      spec.ui.surfaces.find(e => e.surface === 'activity-audit').components = ['c2-timeline', 'c2-relative-time', 'c2-avatar']
+    }, /required families: data-grids/)
     // Feedback and polish components are required through experience moments.
     await attempt(spec => { delete spec.ui.experience }, /Case needs ui\.experience/)
     await attempt(spec => { spec.ui.experience = spec.ui.experience.filter(e => e.moment !== 'icon-labels') }, /needs ui\.experience moments: icon-labels/)
     await attempt(spec => { spec.ui.experience.find(e => e.moment === 'empty-state').components = ['c2-button'] }, /empty-state needs one of c2-status-panel/)
     await attempt(spec => { spec.ui.experience.push({ moment: 'sparkle', where: 'Everywhere.', components: ['c2-celebration'] }) }, /moment sparkle is unknown/)
+    // Standard surfaces: frame, layout, settings, audit… with their required components.
+    await attempt(spec => { delete spec.ui.surfaces }, /Case needs ui\.surfaces/)
+    await attempt(spec => { spec.ui.surfaces = spec.ui.surfaces.filter(e => e.surface !== 'activity-audit') }, /needs ui\.surfaces: activity-audit/)
+    await attempt(spec => { spec.ui.surfaces.find(e => e.surface === 'app-frame').components = ['c2-header', 'c2-side-nav', 'c2-page-header', 'c2-breadcrumb'] }, /app-frame must include c2-app-shell/)
+    await attempt(spec => { spec.ui.surfaces.find(e => e.surface === 'app-frame').components = ['c2-app-shell', 'c2-header', 'c2-page-header', 'c2-breadcrumb'] }, /app-frame needs one of c2-side-nav/)
+    await attempt(spec => { spec.ui.surfaces.find(e => e.surface === 'page-layout').components = ['c2-card'] }, /page-layout needs at least 4/)
     // Focus components: the plan's full list, each declared with source "rotation".
     const focusWith = (spec, from, to) => { spec.origin.componentFocus = spec.origin.componentFocus.map(tag => tag === from ? to : tag) }
     await attempt(spec => { delete spec.origin.componentFocus }, /origin\.componentFocus must list the 6 focus/)
@@ -778,6 +789,15 @@ test('cases are specified around the c2n catalog, rotate in untested components 
     await writeFile(join(app, 'src', 'App.jsx'), '<c2-button />\n')
     await rm(join(app, 'src', 'menu.js'))
     await rm(join(app, 'src', 'Drawer.jsx'))
+    // Native elements with a c2n equivalent need a reason; hidden inputs and semantic sections do not.
+    await writeFile(join(app, 'src', 'Shell.jsx'), '<main><header><nav><a href="/">Home</a></nav></header><section><input type="hidden" name="csrf" /><ul><li>x</li></ul></section></main>\n')
+    result = await componentErrors(app, spec, { componentFallbacks: [] }, real)
+    assert.deepEqual(result.usage.native, { header: ['src/Shell.jsx'], nav: ['src/Shell.jsx'] })
+    assert.ok(result.errors.some(e => /<nav> is used in src\/Shell\.jsx where c2n offers c2-side-nav/.test(e)))
+    result = await componentErrors(app, spec, { componentFallbacks: [], nativeElements: [{ element: 'header', reason: 'Print layout.', files: ['src/Shell.jsx'] }, { element: 'nav', reason: 'Footer links.', files: [] }] }, real)
+    assert.ok(!result.errors.some(e => /<header>/.test(e)))
+    assert.ok(result.errors.includes('nativeElements nav does not list src/Shell.jsx'))
+    await rm(join(app, 'src', 'Shell.jsx'))
     result = await componentErrors(app, spec, { componentFallbacks: [] }, real)
     assert.ok(result.errors.some(e => /The app uses 1 distinct c2n components; the level needs at least 30/.test(e)))
     await rm(app, { recursive: true, force: true })

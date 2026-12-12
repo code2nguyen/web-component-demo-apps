@@ -271,7 +271,7 @@ async function start(options) {
       reviewer: { independent: false, verdict: 'pending', evidence: null }, reviewRounds: [],
       correctionCycles: 0, humanInterventions: [], apiMistakes: [], documentationLookups: [], componentsUsed: [], customImplementations: [],
       toolingReview: initialToolReview(mode),
-      improvementProposals: [], componentProposals: [], componentProposalsNote: null, componentUsage: null, componentFallbacks: [], repeatedPatterns: null, workflowImprovements: [],
+      improvementProposals: [], componentProposals: [], componentProposalsNote: null, componentUsage: null, componentFallbacks: [], nativeElements: [], repeatedPatterns: null, workflowImprovements: [],
       metrics: { firstCodeSize: null, finalCodeSize: null, inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null },
       measurementNotes: []
     })

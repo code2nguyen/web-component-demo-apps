@@ -180,6 +180,14 @@
       {
         "id": "command-palette",
         "purpose": "Global search and actions overlay"
+      },
+      {
+        "id": "settings",
+        "purpose": "Locale, currency and notification preferences that apply immediately"
+      },
+      {
+        "id": "account",
+        "purpose": "Profile, password change and active sessions"
       }
     ],
     "patterns": [
@@ -762,6 +770,89 @@
           "R3"
         ]
       }
+    ],
+    "surfaces": [
+      {
+        "surface": "app-frame",
+        "where": "Every signed-in screen: shell with top bar, side navigation on desktop, bottom navigation at 375px, page titles and breadcrumbs back from the detail views.",
+        "components": [
+          "c2-app-shell",
+          "c2-header",
+          "c2-side-nav",
+          "c2-bottom-nav",
+          "c2-page-header",
+          "c2-breadcrumb"
+        ],
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "surface": "page-layout",
+        "where": "The expense form groups fields in sections, the detail opens in a side sheet, the dashboard arranges cards, settings and account group content in cards.",
+        "components": [
+          "c2-fieldset",
+          "c2-sheet",
+          "c2-dashboard",
+          "c2-card"
+        ],
+        "requirementIds": [
+          "R1",
+          "R3",
+          "R11"
+        ]
+      },
+      {
+        "surface": "settings",
+        "where": "The settings screen: locale, default currency and which emails to receive, saved with a save bar.",
+        "components": [
+          "c2-form",
+          "c2-form-field",
+          "c2-select",
+          "c2-switch",
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R4",
+          "R8"
+        ]
+      },
+      {
+        "surface": "account-security",
+        "where": "The account screen: profile with avatar, password change, and active sessions with last-seen time and a confirmed revoke.",
+        "components": [
+          "c2-password-field",
+          "c2-avatar",
+          "c2-relative-time",
+          "c2-confirm-dialog"
+        ],
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "surface": "activity-audit",
+        "where": "The activity history in the expense drawer, with each change's author, time and before/after values.",
+        "components": [
+          "c2-timeline",
+          "c2-relative-time",
+          "c2-diff-viewer"
+        ],
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "surface": "notifications",
+        "where": "The notification inbox in the top bar with an unread count; each entry links to its expense.",
+        "components": [
+          "c2-notification-center",
+          "c2-indicator"
+        ],
+        "requirementIds": [
+          "R8"
+        ]
+      }
     ]
   },
   "requirements": [
@@ -785,7 +876,7 @@
     },
     {
       "id": "R3",
-      "text": "A reviewer opens an expense in a detail drawer that slides in smoothly and keeps the grid context, approves it, or rejects it through a dialog that requires a reason; the new status appears immediately. The drawer holds a review discussion: employee and reviewer exchange threaded comments with mentions, and a reviewer resolves the thread when deciding; comments persist with the expense.",
+      "text": "A reviewer opens an expense in a detail drawer that slides in smoothly and keeps the grid context, approves it, or rejects it through a dialog that requires a reason; the new status appears immediately. The drawer holds a review discussion: employee and reviewer exchange threaded comments with mentions, and a reviewer resolves the thread when deciding; comments persist with the expense. The drawer also shows the expense's activity history: who changed what and when, with the values before and after each edit.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -794,7 +885,7 @@
     },
     {
       "id": "R4",
-      "text": "Show the total and per-category totals for the active filters, formatted for the user's locale and currency.",
+      "text": "Show the total and per-category totals for the active filters, formatted for the user's locale and currency. Each user chooses their locale and default currency in settings, which apply immediately and persist.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -813,7 +904,7 @@
     },
     {
       "id": "R6",
-      "text": "Users sign in with email and password, stay signed in across reloads until sign-out or expiry, and every page and API except sign-in requires a session.",
+      "text": "Users sign in with email and password, stay signed in across reloads until sign-out or expiry, and every page and API except sign-in requires a session. An account page lets users change their password and see and revoke their other active sessions.",
       "priority": "must",
       "focus": "backend",
       "areas": [
@@ -831,7 +922,7 @@
     },
     {
       "id": "R8",
-      "text": "Submitting an expense emails every reviewer, and an approval or rejection emails the employee who submitted it, with the amount, category and new status.",
+      "text": "Submitting an expense emails every reviewer, and an approval or rejection emails the employee who submitted it, with the amount, category and new status. The same events appear in an in-app notification inbox with an unread count.",
       "priority": "must",
       "focus": "backend",
       "areas": [
@@ -912,7 +1003,8 @@
         "As the reviewer, open a pending expense from the grid.",
         "Before deciding, the reviewer asks a question in the drawer's comment thread mentioning the employee; the employee replies after signing in; the reviewer resolves the thread, and after a reload the resolved thread is still attached to the expense.",
         "Approve it; open another and choose reject without a reason, then with a reason.",
-        "Close the drawer."
+        "Close the drawer.",
+        "Open the activity history in the drawer and check the latest change names its author, time and the value before and after."
       ],
       "expected": "The drawer slides in smoothly, shows the details with focus inside and the grid still visible on desktop; approval updates the status at once; rejection is blocked until a reason is given; closing returns focus to the row; statuses remain after reload."
     },
@@ -923,7 +1015,8 @@
       ],
       "steps": [
         "Observe the totals for the seeded data.",
-        "Apply a category filter and compare totals with the visible records."
+        "Apply a category filter and compare totals with the visible records.",
+        "In settings, switch the locale and default currency and save; the totals reformat immediately and keep the new format after a reload."
       ],
       "expected": "Totals equal the sum of records in the active filter, with locale currency formatting and multi-currency handling explained."
     },
@@ -947,7 +1040,8 @@
         "Open the app while signed out.",
         "Sign in with a wrong password, then with the seeded employee account.",
         "Reload the page, then sign out and press Back.",
-        "Call the expenses API without a session cookie."
+        "Call the expenses API without a session cookie.",
+        "Sign in from a second browser context, open the account page in the first, revoke the other session after confirming, and check the second context is signed out on its next request."
       ],
       "expected": "The wrong password shows an error without revealing which field was wrong; the correct one opens the app and survives reload; after sign-out the app returns to sign-in; the anonymous API call returns 401."
     },
@@ -973,7 +1067,8 @@
         "Clear the local mailbox.",
         "Sign in as an employee and submit an expense of 42.50 EUR.",
         "Sign in as the reviewer and approve it.",
-        "Read the local mailbox through its API."
+        "Read the local mailbox through its API.",
+        "Open the notification inbox; the unread count matches the new events, and opening an entry marks it read and opens its expense."
       ],
       "expected": "The reviewer received one submission email and the employee received one approval email, each naming the amount, category and status; no message left the machine."
     },

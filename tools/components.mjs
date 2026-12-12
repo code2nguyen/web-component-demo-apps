@@ -24,7 +24,36 @@ export function declaredComponents(caseData) {
   const declared = new Map()
   for (const entry of caseData.ui?.components ?? []) declared.set(entry.tag, { tag: entry.tag, where: entry.requirementIds?.join(', ') ?? '' })
   for (const moment of caseData.ui?.experience ?? []) for (const tag of moment.components ?? []) if (!declared.has(tag)) declared.set(tag, { tag, where: `experience ${moment.moment}` })
+  for (const surface of caseData.ui?.surfaces ?? []) for (const tag of surface.components ?? []) if (!declared.has(tag)) declared.set(tag, { tag, where: `surface ${surface.surface}` })
   return [...declared.values()]
+}
+
+// Supporting screens most products have (frame, settings, audit, admin, integrations…).
+function validateSurfaces(caseData, config, catalog) {
+  const settings = config.components.surfaces
+  if (!settings) return
+  const required = levelOf(caseData, config)?.requiredSurfaces ?? []
+  const surfaces = caseData.ui?.surfaces
+  if (!Array.isArray(surfaces)) fail(`Case needs ui.surfaces: for each standard surface (${required.join(', ')}), { surface, where, components, requirementIds } naming where it lives and the c2n components it is built from; see benchmark.config.json components.surfaces`)
+  const ids = new Set(caseData.requirements.map(r => r.id))
+  const seen = new Set()
+  for (const entry of surfaces) {
+    const surface = settings.items[entry?.surface]
+    if (!surface) fail(`ui.surfaces surface ${entry?.surface} is unknown; use one of ${Object.keys(settings.items).join(', ')}`)
+    if (seen.has(entry.surface)) fail(`ui.surfaces declares ${entry.surface} twice`)
+    seen.add(entry.surface)
+    if (!entry.where?.trim()) fail(`ui.surfaces ${entry.surface} needs where: the screens it lives on in this product`)
+    if (!entry.requirementIds?.length || entry.requirementIds.some(id => !ids.has(id))) fail(`ui.surfaces ${entry.surface} needs requirementIds naming the requirements it serves`)
+    const tags = Array.isArray(entry.components) ? entry.components : []
+    for (const tag of tags) if (!catalog.familyOf.has(tag)) fail(`ui.surfaces ${entry.surface} names ${tag}, which is not a c2n component`)
+    const fromList = tags.filter(tag => surface.components.includes(tag))
+    if (fromList.length < surface.min) fail(`ui.surfaces ${entry.surface} needs at least ${surface.min} of ${surface.components.join(', ')}; it has ${fromList.length}`)
+    const missing = (surface.required ?? []).filter(tag => !tags.includes(tag))
+    if (missing.length) fail(`ui.surfaces ${entry.surface} must include ${missing.join(', ')}`)
+    for (const group of surface.requiredAny ?? []) if (!group.some(tag => tags.includes(tag))) fail(`ui.surfaces ${entry.surface} needs one of ${group.join(', ')}`)
+  }
+  const missing = required.filter(id => !seen.has(id))
+  if (missing.length) fail(`A ${caseData.complexity} case needs ui.surfaces: ${missing.join(', ')}`)
 }
 
 function validateExperience(caseData, config, catalog) {
@@ -123,6 +152,7 @@ export function validateComponents(caseData, config) {
     if (entry.source !== undefined && !['rotation', 'ai'].includes(entry.source)) fail(`ui.components ${tag} source must be "rotation" or "ai"`)
   }
   validateExperience(caseData, config, catalog)
+  validateSurfaces(caseData, config, catalog)
   if (level) {
     const errors = thresholdErrors(summarize(declaredComponents(caseData).map(d => d.tag), catalog), level, `A ${caseData.complexity} case declares`)
     if (errors.length) fail(errors.join('; '))
@@ -159,11 +189,14 @@ export function renderComponents(caseData, config) {
   const lines = [...groups].map(([family, entries]) => `- ${catalog?.settings.families[family]?.label ?? family}: ${entries.map(e => `\`${e.tag}\`${e.source === 'rotation' ? ' (focus)' : ''} — ${e.use} (${e.requirementIds.join(', ')})`).join('; ')}`).join('\n')
   const settings = config.components?.experience
   const experience = (caseData.ui?.experience ?? []).map(e => `- **${e.moment}** — ${settings?.moments[e.moment]?.when ?? ''}. Here: ${e.where} Use ${e.components.map(tag => `\`${tag}\``).join(', ')}.`).join('\n')
+  const surfaceSettings = config.components?.surfaces
+  const surfaces = (caseData.ui?.surfaces ?? []).map(e => `- **${e.surface}** — ${surfaceSettings?.items[e.surface]?.when ?? ''}. Here: ${e.where} Build it with ${e.components.map(tag => `\`${tag}\``).join(', ')} (${e.requirementIds.join(', ')}).`).join('\n')
+  const surfaceSection = surfaces ? `\n### Standard surfaces\n\nThese supporting screens are part of the product. Build them with the c2n components listed; build the application frame and page layouts from c2n layout and navigation components, not hand-written header, nav, aside or div grids. A native element with a c2n equivalent needs an ai.json nativeElements entry { element, reason, files }.\n\n${surfaces}\n` : ''
   const experienceSection = experience ? `\n### Experience moments\n\nThese moments are part of the requirements even where a requirement does not name them. Build each with its c2n component wherever it occurs, not only in the first place listed, and test it in the workflow that reaches it (force slow, empty and failing responses where needed).\n\n${experience}\n` : ''
   const items = config.components?.centerpieces?.items ?? {}
   const centerpieceScreens = (caseData.ui?.screens ?? []).filter(screen => items[screen.centerpiece]).map(screen => `- **${screen.id}** is built around ${items[screen.centerpiece].tags.map(tag => `\`${tag}\``).join(' + ')} (${items[screen.centerpiece].label.toLowerCase()}): ${screen.purpose}`).join('\n')
   const centerpieceSection = centerpieceScreens ? `### Centerpiece screens\n\nThese screens exist to exercise c2n's workspace components. Build each screen around its component and use its signature interactions in full (create, edit, move or connect, keyboard and touch), persist its state through the backend, and do not reduce it to a read-only widget or replace it with custom markup.\n\n${centerpieceScreens}\n\n` : ''
-  return `## c2n components to build with\n\nThe product is specified around these c2n components. Build each one into the workflow that names it and exercise its specialized behaviour (not only render it). A component marked focus was rotated in so the benchmark covers the whole library; give it a real role. Use any other suitable c2n component as well. If a declared component cannot meet the requirement, keep a working alternative and record \`{ tag, reason, alternative, evidence }\` in ai.json.componentFallbacks with the reproducible limitation; that gap is a benchmark finding. Do not replace a declared component with hand-written markup to save time.\n\n${centerpieceSection}${lines}\n${experienceSection}\n`
+  return `## c2n components to build with\n\nThe product is specified around these c2n components. Build each one into the workflow that names it and exercise its specialized behaviour (not only render it). A component marked focus was rotated in so the benchmark covers the whole library; give it a real role. Use any other suitable c2n component as well. If a declared component cannot meet the requirement, keep a working alternative and record \`{ tag, reason, alternative, evidence }\` in ai.json.componentFallbacks with the reproducible limitation; that gap is a benchmark finding. Do not replace a declared component with hand-written markup to save time.\n\n${centerpieceSection}${lines}\n${surfaceSection}${experienceSection}\n`
 }
 
 // Static usage: c2- tags written in UI source (markup, JSX, templates, createElement).
@@ -172,7 +205,14 @@ export async function scanComponents(app, config) {
   if (!catalog) return null
   const files = await uiSources(app)
   const found = new Map()
+  const natives = Object.keys(catalog.settings.nativeSubstitutes?.elements ?? {})
+  const native = {}
+  const nativePattern = natives.length ? new RegExp(`<(${natives.join('|')})(?=[\\s/>])([^<>]*)`, 'g') : null
   for (const file of files) {
+    if (nativePattern) for (const match of file.text.matchAll(nativePattern)) {
+      if (match[1] === 'input' && /type\s*=\s*["'{]?hidden/.test(match[2])) continue
+      native[match[1]] = [...new Set([...(native[match[1]] ?? []), file.rel])].sort()
+    }
     for (const match of file.text.matchAll(/(?:<|createElement\(\s*['"`])(c2-[a-z0-9]+(?:-[a-z0-9]+)*)/g)) {
       const tag = catalog.parts.get(match[1]) ?? match[1]
       if (!catalog.familyOf.has(tag)) continue
@@ -182,7 +222,7 @@ export async function scanComponents(app, config) {
     }
   }
   const used = [...found.keys()].sort()
-  return { catalogSize: catalog.size, used, files: Object.fromEntries(used.map(tag => [tag, [...found.get(tag)].sort()])), ...summarize(used, catalog), coverage: Math.round(1000 * used.length / catalog.size) / 1000 }
+  return { catalogSize: catalog.size, used, files: Object.fromEntries(used.map(tag => [tag, [...found.get(tag)].sort()])), ...summarize(used, catalog), coverage: Math.round(1000 * used.length / catalog.size) / 1000, native }
 }
 
 export async function componentErrors(app, spec, ai, config) {
@@ -206,6 +246,14 @@ export async function componentErrors(app, spec, ai, config) {
     // Documented fallbacks count: they were attempted and the gap is a finding.
     const credited = [...new Set([...used, ...fallbacks.map(f => f.tag).filter(tag => componentCatalog(config).familyOf.has(tag))])]
     errors.push(...thresholdErrors(summarize(credited, componentCatalog(config)), level, 'The app uses'))
+  }
+  // Native elements with a c2n equivalent need a reason.
+  const substitutes = config.components.nativeSubstitutes?.elements ?? {}
+  const justified = Array.isArray(ai.nativeElements) ? ai.nativeElements : []
+  for (const [element, files] of Object.entries(usage.native ?? {})) {
+    const entry = justified.find(item => item?.element === element)
+    if (!entry || !entry.reason?.trim()) errors.push(`<${element}> is used in ${files.join(', ')} where c2n offers ${substitutes[element].join(', ')}; use it or add ai.json nativeElements { element, reason, files } with what the c2n component could not do`)
+    else for (const file of files) if (!(entry.files ?? []).includes(file)) errors.push(`nativeElements ${element} does not list ${file}`)
   }
   const drift = await catalogDrift(app, config)
   if (drift.length) warnings.push(`The installed @c2n/components ships ${drift.length} tag(s) missing from benchmark.config.json components (${drift.slice(0, 5).join(', ')}${drift.length > 5 ? ', …' : ''}); update the catalog`)
@@ -306,6 +354,8 @@ export async function planComponents(complexity, config, appsDir) {
       note: 'Choose the product and domain so these centerpieces are central to it. Copy focus into origin.centerpieceFocus, give one screen each a centerpiece: "<id>", declare its tags in ui.components with must requirements and scenarios that use its signature interactions. At most one may be swapped for another centerpiece through origin.centerpieceSwaps [{ from, to, rationale }].',
       items: catalog.settings.centerpieces.items
     } : null,
+    surfaces: catalog.settings.surfaces ? { rule: catalog.settings.surfaces.rule, required: level?.requiredSurfaces ?? [], items: catalog.settings.surfaces.items } : null,
+    nativeSubstitutes: catalog.settings.nativeSubstitutes ?? null,
     experience: catalog.settings.experience ? { rule: catalog.settings.experience.rule, required: level?.requiredMoments ?? [], moments: catalog.settings.experience.moments } : null
   }
 }
