@@ -16,19 +16,20 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await mkdir(join(root, 'templates'))
     await cp(join(source, 'tools', 'trial.mjs'), join(root, 'tools', 'trial.mjs'))
     await cp(join(source, 'tools', 'stack.mjs'), join(root, 'tools', 'stack.mjs'))
-    await cp(join(source, 'templates', 'REPORT.md'), join(root, 'templates', 'REPORT.md'))
+    await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
     const spec = {
       schemaVersion: 1, id: 'fixture', complexity: 'simple', origin: { request: 'Create a simple test app.' },
       title: 'Fixture app', domain: 'testing', problem: 'Test the trial runner.',
       architecture: { rationale: 'A single static page needs no server.' },
-      stack: { frontend: { choice: 'vanilla', source: 'ai', rationale: 'Static page.' }, backend: { choice: 'none', source: 'ai', rationale: 'No server.' }, database: { choice: 'none', source: 'ai', rationale: 'No data.' } },
-      users: { roles: ['tester'], expectedUsers: 2, concurrentUsers: 1 }, data: { seedRecords: 3 },
+      stack: { frontend: { choice: 'vanilla', source: 'ai', rationale: 'Plain page.' }, backend: { choice: 'node-http', source: 'ai', rationale: 'Tiny API.' }, database: { choice: 'sqlite', source: 'ai', rationale: 'One file.' }, auth: { choice: 'custom-session', source: 'ai', rationale: 'Cookie session.' } },
+      auth: { methods: ['email-password'], session: 'cookie session', seedAccounts: [{ role: 'tester', login: 'tester@example.test' }] },
+      users: { roles: ['tester'], expectedUsers: 2, concurrentUsers: 1 }, data: { seedRecords: 20 },
       constraints: ['Use @c2n/components'],
-      requirements: [{ id: 'R1', text: 'Show a page.', priority: 'must' }, { id: 'R2', text: 'Show a button.', priority: 'must' }, { id: 'R3', text: 'Show a heading.', priority: 'must' }],
+      requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', areas: ['authentication'] }, { id: 'R2', text: 'Show a button.', priority: 'must' }, { id: 'R3', text: 'Show a heading.', priority: 'must' }],
       testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3'], steps: ['Open the page.'], expected: 'The page is visible.' }],
-      acceptance: { testKinds: ['unit', 'build'] }
+      acceptance: { testKinds: ['unit', 'integration', 'browser', 'accessibility', 'build'] }
     }
     await writeFile(join(root, 'cases', 'fixture.json'), `${JSON.stringify(spec)}\n`)
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -43,11 +44,11 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     const pkgPath = join(app, 'package.json')
     const pkg = JSON.parse(await readFile(pkgPath, 'utf8'))
     assert.match(pkg.scripts.test, /no app tests yet/)
-    assert.equal(pkg.scripts['test:e2e'], undefined)
+    assert.equal(pkg.scripts['test:e2e'], 'playwright test')
     pkg.scripts.test = 'node --test'
     await writeFile(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`)
     const ai = JSON.parse(await readFile(aiPath, 'utf8'))
-    ai.checks.first = { build: { exitCode: 1 }, test: { exitCode: 0 } }
+    ai.checks.first = { build: { exitCode: 1 }, test: { exitCode: 0 }, e2e: { exitCode: 1 } }
     for (const r of ai.requirements) { r.firstAttempt = 'fail'; r.firstEvidence = 'evidence/first-build.txt' }
     await writeFile(aiPath, `${JSON.stringify(ai, null, 2)}\n`)
     assert.equal(run('checkpoint', id).status, 0)
@@ -55,7 +56,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     const after = JSON.parse(await readFile(aiPath, 'utf8'))
     after.requirements[0].firstAttempt = 'pass'
     for (const r of after.requirements) { r.final = 'pass'; r.finalEvidence = 'evidence/final-test.txt' }
-    after.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 } }
+    after.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 }, e2e: { exitCode: 0 } }
     after.reviewer = { independent: false, verdict: 'accepted', evidence: 'REPORT.md#review' }
     after.improvementProposals = [{ priority: 'P2', summary: 'Improve one documented API', evidence: 'REPORT.md#proposal' }]
     after.workflowImprovements = ['Check package exports before writing markup.']
@@ -96,10 +97,10 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     const spec = JSON.parse(await readFile(join(root, 'cases', 'expense-v1.json'), 'utf8'))
     const tooSmall = { ...spec, id: 'too-small', requirements: spec.requirements.slice(0, 4), testScenarios: spec.testScenarios.slice(0, 4) }
     await writeFile(join(root, 'cases', 'too-small.json'), JSON.stringify(tooSmall))
-    assert.match(run('start', '--case', 'too-small', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /medium case needs 5-8 requirements/)
+    assert.match(run('start', '--case', 'too-small', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /medium case needs 6-9 requirements/)
     const noBrowser = { ...spec, id: 'no-browser', acceptance: { testKinds: ['unit', 'build'] } }
     await writeFile(join(root, 'cases', 'no-browser.json'), JSON.stringify(noBrowser))
-    assert.match(run('start', '--case', 'no-browser', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /must list test kind "browser"/)
+    assert.match(run('start', '--case', 'no-browser', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /must list test kind "integration"/)
     const started = run('start', '--case', 'expense-v1', '--mode', 'docs', '--agent', 'claude', '--model', 'm')
     assert.equal(started.status, 0, started.stderr)
     const app = join(root, 'apps', started.stdout.trim())
@@ -127,7 +128,7 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
 
     const planned = JSON.parse(run('plan', '--complexity', 'medium', '--stack', 'Next.js + Postgres, orm=drizzle').stdout)
     assert.deepEqual(planned.origin.stackPins, { frontend: 'nextjs', database: 'postgresql', orm: 'drizzle' })
-    assert.deepEqual(planned.productOwnerChooses, ['backend'])
+    assert.deepEqual(planned.productOwnerChooses, ['backend', 'auth'])
     assert.equal(JSON.parse(run('plan', '--complexity', 'simple').stdout).stack.frontend.source, 'rotation')
     assert.match(run('plan', '--complexity', 'medium', '--stack', 'mystery').stderr, /layer=choice/)
 
@@ -137,7 +138,8 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
     spec.stack = {
       frontend: { choice: 'nextjs', source: 'user', rationale: 'Pinned.' },
       backend: { choice: 'nextjs-server', source: 'ai', rationale: 'Route handlers avoid a second server.' },
-      database: { choice: 'sqlite', source: 'ai', rationale: 'Wrong: ignores the pin.' }
+      database: { choice: 'sqlite', source: 'ai', rationale: 'Wrong: ignores the pin.' },
+      auth: { choice: 'better-auth', source: 'ai', rationale: 'Sessions and roles.' }
     }
     await writeFile(join(root, 'cases', 'pinned.json'), JSON.stringify(spec))
     assert.match(run('start', '--case', 'pinned', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /pinned database=postgresql/)
@@ -170,5 +172,42 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
 
     const counts = JSON.parse(run('plan', '--complexity', 'medium').stdout).frontendTrialCounts
     assert.equal(counts.nextjs, 1)
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
+
+test('every case is a real app with server-side data and authentication', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'c2n-trial-test-'))
+  try {
+    await mkdir(join(root, 'tools'))
+    await mkdir(join(root, 'cases'))
+    for (const file of ['trial.mjs', 'stack.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
+    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
+    const base = JSON.parse(await readFile(join(source, 'cases', 'expense-v1.json'), 'utf8'))
+    const attempt = async (change, pattern) => {
+      const spec = structuredClone(base)
+      spec.id = 'variant'
+      change(spec)
+      await writeFile(join(root, 'cases', 'variant.json'), JSON.stringify(spec))
+      const result = run('start', '--case', 'variant', '--mode', 'docs', '--agent', 'claude', '--model', 'm')
+      if (pattern) assert.match(result.stderr, pattern)
+      return result
+    }
+    await attempt(spec => { spec.stack.auth.choice = 'none' }, /needs a auth; "none" is not allowed/)
+    await attempt(spec => { spec.stack.backend.choice = 'none' }, /needs a backend/)
+    await attempt(spec => { spec.stack.database.choice = 'localstorage' }, /client-side only/)
+    await attempt(spec => { delete spec.auth }, /auth\.methods/)
+    await attempt(spec => { spec.auth.methods = ['oauth'] }, /works offline/)
+    await attempt(spec => { spec.auth.seedAccounts = spec.auth.seedAccounts.filter(a => a.role !== 'reviewer') }, /login for role reviewer/)
+    await attempt(spec => { spec.auth.seedAccounts[0].password = 'x' }, /Do not put passwords/)
+    await attempt(spec => { for (const r of spec.requirements) r.areas = (r.areas ?? []).filter(a => a !== 'authorization') }, /areas \["authorization"\]/)
+    const ok = await attempt(() => {})
+    assert.equal(ok.status, 0, ok.stderr)
+    const prompt = await readFile(join(root, 'apps', ok.stdout.trim(), 'PROMPT.md'), 'utf8')
+    assert.match(prompt, /## Authentication and real-app expectations/)
+    assert.match(prompt, /reviewer: reviewer@example.test/)
+    assert.match(prompt, /auth: \*\*custom-session\*\*/)
+    assert.match(prompt, /refused \(403\)/)
   } finally { await rm(root, { recursive: true, force: true }) }
 })

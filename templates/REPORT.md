@@ -4,6 +4,10 @@
 
 TODO: State the product, users, feature scope, frontend, backend, database, data volume and why those choices fit the frozen case.
 
+## Authentication and security
+
+TODO: Describe sign-in methods, session handling, password hashing, CSRF protection, how roles are enforced on the server, how seed accounts are created, and the integration tests that prove 401 and 403 responses. Note any c2n gap met in auth screens.
+
 ## Test strategy and evidence
 
 TODO: List every requirement, first-attempt and final result, exact test command, observed outcome, browser/viewport and accessibility checks. Link evidence files.

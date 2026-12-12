@@ -43,6 +43,8 @@ function validateCase(caseData, config) {
   }
   if (!caseData.origin?.request?.trim() || !caseData.title?.trim() || !caseData.problem?.trim()) fail('Case needs its original request, title and problem')
   if (!caseData.architecture?.rationale?.trim()) fail('Case needs architecture.rationale')
+  for (const requirement of caseData.requirements) if (requirement.areas !== undefined && (!Array.isArray(requirement.areas) || requirement.areas.some(area => typeof area !== 'string' || !area.trim()))) fail(`Requirement ${requirement.id} areas must be a list of names`)
+  validateAuth(caseData, config)
   validateStack(caseData, config)
   if (!caseData.users?.roles?.length || !Number.isInteger(caseData.users.expectedUsers) || !Number.isInteger(caseData.users.concurrentUsers)) fail('Case needs user roles and scale')
   if (!Number.isInteger(caseData.data?.seedRecords) || !Array.isArray(caseData.constraints) || !caseData.constraints.some(item => item.includes('@c2n/components'))) fail('Case needs data scale and c2n constraint')
@@ -64,20 +66,39 @@ function validateCase(caseData, config) {
     if (must < level.minMustRequirements) fail(`A ${caseData.complexity} case needs at least ${level.minMustRequirements} must requirements`)
     if (caseData.users.roles.length < level.minRoles) fail(`A ${caseData.complexity} case needs at least ${level.minRoles} user role(s)`)
     if (caseData.data.seedRecords < level.minSeedRecords) fail(`A ${caseData.complexity} case needs at least ${level.minSeedRecords} seed records`)
-    if (level.persistence && caseData.stack.backend.choice === 'none' && caseData.stack.database.choice === 'none' && !caseData.constraints.some(item => /persist/i.test(item))) fail(`A ${caseData.complexity} case needs persisted data: name a backend/database or a persistence constraint`)
+    for (const area of level.requiredAreas ?? []) if (!caseData.requirements.some(r => r.areas?.includes(area))) fail(`A ${caseData.complexity} case needs a requirement with areas ["${area}"]`)
     const kinds = caseData.acceptance?.testKinds ?? []
     for (const kind of level.testKinds) if (!kinds.includes(kind)) fail(`A ${caseData.complexity} case must list test kind "${kind}" in acceptance.testKinds`)
   }
 }
 
+function validateAuth(caseData, config) {
+  const auth = caseData.auth
+  const settings = config?.auth
+  if (!settings) return
+  if (!auth?.methods?.length || auth.methods.some(method => !settings.methods.includes(method))) fail(`Case needs auth.methods from: ${settings.methods.join(', ')}`)
+  if (!auth.methods.some(method => settings.localMethods.includes(method))) fail(`auth.methods needs one method that works offline in tests (${settings.localMethods.join(', ')}); ${settings.note}`)
+  if (!auth.session?.trim()) fail('Case needs auth.session (for example "httpOnly cookie session, 8h idle expiry")')
+  if (!Array.isArray(auth.seedAccounts) || !auth.seedAccounts.length) fail('Case needs auth.seedAccounts with one test account per role')
+  for (const role of caseData.users.roles) if (!auth.seedAccounts.some(account => account.role === role && account.login?.trim())) fail(`auth.seedAccounts needs a login for role ${role}`)
+  if (auth.seedAccounts.some(account => 'password' in account)) fail('Do not put passwords in the case; the app documents its dev seed passwords')
+}
+
 const loadConfig = () => json(join(root, 'benchmark.config.json'))
 const needsBrowser = spec => (spec.acceptance?.testKinds ?? []).some(kind => browserKinds.includes(kind))
+
+function renderAuth(caseData) {
+  const auth = caseData.auth
+  if (!auth) return ''
+  const accounts = auth.seedAccounts.map(account => `- ${account.role}: ${account.login}`).join('\n')
+  return `## Authentication and real-app expectations\n\nThis is a real application, not a UI mock: a server, a server-side database and server-enforced authentication.\n\nSign-in methods: ${auth.methods.join(', ')}. Session: ${auth.session}.${auth.notes ? ` ${auth.notes}` : ''}\n\nSeed accounts (document their development passwords in README.md, read real secrets from environment variables, never commit production secrets):\n${accounts}\n\n- Hash passwords with a current algorithm (argon2id, scrypt or bcrypt) and protect session cookies (httpOnly, SameSite, Secure outside localhost) and state-changing requests against CSRF.\n- Enforce authentication and every role rule on the server; hiding a control in the UI is not enough.\n- Integration tests must call the API directly and prove that an anonymous request is refused (401 or redirect to sign-in) and that a signed-in user without the role is refused (403).\n- Browser tests sign in through the real sign-in UI built with c2n components.\n- Validate input on the server as well as the client, and show loading, empty and error states.\n`
+}
 
 function renderPrompt(caseData) {
   const bullets = values => values.map(value => `- ${value}`).join('\n')
   const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}): ${r.text}`).join('\n')
   const scenarios = caseData.testScenarios.map(s => `### ${s.id} — ${s.requirementIds.join(', ')}\n${s.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected: ${s.expected}`).join('\n\n')
-  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderStack(caseData)}\n## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
+  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderStack(caseData)}\n${renderAuth(caseData)}\n## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
 }
 
 async function writeStarter(app, trialId, caseData, c2nVersion, config) {

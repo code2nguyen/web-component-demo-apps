@@ -72,7 +72,7 @@ export async function plan({ complexity, stackText }, config, appsDir) {
     origin: { stackRequest: stackText?.trim() || null, stackPins: pins },
     stack,
     productOwnerChooses: config.stack.requiredLayers.filter(layer => !stack[layer]),
-    developerMayAdd: 'any other dependency (ORM, validation, auth, styling, test tools); the runner records them',
+    developerMayAdd: 'any other dependency (ORM, validation, email, styling, test tools); the runner records them',
     scaffold: frontend?.scaffold ?? null,
     frontendTrialCounts: counts
   }
@@ -88,6 +88,9 @@ export function validateStack(caseData, config) {
     const entry = entries.get(item.choice)
     if (entry && entry.layer !== layer && !(layer === 'backend' && entry.layer === 'frontend')) fail(`Stack layer ${layer} names ${item.choice}, which is a ${entry.layer} choice`)
   }
+  const real = settings.realApp ?? {}
+  for (const layer of real.forbidNone ?? []) if (stack[layer]?.choice === 'none') fail(`A real app needs a ${layer}; "none" is not allowed for ${layer}`)
+  for (const layer of real.forbidClientOnly ?? []) if (entries.get(stack[layer]?.choice)?.clientOnly) fail(`${stack[layer].choice} is client-side only; a real app keeps ${layer} on the server`)
   if (!settings.frontends[stack.frontend.choice]) fail(`Unknown frontend "${stack.frontend.choice}"; use one of ${Object.keys(settings.frontends).join(', ')} or add it to benchmark.config.json stack.frontends`)
   for (const [layer, choice] of Object.entries(caseData.origin?.stackPins ?? {})) {
     if (stack[layer]?.choice !== choice || stack[layer]?.source !== 'user') fail(`The user pinned ${layer}=${choice}; the case must keep it with source "user"`)
@@ -187,5 +190,5 @@ export function stackErrors(detected) {
 export function renderStack(caseData) {
   const label = { user: 'pinned by the user — mandatory', rotation: 'assigned by framework rotation — mandatory', ai: 'chosen by the Product Owner' }
   const lines = Object.entries(caseData.stack).map(([layer, item]) => `- ${layer}: **${item.choice}** (${label[item.source]}). ${item.rationale}`)
-  return `## Technical stack\n\n${lines.join('\n')}\n\nUser-pinned and rotation-assigned layers are fixed. You may replace a Product Owner choice only with a documented reason in REPORT.md. You may add any other dependency (ORM, validation, auth, styling, test tools) that serves the requirements; the runner records every dependency it finds, and REPORT.md must say why each significant one was chosen.\n\n## App contract\n\nThe app root \`package.json\` is the only entry point the runner uses. It must provide \`build\`, \`test\` and, when browser or accessibility tests are required, \`test:e2e\` and \`serve:e2e\` (serve the whole app, backend included, at http://127.0.0.1:4173). Scaffold a framework with its official generator, preferably into \`web/\` (and a separate backend into \`api/\`), and wire the root scripts to it. Scripts must start any database or service they need without manual steps, using a \`DATABASE_URL\` that defaults to a disposable local instance. Pin \`@c2n/components\` to the exact recorded version in the package that renders the UI.\n`
+  return `## Technical stack\n\n${lines.join('\n')}\n\nUser-pinned and rotation-assigned layers are fixed. You may replace a Product Owner choice only with a documented reason in REPORT.md. You may add any other dependency (ORM, validation, email, styling, test tools) that serves the requirements; the runner records every dependency it finds, and REPORT.md must say why each significant one was chosen.\n\n## App contract\n\nThe app root \`package.json\` is the only entry point the runner uses. It must provide \`build\`, \`test\` and, when browser or accessibility tests are required, \`test:e2e\` and \`serve:e2e\` (serve the whole app, backend included, at http://127.0.0.1:4173). Scaffold a framework with its official generator, preferably into \`web/\` (and a separate backend into \`api/\`), and wire the root scripts to it. Scripts must start any database or service they need without manual steps, using a \`DATABASE_URL\` that defaults to a disposable local instance. Pin \`@c2n/components\` to the exact recorded version in the package that renders the UI.\n`
 }

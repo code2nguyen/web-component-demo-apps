@@ -27,6 +27,11 @@
       "choice": "sqlite",
       "source": "ai",
       "rationale": "A single-file database persists reviews with no service to run."
+    },
+    "auth": {
+      "choice": "custom-session",
+      "source": "ai",
+      "rationale": "Email and password with a hashed password and an httpOnly cookie session is enough for 25 internal users and exposes c2n form controls on the sign-in screen."
     }
   },
   "users": {
@@ -44,33 +49,66 @@
   "constraints": [
     "Use @c2n/components for visible UI controls",
     "Support keyboard operation",
-    "Store data across reloads"
+    "Store data on the server across reloads and restarts"
   ],
   "requirements": [
     {
       "id": "R1",
       "text": "Create an expense with amount, currency, date, category and note; reject invalid amounts.",
-      "priority": "must"
+      "priority": "must",
+      "areas": [
+        "validation"
+      ]
     },
     {
       "id": "R2",
       "text": "List expenses, filter by category and approval status, and sort by date or amount.",
-      "priority": "must"
+      "priority": "must",
+      "areas": [
+        "data-views"
+      ]
     },
     {
       "id": "R3",
       "text": "A reviewer can approve or reject a pending expense and see the updated status.",
-      "priority": "must"
+      "priority": "must",
+      "areas": [
+        "workflow",
+        "authorization"
+      ]
     },
     {
       "id": "R4",
       "text": "Show total expenses and category totals for the active filters.",
-      "priority": "must"
+      "priority": "must",
+      "areas": [
+        "data-views"
+      ]
     },
     {
       "id": "R5",
       "text": "Data persists across a reload and the app remains usable at narrow mobile widths.",
-      "priority": "must"
+      "priority": "must",
+      "areas": [
+        "persistence",
+        "responsive"
+      ]
+    },
+    {
+      "id": "R6",
+      "text": "Users sign in with email and password, stay signed in across reloads until sign-out or expiry, and every page and API except sign-in requires a session.",
+      "priority": "must",
+      "areas": [
+        "authentication"
+      ]
+    },
+    {
+      "id": "R7",
+      "text": "Employees see and create only their own expenses; only reviewers can list all expenses and approve or reject. The server enforces both rules.",
+      "priority": "must",
+      "areas": [
+        "authorization"
+      ]
     }
   ],
   "testScenarios": [
@@ -130,6 +168,32 @@
         "Repeat the primary flows with keyboard only and at a 375px viewport."
       ],
       "expected": "Saved state survives reload and all primary actions remain visible, focusable and operable."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Open the app while signed out.",
+        "Sign in with a wrong password, then with the seeded employee account.",
+        "Reload the page, then sign out and press Back.",
+        "Call the expenses API without a session cookie."
+      ],
+      "expected": "The wrong password shows an error without revealing which field was wrong; the correct one opens the app and survives reload; after sign-out the app returns to sign-in; the anonymous API call returns 401."
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R7"
+      ],
+      "steps": [
+        "Sign in as employee@example.test and list expenses.",
+        "Call the approve endpoint for a pending expense as that employee.",
+        "Sign in as employee2@example.test and request the first employee's expense by ID.",
+        "Sign in as the reviewer and list all expenses."
+      ],
+      "expected": "Employees see only their own records; the employee approve call returns 403 and the status stays pending; the cross-employee read returns 403 or 404; the reviewer sees every employee's records."
     }
   ],
   "performance": {
@@ -140,10 +204,32 @@
   "acceptance": {
     "testKinds": [
       "unit",
+      "integration",
       "browser",
       "accessibility",
       "build"
     ],
-    "notes": "Exercise the five requirements with representative and invalid data."
+    "notes": "Exercise every requirement with representative and invalid data; prove authentication and authorization through direct API calls as well as the UI."
+  },
+  "auth": {
+    "methods": [
+      "email-password"
+    ],
+    "session": "httpOnly SameSite=Lax cookie session, 8 hour idle expiry, sign-out invalidates it on the server",
+    "seedAccounts": [
+      {
+        "role": "employee",
+        "login": "employee@example.test"
+      },
+      {
+        "role": "employee",
+        "login": "employee2@example.test"
+      },
+      {
+        "role": "reviewer",
+        "login": "reviewer@example.test"
+      }
+    ],
+    "notes": "There is no self-registration; accounts are seeded."
   }
 }

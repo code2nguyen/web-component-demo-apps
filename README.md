@@ -17,6 +17,10 @@ $c2n-benchmark expense-v1 assisted
 
 `docs` permits c2n package types, README and public documentation. `assisted` also permits the official `c2n-components` skill and c2n MCP. The benchmark skill itself is available in both conditions. Record the exact tools available; never claim an unavailable tool was used.
 
+## Real applications
+
+Each trial builds a product a team could deploy, not a UI demo, so c2n is exercised in the flows where real gaps appear: sign-in and session expiry, server validation errors, loading and empty states, role-dependent screens and permission errors. At every complexity the case must have a server backend, a server-side database and authentication (`stack.auth` plus an `auth` section with sign-in methods, session rules and one seed account per role). Medium adds server-enforced role authorization and complex adds account lifecycle. Integration tests call the API directly to prove 401 and 403 responses, and browser tests sign in through the c2n UI. `trial.mjs start` rejects a case that misses any of this.
+
 ## Choosing the technical stack
 
 Add stack words after the complexity to pin layers; leave them out to let the trial decide:
@@ -30,10 +34,10 @@ Add stack words after the complexity to pin layers; leave them out to let the tr
 
 | Who decides | What | How it is recorded |
 | --- | --- | --- |
-| You | Any layer you name. Known names map to a layer automatically (`nextjs` → frontend, `postgres` → database, `drizzle` → orm, `fastapi` → backend); otherwise write `layer=choice`. | `origin.stackPins` and `stack.<layer>.source = "user"` in the case; `start` refuses a case that drops a pin |
+| You | Any layer you name. Known names map to a layer automatically (`nextjs` → frontend, `postgres` → database, `drizzle` → orm, `fastapi` → backend, `better-auth` → auth); otherwise write `layer=choice`. | `origin.stackPins` and `stack.<layer>.source = "user"` in the case; `start` refuses a case that drops a pin |
 | Rotation | The frontend when you name none: the least-tested framework in `benchmark.config.json` → `stack.rotation`, so coverage spreads across vanilla, React, SvelteKit, Next.js, Vue, Svelte, Angular and Lit | `source = "rotation"` |
-| Product Owner | Remaining required layers (frontend, backend, database), each with a rationale, `none` allowed | `source = "ai"` |
-| Developer | Any other dependency: Drizzle, Prisma, Zod, FastAPI, auth, styling, test tools | Detected from every `package.json`, `requirements*.txt` and `pyproject.toml` into `ai.json.stack.additionalDependencies` |
+| Product Owner | Remaining required layers (frontend, backend, database, auth), each with a rationale | `source = "ai"` |
+| Developer | Any other dependency: Drizzle, Prisma, Zod, FastAPI, styling, test tools | Detected from every `package.json`, `requirements*.txt` and `pyproject.toml` into `ai.json.stack.additionalDependencies` |
 
 `node tools/trial.mjs plan --complexity medium --stack "nextjs postgresql"` shows the result before a case is written, and `node tools/trial.mjs stack <trial-id>` shows what an app really uses. `validate` fails when the frontend or a pinned layer is missing from the app's dependencies and warns for other changes. To support a new framework or tool, add it to `stack.frontends` or `stack.known` in `benchmark.config.json` with its detection packages and aliases.
 
