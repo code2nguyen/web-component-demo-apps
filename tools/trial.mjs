@@ -36,6 +36,27 @@ function validateCase(caseData) {
     if (!/^R[1-9][0-9]*$/.test(requirement.id) || !requirement.text?.trim() || ids.has(requirement.id)) fail('Case requirement IDs and text must be unique and valid')
     ids.add(requirement.id)
   }
+  if (!caseData.origin?.request?.trim() || !caseData.title?.trim() || !caseData.problem?.trim()) fail('Case needs its original request, title and problem')
+  if (!caseData.architecture?.frontend?.trim() || !caseData.architecture?.backend?.trim() || !caseData.architecture?.database?.trim() || !caseData.architecture?.rationale?.trim()) fail('Case needs frontend, backend, database and rationale; use "none" where appropriate')
+  if (!caseData.users?.roles?.length || !Number.isInteger(caseData.users.expectedUsers) || !Number.isInteger(caseData.users.concurrentUsers)) fail('Case needs user roles and scale')
+  if (!Number.isInteger(caseData.data?.seedRecords) || !Array.isArray(caseData.constraints) || !caseData.constraints.some(item => item.includes('@c2n/components'))) fail('Case needs data scale and c2n constraint')
+  if (!Array.isArray(caseData.testScenarios) || !caseData.testScenarios.length) fail('Case needs acceptance scenarios')
+  const covered = new Set()
+  for (const scenario of caseData.testScenarios) {
+    if (!scenario.id?.trim() || !scenario.steps?.length || !scenario.expected?.trim() || !scenario.requirementIds?.length) fail('Acceptance scenarios need IDs, steps, expected outcomes and requirements')
+    for (const id of scenario.requirementIds) {
+      if (!ids.has(id)) fail(`Scenario references unknown requirement ${id}`)
+      covered.add(id)
+    }
+  }
+  if ([...ids].some(id => !covered.has(id))) fail('Every requirement needs an acceptance scenario')
+}
+
+function renderPrompt(caseData) {
+  const bullets = values => values.map(value => `- ${value}`).join('\n')
+  const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}): ${r.text}`).join('\n')
+  const scenarios = caseData.testScenarios.map(s => `### ${s.id} — ${s.requirementIds.join(', ')}\n${s.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected: ${s.expected}`).join('\n\n')
+  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\nFrontend: ${caseData.architecture.frontend}. Backend: ${caseData.architecture.backend}. Database: ${caseData.architecture.database}. Rationale: ${caseData.architecture.rationale}\n\n## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
 }
 
 async function writeStarter(app, trialId, caseData, c2nVersion) {
@@ -73,10 +94,12 @@ async function start(options) {
     await save(lockPath, { trialId: id, startedAt: new Date().toISOString() })
     await mkdir(app)
     await cp(casePath, join(app, 'case.json'))
+    const prompt = renderPrompt(caseData)
+    await writeFile(join(app, 'PROMPT.md'), prompt)
     await writeStarter(app, id, caseData, c2nVersion)
     await save(join(app, 'ai.json'), {
       schemaVersion: 1, trialId: id, caseId, complexity: caseData.complexity, mode, agent, model,
-      c2nVersion, caseSha256: hash(caseText), startedAt: new Date().toISOString(), firstAttemptAt: null, finishedAt: null,
+      c2nVersion, caseSha256: hash(caseText), promptSha256: hash(prompt), startedAt: new Date().toISOString(), firstAttemptAt: null, finishedAt: null,
       status: 'in_progress', availableTools: [],
       requirements: caseData.requirements.map(({ id }) => ({ id, firstAttempt: 'pending', firstEvidence: null, final: 'pending', finalEvidence: null })),
       checks: { first: null, final: null },
@@ -177,7 +200,7 @@ async function checkpoint(id) {
   if (hash(await readFile(join(app, 'case.json'))) !== ai.caseSha256) fail('Frozen case changed')
   if (!ai.checks.first) fail('Run check --phase first before checkpoint')
   if (ai.requirements.some(r => !['pass', 'fail', 'untested'].includes(r.firstAttempt) || !r.firstEvidence?.trim())) fail('Every first-attempt result needs status and evidence or a reason')
-  const snapshot = { trialId: id, at: new Date().toISOString(), caseSha256: ai.caseSha256, requirements: ai.requirements.map(({ id, firstAttempt, firstEvidence }) => ({ id, firstAttempt, firstEvidence })), checks: ai.checks.first, sourceSha256: await sourceHashes(app) }
+  const snapshot = { trialId: id, at: new Date().toISOString(), caseSha256: ai.caseSha256, promptSha256: ai.promptSha256, requirements: ai.requirements.map(({ id, firstAttempt, firstEvidence }) => ({ id, firstAttempt, firstEvidence })), checks: ai.checks.first, sourceSha256: await sourceHashes(app) }
   const file = await open(join(app, 'first-attempt.json'), 'wx').catch(error => error.code === 'EEXIST' ? fail('First attempt already frozen') : Promise.reject(error))
   try { await file.writeFile(`${JSON.stringify(snapshot, null, 2)}\n`) } finally { await file.close() }
   ai.firstAttemptAt = snapshot.at
@@ -193,6 +216,8 @@ async function validate(id, { complete = false } = {}) {
   validateCase(spec)
   const errors = []
   if (ai.caseSha256 !== hash(caseText)) errors.push('Frozen case changed')
+  const prompt = await readFile(join(app, 'PROMPT.md'), 'utf8').catch(() => '')
+  if (!prompt || ai.promptSha256 !== hash(prompt) || prompt !== renderPrompt(spec)) errors.push('Frozen developer prompt changed')
   if (ai.trialId !== id || ai.caseId !== spec.id || ai.complexity !== spec.complexity) errors.push('Trial metadata differs from case')
   const pkg = await json(join(app, 'package.json'))
   if (pkg.dependencies?.['@c2n/components'] !== ai.c2nVersion) errors.push('App c2n dependency differs from recorded version')
@@ -200,7 +225,7 @@ async function validate(id, { complete = false } = {}) {
   let first
   try { first = await json(join(app, 'first-attempt.json')) } catch { errors.push('Missing first-attempt.json') }
   if (first) {
-    if (first.at !== ai.firstAttemptAt || first.caseSha256 !== ai.caseSha256 || JSON.stringify(first.checks) !== JSON.stringify(ai.checks.first)) errors.push('First-attempt checkpoint metadata changed')
+    if (first.at !== ai.firstAttemptAt || first.caseSha256 !== ai.caseSha256 || first.promptSha256 !== ai.promptSha256 || JSON.stringify(first.checks) !== JSON.stringify(ai.checks.first)) errors.push('First-attempt checkpoint metadata changed')
     for (const frozen of first.requirements) {
       const current = ai.requirements.find(r => r.id === frozen.id)
       if (!current || current.firstAttempt !== frozen.firstAttempt || current.firstEvidence !== frozen.firstEvidence) errors.push(`First-attempt result changed for ${frozen.id}`)

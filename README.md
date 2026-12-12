@@ -6,7 +6,7 @@ Independent applications built with [`@c2n/components`](https://github.com/code2
 
 In a fresh Codex session, invoke `$c2n-benchmark simple`, `$c2n-benchmark medium`, or `$c2n-benchmark complex`. In Claude Code, use `/c2n-benchmark` with the same argument. The agent chooses the product, users, feature set, architecture, data, performance targets and tests, then builds one app at a time. It records a first-attempt checkpoint before corrections, validates the final app, and writes reports.
 
-For a controlled comparison, reuse one case and run each condition in a **fresh session** with the same model version and c2n package version:
+For a controlled comparison, reuse one case and run each condition in a **fresh session** with the same model version and c2n package version. The runner renders the same frozen `PROMPT.md` from that case in both conditions:
 
 ```text
 $c2n-benchmark expense-v1 docs
@@ -31,7 +31,13 @@ $c2n-benchmark expense-v1 assisted
 | `.claude/skills/c2n-benchmark/` | Claude Code benchmark skill |
 | `.agents/roles/product-owner.md` | Independent product review contract |
 
-The starter is intentionally small. An agent may choose a frontend framework, backend and database that suit its case. Each app must import and use real c2n components. No central app dependency tree is shared. Commit each app's lockfile and report.
+The starter is intentionally small. The Product Owner chooses a frontend framework, backend and database for each new case, including `none` where appropriate. Each app must import and use real c2n components. No central app dependency tree is shared. Commit each app's lockfile and report.
+
+## Scenario generation
+
+`cases/expense-v1.json` is a fixed example for controlled comparisons. It defines a product, scale, architecture, requirements and test journeys. It is not the only scenario and is not automatically selected when you request a complexity level.
+
+For `$c2n-benchmark medium`, the Product Owner agent chooses a new product and writes a new case with a unique ID. The case records the original short request, the Product Owner's detailed specification and acceptance journeys. `trial.mjs start` validates that every requirement has a journey, then renders `apps/<trial-id>/PROMPT.md`. This is the full developer prompt; its hash is stored and validated so later fixes or paired test conditions cannot quietly change it. The AI creates the scenario; the CLI freezes and checks it.
 
 ## Trial protocol
 
@@ -56,7 +62,7 @@ node tools/trial.mjs finish <trial-id>
 node tools/results.mjs expense-v1
 ```
 
-`cases/expense-v1.json` is a fixed example for comparisons. For a new request such as `medium`, the agent creates a new case and freezes it before building. Trial IDs are unique, so runs never overwrite one another.
+For a new request such as `medium`, the agent creates a new case and freezes it before building. Trial IDs are unique, so runs never overwrite one another.
 
 ## Measurement rules
 

@@ -13,7 +13,7 @@ Accept a complexity (`simple`, `medium`, `complex`) or a case ID, optionally fol
 
 Read `AGENTS.md` and `.agents/roles/product-owner.md`. If the host supports a separate agent, delegate the Product Owner role to it for case drafting and final acceptance review. Ask it to write the specification and requirements, but keep implementation with the developer. If no separate agent is available, perform the role and mark `reviewer.independent` false in `ai.json`.
 
-For a named case, read `cases/<id>.json`. For a complexity, select an app concept that exercises several relevant c2n capabilities and create a new case with a unique ID. Decide users, expected concurrency, features, business rules, frontend, backend, database, seed data, dataset size, performance targets and test strategy. Backend and database may be local or omitted when the chosen scope makes them unnecessary; explain the choice. Use the `expense-v1` case as a shape example. Freeze the case before implementation; do not rewrite it to make failures pass. Have the Product Owner validate that each must-have requirement is testable.
+For a named case, read `cases/<id>.json`. For a complexity-only request, **create a new case and product** with a unique ID; do not reuse `expense-v1` or any other existing app. Store the user's original short request in `origin.request`. Decide users, expected concurrency, features, business rules, frontend, backend, database, seed data, dataset size, performance targets and test strategy. Backend and database may be `none` when the chosen scope makes them unnecessary; explain the choice in `architecture.rationale`. Write concrete `testScenarios` with steps and expected outcomes that cover every requirement. Use `expense-v1` only as a schema example. Freeze the case before implementation; do not rewrite it to make failures pass. Have the Product Owner validate that each must-have requirement is testable.
 
 ## 2. Condition and trial identity
 
@@ -25,7 +25,7 @@ Record exact agent, model, model version if exposed, c2n package version, condit
 node tools/trial.mjs start --case <case-id> --mode docs|assisted --agent codex|claude --model <model-id>
 ```
 
-The command prints the unique trial ID and creates `apps/<trial-id>/`. Install dependencies there and commit the lockfile. The starter imports the c2n theme and one real component; replace it with the app. Inspect actual package APIs and examples before use. Record intended versus actual APIs and documentation lookups as they occur, including failed guesses.
+The command prints the unique trial ID and creates `apps/<trial-id>/`. It renders `PROMPT.md` from the frozen case and records its hash. Use that exact prompt for development in both `docs` and `assisted` conditions; the only difference is tool availability. Install dependencies there and commit the lockfile. The starter imports the c2n theme and one real component; replace it with the app. Inspect actual package APIs and examples before use. Record intended versus actual APIs and documentation lookups as they occur, including failed guesses.
 
 ## 3. First attempt
 

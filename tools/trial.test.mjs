@@ -18,13 +18,23 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await cp(join(source, 'templates', 'REPORT.md'), join(root, 'templates', 'REPORT.md'))
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
-    const spec = { schemaVersion: 1, id: 'fixture', complexity: 'simple', title: 'Fixture app', problem: 'Test the trial runner.', requirements: [{ id: 'R1', text: 'Show a page.', priority: 'must' }] }
+    const spec = {
+      schemaVersion: 1, id: 'fixture', complexity: 'simple', origin: { request: 'Create a simple test app.' },
+      title: 'Fixture app', domain: 'testing', problem: 'Test the trial runner.',
+      architecture: { frontend: 'Vite', backend: 'none', database: 'none', rationale: 'A single static page needs no server.' },
+      users: { roles: ['tester'], expectedUsers: 2, concurrentUsers: 1 }, data: { seedRecords: 3 },
+      constraints: ['Use @c2n/components'], requirements: [{ id: 'R1', text: 'Show a page.', priority: 'must' }],
+      testScenarios: [{ id: 'S1', requirementIds: ['R1'], steps: ['Open the page.'], expected: 'The page is visible.' }]
+    }
     await writeFile(join(root, 'cases', 'fixture.json'), `${JSON.stringify(spec)}\n`)
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const started = run('start', '--case', 'fixture', '--mode', 'docs', '--agent', 'codex', '--model', 'test-model')
     assert.equal(started.status, 0, started.stderr)
     const id = started.stdout.trim()
     const app = join(root, 'apps', id)
+    const prompt = await readFile(join(app, 'PROMPT.md'), 'utf8')
+    assert.match(prompt, /Original request: Create a simple test app/)
+    assert.match(prompt, /Open the page/)
     const aiPath = join(app, 'ai.json')
     const pkgPath = join(app, 'package.json')
     const pkg = JSON.parse(await readFile(pkgPath, 'utf8'))
@@ -53,11 +63,17 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     after.requirements[0].firstAttempt = 'fail'
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
     assert.equal(run('validate', id).status, 0)
+    await writeFile(join(app, 'PROMPT.md'), `${prompt}\nA changed instruction.\n`)
+    assert.match(run('validate', id).stderr, /Frozen developer prompt changed/)
+    await writeFile(join(app, 'PROMPT.md'), prompt)
     const changed = { ...spec, title: 'Changed case' }
     await writeFile(join(app, 'case.json'), `${JSON.stringify(changed)}\n`)
     assert.match(run('validate', id).stderr, /Frozen case changed/)
     await writeFile(join(app, 'case.json'), `${JSON.stringify(spec)}\n`)
     assert.equal(run('finish', id).status, 0)
     assert.equal(JSON.parse(await readFile(aiPath, 'utf8')).status, 'completed')
+    const assisted = run('start', '--case', 'fixture', '--mode', 'assisted', '--agent', 'codex', '--model', 'test-model')
+    assert.equal(assisted.status, 0, assisted.stderr)
+    assert.equal(await readFile(join(root, 'apps', assisted.stdout.trim(), 'PROMPT.md'), 'utf8'), prompt)
   } finally { await rm(root, { recursive: true, force: true }) }
 })
