@@ -1,0 +1,830 @@
+{
+  "schemaVersion": 1,
+  "id": "folio-v1",
+  "complexity": "complex",
+  "origin": {
+    "stackRequest": "sveltekit postgresql api=postgrest",
+    "stackPins": {
+      "frontend": "sveltekit",
+      "database": "postgresql",
+      "api": "postgrest"
+    },
+    "request": "Checkout web-components-demo-app repos then start skill benchmark for complex level for sveltkit, postgrest and have authentication",
+    "specificationMethod": "Independent Product Owner agent"
+  },
+  "title": "Folio · Exhibition planner",
+  "domain": "Museum collections",
+  "problem": "Museum teams need to find objects across a large multilingual collection, assemble a room sequence and approve exhibitions together.",
+  "architecture": {
+    "rationale": "SvelteKit authenticates each request and enforces roles before calling a private local PostgREST instance for all collection and show reads and writes. PostgreSQL transactions protect concurrent edits. Better Auth stores sessions in a separate schema outside PostgREST. Mailpit captures account mail locally."
+  },
+  "stack": {
+    "frontend": {
+      "choice": "sveltekit",
+      "source": "user",
+      "rationale": "Requested framework for the interactive catalog."
+    },
+    "database": {
+      "choice": "postgresql",
+      "source": "user",
+      "rationale": "Requested transactional store for objects and versioned exhibitions."
+    },
+    "api": {
+      "choice": "postgrest",
+      "source": "user",
+      "rationale": "Requested local REST interface to PostgreSQL domain tables."
+    },
+    "backend": {
+      "choice": "sveltekit-server",
+      "source": "ai",
+      "rationale": "Same-origin routes enforce permissions and keep PostgREST credentials server-side."
+    },
+    "auth": {
+      "choice": "better-auth",
+      "source": "ai",
+      "rationale": "Server-side sessions and password reset with a PostgreSQL adapter."
+    }
+  },
+  "services": [
+    {
+      "kind": "email",
+      "purpose": "Invitation and password reset messages",
+      "local": "mailpit",
+      "runsWith": "process",
+      "requirementIds": [
+        "R3"
+      ]
+    }
+  ],
+  "auth": {
+    "methods": [
+      "email-password"
+    ],
+    "session": "HTTP-only SameSite=Lax cookie, database sessions expire after eight hours and are revoked on logout or password reset.",
+    "seedAccounts": [
+      {
+        "role": "viewer",
+        "login": "viewer@example.test"
+      },
+      {
+        "role": "curator",
+        "login": "curator@example.test"
+      },
+      {
+        "role": "director",
+        "login": "director@example.test"
+      }
+    ]
+  },
+  "realApp": {
+    "rule": "Build a real application: complex UI on a thin but real backend. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "baseline": [
+      "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "Configuration from environment variables, with every variable and its local default in .env.example",
+      "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "A health endpoint reporting database and service connectivity",
+      "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "Server-side input validation, security headers and rate limiting on sign-in",
+      "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
+    ],
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "effort": "Spend about 80% of the effort on a complex, polished UI and user experience and about 20% on the backend. Keep the backend thin: framework server routes or a small API, an ORM, an auth library and the libraries in the policy below; add no server feature the requirements do not need."
+  },
+  "users": {
+    "roles": [
+      "viewer",
+      "curator",
+      "director"
+    ],
+    "expectedUsers": 60,
+    "concurrentUsers": 12,
+    "permissionMatrix": {
+      "viewer": [
+        "read collection and shows"
+      ],
+      "curator": [
+        "viewer rights",
+        "create and edit drafts",
+        "submit for approval"
+      ],
+      "director": [
+        "curator rights",
+        "approve or return submissions",
+        "invite viewers"
+      ]
+    }
+  },
+  "data": {
+    "seedRecords": 100000,
+    "growthRecordsPerMonth": 350,
+    "notes": "Seed 100,000 objects, 600 lenders, 25 drafts including Tide with 4 objects in Gallery A, and 5 submissions. Include Café Bleu, Café Noir and exactly one accession F-000001. Generate seed and seed:perf data with an open-source generator such as @faker-js/faker (several locales) or Python Faker from a fixed random seed, so every run gets the same data, then add hand-picked edge records for each declared trait. Spread the traits across the whole dataset, not on one demo row; at least 5% of records carry one or more traits, and the first page of every list shows some. Include a separate 500-object draft and an Arabic title with no maker and 150 events. Run each journey from isolated seeded state.",
+    "traits": [
+      {
+        "trait": "long-text",
+        "where": "180-character titles and unbroken 60-letter identifiers in grid and drawer"
+      },
+      {
+        "trait": "unicode",
+        "where": "Vietnamese, accented French, CJK, emoji and combining marks in title search"
+      },
+      {
+        "trait": "rtl",
+        "where": "Arabic and Hebrew titles alongside accession numbers in grid"
+      },
+      {
+        "trait": "missing-optional",
+        "where": "Null makers and dates on object details"
+      },
+      {
+        "trait": "markup-like",
+        "where": "USD insurance values from zero to billions in grid and summary"
+      },
+      {
+        "trait": "extreme-numbers",
+        "where": "600 lenders in catalog filter"
+      },
+      {
+        "trait": "large-option-lists",
+        "where": "Lender names differing by spacing or accent alongside distinct IDs in picker"
+      },
+      {
+        "trait": "near-duplicates",
+        "where": "Zero to 150 provenance events in object drawer"
+      },
+      {
+        "trait": "many-related",
+        "where": "Event dates around DST and midnight in UTC history"
+      },
+      {
+        "trait": "date-edges",
+        "where": "Literal HTML, entities and quotes in object titles and multiline notes"
+      }
+    ]
+  },
+  "constraints": [
+    "Use @c2n/components for visible UI controls",
+    "Exercise all actions with keyboard and touch at desktop and 375px. Use local services only."
+  ],
+  "ui": {
+    "screens": [
+      {
+        "id": "account",
+        "purpose": "Sign in, accept invites and reset passwords"
+      },
+      {
+        "id": "catalog",
+        "purpose": "Find and select objects"
+      },
+      {
+        "id": "detail",
+        "purpose": "Inspect full metadata and provenance"
+      },
+      {
+        "id": "studio",
+        "purpose": "Create and arrange draft shows"
+      },
+      {
+        "id": "review",
+        "purpose": "Review pending exhibitions"
+      },
+      {
+        "id": "overview",
+        "purpose": "Compare collection and show counts"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "data-grid",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "pattern": "combobox-typeahead",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "pattern": "dialog-drawer",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "master-detail",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "multi-step-wizard",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "pattern": "complex-form",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "pattern": "bulk-actions",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "pattern": "optimistic-undo",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "pattern": "toasts-notifications",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "pattern": "drag-and-drop",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "pattern": "virtualized-list",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "pattern": "dashboard-charts",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "pattern": "command-palette",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "pattern": "keyboard-shortcuts",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "pattern": "loading-empty-error-states",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "pattern": "responsive-navigation",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "pattern": "real-time-updates",
+        "requirementIds": [
+          "R12"
+        ]
+      },
+      {
+        "pattern": "inline-editing",
+        "requirementIds": [
+          "R13"
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Require server authentication for every collection route and restore the requested URL after login.",
+      "focus": "backend",
+      "priority": "must",
+      "areas": [
+        "authentication"
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "Apply the role matrix in the UI and server. Restrict PostgREST to authorized server traffic.",
+      "focus": "backend",
+      "priority": "must",
+      "areas": [
+        "authorization"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Directors invite viewers. Provide expiring single-use invitation and reset links, with session revocation.",
+      "focus": "backend",
+      "priority": "must",
+      "areas": [
+        "account-lifecycle"
+      ]
+    },
+    {
+      "id": "R4",
+      "text": "Provide a paged object grid with accent-insensitive search, lender filtering, stable value sort, count and URL state.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    },
+    {
+      "id": "R5",
+      "text": "Open a linked object drawer with full titles, currency and paged provenance.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    },
+    {
+      "id": "R6",
+      "text": "Curators create drafts by entering title, dates and notes, choosing rooms, then reviewing. Require a 1–100 character trimmed title, end after start and at least one room.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    },
+    {
+      "id": "R7",
+      "text": "Add selected objects to a draft room in bulk with immediate feedback and ten-second undo. Each object appears once per show.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    },
+    {
+      "id": "R8",
+      "text": "Arrange an exhibition in a virtualized room list with drag and explicit move buttons.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    },
+    {
+      "id": "R9",
+      "text": "Show draft, submitted and approved counts with accessible labels and drilldown.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    },
+    {
+      "id": "R10",
+      "text": "Offer role-aware commands and accession lookup from every private screen.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    },
+    {
+      "id": "R11",
+      "text": "Keep navigation and retries usable at 375px with stable loading placeholders, empty result guidance and visible focus.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    },
+    {
+      "id": "R12",
+      "text": "Refresh active drafts every ten seconds and flag version conflicts without discarding local notes.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    },
+    {
+      "id": "R13",
+      "text": "Edit draft labels inline and submit only nonempty shows. Directors can return submissions with a required reason.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": []
+    }
+  ],
+  "testScenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1"
+      ],
+      "steps": [
+        "Visit a private object anonymously and request its API.",
+        "Try a wrong password, toggle password visibility, then sign in as viewer.",
+        "Log out and replay the old session."
+      ],
+      "expected": "Anonymous and revoked sessions receive 401. Invalid login shows a clear error. Valid login restores the object and logout clears private content."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Try draft creation as viewer and approval as curator through UI and API.",
+        "Request objects directly from PostgREST anonymously.",
+        "Approve a submission as director and reload."
+      ],
+      "expected": "Forbidden controls are absent and application writes return 403. No anonymous domain rows are accessible. Approval persists and locks the show."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R3"
+      ],
+      "steps": [
+        "Invite a new viewer as director and inspect Mailpit API.",
+        "Accept the link, set a password, sign in, request a reset and follow the second email.",
+        "Reuse each link and retry the old session, then sign in with the new password."
+      ],
+      "expected": "Both emails arrive. Replays fail, the old session receives 401 and the new password restores viewer access only."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R4"
+      ],
+      "steps": [
+        "As curator search cafe and inspect both Café records.",
+        "Pick a lender by ID via keyboard, sort by value, reload and clear search."
+      ],
+      "expected": "Matching rows and count reflect all filters, ties sort by accession, reload restores state and clearing keeps lender and order."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Open a long Arabic title with no maker from the grid.",
+        "Read its full title, page through events and close with Escape."
+      ],
+      "expected": "Text direction is correct, missing maker uses a dash, UTC events stay ordered, and focus returns to the row."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Enter reverse dates and a blank title then follow error links.",
+        "Correct the fields, choose two rooms, review, go back and change notes.",
+        "Finish and reload."
+      ],
+      "expected": "Invalid steps stay open with focused errors. Prior input survives navigation and one draft appears with the revised notes."
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R7"
+      ],
+      "steps": [
+        "Select three unassigned objects and add to Tide, Gallery A.",
+        "Undo and reload.",
+        "Repeat the addition twice."
+      ],
+      "expected": "Count immediately rises from four to seven. Undo restores four after reload. Repeating leaves seven unique entries."
+    },
+    {
+      "id": "S8",
+      "requirementIds": [
+        "R8"
+      ],
+      "steps": [
+        "As curator drag the last object in Tide to first.",
+        "Move it down with the keyboard and reload.",
+        "Scroll through a 500-object seeded draft."
+      ],
+      "expected": "Order persists with the moved item second. All 500 objects are reachable with fewer than 100 mounted rows."
+    },
+    {
+      "id": "S9",
+      "requirementIds": [
+        "R9"
+      ],
+      "steps": [
+        "Read the overview as viewer.",
+        "Activate Submitted via keyboard and return with Back."
+      ],
+      "expected": "The filtered show list matches the chart count and Back restores the overview."
+    },
+    {
+      "id": "S10",
+      "requirementIds": [
+        "R10"
+      ],
+      "steps": [
+        "As viewer open the palette with Ctrl+K, search Create and dismiss.",
+        "Reopen from touch navigation and choose F-000001."
+      ],
+      "expected": "No create command appears, dismissal restores focus and the selected object opens."
+    },
+    {
+      "id": "S11",
+      "requirementIds": [
+        "R11"
+      ],
+      "steps": [
+        "Use phone navigation to open the catalog under delay.",
+        "Search for a nonexistent title, clear filters and fail the next page request.",
+        "Retry and audit with axe."
+      ],
+      "expected": "Skeletons reserve space. Empty results offer clear filters. Retry restores rows without horizontal page scroll or serious or critical axe violations."
+    },
+    {
+      "id": "S12",
+      "requirementIds": [
+        "R12"
+      ],
+      "steps": [
+        "Open Tide in two curator sessions and type notes in one.",
+        "Save different notes in the other, wait for refresh and try saving the first.",
+        "Compare versions and explicitly accept the server copy."
+      ],
+      "expected": "Within 15 seconds an update indicator appears. Unsaved text remains available, stale writes fail with 409 and accepting remote notes resolves the conflict."
+    },
+    {
+      "id": "S13",
+      "requirementIds": [
+        "R13"
+      ],
+      "steps": [
+        "As curator edit a label and submit Tide.",
+        "As director try returning with no reason, then enter Lighting review and return.",
+        "Reopen as curator."
+      ],
+      "expected": "Label persists, submitted shows are read-only, empty reasons fail and the returned draft is editable with its reason visible."
+    }
+  ],
+  "performance": {
+    "datasetRecords": 100000,
+    "interactions": [
+      {
+        "id": "P1",
+        "kind": "load",
+        "description": "Cold catalog visit until first rows and count appear",
+        "scenarioIds": [
+          "S4"
+        ]
+      },
+      {
+        "id": "P2",
+        "kind": "filter",
+        "description": "Search cafe until matching rows and count appear",
+        "scenarioIds": [
+          "S4"
+        ]
+      },
+      {
+        "id": "P3",
+        "kind": "sort",
+        "description": "Select value descending until highest values show first",
+        "scenarioIds": [
+          "S4"
+        ]
+      },
+      {
+        "id": "P4",
+        "kind": "open",
+        "description": "Activate row until drawer title appears",
+        "scenarioIds": [
+          "S5"
+        ]
+      },
+      {
+        "id": "P5",
+        "kind": "input",
+        "description": "Type a title character until painted",
+        "scenarioIds": [
+          "S6"
+        ]
+      },
+      {
+        "id": "P6",
+        "kind": "navigate",
+        "description": "Activate Submitted until filtered list renders",
+        "scenarioIds": [
+          "S9"
+        ]
+      },
+      {
+        "id": "P7",
+        "kind": "refresh",
+        "description": "Poll Tide until changed notes appear in a clean editor",
+        "scenarioIds": [
+          "S12"
+        ]
+      },
+      {
+        "id": "P8",
+        "kind": "animation",
+        "description": "Measure drawer slide from activation to settled position",
+        "scenarioIds": [
+          "S5"
+        ]
+      },
+      {
+        "id": "P9",
+        "kind": "scroll",
+        "description": "Scroll 500-object room for three seconds until release",
+        "scenarioIds": [
+          "S8"
+        ]
+      },
+      {
+        "id": "P10",
+        "kind": "bulk",
+        "description": "Add three objects until updated count paints",
+        "scenarioIds": [
+          "S7"
+        ]
+      },
+      {
+        "id": "P11",
+        "kind": "open",
+        "description": "Press Ctrl+K until command input receives focus",
+        "scenarioIds": [
+          "S10"
+        ]
+      },
+      {
+        "id": "P12",
+        "kind": "input",
+        "description": "Type an accession digit until painted",
+        "scenarioIds": [
+          "S10"
+        ]
+      }
+    ]
+  },
+  "acceptance": {
+    "testKinds": [
+      "workflow",
+      "integration",
+      "accessibility",
+      "build",
+      "performance"
+    ],
+    "notes": "Run independent Playwright journeys using real services at desktop and 375px, check direct API permissions, axe, production build and all default p95 budgets at 4x CPU slowdown."
+  },
+  "edgeCases": [
+    {
+      "id": "E1",
+      "kind": "stale-response",
+      "requirementIds": [
+        "R4"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Delay cafe results.",
+        "Type cafe then cafe bleu and release in reverse."
+      ],
+      "expected": "only the latest query's results show, the count matches, no flicker of older results, earlier requests cancelled or ignored."
+    },
+    {
+      "id": "E2",
+      "kind": "filter-churn",
+      "requirementIds": [
+        "R4"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Change lender and sort rapidly.",
+        "Page then clear lender."
+      ],
+      "expected": "results, counts, URL state and selection stay consistent with the final combination."
+    },
+    {
+      "id": "E3",
+      "kind": "switch-during-load",
+      "requirementIds": [
+        "R9"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Hold catalog response.",
+        "Visit overview then return and release."
+      ],
+      "expected": "no stale data shown in the new view, no console errors, no duplicate requests left running, the view you return to is correct."
+    },
+    {
+      "id": "E4",
+      "kind": "edit-while-refresh",
+      "requirementIds": [
+        "R12"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Edit Tide notes.",
+        "Trigger a refresh from another session."
+      ],
+      "expected": "no lost input, selection, scroll position or focus."
+    },
+    {
+      "id": "E5",
+      "kind": "rapid-repeat",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Complete the show wizard.",
+        "Double-click Finish and press Enter."
+      ],
+      "expected": "exactly one write; the control shows progress and prevents repeats."
+    },
+    {
+      "id": "E6",
+      "kind": "slow-network",
+      "requirementIds": [
+        "R11"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Delay grid by three seconds.",
+        "Open catalog and move focus."
+      ],
+      "expected": "immediate feedback, skeletons the size of the content, actions disabled or queued, no layout jump when data arrives."
+    },
+    {
+      "id": "E7",
+      "kind": "server-error",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Fail Finish once with 500.",
+        "Retry the same draft."
+      ],
+      "expected": "a clear error near the affected area, a retry, user input preserved, nothing left half-applied."
+    },
+    {
+      "id": "E8",
+      "kind": "back-forward",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Filter and sort the catalog and open an object.",
+        "Go back, forward and reload."
+      ],
+      "expected": "view, filters, sort, page and open record restored from the URL; no broken state."
+    },
+    {
+      "id": "E9",
+      "kind": "empty-and-boundary",
+      "requirementIds": [
+        "R4"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Search for nonsense.",
+        "Search F-000001 then clear and visit last page."
+      ],
+      "expected": "a helpful empty state and correct boundary behaviour."
+    },
+    {
+      "id": "E10",
+      "kind": "resize-overflow",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Open a long title drawer.",
+        "Resize to 375px then rotate."
+      ],
+      "expected": "layout adapts, nothing overflows the viewport, open overlays stay positioned and usable."
+    },
+    {
+      "id": "E11",
+      "kind": "concurrent-edit",
+      "requirementIds": [
+        "R12"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Edit Tide from two sessions.",
+        "Save different notes simultaneously."
+      ],
+      "expected": "the second save is detected as a conflict and the user can review and resolve it; nothing is silently overwritten."
+    },
+    {
+      "id": "E12",
+      "kind": "session-expired",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Sign in as curator.",
+        "Fill a new show title.",
+        "Revoke session, finish and authenticate again."
+      ],
+      "expected": "the next action asks to sign in again and the user's input is preserved or restorable."
+    }
+  ]
+}

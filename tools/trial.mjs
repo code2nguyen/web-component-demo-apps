@@ -373,9 +373,10 @@ async function perf(id, options) {
   const started = Date.now()
   const result = spawnSync('npm', ['run', 'test:perf'], { cwd: app, encoding: 'utf8', timeout: timeoutSeconds * 1000, maxBuffer: 16 * 1024 * 1024, env: { ...process.env, C2N_PERF_JSON: join(app, `${base}.jsonl`), C2N_CPU_THROTTLE: String(config.performance.cpuThrottle), npm_config_cache: process.env.npm_config_cache ?? '/tmp/c2n-benchmark-npm-cache' } })
   await writeFile(join(app, `${base}.txt`), `$ npm run test:perf\nexit: ${result.status ?? 'unknown'}\n\n${result.stdout ?? ''}${result.stderr ?? ''}`)
-  const evaluation = await evaluatePerformance(join(app, `${base}.jsonl`), spec, config)
+  const samplesFile = `${base}.jsonl`
+  const evaluation = await evaluatePerformance(join(app, samplesFile), spec, config, samplesFile)
   if (ai.metrics.performance) ai.metrics.performanceHistory = [...(ai.metrics.performanceHistory ?? []), ai.metrics.performance]
-  ai.metrics.performance = { at: new Date().toISOString(), sourceSha256: await sourceDigest(app), exitCode: result.status, durationMs: Date.now() - started, log: `${base}.txt`, samplesFile: `${base}.jsonl`, datasetRecords: spec.performance.datasetRecords, ...evaluation }
+  ai.metrics.performance = { at: new Date().toISOString(), sourceSha256: await sourceDigest(app), exitCode: result.status, durationMs: Date.now() - started, log: `${base}.txt`, datasetRecords: spec.performance.datasetRecords, ...evaluation }
   ai.metrics.interactionP95Ms = evaluation.interactionP95Ms
   ai.metrics.initialLoadP95Ms = evaluation.initialLoadP95Ms
   await save(join(app, 'ai.json'), ai)
@@ -386,8 +387,9 @@ async function perf(id, options) {
 function perfSummary(ai) {
   const measured = ai.metrics.performance
   if (!measured) return `- Interaction p95: ${ai.metrics.interactionP95Ms ?? 'unavailable'} ms\n- Initial load p95: ${ai.metrics.initialLoadP95Ms ?? 'unavailable'} ms\n`
+  const samples = measured.samplesFile ? `\n- [Raw measurements](${measured.samplesFile})` : ''
   const rows = measured.results.map(r => `| ${r.id} | ${r.kind} | ${r.pass ? 'pass' : 'fail'} | ${Object.entries(r.measured ?? {}).filter(([, v]) => v != null && !(Array.isArray(v) && !v.length)).map(([k, v]) => `${k} ${v}`).join(', ') || '—'} | ${Object.entries(r.budget).map(([k, v]) => `${k} ≤ ${v}`).join(', ')} |`).join('\n')
-  return `- Dataset: ${measured.datasetRecords} records; ${measured.environment?.cpuThrottle ?? '?'}x CPU throttling on ${measured.environment?.cpu ?? 'unknown CPU'}\n- Budgets met: ${measured.results.filter(r => r.pass).length}/${measured.results.length}\n\n| ID | Kind | Result | Measured (p95) | Budget |\n| --- | --- | --- | --- | --- |\n${rows}\n`
+  return `- Dataset: ${measured.datasetRecords} records; ${measured.environment?.cpuThrottle ?? '?'}x CPU throttling on ${measured.environment?.cpu ?? 'unknown CPU'}\n- Budgets met: ${measured.results.filter(r => r.pass).length}/${measured.results.length}${samples}\n\n| ID | Kind | Result | Measurements | Budget |\n| --- | --- | --- | --- | --- |\n${rows}\n`
 }
 
 const toolsToReview = { skill: 'c2n-components skill', mcp: 'c2n MCP server' }
@@ -461,12 +463,13 @@ async function summary(id) {
   const report = await readFile(reportPath, 'utf8')
   const updated = updateToolingSection(report, toolingSection(ai))
   if (report !== updated) await writeFile(reportPath, updated)
+  const untested = ai.requirements.filter(r => r.firstAttempt === 'untested').length
   const successes = field => `${ai.requirements.filter(r => r[field] === 'pass').length}/${ai.requirements.length}`
   const table = ai.requirements.map(r => `| ${r.id} | ${r.firstAttempt} | ${r.final} | ${r.acceptance ?? 'pending'} | ${r.finalEvidence ?? '—'} |`).join('\n')
   const proposals = (ai.improvementProposals ?? []).slice(0, 3).map(p => `- **${p.priority}:** ${p.summary} (${p.evidence})`).join('\n') || '- No c2n proposal recorded yet.'
   const components = (ai.componentProposals ?? []).map(p => `- **${p.name}** (${p.priority}): ${p.summary} Replaces ${p.replaces.join(', ')}; repeated ${p.occurrences.length} times (${[...new Set(p.occurrences.map(o => o.file))].join(', ')}).`).join('\n') || `- None. ${ai.componentProposalsNote ?? ''}`.trim()
   const workflow = (ai.workflowImprovements ?? []).slice(0, 3).map(p => `- ${p}`).join('\n') || '- No agent workflow improvement recorded yet.'
-  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n${perfSummary(ai)}\n## c2n recommendations\n\n${proposals}\n\n## Proposed c2n components\n\n${components}\n\n${toolingSection(ai, true)}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
+  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}${untested ? ` (${untested} untested)` : ''}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n${perfSummary(ai)}\n## c2n recommendations\n\n${proposals}\n\n## Proposed c2n components\n\n${components}\n\n${toolingSection(ai, true)}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
   await writeFile(join(app, 'SUMMARY.md'), content)
   console.log(`Wrote ${relative(root, join(app, 'SUMMARY.md'))}`)
 }
@@ -612,7 +615,7 @@ async function main() {
     const app = appPath(id)
     const options = argsOf(rest)
     if (!options.file) fail('perf-check needs --file <path relative to the trial folder>')
-    const evaluation = await evaluatePerformance(join(app, options.file), await json(join(app, 'case.json')), await trialConfig(app))
+    const evaluation = await evaluatePerformance(join(app, options.file), await json(join(app, 'case.json')), await trialConfig(app), options.file)
     const out = options.out ?? 'review/perf-results.json'
     await mkdir(dirname(join(app, out)), { recursive: true })
     await save(join(app, out), evaluation)

@@ -1,0 +1,4027 @@
+{
+  "schemaVersion": 1,
+  "trialId": "folio-v1-codex-docs-20261212195644-017ef2",
+  "caseId": "folio-v1",
+  "complexity": "complex",
+  "mode": "docs",
+  "agent": "codex",
+  "model": "gpt-6",
+  "c2nVersion": "1.0.36",
+  "caseSha256": "e2abb9b390be8d1f90a02cb0ba610005866c81e49701edbcf6afb175df6a8305",
+  "promptSha256": "97243c8ff4237ee6557fe6461c71251bdd350932591196ece627063ec836c29e",
+  "startedAt": "2026-12-12T19:56:44.373Z",
+  "firstAttemptAt": "2026-12-12T20:06:40.769Z",
+  "finishedAt": "2026-12-12T20:57:38.470Z",
+  "status": "completed",
+  "availableTools": [
+    "shell",
+    "Playwright Chromium",
+    "public package declarations",
+    "independent Product Owner"
+  ],
+  "stack": {
+    "layers": {
+      "frontend": {
+        "choice": "sveltekit",
+        "source": "user",
+        "status": "verified",
+        "evidence": "npm:@sveltejs/kit (web/package.json)"
+      },
+      "database": {
+        "choice": "postgresql",
+        "source": "user",
+        "status": "verified",
+        "evidence": "npm:pg (web/package.json)"
+      },
+      "api": {
+        "choice": "postgrest",
+        "source": "user",
+        "status": "unverified",
+        "evidence": null
+      },
+      "backend": {
+        "choice": "sveltekit-server",
+        "source": "ai",
+        "status": "verified",
+        "evidence": "npm:@sveltejs/kit (web/package.json)"
+      },
+      "auth": {
+        "choice": "better-auth",
+        "source": "ai",
+        "status": "verified",
+        "evidence": "npm:better-auth (web/package.json)"
+      }
+    },
+    "additionalDependencies": {
+      "npm": [
+        "@c2n/theme",
+        "@faker-js/faker",
+        "@supabase/postgrest-js",
+        "@sveltejs/adapter-auto",
+        "@sveltejs/adapter-node",
+        "@sveltejs/vite-plugin-svelte",
+        "@types/node",
+        "@types/nodemailer",
+        "@types/pg",
+        "embedded-postgres",
+        "jose",
+        "nodemailer",
+        "pino",
+        "postgres-migrations",
+        "prettier",
+        "prettier-plugin-svelte",
+        "rate-limiter-flexible",
+        "svelte",
+        "svelte-check",
+        "typescript",
+        "vite",
+        "zod"
+      ],
+      "python": []
+    },
+    "c2nManifests": [
+      [
+        "web/package.json",
+        "1.0.36"
+      ]
+    ],
+    "compose": null,
+    "concerns": {
+      "validation": {
+        "status": "library",
+        "packages": [
+          "npm:zod"
+        ],
+        "framework": [],
+        "examples": "zod, valibot, pydantic"
+      },
+      "migrations": {
+        "status": "missing",
+        "packages": [],
+        "framework": [],
+        "examples": "drizzle-kit, prisma migrate, knex, alembic"
+      },
+      "logging": {
+        "status": "library",
+        "packages": [
+          "npm:pino"
+        ],
+        "framework": [],
+        "examples": "pino, winston, structlog"
+      },
+      "rate-limiting": {
+        "status": "library",
+        "packages": [
+          "npm:rate-limiter-flexible"
+        ],
+        "framework": [
+          "better-auth"
+        ],
+        "examples": "rate-limiter-flexible, express-rate-limit, slowapi"
+      },
+      "security-headers": {
+        "status": "framework",
+        "packages": [],
+        "framework": [
+          "sveltekit-server"
+        ],
+        "examples": "helmet, framework header config"
+      },
+      "csrf": {
+        "status": "framework",
+        "packages": [],
+        "framework": [
+          "sveltekit-server",
+          "better-auth"
+        ],
+        "examples": "framework CSRF protection, csrf-csrf"
+      },
+      "email": {
+        "status": "library",
+        "packages": [
+          "npm:nodemailer"
+        ],
+        "framework": [],
+        "examples": "nodemailer, fastapi-mail"
+      }
+    },
+    "licenses": {
+      "@playwright/test": {
+        "license": "Apache-2.0",
+        "acceptable": true
+      },
+      "@axe-core/playwright": {
+        "license": "MPL-2.0",
+        "acceptable": true
+      },
+      "@c2n/components": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@c2n/theme": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@faker-js/faker": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@supabase/postgrest-js": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@sveltejs/adapter-node": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "better-auth": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "embedded-postgres": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "jose": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "nodemailer": {
+        "license": "MIT-0",
+        "acceptable": false
+      },
+      "pg": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "pino": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "postgres-migrations": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "prettier": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "prettier-plugin-svelte": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "rate-limiter-flexible": {
+        "license": "ISC",
+        "acceptable": true
+      },
+      "zod": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@sveltejs/adapter-auto": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@sveltejs/kit": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@sveltejs/vite-plugin-svelte": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@types/node": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@types/nodemailer": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@types/pg": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "svelte": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "svelte-check": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "typescript": {
+        "license": "Apache-2.0",
+        "acceptable": true
+      },
+      "vite": {
+        "license": "MIT",
+        "acceptable": true
+      }
+    },
+    "codeSize": {
+      "appLines": 2071,
+      "uiLines": 1734,
+      "backendLines": 337,
+      "testLines": 1014,
+      "files": 22,
+      "uiShare": 0.84
+    }
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S1",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S2",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S3",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S4, E1, E2, E9",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S5, E8, E10",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S6, E5, E7, E12",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R7",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S7",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R8",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S8",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R9",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S9, E3",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R10",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S10",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R11",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S11, E6",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R12",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S12, E4, E11",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R13",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — interrupted after repeated sign-in locator timeout",
+      "final": "pass",
+      "finalEvidence": "evidence/final-6-e2e.txt — S13",
+      "acceptance": "pass"
+    }
+  ],
+  "checks": {
+    "first": {
+      "build": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "durationMs": 4069,
+        "log": "evidence/first-build.txt",
+        "error": null
+      },
+      "test": {
+        "command": "npm test",
+        "exitCode": 0,
+        "durationMs": 114,
+        "log": "evidence/first-test.txt",
+        "error": null
+      },
+      "e2e": {
+        "command": "npm run test:e2e",
+        "exitCode": 130,
+        "durationMs": 31113,
+        "log": "evidence/first-e2e.txt",
+        "error": null,
+        "report": "evidence/first-e2e.json",
+        "totalTests": 56,
+        "scenarios": {
+          "S1": {
+            "tests": 2,
+            "passed": false
+          },
+          "S2": {
+            "tests": 2,
+            "passed": false
+          },
+          "S3": {
+            "tests": 2,
+            "passed": false
+          },
+          "S4": {
+            "tests": 2,
+            "passed": false
+          },
+          "S5": {
+            "tests": 2,
+            "passed": true
+          },
+          "S6": {
+            "tests": 2,
+            "passed": true
+          },
+          "S7": {
+            "tests": 2,
+            "passed": true
+          },
+          "S8": {
+            "tests": 2,
+            "passed": true
+          },
+          "S9": {
+            "tests": 2,
+            "passed": true
+          },
+          "S10": {
+            "tests": 2,
+            "passed": true
+          },
+          "S11": {
+            "tests": 2,
+            "passed": true
+          },
+          "S12": {
+            "tests": 2,
+            "passed": true
+          },
+          "S13": {
+            "tests": 2,
+            "passed": true
+          },
+          "E1": {
+            "tests": 2,
+            "passed": true
+          },
+          "E2": {
+            "tests": 2,
+            "passed": true
+          },
+          "E3": {
+            "tests": 2,
+            "passed": true
+          },
+          "E4": {
+            "tests": 2,
+            "passed": true
+          },
+          "E5": {
+            "tests": 2,
+            "passed": true
+          },
+          "E6": {
+            "tests": 2,
+            "passed": true
+          },
+          "E7": {
+            "tests": 2,
+            "passed": true
+          },
+          "E8": {
+            "tests": 2,
+            "passed": true
+          },
+          "E9": {
+            "tests": 2,
+            "passed": true
+          },
+          "E10": {
+            "tests": 2,
+            "passed": true
+          },
+          "E11": {
+            "tests": 2,
+            "passed": true
+          },
+          "E12": {
+            "tests": 2,
+            "passed": true
+          }
+        }
+      },
+      "sourceSha256": "52aa9f0b1978be22f2f22715b1dac1dae36e864475eb86b304dd5ff6d028cb40",
+      "at": "2026-12-12T20:06:28.483Z"
+    },
+    "final": {
+      "build": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "durationMs": 2839,
+        "log": "evidence/final-6-build.txt",
+        "error": null
+      },
+      "test": {
+        "command": "npm test",
+        "exitCode": 0,
+        "durationMs": 3437,
+        "log": "evidence/final-6-test.txt",
+        "error": null
+      },
+      "e2e": {
+        "command": "npm run test:e2e",
+        "exitCode": 0,
+        "durationMs": 108763,
+        "log": "evidence/final-6-e2e.txt",
+        "error": null,
+        "report": "evidence/final-6-e2e.json",
+        "totalTests": 56,
+        "scenarios": {
+          "S1": {
+            "tests": 2,
+            "passed": true
+          },
+          "S2": {
+            "tests": 2,
+            "passed": true
+          },
+          "S3": {
+            "tests": 2,
+            "passed": true
+          },
+          "S4": {
+            "tests": 2,
+            "passed": true
+          },
+          "S5": {
+            "tests": 2,
+            "passed": true
+          },
+          "S6": {
+            "tests": 2,
+            "passed": true
+          },
+          "S7": {
+            "tests": 2,
+            "passed": true
+          },
+          "S8": {
+            "tests": 2,
+            "passed": true
+          },
+          "S9": {
+            "tests": 2,
+            "passed": true
+          },
+          "S10": {
+            "tests": 2,
+            "passed": true
+          },
+          "S11": {
+            "tests": 2,
+            "passed": true
+          },
+          "S12": {
+            "tests": 2,
+            "passed": true
+          },
+          "S13": {
+            "tests": 2,
+            "passed": true
+          },
+          "E1": {
+            "tests": 2,
+            "passed": true
+          },
+          "E2": {
+            "tests": 2,
+            "passed": true
+          },
+          "E3": {
+            "tests": 2,
+            "passed": true
+          },
+          "E4": {
+            "tests": 2,
+            "passed": true
+          },
+          "E5": {
+            "tests": 2,
+            "passed": true
+          },
+          "E6": {
+            "tests": 2,
+            "passed": true
+          },
+          "E7": {
+            "tests": 2,
+            "passed": true
+          },
+          "E8": {
+            "tests": 2,
+            "passed": true
+          },
+          "E9": {
+            "tests": 2,
+            "passed": true
+          },
+          "E10": {
+            "tests": 2,
+            "passed": true
+          },
+          "E11": {
+            "tests": 2,
+            "passed": true
+          },
+          "E12": {
+            "tests": 2,
+            "passed": true
+          }
+        }
+      },
+      "sourceSha256": "cfeb299e5bf0ba2f5c417aa3fd38164f968e741f1b4265dd8c46b92efb9929d0",
+      "at": "2026-12-12T20:48:21.563Z"
+    },
+    "finalHistory": [
+      {
+        "build": {
+          "command": "npm run build",
+          "exitCode": 0,
+          "durationMs": 3488,
+          "log": "evidence/final-build.txt",
+          "error": null
+        },
+        "test": {
+          "command": "npm test",
+          "exitCode": 0,
+          "durationMs": 103,
+          "log": "evidence/final-test.txt",
+          "error": null
+        },
+        "e2e": {
+          "command": "npm run test:e2e",
+          "exitCode": 130,
+          "durationMs": 64327,
+          "log": "evidence/final-e2e.txt",
+          "error": null,
+          "report": "evidence/final-e2e.json",
+          "totalTests": 56,
+          "scenarios": {
+            "S1": {
+              "tests": 2,
+              "passed": true
+            },
+            "S2": {
+              "tests": 2,
+              "passed": true
+            },
+            "S3": {
+              "tests": 2,
+              "passed": true
+            },
+            "S4": {
+              "tests": 2,
+              "passed": true
+            },
+            "S5": {
+              "tests": 2,
+              "passed": true
+            },
+            "S6": {
+              "tests": 2,
+              "passed": true
+            },
+            "S7": {
+              "tests": 2,
+              "passed": true
+            },
+            "S8": {
+              "tests": 2,
+              "passed": true
+            },
+            "S9": {
+              "tests": 2,
+              "passed": true
+            },
+            "S10": {
+              "tests": 2,
+              "passed": true
+            },
+            "S11": {
+              "tests": 2,
+              "passed": true
+            },
+            "S12": {
+              "tests": 2,
+              "passed": true
+            },
+            "S13": {
+              "tests": 2,
+              "passed": true
+            },
+            "E1": {
+              "tests": 2,
+              "passed": true
+            },
+            "E2": {
+              "tests": 2,
+              "passed": true
+            },
+            "E3": {
+              "tests": 2,
+              "passed": true
+            },
+            "E4": {
+              "tests": 2,
+              "passed": true
+            },
+            "E5": {
+              "tests": 2,
+              "passed": true
+            },
+            "E6": {
+              "tests": 2,
+              "passed": true
+            },
+            "E7": {
+              "tests": 2,
+              "passed": true
+            },
+            "E8": {
+              "tests": 2,
+              "passed": true
+            },
+            "E9": {
+              "tests": 2,
+              "passed": true
+            },
+            "E10": {
+              "tests": 2,
+              "passed": true
+            },
+            "E11": {
+              "tests": 2,
+              "passed": true
+            },
+            "E12": {
+              "tests": 2,
+              "passed": true
+            }
+          }
+        },
+        "sourceSha256": "8e3f09f08738c8891d0b29d99a443faab906d8f5fa2e9619523f3c737b0b76f6",
+        "at": "2026-12-12T20:13:42.518Z"
+      },
+      {
+        "build": {
+          "command": "npm run build",
+          "exitCode": 0,
+          "durationMs": 2981,
+          "log": "evidence/final-2-build.txt",
+          "error": null
+        },
+        "test": {
+          "command": "npm test",
+          "exitCode": 0,
+          "durationMs": 95,
+          "log": "evidence/final-2-test.txt",
+          "error": null
+        },
+        "e2e": {
+          "command": "npm run test:e2e",
+          "exitCode": 0,
+          "durationMs": 105572,
+          "log": "evidence/final-2-e2e.txt",
+          "error": null,
+          "report": "evidence/final-2-e2e.json",
+          "totalTests": 56,
+          "scenarios": {
+            "S1": {
+              "tests": 2,
+              "passed": true
+            },
+            "S2": {
+              "tests": 2,
+              "passed": true
+            },
+            "S3": {
+              "tests": 2,
+              "passed": true
+            },
+            "S4": {
+              "tests": 2,
+              "passed": true
+            },
+            "S5": {
+              "tests": 2,
+              "passed": true
+            },
+            "S6": {
+              "tests": 2,
+              "passed": true
+            },
+            "S7": {
+              "tests": 2,
+              "passed": true
+            },
+            "S8": {
+              "tests": 2,
+              "passed": true
+            },
+            "S9": {
+              "tests": 2,
+              "passed": true
+            },
+            "S10": {
+              "tests": 2,
+              "passed": true
+            },
+            "S11": {
+              "tests": 2,
+              "passed": true
+            },
+            "S12": {
+              "tests": 2,
+              "passed": true
+            },
+            "S13": {
+              "tests": 2,
+              "passed": true
+            },
+            "E1": {
+              "tests": 2,
+              "passed": true
+            },
+            "E2": {
+              "tests": 2,
+              "passed": true
+            },
+            "E3": {
+              "tests": 2,
+              "passed": true
+            },
+            "E4": {
+              "tests": 2,
+              "passed": true
+            },
+            "E5": {
+              "tests": 2,
+              "passed": true
+            },
+            "E6": {
+              "tests": 2,
+              "passed": true
+            },
+            "E7": {
+              "tests": 2,
+              "passed": true
+            },
+            "E8": {
+              "tests": 2,
+              "passed": true
+            },
+            "E9": {
+              "tests": 2,
+              "passed": true
+            },
+            "E10": {
+              "tests": 2,
+              "passed": true
+            },
+            "E11": {
+              "tests": 2,
+              "passed": true
+            },
+            "E12": {
+              "tests": 2,
+              "passed": true
+            }
+          }
+        },
+        "sourceSha256": "f8d20f0a1dad99e57294e2cfff440e89c71765c93232e25fdb1f8106aae33dd1",
+        "at": "2026-12-12T20:15:40.163Z"
+      },
+      {
+        "build": {
+          "command": "npm run build",
+          "exitCode": 0,
+          "durationMs": 4200,
+          "log": "evidence/final-3-build.txt",
+          "error": null
+        },
+        "test": {
+          "command": "npm test",
+          "exitCode": 0,
+          "durationMs": 3550,
+          "log": "evidence/final-3-test.txt",
+          "error": null
+        },
+        "e2e": {
+          "command": "npm run test:e2e",
+          "exitCode": 0,
+          "durationMs": 105198,
+          "log": "evidence/final-3-e2e.txt",
+          "error": null,
+          "report": "evidence/final-3-e2e.json",
+          "totalTests": 56,
+          "scenarios": {
+            "S1": {
+              "tests": 2,
+              "passed": true
+            },
+            "S2": {
+              "tests": 2,
+              "passed": true
+            },
+            "S3": {
+              "tests": 2,
+              "passed": true
+            },
+            "S4": {
+              "tests": 2,
+              "passed": true
+            },
+            "S5": {
+              "tests": 2,
+              "passed": true
+            },
+            "S6": {
+              "tests": 2,
+              "passed": true
+            },
+            "S7": {
+              "tests": 2,
+              "passed": true
+            },
+            "S8": {
+              "tests": 2,
+              "passed": true
+            },
+            "S9": {
+              "tests": 2,
+              "passed": true
+            },
+            "S10": {
+              "tests": 2,
+              "passed": true
+            },
+            "S11": {
+              "tests": 2,
+              "passed": true
+            },
+            "S12": {
+              "tests": 2,
+              "passed": true
+            },
+            "S13": {
+              "tests": 2,
+              "passed": true
+            },
+            "E1": {
+              "tests": 2,
+              "passed": true
+            },
+            "E2": {
+              "tests": 2,
+              "passed": true
+            },
+            "E3": {
+              "tests": 2,
+              "passed": true
+            },
+            "E4": {
+              "tests": 2,
+              "passed": true
+            },
+            "E5": {
+              "tests": 2,
+              "passed": true
+            },
+            "E6": {
+              "tests": 2,
+              "passed": true
+            },
+            "E7": {
+              "tests": 2,
+              "passed": true
+            },
+            "E8": {
+              "tests": 2,
+              "passed": true
+            },
+            "E9": {
+              "tests": 2,
+              "passed": true
+            },
+            "E10": {
+              "tests": 2,
+              "passed": true
+            },
+            "E11": {
+              "tests": 2,
+              "passed": true
+            },
+            "E12": {
+              "tests": 2,
+              "passed": true
+            }
+          }
+        },
+        "sourceSha256": "e7105e5248ecc496bf89076e50a3f9a53adf2e596a3e04a65601c25c7a735431",
+        "at": "2026-12-12T20:27:42.207Z"
+      },
+      {
+        "build": {
+          "command": "npm run build",
+          "exitCode": 0,
+          "durationMs": 3289,
+          "log": "evidence/final-4-build.txt",
+          "error": null
+        },
+        "test": {
+          "command": "npm test",
+          "exitCode": 0,
+          "durationMs": 3724,
+          "log": "evidence/final-4-test.txt",
+          "error": null
+        },
+        "e2e": {
+          "command": "npm run test:e2e",
+          "exitCode": 0,
+          "durationMs": 107972,
+          "log": "evidence/final-4-e2e.txt",
+          "error": null,
+          "report": "evidence/final-4-e2e.json",
+          "totalTests": 56,
+          "scenarios": {
+            "S1": {
+              "tests": 2,
+              "passed": true
+            },
+            "S2": {
+              "tests": 2,
+              "passed": true
+            },
+            "S3": {
+              "tests": 2,
+              "passed": true
+            },
+            "S4": {
+              "tests": 2,
+              "passed": true
+            },
+            "S5": {
+              "tests": 2,
+              "passed": true
+            },
+            "S6": {
+              "tests": 2,
+              "passed": true
+            },
+            "S7": {
+              "tests": 2,
+              "passed": true
+            },
+            "S8": {
+              "tests": 2,
+              "passed": true
+            },
+            "S9": {
+              "tests": 2,
+              "passed": true
+            },
+            "S10": {
+              "tests": 2,
+              "passed": true
+            },
+            "S11": {
+              "tests": 2,
+              "passed": true
+            },
+            "S12": {
+              "tests": 2,
+              "passed": true
+            },
+            "S13": {
+              "tests": 2,
+              "passed": true
+            },
+            "E1": {
+              "tests": 2,
+              "passed": true
+            },
+            "E2": {
+              "tests": 2,
+              "passed": true
+            },
+            "E3": {
+              "tests": 2,
+              "passed": true
+            },
+            "E4": {
+              "tests": 2,
+              "passed": true
+            },
+            "E5": {
+              "tests": 2,
+              "passed": true
+            },
+            "E6": {
+              "tests": 2,
+              "passed": true
+            },
+            "E7": {
+              "tests": 2,
+              "passed": true
+            },
+            "E8": {
+              "tests": 2,
+              "passed": true
+            },
+            "E9": {
+              "tests": 2,
+              "passed": true
+            },
+            "E10": {
+              "tests": 2,
+              "passed": true
+            },
+            "E11": {
+              "tests": 2,
+              "passed": true
+            },
+            "E12": {
+              "tests": 2,
+              "passed": true
+            }
+          }
+        },
+        "sourceSha256": "c48491d87e28e94c88b78315bd6bdee85768aa2b51418eb825cabb2a3b2503e3",
+        "at": "2026-12-12T20:32:25.724Z"
+      },
+      {
+        "build": {
+          "command": "npm run build",
+          "exitCode": 0,
+          "durationMs": 2557,
+          "log": "evidence/final-5-build.txt",
+          "error": null
+        },
+        "test": {
+          "command": "npm test",
+          "exitCode": 0,
+          "durationMs": 3276,
+          "log": "evidence/final-5-test.txt",
+          "error": null
+        },
+        "e2e": {
+          "command": "npm run test:e2e",
+          "exitCode": 0,
+          "durationMs": 105093,
+          "log": "evidence/final-5-e2e.txt",
+          "error": null,
+          "report": "evidence/final-5-e2e.json",
+          "totalTests": 56,
+          "scenarios": {
+            "S1": {
+              "tests": 2,
+              "passed": true
+            },
+            "S2": {
+              "tests": 2,
+              "passed": true
+            },
+            "S3": {
+              "tests": 2,
+              "passed": true
+            },
+            "S4": {
+              "tests": 2,
+              "passed": true
+            },
+            "S5": {
+              "tests": 2,
+              "passed": true
+            },
+            "S6": {
+              "tests": 2,
+              "passed": true
+            },
+            "S7": {
+              "tests": 2,
+              "passed": true
+            },
+            "S8": {
+              "tests": 2,
+              "passed": true
+            },
+            "S9": {
+              "tests": 2,
+              "passed": true
+            },
+            "S10": {
+              "tests": 2,
+              "passed": true
+            },
+            "S11": {
+              "tests": 2,
+              "passed": true
+            },
+            "S12": {
+              "tests": 2,
+              "passed": true
+            },
+            "S13": {
+              "tests": 2,
+              "passed": true
+            },
+            "E1": {
+              "tests": 2,
+              "passed": true
+            },
+            "E2": {
+              "tests": 2,
+              "passed": true
+            },
+            "E3": {
+              "tests": 2,
+              "passed": true
+            },
+            "E4": {
+              "tests": 2,
+              "passed": true
+            },
+            "E5": {
+              "tests": 2,
+              "passed": true
+            },
+            "E6": {
+              "tests": 2,
+              "passed": true
+            },
+            "E7": {
+              "tests": 2,
+              "passed": true
+            },
+            "E8": {
+              "tests": 2,
+              "passed": true
+            },
+            "E9": {
+              "tests": 2,
+              "passed": true
+            },
+            "E10": {
+              "tests": 2,
+              "passed": true
+            },
+            "E11": {
+              "tests": 2,
+              "passed": true
+            },
+            "E12": {
+              "tests": 2,
+              "passed": true
+            }
+          }
+        },
+        "sourceSha256": "e6196b58dc71b9156acd0709cbeb9f9c21bc754b9592b15094bf2ae582910f29",
+        "at": "2026-12-12T20:37:27.287Z"
+      }
+    ]
+  },
+  "browserTestsRequired": true,
+  "reviewer": {
+    "independent": true,
+    "agent": "Independent Product Owner subagent",
+    "verdict": "accepted",
+    "evidence": "review.json",
+    "round": 2,
+    "reviewedAt": "2026-12-12T20:57:10.143Z"
+  },
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "rejected",
+      "reviewedAt": "2026-12-12T20:25:25.413Z",
+      "failedCriteria": [
+        "component-selection",
+        "ux-heuristics",
+        "performance"
+      ]
+    },
+    {
+      "round": 2,
+      "verdict": "accepted",
+      "reviewedAt": "2026-12-12T20:57:10.143Z",
+      "failedCriteria": []
+    }
+  ],
+  "correctionCycles": 7,
+  "humanInterventions": [],
+  "apiMistakes": [
+    "c2-button host text did not match the anchored selector. The inner button role provided the reliable accessible name.",
+    "A static accessible name on c2-select conflicted with the visible trigger label."
+  ],
+  "documentationLookups": [
+    "@c2n/components 1.0.36 README, custom-elements.json, dist/types declarations for fields, command, modal, table, virtual-list and select."
+  ],
+  "componentsUsed": [
+    "c2-button",
+    "c2-text-field",
+    "c2-password-field",
+    "c2-search-field",
+    "c2-checkbox",
+    "c2-textarea",
+    "c2-modal",
+    "c2-skeleton",
+    "c2-command",
+    "c2-command-item",
+    "c2-select",
+    "c2-list-item",
+    "c2-date-input",
+    "c2-pagination",
+    "c2-toast",
+    "c2-bar-list"
+  ],
+  "customImplementations": [
+    {
+      "concern": "migrations",
+      "files": [
+        "web/run.js",
+        "web/migrations/1-collection.sql"
+      ],
+      "librariesConsidered": [
+        "postgres-migrations",
+        "Better Auth getMigrations"
+      ],
+      "reason": "The detector does not recognize postgres-migrations. It runs ordered SQL and Better Auth handles the identity schema. No custom migration framework."
+    }
+  ],
+  "toolingReview": {
+    "skill": {
+      "usage": "excluded",
+      "priority": "high",
+      "finding": "Docs-only hypothesis. Host text matching timed out on a visible sign-in button.",
+      "evidence": "evidence/first-e2e.txt",
+      "proposal": "Add a Svelte Playwright recipe using the native button role and accessible name inside the host. Include a task-first lookup for pagination and Undo before implementing button groups.",
+      "verification": "Run S1 on both projects and verify activation via the button role. Verify the catalog uses c2-pagination and c2-toast for navigation and undo."
+    },
+    "mcp": {
+      "usage": "excluded",
+      "priority": "medium",
+      "finding": "Docs-only hypothesis. The public select declarations separate search-change from the label fields needed by the lender filter.",
+      "evidence": "web/src/lib/Catalog.svelte",
+      "proposal": "For a searchable lender picker query, rank c2-select and return its cancelable search-change detail and accessible trigger naming example together. Include c2-pagination for a last-page jump and c2-toast with its action slot for undoable changes.",
+      "verification": "Request a searchable selector for 600 lenders and check the response covers detail.query, preventDefault and an axe-safe visible name. Query for last-page and undo controls and inspect their event and slot results."
+    }
+  },
+  "improvementProposals": [
+    {
+      "priority": "high",
+      "summary": "Document dynamic c2-select trigger naming and test visible labels against accessible names in both empty and selected states.",
+      "evidence": "evidence/lender-audit.json"
+    }
+  ],
+  "componentProposals": [],
+  "componentProposalsNote": "Two-button wrappers in the header, wizard and provenance pager implement different focus and state transitions. Only flex layout repeats.",
+  "repeatedPatterns": {
+    "phase": "final",
+    "files": 12,
+    "candidates": [
+      {
+        "kind": "repeated-markup",
+        "signature": "div(c2-button,c2-button)",
+        "c2Tags": [
+          "c2-button"
+        ],
+        "occurrences": [
+          {
+            "file": "web/src/lib/Catalog.svelte",
+            "line": 322
+          },
+          {
+            "file": "web/src/lib/Wizard.svelte",
+            "line": 118
+          },
+          {
+            "file": "web/src/routes/+page.svelte",
+            "line": 268
+          }
+        ]
+      }
+    ]
+  },
+  "workflowImprovements": [
+    "Run the accessible sign-in selector against a single workflow first. Start a fresh adapter server after every build to prevent stale asset references."
+  ],
+  "metrics": {
+    "firstCodeSize": {
+      "appLines": 722,
+      "uiLines": 571,
+      "backendLines": 151,
+      "testLines": 671,
+      "files": 21,
+      "uiShare": 0.79
+    },
+    "finalCodeSize": {
+      "appLines": 2071,
+      "uiLines": 1734,
+      "backendLines": 337,
+      "testLines": 1014,
+      "files": 22,
+      "uiShare": 0.84
+    },
+    "inputTokens": null,
+    "outputTokens": null,
+    "elapsedSeconds": null,
+    "bundleJsGzipBytes": 160198,
+    "bundleCssGzipBytes": 2843,
+    "interactionP95Ms": 156.9,
+    "initialLoadP95Ms": 342,
+    "performance": {
+      "at": "2026-12-12T20:52:02.797Z",
+      "sourceSha256": "cfeb299e5bf0ba2f5c417aa3fd38164f968e741f1b4265dd8c46b92efb9929d0",
+      "exitCode": 0,
+      "durationMs": 220601,
+      "log": "evidence/perf-6.txt",
+      "samplesFile": "evidence/perf-6.jsonl",
+      "datasetRecords": 100000,
+      "results": [
+        {
+          "id": "P1",
+          "kind": "load",
+          "type": "load",
+          "budget": {
+            "lcpP95Ms": 2500,
+            "clsMax": 0.1,
+            "usableP95Ms": 3000
+          },
+          "measured": {
+            "lcpP95Ms": 320,
+            "clsMax": 0.028,
+            "tbtP95Ms": 46,
+            "usableP95Ms": 342
+          },
+          "samples": 3,
+          "mobile": {
+            "lcpP95Ms": 268,
+            "clsMax": 0,
+            "tbtP95Ms": 44,
+            "usableP95Ms": 312
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P2",
+          "kind": "filter",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 300
+          },
+          "measured": {
+            "completeP50Ms": 77.1,
+            "completeP95Ms": 95.2,
+            "inpP95Ms": 64,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 50.1,
+            "droppedPct": 11.1,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 8.2,
+            "styleP95Ms": 26.6
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 67.8,
+            "completeP95Ms": 78.4,
+            "inpP95Ms": 48,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 33.3,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 7.3,
+            "styleP95Ms": 16
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P3",
+          "kind": "sort",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 300
+          },
+          "measured": {
+            "completeP50Ms": 107.1,
+            "completeP95Ms": 156.9,
+            "inpP95Ms": 80,
+            "blockingP95Ms": 11,
+            "maxFrameP95Ms": 66.7,
+            "droppedPct": 20,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 15.4,
+            "styleP95Ms": 39.5
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 105.1,
+            "completeP95Ms": 144.9,
+            "inpP95Ms": 64,
+            "blockingP95Ms": 20,
+            "maxFrameP95Ms": 83.3,
+            "droppedPct": 20,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 15.7,
+            "styleP95Ms": 36
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P4",
+          "kind": "open",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 150
+          },
+          "measured": {
+            "completeP50Ms": 34.3,
+            "completeP95Ms": 44,
+            "inpP95Ms": 56,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 33.4,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 4.8,
+            "styleP95Ms": 34.1
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 38.7,
+            "completeP95Ms": 57.1,
+            "inpP95Ms": 64,
+            "blockingP95Ms": 9,
+            "maxFrameP95Ms": 33.4,
+            "droppedPct": 14.3,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 25.3,
+            "layoutP95Ms": 3.8,
+            "styleP95Ms": 42.7
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P5",
+          "kind": "input",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 50
+          },
+          "measured": {
+            "completeP50Ms": 7.6,
+            "completeP95Ms": 17.3,
+            "inpP95Ms": 16,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 16.8,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 1.7,
+            "styleP95Ms": 0.7
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 8.2,
+            "completeP95Ms": 12.6,
+            "inpP95Ms": 16,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 16.8,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 4.2,
+            "styleP95Ms": 0.7
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P6",
+          "kind": "navigate",
+          "type": "during-load",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 150,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 1000,
+            "probeDelayP95Ms": 100
+          },
+          "measured": {
+            "completeP50Ms": 26.8,
+            "completeP95Ms": 45.2,
+            "inpP95Ms": 56,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 33.4,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 5.1,
+            "layoutP95Ms": 4.6,
+            "styleP95Ms": 23.3,
+            "probeDelayP95Ms": 63.7,
+            "probeDelayMaxMs": 63.7
+          },
+          "samples": 8,
+          "mobile": {
+            "completeP50Ms": 30.7,
+            "completeP95Ms": 38,
+            "inpP95Ms": 48,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 33.3,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 4.1,
+            "styleP95Ms": 24.4,
+            "probeDelayP95Ms": 54.2,
+            "probeDelayMaxMs": 54.2
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P7",
+          "kind": "refresh",
+          "type": "during-load",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 100,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 1500,
+            "probeDelayP95Ms": 50
+          },
+          "measured": {
+            "completeP50Ms": 32.4,
+            "completeP95Ms": 34.8,
+            "inpP95Ms": 16,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 33.3,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 2.7,
+            "styleP95Ms": 2.2,
+            "probeDelayP95Ms": 11,
+            "probeDelayMaxMs": 18.8
+          },
+          "samples": 8,
+          "mobile": {
+            "completeP50Ms": 33.6,
+            "completeP95Ms": 34,
+            "inpP95Ms": 16,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 16.8,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 2.2,
+            "styleP95Ms": 2,
+            "probeDelayP95Ms": 10.4,
+            "probeDelayMaxMs": 12.7
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P8",
+          "kind": "animation",
+          "type": "animation",
+          "budget": {
+            "frameP95Ms": 20,
+            "maxFrameP95Ms": 50,
+            "droppedPct": 5,
+            "layoutAnimations": 0
+          },
+          "measured": {
+            "frameP95Ms": 16.8,
+            "maxFrameP95Ms": 33.4,
+            "droppedPct": 1.7,
+            "layoutAnimations": 0,
+            "layoutAnimated": [],
+            "paintAnimated": [],
+            "animated": [
+              "transform",
+              "opacity"
+            ],
+            "layoutsPerFrameP95": 0.1
+          },
+          "samples": 20,
+          "mobile": {
+            "frameP95Ms": 16.8,
+            "maxFrameP95Ms": 50,
+            "droppedPct": 1.7,
+            "layoutAnimations": 0,
+            "layoutAnimated": [],
+            "paintAnimated": [],
+            "animated": [
+              "transform",
+              "opacity"
+            ],
+            "layoutsPerFrameP95": 0.1
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P9",
+          "kind": "scroll",
+          "type": "scroll",
+          "budget": {
+            "frameP95Ms": 20,
+            "droppedPct": 5
+          },
+          "measured": {
+            "frameP50Ms": 16.7,
+            "frameP95Ms": 16.7,
+            "droppedPct": 0
+          },
+          "samples": 541,
+          "mobile": {
+            "frameP50Ms": 16.7,
+            "frameP95Ms": 16.8,
+            "droppedPct": 1.3
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P10",
+          "kind": "bulk",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 300
+          },
+          "measured": {
+            "completeP50Ms": 23.8,
+            "completeP95Ms": 31.3,
+            "inpP95Ms": 40,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 33.3,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0.027,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 11.1,
+            "styleP95Ms": 39.6
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 20.9,
+            "completeP95Ms": 27,
+            "inpP95Ms": 40,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 16.8,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 10.6,
+            "styleP95Ms": 30.8
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P11",
+          "kind": "open",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 150
+          },
+          "measured": {
+            "completeP50Ms": 31.3,
+            "completeP95Ms": 39.6,
+            "inpP95Ms": 48,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 33.2,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 3.7,
+            "styleP95Ms": 26.6
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 29.8,
+            "completeP95Ms": 42.6,
+            "inpP95Ms": 48,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 16.8,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 2.8,
+            "styleP95Ms": 28.9
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P12",
+          "kind": "input",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 50
+          },
+          "measured": {
+            "completeP50Ms": 11.6,
+            "completeP95Ms": 18.2,
+            "inpP95Ms": 32,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 16.8,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 1.9,
+            "styleP95Ms": 2.9
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 11.6,
+            "completeP95Ms": 22.3,
+            "inpP95Ms": 24,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 16.8,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 2.1,
+            "styleP95Ms": 3.2
+          },
+          "pass": true,
+          "problems": []
+        }
+      ],
+      "environment": {
+        "cpuThrottle": 4,
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      "allPassed": true,
+      "interactionP95Ms": 156.9,
+      "loadingInputDelayP95Ms": 63.7,
+      "worstFrameP95Ms": 66.7,
+      "initialLoadP95Ms": 342
+    },
+    "performanceHistory": [
+      {
+        "at": "2026-12-12T20:18:51.779Z",
+        "sourceSha256": "f8d20f0a1dad99e57294e2cfff440e89c71765c93232e25fdb1f8106aae33dd1",
+        "exitCode": 0,
+        "durationMs": 188703,
+        "log": "evidence/perf.txt",
+        "samplesFile": "evidence/perf.jsonl",
+        "datasetRecords": 100000,
+        "results": [
+          {
+            "id": "P1",
+            "kind": "load",
+            "type": "load",
+            "budget": {
+              "lcpP95Ms": 2500,
+              "clsMax": 0.1,
+              "usableP95Ms": 3000
+            },
+            "measured": {
+              "lcpP95Ms": 256,
+              "clsMax": 0.028,
+              "tbtP95Ms": 12,
+              "usableP95Ms": 281
+            },
+            "samples": 3,
+            "mobile": {
+              "lcpP95Ms": 352,
+              "clsMax": 0,
+              "tbtP95Ms": 33,
+              "usableP95Ms": 392
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P2",
+            "kind": "filter",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 82.4,
+              "completeP95Ms": 137.2,
+              "inpP95Ms": 88,
+              "blockingP95Ms": 4,
+              "maxFrameP95Ms": 66.6,
+              "droppedPct": 11.1,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 12.8,
+              "layoutP95Ms": 7.9,
+              "styleP95Ms": 17.3
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 70.7,
+              "completeP95Ms": 179.8,
+              "inpP95Ms": 96,
+              "blockingP95Ms": 45,
+              "maxFrameP95Ms": 133.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 9.7,
+              "layoutP95Ms": 8.6,
+              "styleP95Ms": 15.2
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P3",
+            "kind": "sort",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 104.8,
+              "completeP95Ms": 155.8,
+              "inpP95Ms": 72,
+              "blockingP95Ms": 9,
+              "maxFrameP95Ms": 66.8,
+              "droppedPct": 22.2,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 10.2,
+              "layoutP95Ms": 16,
+              "styleP95Ms": 30
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 95.7,
+              "completeP95Ms": 134.2,
+              "inpP95Ms": 64,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 66.6,
+              "droppedPct": 20,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 8.1,
+              "layoutP95Ms": 14.4,
+              "styleP95Ms": 32.9
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P4",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 132.9,
+              "completeP95Ms": 164.1,
+              "inpP95Ms": 136,
+              "blockingP95Ms": 64,
+              "maxFrameP95Ms": 116.6,
+              "droppedPct": 11.1,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 82.9,
+              "layoutP95Ms": 5.4,
+              "styleP95Ms": 99
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 109.2,
+              "completeP95Ms": 160.3,
+              "inpP95Ms": 112,
+              "blockingP95Ms": 45,
+              "maxFrameP95Ms": 99.9,
+              "droppedPct": 11.1,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 65.9,
+              "layoutP95Ms": 4.8,
+              "styleP95Ms": 84.8
+            },
+            "pass": false,
+            "problems": [
+              "forcedLayoutP95Ms 82.9 > 50",
+              "completeP95Ms 164.1 > 150"
+            ]
+          },
+          {
+            "id": "P5",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 7.5,
+              "completeP95Ms": 23.3,
+              "inpP95Ms": 32,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 3.9,
+              "styleP95Ms": 1.1
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 10.1,
+              "completeP95Ms": 14,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 1.3,
+              "styleP95Ms": 0.4
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P6",
+            "kind": "navigate",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 150,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1000,
+              "probeDelayP95Ms": 100
+            },
+            "measured": {
+              "completeP50Ms": 25.4,
+              "completeP95Ms": 32.8,
+              "inpP95Ms": 40,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 3,
+              "styleP95Ms": 24.2,
+              "probeDelayP95Ms": 40.1,
+              "probeDelayMaxMs": 40.1
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 25,
+              "completeP95Ms": 40,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 4.4,
+              "styleP95Ms": 27.9,
+              "probeDelayP95Ms": 35.5,
+              "probeDelayMaxMs": 35.5
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P7",
+            "kind": "refresh",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 100,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1500,
+              "probeDelayP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 32.8,
+              "completeP95Ms": 105.1,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 34,
+              "maxFrameP95Ms": 83.3,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 27.3,
+              "styleP95Ms": 14.3,
+              "probeDelayP95Ms": 43.2,
+              "probeDelayMaxMs": 54.4
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 32.5,
+              "completeP95Ms": 58.9,
+              "inpP95Ms": 24,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.7,
+              "styleP95Ms": 3.9,
+              "probeDelayP95Ms": 10.1,
+              "probeDelayMaxMs": 38.9
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P8",
+            "kind": "animation",
+            "type": "animation",
+            "budget": {
+              "frameP95Ms": 20,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 5,
+              "layoutAnimations": 0
+            },
+            "measured": {
+              "frameP95Ms": 16.8,
+              "maxFrameP95Ms": 66.7,
+              "droppedPct": 3.5,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [],
+              "layoutsPerFrameP95": 0.1
+            },
+            "samples": 3,
+            "mobile": {
+              "frameP95Ms": 16.8,
+              "maxFrameP95Ms": 66.6,
+              "droppedPct": 1.7,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [],
+              "layoutsPerFrameP95": 0.1
+            },
+            "pass": false,
+            "problems": [
+              "no CSS or Web Animations animation was running; animate with CSS transitions or the Web Animations API so it can be verified",
+              "maxFrameP95Ms 66.7 > 50"
+            ]
+          },
+          {
+            "id": "P9",
+            "kind": "scroll",
+            "type": "scroll",
+            "budget": {
+              "frameP95Ms": 20,
+              "droppedPct": 5
+            },
+            "measured": {
+              "frameP50Ms": 16.7,
+              "frameP95Ms": 16.8,
+              "droppedPct": 1
+            },
+            "samples": 520,
+            "mobile": {
+              "frameP50Ms": 16.7,
+              "frameP95Ms": 16.8,
+              "droppedPct": 0.6
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P10",
+            "kind": "bulk",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 19.4,
+              "completeP95Ms": 46.2,
+              "inpP95Ms": 152,
+              "blockingP95Ms": 52,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0.026,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 8.4,
+              "styleP95Ms": 48.8
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 18.5,
+              "completeP95Ms": 27.6,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.3,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0.002,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 8.4,
+              "styleP95Ms": 37.5
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P11",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 67.1,
+              "completeP95Ms": 80.6,
+              "inpP95Ms": 88,
+              "blockingP95Ms": 24,
+              "maxFrameP95Ms": 66.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 61.8,
+              "layoutP95Ms": 3.1,
+              "styleP95Ms": 66.2
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 58.5,
+              "completeP95Ms": 84,
+              "inpP95Ms": 88,
+              "blockingP95Ms": 41,
+              "maxFrameP95Ms": 66.7,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 54.7,
+              "layoutP95Ms": 3.2,
+              "styleP95Ms": 60.6
+            },
+            "pass": false,
+            "problems": [
+              "forcedLayoutP95Ms 61.8 > 50"
+            ]
+          },
+          {
+            "id": "P12",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 11.9,
+              "completeP95Ms": 18.7,
+              "inpP95Ms": 24,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 1.7,
+              "styleP95Ms": 2.9
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 11.7,
+              "completeP95Ms": 26,
+              "inpP95Ms": 32,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 5.2,
+              "styleP95Ms": 2.7
+            },
+            "pass": true,
+            "problems": []
+          }
+        ],
+        "environment": {
+          "cpuThrottle": 4,
+          "cpu": "AMD EPYC 9V45 96-Core Processor",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "allPassed": false,
+        "interactionP95Ms": 164.1,
+        "loadingInputDelayP95Ms": 43.2,
+        "worstFrameP95Ms": 116.6,
+        "initialLoadP95Ms": 281
+      },
+      {
+        "at": "2026-12-12T20:30:23.092Z",
+        "sourceSha256": "e7105e5248ecc496bf89076e50a3f9a53adf2e596a3e04a65601c25c7a735431",
+        "exitCode": 1,
+        "durationMs": 160040,
+        "log": "evidence/perf-2.txt",
+        "samplesFile": "evidence/perf-2.jsonl",
+        "datasetRecords": 100000,
+        "results": [
+          {
+            "id": "P1",
+            "kind": "load",
+            "type": "load",
+            "budget": {
+              "lcpP95Ms": 2500,
+              "clsMax": 0.1,
+              "usableP95Ms": 3000
+            },
+            "measured": {
+              "lcpP95Ms": 356,
+              "clsMax": 0.028,
+              "tbtP95Ms": 53,
+              "usableP95Ms": 386
+            },
+            "samples": 3,
+            "mobile": {
+              "lcpP95Ms": 300,
+              "clsMax": 0,
+              "tbtP95Ms": 78,
+              "usableP95Ms": 360
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P2",
+            "kind": "filter",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 68.8,
+              "completeP95Ms": 101.1,
+              "inpP95Ms": 72,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 11.1,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 10,
+              "layoutP95Ms": 7.3,
+              "styleP95Ms": 16.6
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 75.8,
+              "completeP95Ms": 98.9,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 11.1,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 10.2,
+              "layoutP95Ms": 7.9,
+              "styleP95Ms": 18.2
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P3",
+            "kind": "sort",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 101,
+              "completeP95Ms": 171.9,
+              "inpP95Ms": 64,
+              "blockingP95Ms": 39,
+              "maxFrameP95Ms": 100,
+              "droppedPct": 20,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 10.9,
+              "layoutP95Ms": 18.2,
+              "styleP95Ms": 52.7
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 89,
+              "completeP95Ms": 123,
+              "inpP95Ms": 56,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 50.1,
+              "droppedPct": 11.1,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 10.1,
+              "layoutP95Ms": 17.4,
+              "styleP95Ms": 27
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P4",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 44.5,
+              "completeP95Ms": 60.3,
+              "inpP95Ms": 72,
+              "blockingP95Ms": 4,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 14.3,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 30,
+              "layoutP95Ms": 5.7,
+              "styleP95Ms": 46
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 41.5,
+              "completeP95Ms": 59.2,
+              "inpP95Ms": 64,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 50.1,
+              "droppedPct": 14.3,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 25.6,
+              "layoutP95Ms": 4.8,
+              "styleP95Ms": 41
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P5",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 9.1,
+              "completeP95Ms": 15,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 1.4,
+              "styleP95Ms": 0.6
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 10.2,
+              "completeP95Ms": 25.7,
+              "inpP95Ms": 32,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 4.5,
+              "styleP95Ms": 2.3
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P6",
+            "kind": "navigate",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 150,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1000,
+              "probeDelayP95Ms": 100
+            },
+            "measured": {
+              "completeP50Ms": 31.3,
+              "completeP95Ms": 35.4,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.7,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 5.2,
+              "styleP95Ms": 17.9,
+              "probeDelayP95Ms": 46.3,
+              "probeDelayMaxMs": 46.3
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 28.1,
+              "completeP95Ms": 45.4,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 5.4,
+              "styleP95Ms": 27,
+              "probeDelayP95Ms": 59.6,
+              "probeDelayMaxMs": 59.6
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P7",
+            "kind": "refresh",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 100,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1500,
+              "probeDelayP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 33.1,
+              "completeP95Ms": 34.9,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.3,
+              "styleP95Ms": 2.7,
+              "probeDelayP95Ms": 10.1,
+              "probeDelayMaxMs": 15.2
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 33,
+              "completeP95Ms": 50.6,
+              "inpP95Ms": 32,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.4,
+              "styleP95Ms": 2.1,
+              "probeDelayP95Ms": 10,
+              "probeDelayMaxMs": 25.3
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P8",
+            "kind": "animation",
+            "type": "animation",
+            "budget": {
+              "frameP95Ms": 20,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 5,
+              "layoutAnimations": 0
+            },
+            "measured": {
+              "frameP95Ms": 16.8,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 1.7,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [
+                "transform",
+                "opacity"
+              ],
+              "layoutsPerFrameP95": 0.1
+            },
+            "samples": 3,
+            "mobile": {
+              "frameP95Ms": 16.8,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [
+                "transform",
+                "opacity"
+              ],
+              "layoutsPerFrameP95": 0.1
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P9",
+            "kind": "scroll",
+            "type": "scroll",
+            "budget": {
+              "frameP95Ms": 20,
+              "droppedPct": 5
+            },
+            "measured": {
+              "frameP50Ms": 16.7,
+              "frameP95Ms": 16.8,
+              "droppedPct": 0.4
+            },
+            "samples": 537,
+            "mobile": {
+              "frameP50Ms": 16.7,
+              "frameP95Ms": 16.7,
+              "droppedPct": 0
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P10",
+            "kind": "bulk",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P11",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 30.5,
+              "completeP95Ms": 35.7,
+              "inpP95Ms": 40,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.5,
+              "styleP95Ms": 24
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 28.7,
+              "completeP95Ms": 40.1,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.5,
+              "styleP95Ms": 25
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P12",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 13.3,
+              "completeP95Ms": 18.2,
+              "inpP95Ms": 24,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.1,
+              "styleP95Ms": 2.7
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 11.4,
+              "completeP95Ms": 19.4,
+              "inpP95Ms": 24,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.2,
+              "styleP95Ms": 2.2
+            },
+            "pass": true,
+            "problems": []
+          }
+        ],
+        "environment": {
+          "cpuThrottle": 4,
+          "cpu": "AMD EPYC 9V45 96-Core Processor",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "allPassed": false,
+        "interactionP95Ms": 171.9,
+        "loadingInputDelayP95Ms": 46.3,
+        "worstFrameP95Ms": 100,
+        "initialLoadP95Ms": 386
+      },
+      {
+        "at": "2026-12-12T20:35:30.580Z",
+        "sourceSha256": "c48491d87e28e94c88b78315bd6bdee85768aa2b51418eb825cabb2a3b2503e3",
+        "exitCode": 0,
+        "durationMs": 184057,
+        "log": "evidence/perf-3.txt",
+        "samplesFile": "evidence/perf-3.jsonl",
+        "datasetRecords": 100000,
+        "results": [
+          {
+            "id": "P1",
+            "kind": "load",
+            "type": "load",
+            "budget": {
+              "lcpP95Ms": 2500,
+              "clsMax": 0.1,
+              "usableP95Ms": 3000
+            },
+            "measured": {
+              "lcpP95Ms": 268,
+              "clsMax": 0.028,
+              "tbtP95Ms": 34,
+              "usableP95Ms": 307
+            },
+            "samples": 3,
+            "mobile": {
+              "lcpP95Ms": 304,
+              "clsMax": 0,
+              "tbtP95Ms": 36,
+              "usableP95Ms": 325
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P2",
+            "kind": "filter",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 73.6,
+              "completeP95Ms": 98.6,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 6.2,
+              "layoutP95Ms": 8.1,
+              "styleP95Ms": 14.4
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 60.7,
+              "completeP95Ms": 92.9,
+              "inpP95Ms": 64,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 5.8,
+              "layoutP95Ms": 6.1,
+              "styleP95Ms": 13.4
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P3",
+            "kind": "sort",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 102.6,
+              "completeP95Ms": 144.7,
+              "inpP95Ms": 56,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 66.7,
+              "droppedPct": 11.1,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 8.6,
+              "layoutP95Ms": 15.8,
+              "styleP95Ms": 32.4
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 94.3,
+              "completeP95Ms": 115.1,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 50.1,
+              "droppedPct": 11.1,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 1.1,
+              "layoutP95Ms": 16.2,
+              "styleP95Ms": 29.7
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P4",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 46.4,
+              "completeP95Ms": 61.7,
+              "inpP95Ms": 72,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 16.7,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 26.2,
+              "layoutP95Ms": 4.7,
+              "styleP95Ms": 47.2
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 44.5,
+              "completeP95Ms": 56.8,
+              "inpP95Ms": 64,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 50.1,
+              "droppedPct": 14.3,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 25.6,
+              "layoutP95Ms": 6.7,
+              "styleP95Ms": 38.7
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P5",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 6.8,
+              "completeP95Ms": 11.3,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 1.7,
+              "styleP95Ms": 0.9
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 6.5,
+              "completeP95Ms": 12.3,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 1.4,
+              "styleP95Ms": 0.8
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P6",
+            "kind": "navigate",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 150,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1000,
+              "probeDelayP95Ms": 100
+            },
+            "measured": {
+              "completeP50Ms": 28.1,
+              "completeP95Ms": 34.8,
+              "inpP95Ms": 40,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 4,
+              "styleP95Ms": 21.3,
+              "probeDelayP95Ms": 41.7,
+              "probeDelayMaxMs": 41.7
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 26.5,
+              "completeP95Ms": 37.7,
+              "inpP95Ms": 40,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 3.7,
+              "styleP95Ms": 19.6,
+              "probeDelayP95Ms": 46.9,
+              "probeDelayMaxMs": 46.9
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P7",
+            "kind": "refresh",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 100,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1500,
+              "probeDelayP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 32.9,
+              "completeP95Ms": 47.3,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 5.2,
+              "styleP95Ms": 4.5,
+              "probeDelayP95Ms": 13.8,
+              "probeDelayMaxMs": 29.7
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 32.4,
+              "completeP95Ms": 33.5,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.1,
+              "styleP95Ms": 2.3,
+              "probeDelayP95Ms": 8.2,
+              "probeDelayMaxMs": 12.6
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P8",
+            "kind": "animation",
+            "type": "animation",
+            "budget": {
+              "frameP95Ms": 20,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 5,
+              "layoutAnimations": 0
+            },
+            "measured": {
+              "frameP95Ms": 16.8,
+              "maxFrameP95Ms": 100.1,
+              "droppedPct": 3.5,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [
+                "transform",
+                "opacity"
+              ],
+              "layoutsPerFrameP95": 0.1
+            },
+            "samples": 3,
+            "mobile": {
+              "frameP95Ms": 16.8,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 1.7,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [
+                "transform",
+                "opacity"
+              ],
+              "layoutsPerFrameP95": 0.1
+            },
+            "pass": false,
+            "problems": [
+              "maxFrameP95Ms 100.1 > 50"
+            ]
+          },
+          {
+            "id": "P9",
+            "kind": "scroll",
+            "type": "scroll",
+            "budget": {
+              "frameP95Ms": 20,
+              "droppedPct": 5
+            },
+            "measured": {
+              "frameP50Ms": 16.7,
+              "frameP95Ms": 16.7,
+              "droppedPct": 0.4
+            },
+            "samples": 537,
+            "mobile": {
+              "frameP50Ms": 16.7,
+              "frameP95Ms": 16.8,
+              "droppedPct": 0.9
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P10",
+            "kind": "bulk",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 24.9,
+              "completeP95Ms": 38.3,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0.027,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 10.7,
+              "styleP95Ms": 49.5
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 19.3,
+              "completeP95Ms": 24.5,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 10,
+              "styleP95Ms": 35.6
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P11",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 34,
+              "completeP95Ms": 51.2,
+              "inpP95Ms": 56,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.3,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 32.2,
+              "layoutP95Ms": 3,
+              "styleP95Ms": 33.2
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 31.4,
+              "completeP95Ms": 41,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.3,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.6,
+              "styleP95Ms": 29.3
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P12",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 12.1,
+              "completeP95Ms": 19.3,
+              "inpP95Ms": 24,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.2,
+              "styleP95Ms": 2.8
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 11.4,
+              "completeP95Ms": 21.2,
+              "inpP95Ms": 32,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.1,
+              "styleP95Ms": 2.7
+            },
+            "pass": true,
+            "problems": []
+          }
+        ],
+        "environment": {
+          "cpuThrottle": 4,
+          "cpu": "AMD EPYC 9V45 96-Core Processor",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "allPassed": false,
+        "interactionP95Ms": 144.7,
+        "loadingInputDelayP95Ms": 41.7,
+        "worstFrameP95Ms": 100.1,
+        "initialLoadP95Ms": 307
+      },
+      {
+        "at": "2026-12-12T20:41:29.903Z",
+        "sourceSha256": "e6196b58dc71b9156acd0709cbeb9f9c21bc754b9592b15094bf2ae582910f29",
+        "exitCode": 1,
+        "durationMs": 1345,
+        "log": "evidence/perf-4.txt",
+        "samplesFile": null,
+        "datasetRecords": 100000,
+        "results": [
+          {
+            "id": "P1",
+            "kind": "load",
+            "type": "load",
+            "budget": {
+              "lcpP95Ms": 2500,
+              "clsMax": 0.1,
+              "usableP95Ms": 3000
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P2",
+            "kind": "filter",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P3",
+            "kind": "sort",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P4",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P5",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P6",
+            "kind": "navigate",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 150,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1000,
+              "probeDelayP95Ms": 100
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P7",
+            "kind": "refresh",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 100,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1500,
+              "probeDelayP95Ms": 50
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P8",
+            "kind": "animation",
+            "type": "animation",
+            "budget": {
+              "frameP95Ms": 20,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 5,
+              "layoutAnimations": 0
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P9",
+            "kind": "scroll",
+            "type": "scroll",
+            "budget": {
+              "frameP95Ms": 20,
+              "droppedPct": 5
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P10",
+            "kind": "bulk",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P11",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P12",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          }
+        ],
+        "environment": null,
+        "allPassed": false,
+        "interactionP95Ms": null,
+        "loadingInputDelayP95Ms": null,
+        "worstFrameP95Ms": null,
+        "initialLoadP95Ms": null
+      },
+      {
+        "at": "2026-12-12T20:45:34.505Z",
+        "sourceSha256": "e6196b58dc71b9156acd0709cbeb9f9c21bc754b9592b15094bf2ae582910f29",
+        "exitCode": 0,
+        "durationMs": 223705,
+        "log": "evidence/perf-5.txt",
+        "samplesFile": "evidence/perf-5.jsonl",
+        "datasetRecords": 100000,
+        "results": [
+          {
+            "id": "P1",
+            "kind": "load",
+            "type": "load",
+            "budget": {
+              "lcpP95Ms": 2500,
+              "clsMax": 0.1,
+              "usableP95Ms": 3000
+            },
+            "measured": {
+              "lcpP95Ms": 348,
+              "clsMax": 0.028,
+              "tbtP95Ms": 70,
+              "usableP95Ms": 379
+            },
+            "samples": 3,
+            "mobile": {
+              "lcpP95Ms": 256,
+              "clsMax": 0,
+              "tbtP95Ms": 26,
+              "usableP95Ms": 288
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P2",
+            "kind": "filter",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 78.9,
+              "completeP95Ms": 88.4,
+              "inpP95Ms": 64,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 9.6,
+              "styleP95Ms": 20.2
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 70.3,
+              "completeP95Ms": 83.9,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 9.3,
+              "styleP95Ms": 18.4
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P3",
+            "kind": "sort",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 96.8,
+              "completeP95Ms": 138,
+              "inpP95Ms": 56,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 66.7,
+              "droppedPct": 22.2,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 16.3,
+              "styleP95Ms": 29.4
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 101.9,
+              "completeP95Ms": 163.7,
+              "inpP95Ms": 56,
+              "blockingP95Ms": 21,
+              "maxFrameP95Ms": 100,
+              "droppedPct": 11.1,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 13.7,
+              "styleP95Ms": 36.1
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P4",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 49.9,
+              "completeP95Ms": 66.1,
+              "inpP95Ms": 80,
+              "blockingP95Ms": 6,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 14.3,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 24.7,
+              "layoutP95Ms": 5.7,
+              "styleP95Ms": 70.6
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 43.1,
+              "completeP95Ms": 48,
+              "inpP95Ms": 56,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 14.3,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 20.7,
+              "layoutP95Ms": 4.7,
+              "styleP95Ms": 39.2
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P5",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 8.8,
+              "completeP95Ms": 18,
+              "inpP95Ms": 32,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 1.1,
+              "styleP95Ms": 0.8
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 7.2,
+              "completeP95Ms": 18,
+              "inpP95Ms": 24,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 1.6,
+              "styleP95Ms": 0.9
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P6",
+            "kind": "navigate",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 150,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1000,
+              "probeDelayP95Ms": 100
+            },
+            "measured": {
+              "completeP50Ms": 25.8,
+              "completeP95Ms": 38.7,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.3,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 5.2,
+              "styleP95Ms": 21.1,
+              "probeDelayP95Ms": 46.9,
+              "probeDelayMaxMs": 46.9
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 24.6,
+              "completeP95Ms": 27.9,
+              "inpP95Ms": 32,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 5.4,
+              "styleP95Ms": 21.3,
+              "probeDelayP95Ms": 35.9,
+              "probeDelayMaxMs": 35.9
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P7",
+            "kind": "refresh",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 100,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1500,
+              "probeDelayP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 33.1,
+              "completeP95Ms": 34.2,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.1,
+              "styleP95Ms": 3.3,
+              "probeDelayP95Ms": 6.2,
+              "probeDelayMaxMs": 12.2
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 32.9,
+              "completeP95Ms": 44.9,
+              "inpP95Ms": 16,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 4.6,
+              "styleP95Ms": 1.9,
+              "probeDelayP95Ms": 16.8,
+              "probeDelayMaxMs": 29.8
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P8",
+            "kind": "animation",
+            "type": "animation",
+            "budget": {
+              "frameP95Ms": 20,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 5,
+              "layoutAnimations": 0
+            },
+            "measured": {
+              "frameP95Ms": 33.3,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 1.7,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [
+                "transform",
+                "opacity"
+              ],
+              "layoutsPerFrameP95": 0.1
+            },
+            "samples": 20,
+            "mobile": {
+              "frameP95Ms": 16.8,
+              "maxFrameP95Ms": 50.1,
+              "droppedPct": 1.7,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [
+                "transform",
+                "opacity"
+              ],
+              "layoutsPerFrameP95": 0.1
+            },
+            "pass": false,
+            "problems": [
+              "frameP95Ms 33.3 > 20"
+            ]
+          },
+          {
+            "id": "P9",
+            "kind": "scroll",
+            "type": "scroll",
+            "budget": {
+              "frameP95Ms": 20,
+              "droppedPct": 5
+            },
+            "measured": {
+              "frameP50Ms": 16.7,
+              "frameP95Ms": 16.7,
+              "droppedPct": 0.7
+            },
+            "samples": 537,
+            "mobile": {
+              "frameP50Ms": 16.7,
+              "frameP95Ms": 16.7,
+              "droppedPct": 0
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P10",
+            "kind": "bulk",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 22.7,
+              "completeP95Ms": 31.1,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.3,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0.027,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 11.4,
+              "styleP95Ms": 39.6
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 22.5,
+              "completeP95Ms": 33.5,
+              "inpP95Ms": 40,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.3,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 7.6,
+              "styleP95Ms": 35.1
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P11",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 35.9,
+              "completeP95Ms": 56.1,
+              "inpP95Ms": 64,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.3,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 29.2,
+              "layoutP95Ms": 4.2,
+              "styleP95Ms": 33.1
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 30.3,
+              "completeP95Ms": 42.4,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 33.4,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.8,
+              "styleP95Ms": 26.9
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P12",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 11.1,
+              "completeP95Ms": 18.8,
+              "inpP95Ms": 24,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 1.7,
+              "styleP95Ms": 2.5
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 13.6,
+              "completeP95Ms": 19.1,
+              "inpP95Ms": 24,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.2,
+              "styleP95Ms": 2.7
+            },
+            "pass": true,
+            "problems": []
+          }
+        ],
+        "environment": {
+          "cpuThrottle": 4,
+          "cpu": "AMD EPYC 9V45 96-Core Processor",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "allPassed": false,
+        "interactionP95Ms": 138,
+        "loadingInputDelayP95Ms": 46.9,
+        "worstFrameP95Ms": 66.7,
+        "initialLoadP95Ms": 379
+      }
+    ]
+  },
+  "measurementNotes": [
+    "Token counts and active model runtime are unavailable. Session timestamps include waiting for tools.",
+    "Run 4 produced no samples because PostgREST could not bind its port. See evidence/perf-4.txt. The separate interrupted run in evidence/interrupted-perf.jsonl is incomplete and excluded from scoring."
+  ]
+}

@@ -1,0 +1,2349 @@
+
+> test
+> playwright test --grep-invert ^.*performance\.spec
+
+
+Running 52 tests using 1 worker
+
+(node:19713) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 1 objects
+  - searchbox "Search collection": cafe bleu
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  ✓   1 [desktop] › tests/E1.spec.js:1:79 › E1 (2.8s)
+overflow []
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - checkbox "Select F-000003"
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - checkbox "Select F-000004"
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - checkbox "Select F-000005"
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - checkbox "Select F-000006"
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - checkbox "Sele
+  ✓   2 [desktop] › tests/E10.spec.js:1:79 › E10 (1.1s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 2
+  - paragraph: 2027-01-01 — 2027-06-30
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106773957 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000001":
+    - text: F-000001 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✘   3 [desktop] › tests/E11.spec.js:1:79 › E11 (1.5s)
+(node:20030) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Create curator
+  - heading "Create exhibition" [level=1]
+  - text: Step 3 / 3
+  - heading "Folio 1797106775995" [level=2]
+  - paragraph: 2031-02-01 — 2031-03-01
+  - paragraph: Gallery A · Gallery B
+  - paragraph
+  - button "Back"
+  - button "Create draft"
+  ✘   4 [desktop] › tests/E12.spec.js:1:79 › E12 (920ms)
+(node:20196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: Loading…
+  - searchbox "Search collection": F-000001
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↓"
+  - button "Clear filters"
+  - region "Collection objects"
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  ✓   5 [desktop] › tests/E2.spec.js:1:79 › E2 (3.6s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - checkbox "Select F-000003"
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - checkbox "Select F-000004"
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - checkbox "Select F-000005"
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - checkbox "Select F-000006"
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - checkbox "Sele
+  ✓   6 [desktop] › tests/E3.spec.js:1:79 › E3 (920ms)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 3
+  - paragraph: 2027-01-01 — 2027-06-30
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106781927 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000001":
+    - text: F-000001 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✘   7 [desktop] › tests/E4.spec.js:1:79 › E4 (11.0s)
+(node:20512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Folio 1797106793447" [level=1]
+  - text: Draft · Version 1
+  - paragraph: 2031-02-01 — 2031-03-01
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval" [disabled]
+  - button "Gallery A · 0"
+  - button "Gallery B · 0"
+  - paragraph: Add objects from the catalog to start planning.
+  ✓   8 [desktop] › tests/E5.spec.js:1:79 › E5 (1.0s)
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 2 objects
+  - searchbox "Search collection": cafe
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  ✓   9 [desktop] › tests/E6.spec.js:1:79 › E6 (4.4s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Folio 1797106798855" [level=1]
+  - text: Draft · Version 1
+  - paragraph: 2031-02-01 — 2031-03-01
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval" [disabled]
+  - button "Gallery A · 0"
+  - button "Gallery B · 0"
+  - paragraph: Add objects from the catalog to start planning.
+  ✓  10 [desktop] › tests/E7.spec.js:1:79 › E7 (1.1s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 1 objects
+  - searchbox "Search collection": F-000001
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  - dialog "F-000001":
+    - text: F-000001
+    - button "Close":
+      - img
+    - heading "Café Bleu" [level=2]
+    - paragraph: Maker · Atelier 1
+    - paragraph: Date · 1601
+    - paragraph: L-001 · Musee Nord
+    - paragraph: $950.00
+    - heading "Provenance · 1 events" [level=3]
+    - paragraph: 2026-11-01 06:00 UTC · Record 1 · Condition checked
+    - button "Earlier page" [disabled]
+    - button "More events" [disabled]
+  ✓  11 [desktop] › tests/E8.spec.js:1:79 › E8 (1.2s)
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - checkbox "Select F-000003"
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - checkbox "Select F-000004"
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - checkbox "Select F-000005"
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - checkbox "Select F-000006"
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - checkbox "Sele
+  ✘  12 [desktop] › tests/E9.spec.js:1:79 › E9 (4.5s)
+(node:21380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [desktop] › tests/S0-example.spec.js:8:3 › S0 example — replace me › anonymous visitor is sent to sign-in and the health endpoint answers (976ms)
+- main:
+  - text: Folio 01 / 03 Tide Collection studies Exhibition studio
+  - heading "Sign in" [level=1]
+  - paragraph: Access your museum collection and exhibitions.
+  - alert: Incorrect email or password.
+  - text: Email address
+  - textbox "Email address":
+    - /placeholder: name@museum.org
+    - text: viewer@example.test
+  - text: Password
+  - textbox "Password": [local fixture]
+  - button "Show password" [pressed]
+  - status
+  - button "Sign in"
+  - button "Forgot password?"
+  ✘  14 [desktop] › tests/S1.spec.js:1:79 › S1 (4.1s)
+(node:21686) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - button "F-000007"
+    - strong: שמש
+    - text: L-007 · Musee Nord $88,897.00
+    - button "F-000008"
+    - strong: été
+    - text: L-008 · Centro $50,168.00
+    - button "F-000009"
+    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  ✓  15 [desktop] › tests/S10.spec.js:1:79 › S10 (1.1s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-000021"
+    - strong: Recycled someplace
+    - text: L-021 · Kunsthalle $26,691.00
+    - button "F-000022"
+    - strong: Intelligent lay
+    - text: L-022 · Atelier $107,962.00
+    - button "F-000023"
+    - strong: Rustic mentor
+    - text: L-023 · Collection $69,233.00
+    - button "F-000024"
+    - strong: Refined exhaust
+    - text: L-024 · Musée Nord $30,504.00
+    - button "F-000025"
+    - strong: Fantastic sand
+    - text: L-025 · Musee Nord $111,775.00
+    - button "F-000026"
+    - strong: Sleek sonata
+    - text: L-026 · Centro $73,046.00
+    - button "F-000027"
+    - strong: Rustic couch
+    - text: L-027 · Kunsthalle $34,317.00
+    - button "F-000028"
+    - strong: Generic rationale
+    - text: L-028 · Atelier $115,588.00
+    - button "F-000029"
+    - strong: Sleek loaf
+    - text: L-029 · Collection $76,859.00
+    - button "F-000030"
+    - strong: <script> & "archive"
+    - text: L-030 · Musée Nord $38,130.00
+  ✓  16 [desktop] › tests/S11.spec.js:1:79 › S11 (1.5s)
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 4
+  - paragraph: 2027-01-01 — 2027-06-30
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106814703 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000001":
+    - text: F-000001 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✓  17 [desktop] › tests/S12.spec.js:1:79 › S12 (11.4s)
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+    - button "Team"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio director
+  - heading "Tide" [level=1]
+  - text: Draft · Version 7
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106814703 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✓  18 [desktop] › tests/S13.spec.js:1:79 › S13 (1.5s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+    - button "Team"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio director
+  - heading "Study 26" [level=1]
+  - text: Approved · Version 2
+  - paragraph: 2027-01-01 — 2027-06-30
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - paragraph: No notes
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000001": F-000001 —
+  - group "F-000002": F-000002 —
+  - group "F-000003": F-000003 —
+  - group "F-000004": F-000004 —
+  ✓  19 [desktop] › tests/S2.spec.js:1:79 › S2 (1.2s)
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+    - button "Team"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Team director
+  - heading "Team access" [level=1]
+  - heading "Invite a viewer" [level=2]
+  - text: Email address
+  - textbox "Invite email": guest1797106829228@example.test
+  - button "Send invitation"
+  ✘  20 [desktop] › tests/S3.spec.js:1:79 › S3 (4.1s)
+(node:22187) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 167 objects
+  - searchbox "Search collection"
+  - button "L-001 · Musee Nord":
+    - text: L-001 · Musee Nord
+    - img
+  - button "Value ↓"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-010201"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $4,000,000,000.00
+    - button "F-070801"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $4,000,000,000.00
+    - button "F-091801"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $119,071.00
+    - button "F-073201"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $118,471.00
+    - button "F-054601"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $117,871.00
+    - button "F-036001"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $117,271.00
+    - button "F-017401"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $116,671.00
+    - button "F-081601"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $114,871.00
+    - button "F-063001"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $114,271.00
+    - button "F-044401"
+    - strong: Gorgeous worth
+    - tex
+  ✓  21 [desktop] › tests/S4.spec.js:1:79 › S4 (1.1s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - button "F-000007"
+    - strong: שמש
+    - text: L-007 · Musee Nord $88,897.00
+    - button "F-000008"
+    - strong: été
+    - text: L-008 · Centro $50,168.00
+    - button "F-000009"
+    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  ✓  22 [desktop] › tests/S5.spec.js:1:79 › S5 (1.2s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Folio 1797106835861" [level=1]
+  - text: Draft · Version 1
+  - paragraph: 2031-02-01 — 2031-03-01
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Changed
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval" [disabled]
+  - button "Gallery A · 0"
+  - button "Gallery B · 0"
+  - paragraph: Add objects from the catalog to start planning.
+  ✓  23 [desktop] › tests/S6.spec.js:1:79 › S6 (1.2s)
+overflow []
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 9
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106814703 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✓  24 [desktop] › tests/S7.spec.js:1:79 › S7 (1.4s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Panorama" [level=1]
+  - text: Draft · Version 1
+  - paragraph: 2027-01-01 — 2027-06-30
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 500"
+  - button "Gallery B · 0"
+  - group "F-000001":
+    - text: F-000001 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000005":
+    - text: F-000005 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000006":
+    - text: F-000006 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000007":
+    - text: F-000007 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000008":
+    - text: F-000008 —
+    - button "Edit"
+    - button "Up"
+  
+  ✓  25 [desktop] › tests/S8.spec.js:1:79 › S8 (1.2s)
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Overview viewer
+  - heading "Overview" [level=1]
+  - heading "Exhibitions by status" [level=2]
+  - button "Draft · 28"
+  - button "Submitted · 4"
+  - button "Approved · 1"
+  ✓  26 [desktop] › tests/S9.spec.js:1:79 › S9 (555ms)
+(node:22562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 2 objects
+  - searchbox "Search collection": cafe
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  ✘  27 [mobile-375] › tests/E1.spec.js:1:79 › E1 (4.1s)
+(node:22759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - checkbox "Select F-000003"
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - checkbox "Select F-000004"
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - checkbox "Select F-000005"
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - checkbox "Select F-000006"
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - checkbox "Sele
+  ✓  28 [mobile-375] › tests/E10.spec.js:1:79 › E10 (1.2s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 11
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106846422 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✘  29 [mobile-375] › tests/E11.spec.js:1:79 › E11 (1.4s)
+(node:23017) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Create curator
+  - heading "Create exhibition" [level=1]
+  - text: Step 3 / 3
+  - heading "Folio 1797106848324" [level=2]
+  - paragraph: 2031-02-01 — 2031-03-01
+  - paragraph: Gallery A · Gallery B
+  - paragraph
+  - button "Back"
+  - button "Create draft"
+  ✘  30 [mobile-375] › tests/E12.spec.js:1:79 › E12 (880ms)
+(node:23168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: Loading…
+  - searchbox "Search collection": F-000001
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↓"
+  - button "Clear filters"
+  - region "Collection objects"
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  ✓  31 [mobile-375] › tests/E2.spec.js:1:79 › E2 (4.1s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - checkbox "Select F-000003"
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - checkbox "Select F-000004"
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - checkbox "Select F-000005"
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - checkbox "Select F-000006"
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - checkbox "Sele
+  ✓  32 [mobile-375] › tests/E3.spec.js:1:79 › E3 (902ms)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 12
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106854652 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✘  33 [mobile-375] › tests/E4.spec.js:1:79 › E4 (11.2s)
+(node:23601) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Folio 1797106866339" [level=1]
+  - text: Draft · Version 1
+  - paragraph: 2031-02-01 — 2031-03-01
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval" [disabled]
+  - button "Gallery A · 0"
+  - button "Gallery B · 0"
+  - paragraph: Add objects from the catalog to start planning.
+  ✓  34 [mobile-375] › tests/E5.spec.js:1:79 › E5 (857ms)
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 2 objects
+  - searchbox "Search collection": cafe
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  ✘  35 [mobile-375] › tests/E6.spec.js:1:79 › E6 (4.0s)
+(node:23819) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Folio 1797106871692" [level=1]
+  - text: Draft · Version 1
+  - paragraph: 2031-02-01 — 2031-03-01
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval" [disabled]
+  - button "Gallery A · 0"
+  - button "Gallery B · 0"
+  - paragraph: Add objects from the catalog to start planning.
+  ✓  36 [mobile-375] › tests/E7.spec.js:1:79 › E7 (1.0s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 1 objects
+  - searchbox "Search collection": F-000001
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  - dialog "F-000001":
+    - text: F-000001
+    - button "Close":
+      - img
+    - heading "Café Bleu" [level=2]
+    - paragraph: Maker · Atelier 1
+    - paragraph: Date · 1601
+    - paragraph: L-001 · Musee Nord
+    - paragraph: $950.00
+    - heading "Provenance · 1 events" [level=3]
+    - paragraph: 2026-11-01 06:00 UTC · Record 1 · Condition checked
+    - button "Earlier page" [disabled]
+    - button "More events" [disabled]
+  ✓  37 [mobile-375] › tests/E8.spec.js:1:79 › E8 (1.1s)
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - checkbox "Select F-000003"
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - checkbox "Select F-000004"
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - checkbox "Select F-000005"
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - checkbox "Select F-000006"
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - checkbox "Sele
+  ✘  38 [mobile-375] › tests/E9.spec.js:1:79 › E9 (4.7s)
+(node:24390) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  39 [mobile-375] › tests/S0-example.spec.js:8:3 › S0 example — replace me › anonymous visitor is sent to sign-in and the health endpoint answers (760ms)
+overflow []
+- main:
+  - text: Folio Exhibition studio
+  - heading "Sign in" [level=1]
+  - paragraph: Access your museum collection and exhibitions.
+  - text: Email address
+  - textbox "Email address":
+    - /placeholder: name@museum.org
+  - text: Password
+  - textbox "Password"
+  - button "Show password"
+  - status
+  - button "Sign in"
+  - button "Forgot password?"
+  ✓  40 [mobile-375] › tests/S1.spec.js:1:79 › S1 (1.2s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - button "F-000007"
+    - strong: שמש
+    - text: L-007 · Musee Nord $88,897.00
+    - button "F-000008"
+    - strong: été
+    - text: L-008 · Centro $50,168.00
+    - button "F-000009"
+    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  ✓  41 [mobile-375] › tests/S10.spec.js:1:79 › S10 (1.0s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-000021"
+    - strong: Recycled someplace
+    - text: L-021 · Kunsthalle $26,691.00
+    - button "F-000022"
+    - strong: Intelligent lay
+    - text: L-022 · Atelier $107,962.00
+    - button "F-000023"
+    - strong: Rustic mentor
+    - text: L-023 · Collection $69,233.00
+    - button "F-000024"
+    - strong: Refined exhaust
+    - text: L-024 · Musée Nord $30,504.00
+    - button "F-000025"
+    - strong: Fantastic sand
+    - text: L-025 · Musee Nord $111,775.00
+    - button "F-000026"
+    - strong: Sleek sonata
+    - text: L-026 · Centro $73,046.00
+    - button "F-000027"
+    - strong: Rustic couch
+    - text: L-027 · Kunsthalle $34,317.00
+    - button "F-000028"
+    - strong: Generic rationale
+    - text: L-028 · Atelier $115,588.00
+    - button "F-000029"
+    - strong: Sleek loaf
+    - text: L-029 · Collection $76,859.00
+    - button "F-000030"
+    - strong: <script> & "archive"
+    - text: L-030 · Musée Nord $38,130.00
+  ✓  42 [mobile-375] › tests/S11.spec.js:1:79 › S11 (2.2s)
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 13
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106884321 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✓  43 [mobile-375] › tests/S12.spec.js:1:79 › S12 (11.6s)
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+    - button "Team"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio director
+  - heading "Tide" [level=1]
+  - text: Draft · Version 16
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106884321 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000004":
+    - text: F-000004 Folio 1797106895920
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✓  44 [mobile-375] › tests/S13.spec.js:1:79 › S13 (1.6s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+    - button "Team"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio director
+  - heading "Study 27" [level=1]
+  - text: Approved · Version 2
+  - paragraph: 2027-01-01 — 2027-06-30
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - paragraph: No notes
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000001": F-000001 —
+  - group "F-000002": F-000002 —
+  - group "F-000003": F-000003 —
+  - group "F-000004": F-000004 —
+  ✓  45 [mobile-375] › tests/S2.spec.js:1:79 › S2 (1.4s)
+overflow []
+- main:
+  - text: Folio Exhibition studio
+  - heading "Set password" [level=1]
+  - paragraph: Use at least eight characters.
+  - alert: This link or address is invalid or expired.
+  - text: Password
+  - textbox "Password": [local fixture]
+  - button "Show password"
+  - status
+  - button "Save password"
+  - button "Back to sign in"
+  ✓  46 [mobile-375] › tests/S3.spec.js:1:79 › S3 (2.2s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 167 objects
+  - searchbox "Search collection"
+  - button "L-001 · Musee Nord":
+    - text: L-001 · Musee Nord
+    - img
+  - button "Value ↓"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-010201"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $4,000,000,000.00
+    - button "F-070801"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $4,000,000,000.00
+    - button "F-091801"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $119,071.00
+    - button "F-073201"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $118,471.00
+    - button "F-054601"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $117,871.00
+    - button "F-036001"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $117,271.00
+    - button "F-017401"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $116,671.00
+    - button "F-081601"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $114,871.00
+    - button "F-063001"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $114,271.00
+    - button "F-044401"
+    - strong: Gorgeous worth
+    - tex
+  ✓  47 [mobile-375] › tests/S4.spec.js:1:79 › S4 (1.4s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - button "F-000007"
+    - strong: שמש
+    - text: L-007 · Musee Nord $88,897.00
+    - button "F-000008"
+    - strong: été
+    - text: L-008 · Centro $50,168.00
+    - button "F-000009"
+    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  ✓  48 [mobile-375] › tests/S5.spec.js:1:79 › S5 (1.1s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Folio 1797106903703" [level=1]
+  - text: Draft · Version 1
+  - paragraph: 2031-02-01 — 2031-03-01
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Changed
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval" [disabled]
+  - button "Gallery A · 0"
+  - button "Gallery B · 0"
+  - paragraph: Add objects from the catalog to start planning.
+  ✓  49 [mobile-375] › tests/S6.spec.js:1:79 › S6 (1.3s)
+overflow []
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 18
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797106884321 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 4"
+  - button "Gallery B · 0"
+  - group "F-000004":
+    - text: F-000004 Folio 1797106895920
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down" [disabled]
+  ✓  50 [mobile-375] › tests/S7.spec.js:1:79 › S7 (1.6s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Panorama" [level=1]
+  - text: Draft · Version 1
+  - paragraph: 2027-01-01 — 2027-06-30
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 500"
+  - button "Gallery B · 0"
+  - group "F-000001":
+    - text: F-000001 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000005":
+    - text: F-000005 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000006":
+    - text: F-000006 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000007":
+    - text: F-000007 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000008":
+    - text: F-000008 —
+    - button "Edit"
+    - button "Up"
+  
+  ✓  51 [mobile-375] › tests/S8.spec.js:1:79 › S8 (1.5s)
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Overview viewer
+  - heading "Overview" [level=1]
+  - heading "Exhibitions by status" [level=2]
+  - button "Draft · 31"
+  - button "Submitted · 3"
+  - button "Approved · 2"
+  ✓  52 [mobile-375] › tests/S9.spec.js:1:79 › S9 (643ms)
+
+
+  1) [desktop] › tests/E11.spec.js:1:79 › E11 ──────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E11-E11-desktop/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E11-E11-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E11-E11-desktop/error-context.md
+
+  2) [desktop] › tests/E12.spec.js:1:79 › E12 ──────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E12-E12-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E12-E12-desktop/error-context.md
+
+  3) [desktop] › tests/E4.spec.js:1:79 › E4 ────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E4-E4-desktop/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E4-E4-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E4-E4-desktop/error-context.md
+
+  4) [desktop] › tests/E9.spec.js:1:79 › E9 ────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 3500ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /last/i }).first()
+
+
+       at journeys.js:5
+
+      3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'
+      4 | export function controls(p){
+    > 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()
+        |                                                                                                             ^
+      6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()
+      7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}
+      8 |  const grid=()=>txt(/F-\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}
+        at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:64:206
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E9-E9-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E9-E9-desktop/error-context.md
+
+  5) [desktop] › tests/S1.spec.js:1:79 › S1 ────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 3500ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /hide password/i }).first()
+
+
+       at journeys.js:5
+
+      3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'
+      4 | export function controls(p){
+    > 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()
+        |                                                                                                             ^
+      6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()
+      7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}
+      8 |  const grid=()=>txt(/F-\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}
+        at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:30:179
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S1-S1-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S1-S1-desktop/error-context.md
+
+  6) [desktop] › tests/S3.spec.js:1:79 › S3 ────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 3500ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /invite/i }).first()
+
+
+       at journeys.js:5
+
+      3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'
+      4 | export function controls(p){
+    > 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()
+        |                                                                                                             ^
+      6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()
+      7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}
+      8 |  const grid=()=>txt(/F-\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}
+        at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:42:104
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S3-S3-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S3-S3-desktop/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S3-S3-desktop/error-context.md
+
+  7) [mobile-375] › tests/E1.spec.js:1:79 › E1 ─────────────────────────────────────────────────────
+
+    TimeoutError: page.waitForRequest: Timeout 3500ms exceeded while waiting for event "request"
+    =========================== logs ===========================
+    waiting for request "**/api/objects**"
+    ============================================================
+
+       at journeys.js:56
+
+      54 |  await show();const q=await other();await notes.fill(name);await q.notes.fill(name+' other');await q.save();if(id==='E4'||id==='S12')await txt(/updated|conflict|changed|newer|New version available/i).waitFor({timeout:15500});await expect(notes).toHaveValue(name);await shot('real-time-updates');const response=p.waitForResponse(r=>r.request().method()==='POST',{timeout:5000});await save();expect((await response).status()).toBe(409);await click(/server|accept|reload/i);await expect(notes).toHaveValue(name+' other');break}
+      55 |  case 'S13':await show();await shot('inline-editing');await click(/^Edit$/);await p.locator('.piece input').fill(name);await click(/save label/i);await txt(name).waitFor();await click(/submit/i);await txt(/Submitted · Version/).waitFor();await click(/sign out/i);await login('director');await show();await click(/return/i);await p.locator('c2-text-field input').fill('Lighting review');await click(/return/i);await txt(/Lighting review/).waitFor();await p.reload();await txt(/Lighting review/).waitFor();break
+    > 56 |  case 'E1':await outOfOrder(p,objects,{stepMs:1400});await search.fill('cafe');await p.waitForRequest(objects);await search.fill('cafe bleu');await txt(/Café Bleu/).waitFor();await p.waitForTimeout(1600);await expect(txt(/Café Noir/)).toBeHidden();await expect(search).toHaveValue('cafe bleu');break
+         |                                                                                        ^
+      57 |  case 'E2':await outOfOrder(p,objects);await click(/value/i);await next();await search.fill('F-000001');await txt('F-000001').waitFor();await p.reload();await expect(search).toHaveValue('F-000001');break
+      58 |  case 'E3':{const gate=await holdResponses(p,objects);await search.fill('cafe');await expect.poll(()=>gate.held).toBeGreaterThan(0);await click(/overview/i);gate.release();await click(/catalog/i);await grid();break}
+      59 |  case 'E5':case 'E7':case 'E12':{
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:56:88
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E1-E1-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E1-E1-mobile-375/error-context.md
+
+  8) [mobile-375] › tests/E11.spec.js:1:79 › E11 ───────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E11-E11-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E11-E11-mobile-375/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E11-E11-mobile-375/error-context.md
+
+  9) [mobile-375] › tests/E12.spec.js:1:79 › E12 ───────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E12-E12-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E12-E12-mobile-375/error-context.md
+
+  10) [mobile-375] › tests/E4.spec.js:1:79 › E4 ────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E4-E4-mobile-375/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E4-E4-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E4-E4-mobile-375/error-context.md
+
+  11) [mobile-375] › tests/E6.spec.js:1:79 › E6 ────────────────────────────────────────────────────
+
+    TimeoutError: page.waitForRequest: Timeout 3500ms exceeded while waiting for event "request"
+    =========================== logs ===========================
+    waiting for request "**/api/objects**"
+    ============================================================
+
+       at journeys.js:62
+
+      60 |  await wizard();const writes=countRequests(p,'**/api/*','POST');if(id==='E7')await failResponses(p,'**/api/*',{method:'POST'});if(id==='E12')await expireSession(p.context())
+      61 |  if(id==='E5'){await btn(/finish|create draft/i).dblclick();await p.keyboard.press('Enter');expect(writes.count).toBe(1)}else{await finish();if(id==='E7'){await txt(/error|failed|injected|retry/i).waitFor();await finish()}else{await email.fill('curator@example.test');await pw.fill(passwordFor('curator'));await click(/sign in/i)}}await txt(name).waitFor();break}
+    > 62 |  case 'E6':await delayResponses(p,objects,3000);await search.fill('cafe');await p.waitForRequest(objects);await shot('loading');await txt(/Café Bleu/).waitFor({timeout:6000});break
+         |                                                                                   ^
+      63 |  case 'E8':await search.fill('F-000001');await p.waitForURL(/q=F-000001/);await click('F-000001');await txt(/provenance/i).waitFor();await p.goBack();await p.goForward();await p.reload();await txt(/provenance/i).waitFor();break
+      64 |  case 'E9':await search.fill('XYZdoesnotexist');await txt(/no results|no objects|nothing/i).waitFor();await search.fill('F-000001');await txt('F-000001').waitFor();await search.fill('');await grid();await p.goto('/?page=5000');await txt('F-100000').waitFor();await expect(btn(/^Next$/)).toBeDisabled();break
+      65 |  }
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:62:83
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E6-E6-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E6-E6-mobile-375/error-context.md
+
+  12) [mobile-375] › tests/E9.spec.js:1:79 › E9 ────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 3500ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /last/i }).first()
+
+
+       at journeys.js:5
+
+      3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'
+      4 | export function controls(p){
+    > 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()
+        |                                                                                                             ^
+      6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()
+      7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}
+      8 |  const grid=()=>txt(/F-\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}
+        at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:64:206
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E9-E9-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E9-E9-mobile-375/error-context.md
+
+  12 failed
+    [desktop] › tests/E11.spec.js:1:79 › E11 ───────────────────────────────────────────────────────
+    [desktop] › tests/E12.spec.js:1:79 › E12 ───────────────────────────────────────────────────────
+    [desktop] › tests/E4.spec.js:1:79 › E4 ─────────────────────────────────────────────────────────
+    [desktop] › tests/E9.spec.js:1:79 › E9 ─────────────────────────────────────────────────────────
+    [desktop] › tests/S1.spec.js:1:79 › S1 ─────────────────────────────────────────────────────────
+    [desktop] › tests/S3.spec.js:1:79 › S3 ─────────────────────────────────────────────────────────
+    [mobile-375] › tests/E1.spec.js:1:79 › E1 ──────────────────────────────────────────────────────
+    [mobile-375] › tests/E11.spec.js:1:79 › E11 ────────────────────────────────────────────────────
+    [mobile-375] › tests/E12.spec.js:1:79 › E12 ────────────────────────────────────────────────────
+    [mobile-375] › tests/E4.spec.js:1:79 › E4 ──────────────────────────────────────────────────────
+    [mobile-375] › tests/E6.spec.js:1:79 › E6 ──────────────────────────────────────────────────────
+    [mobile-375] › tests/E9.spec.js:1:79 › E9 ──────────────────────────────────────────────────────
+  40 passed (2.3m)

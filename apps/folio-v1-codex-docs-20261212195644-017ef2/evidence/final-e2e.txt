@@ -1,0 +1,78 @@
+$ npm run test:e2e
+exit: 130
+
+
+> c2n-trial-folio-v1-codex-docs-20261212195644-017ef2@0.1.0 test:e2e
+> playwright test
+
+
+Running 56 tests using 1 worker
+
+  ✘   1 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (30.0s)
+  ✘   2 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (30.1s)
+  ✘   3 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (2.1s)
+
+
+  1) [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 30000ms exceeded.
+
+      10 | test('page renders c2n components without serious accessibility violations', async ({ page }) => {
+      11 |   await page.goto('/')
+    > 12 |   await page.waitForFunction(c2nReady)
+         |              ^
+      13 |   const { violations } = await new AxeBuilder({ page }).analyze()
+      14 |   const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact))
+      15 |   expect(serious, JSON.stringify(serious.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })), null, 2)).toEqual([])
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/smoke.spec.js:12:14
+
+    Error Context: test-results/smoke-page-renders-c2n-com-04044-us-accessibility-violations-desktop/error-context.md
+
+  2) [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard ───────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 30000ms exceeded.
+
+      18 | test('a c2n control is reachable by keyboard', async ({ page }) => {
+      19 |   await page.goto('/')
+    > 20 |   await page.waitForFunction(c2nReady)
+         |              ^
+      21 |   let reached = false
+      22 |   for (let i = 0; i < 25 && !reached; i++) {
+      23 |     await page.keyboard.press('Tab')
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/smoke.spec.js:20:14
+
+    Error Context: test-results/smoke-a-c2n-control-is-reachable-by-keyboard-desktop/error-context.md
+
+  3) [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it ─
+
+    Test was interrupted.
+
+    Error: page.waitForFunction: Test ended.
+
+      34 | test('no text overflows or is clipped without a way to read it', async ({ page }) => {
+      35 |   await page.goto('/')
+    > 36 |   await page.waitForFunction(c2nReady)
+         |              ^
+      37 |   await expectNoOverflow(page)
+      38 | })
+      39 |
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/smoke.spec.js:36:14
+
+    Error Context: test-results/smoke-no-text-overflows-or-2a402-ed-without-a-way-to-read-it-desktop/error-context.md
+
+  2 failed
+    [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations 
+    [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard ────────────────────
+  1 interrupted
+    [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it ──
+  53 did not run
+(node:11085) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11355) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11730) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

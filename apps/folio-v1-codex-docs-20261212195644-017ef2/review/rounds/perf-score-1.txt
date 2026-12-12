@@ -1,0 +1,13 @@
+PASS P1 load {"lcpP95Ms":468,"clsMax":0.03,"tbtP95Ms":183,"usableP95Ms":498}
+PASS P2 filter {"completeP50Ms":71.4,"completeP95Ms":149.4,"inpP95Ms":64,"blockingP95Ms":0,"maxFrameP95Ms":33.4,"droppedPct":0,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":11.6,"layoutP95Ms":7.1,"styleP95Ms":22.5}
+PASS P3 sort {"completeP50Ms":86.6,"completeP95Ms":183.2,"inpP95Ms":64,"blockingP95Ms":35,"maxFrameP95Ms":100,"droppedPct":11.1,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":10.8,"layoutP95Ms":13.9,"styleP95Ms":72.8}
+FAIL P4 open {"completeP50Ms":108.5,"completeP95Ms":189.3,"inpP95Ms":168,"blockingP95Ms":96,"maxFrameP95Ms":133.3,"droppedPct":12.5,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":65,"layoutP95Ms":7.8,"styleP95Ms":82.3} — forcedLayoutP95Ms 65 > 50; completeP95Ms 189.3 > 150
+PASS P5 input {"completeP50Ms":7.9,"completeP95Ms":16.9,"inpP95Ms":16,"blockingP95Ms":0,"maxFrameP95Ms":33.3,"droppedPct":0,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":0,"layoutP95Ms":1.5,"styleP95Ms":1}
+PASS P6 navigate {"completeP50Ms":22.9,"completeP95Ms":28.8,"inpP95Ms":48,"blockingP95Ms":0,"maxFrameP95Ms":16.8,"droppedPct":0,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":0,"layoutP95Ms":4.5,"styleP95Ms":18.7,"probeDelayP95Ms":38.5,"probeDelayMaxMs":38.5}
+PASS P7 refresh {"completeP50Ms":32.6,"completeP95Ms":33.9,"inpP95Ms":16,"blockingP95Ms":0,"maxFrameP95Ms":16.8,"droppedPct":0,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":0,"layoutP95Ms":2,"styleP95Ms":2.7,"probeDelayP95Ms":8.5,"probeDelayMaxMs":10.1}
+FAIL P8 animation {"frameP95Ms":50,"maxFrameP95Ms":183.3,"droppedPct":3.6,"layoutAnimations":0,"layoutAnimated":[],"paintAnimated":[],"animated":[],"layoutsPerFrameP95":0.1} — no CSS or Web Animations animation was running; animate with CSS transitions or the Web Animations API so it can be verified; frameP95Ms 50 > 20; maxFrameP95Ms 183.3 > 50
+PASS P9 scroll {"frameP50Ms":16.7,"frameP95Ms":16.8,"droppedPct":3.2}
+PASS P10 bulk {"completeP50Ms":19.7,"completeP95Ms":98.6,"inpP95Ms":144,"blockingP95Ms":37,"maxFrameP95Ms":116.7,"droppedPct":0,"shiftAfterDoneMax":0.027,"forcedLayoutP95Ms":13.9,"layoutP95Ms":7.2,"styleP95Ms":96.5}
+FAIL P11 open {"completeP50Ms":66.2,"completeP95Ms":80.2,"inpP95Ms":88,"blockingP95Ms":22,"maxFrameP95Ms":66.7,"droppedPct":12.5,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":62.3,"layoutP95Ms":3.1,"styleP95Ms":71.5} — forcedLayoutP95Ms 62.3 > 50
+PASS P12 input {"completeP50Ms":12.1,"completeP95Ms":20.1,"inpP95Ms":32,"blockingP95Ms":0,"maxFrameP95Ms":16.8,"droppedPct":0,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":0,"layoutP95Ms":2.7,"styleP95Ms":12.9}
+Performance budgets missed; wrote review/perf-results.json
