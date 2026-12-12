@@ -1,0 +1,81 @@
+
+> test
+> playwright test --grep-invert P1–P7
+
+
+Running 36 tests using 1 worker
+
+(node:13832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Open 80
+Ready 80
+Approved 80
+  ✓   1 [desktop] › tests/00-seed.spec.js:3:1 › Seed coverage in fresh checkout (446ms)
+  ✓   2 [desktop] › tests/workshop.js:25:3 › E1 (1.8s)
+  ✓   3 [desktop] › tests/workshop.js:25:3 › E2 (1.3s)
+  ✓   4 [desktop] › tests/workshop.js:25:3 › E3 (564ms)
+  ✓   5 [desktop] › tests/workshop.js:25:3 › E4 (668ms)
+  ✓   6 [desktop] › tests/workshop.js:25:3 › E5 (1.1s)
+loading-empty-error-states []
+  ✓   7 [desktop] › tests/workshop.js:25:3 › E6 (2.5s)
+  ✓   8 [desktop] › tests/workshop.js:25:3 › E7 (315ms)
+  ✓   9 [desktop] › tests/workshop.js:25:3 › E8 (624ms)
+  ✓  10 [desktop] › tests/workshop.js:25:3 › E9 (792ms)
+  ✓  11 [desktop] › tests/health.spec.js:5:3 › Sign in and health › anonymous visitor is sent to sign-in and the health endpoint answers (599ms)
+responsive-navigation []
+  ✓  12 [desktop] › tests/workshop.js:25:3 › S1 (1.1s)
+unicode []
+data-grid []
+  ✓  13 [desktop] › tests/workshop.js:25:3 › S2 (1.6s)
+date-edges []
+dialog-drawer-long-text []
+missing-optional-master-detail []
+markup-like-extreme-numbers []
+  ✓  14 [desktop] › tests/workshop.js:25:3 › S3 (2.6s)
+complex-form-errors []
+long-model []
+combobox-typeahead-large-option-lists []
+  ✓  15 [desktop] › tests/workshop.js:25:3 › S4 (2.5s)
+optimistic-undo-toasts-notifications []
+  ✓  16 [desktop] › tests/workshop.js:25:3 › S5 (828ms)
+error []
+empty []
+  ✓  17 [desktop] › tests/workshop.js:25:3 › S6 (1.3s)
+  ✓  18 [desktop] › tests/workshop.js:25:3 › S7 (360ms)
+(node:14216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  19 [mobile-375] › tests/00-seed.spec.js:3:1 › Seed coverage in fresh checkout
+  ✓  20 [mobile-375] › tests/workshop.js:25:3 › E1 (2.0s)
+  ✓  21 [mobile-375] › tests/workshop.js:25:3 › E2 (1.2s)
+  ✓  22 [mobile-375] › tests/workshop.js:25:3 › E3 (537ms)
+  ✓  23 [mobile-375] › tests/workshop.js:25:3 › E4 (539ms)
+  ✓  24 [mobile-375] › tests/workshop.js:25:3 › E5 (1.0s)
+loading-empty-error-states []
+  ✓  25 [mobile-375] › tests/workshop.js:25:3 › E6 (2.5s)
+  ✓  26 [mobile-375] › tests/workshop.js:25:3 › E7 (279ms)
+  ✓  27 [mobile-375] › tests/workshop.js:25:3 › E8 (603ms)
+  ✓  28 [mobile-375] › tests/workshop.js:25:3 › E9 (805ms)
+  ✓  29 [mobile-375] › tests/health.spec.js:5:3 › Sign in and health › anonymous visitor is sent to sign-in and the health endpoint answers (487ms)
+responsive-navigation []
+  ✓  30 [mobile-375] › tests/workshop.js:25:3 › S1 (1.3s)
+unicode []
+data-grid []
+  ✓  31 [mobile-375] › tests/workshop.js:25:3 › S2 (1.5s)
+date-edges []
+dialog-drawer-long-text []
+missing-optional-master-detail []
+markup-like-extreme-numbers []
+  ✓  32 [mobile-375] › tests/workshop.js:25:3 › S3 (2.5s)
+complex-form-errors []
+long-model []
+combobox-typeahead-large-option-lists []
+  ✓  33 [mobile-375] › tests/workshop.js:25:3 › S4 (2.3s)
+optimistic-undo-toasts-notifications []
+  ✓  34 [mobile-375] › tests/workshop.js:25:3 › S5 (774ms)
+error []
+empty []
+  ✓  35 [mobile-375] › tests/workshop.js:25:3 › S6 (1.3s)
+  ✓  36 [mobile-375] › tests/workshop.js:25:3 › S7 (371ms)
+
+  1 skipped
+  35 passed (42.2s)

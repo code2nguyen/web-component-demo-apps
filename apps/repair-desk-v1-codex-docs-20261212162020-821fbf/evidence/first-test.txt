@@ -1,0 +1,821 @@
+$ npm test
+exit: 1
+
+
+> c2n-trial-repair-desk-v1-codex-docs-20261212162020-821fbf@0.1.0 test
+> npm --prefix web run check
+
+
+> web@0.0.1 check
+> svelte-kit sync && svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web
+Getting Svelte diagnostics...
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/lib/server/db.mjs:7:21
+Error: Parameter 's' implicitly has an 'any' type. 
+pool.on('error', err => log.error({err}))
+export const fold = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+export const options = {
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/lib/server/db.mjs:16:30
+Error: Argument of type '{ database: Pool; baseURL: string; secret: string | undefined; emailAndPassword: { enabled: boolean; disableSignUp: boolean; }; session: { expiresIn: number; disableSessionRefresh: boolean; }; advanced: { ...; }; rateLimit: { ...; }; }' is not assignable to parameter of type 'BetterAuthOptions'.
+  The types of 'advanced.defaultCookieAttributes.sameSite' are incompatible between these types.
+    Type 'string' is not assignable to type '"lax" | "Strict" | "Lax" | "None" | "strict" | "none" | undefined'. 
+}
+export const auth=betterAuth(options)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:164:4
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+   {#if message}<div role="alert"><c2-banner message={message}></c2-banner></div>{/if}
+   <c2-button type="submit" class="primary" disabled={busy} onclick={login}>{busy?'Signing in…':'Sign in'}</c2-button>
+  </form>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:164:4
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+   {#if message}<div role="alert"><c2-banner message={message}></c2-banner></div>{/if}
+   <c2-button type="submit" class="primary" disabled={busy} onclick={login}>{busy?'Signing in…':'Sign in'}</c2-button>
+  </form>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:169:3
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+ <header><nav>{@render brand()}
+  <c2-button class:active={!account} onclick={()=>navigate(false)}>Queue</c2-button>
+  <c2-button class:active={account} onclick={()=>navigate(true)}>Account</c2-button>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:169:3
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+ <header><nav>{@render brand()}
+  <c2-button class:active={!account} onclick={()=>navigate(false)}>Queue</c2-button>
+  <c2-button class:active={account} onclick={()=>navigate(true)}>Account</c2-button>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:170:3
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+  <c2-button class:active={!account} onclick={()=>navigate(false)}>Queue</c2-button>
+  <c2-button class:active={account} onclick={()=>navigate(true)}>Account</c2-button>
+ </nav></header>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:170:3
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+  <c2-button class:active={!account} onclick={()=>navigate(false)}>Queue</c2-button>
+  <c2-button class:active={account} onclick={()=>navigate(true)}>Account</c2-button>
+ </nav></header>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:175:4
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+  <section class="panel"><small>STAFF PROFILE</small><h1>Account</h1><p>{user.email}</p><p>Role · {user.role}</p>
+   <c2-button onclick={logout}>Sign out</c2-button>{message}</section>
+ {:else}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:175:4
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+  <section class="panel"><small>STAFF PROFILE</small><h1>Account</h1><p>{user.email}</p><p>Role · {user.role}</p>
+   <c2-button onclick={logout}>Sign out</c2-button>{message}</section>
+ {:else}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:178:3
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+  <div class="line"><div><small>WORKSHOP / {user.role.toUpperCase()}</small><h1>Repair queue</h1></div>
+  <c2-button id="refresh" disabled={loading} onclick={()=>load(true)}>{loading?'Updating…':'↻ Refresh'}</c2-button></div>
+  <section class="panel queue">
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:178:3
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+  <div class="line"><div><small>WORKSHOP / {user.role.toUpperCase()}</small><h1>Repair queue</h1></div>
+  <c2-button id="refresh" disabled={loading} onclick={()=>load(true)}>{loading?'Updating…':'↻ Refresh'}</c2-button></div>
+  <section class="panel queue">
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:183:6
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+    <div class="statuses">{#each ['','Open','Ready','Approved'] as s}
+     <c2-button class:active={s===status} onclick={()=>{status=s;filter()}}>{s||'All'}</c2-button>
+    {/each}</div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:183:6
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+    <div class="statuses">{#each ['','Open','Ready','Approved'] as s}
+     <c2-button class:active={s===status} onclick={()=>{status=s;filter()}}>{s||'All'}</c2-button>
+    {/each}</div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:189:59
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+   </div>
+   {#if failure}<div role="alert">Could not load repairs. <c2-button onclick={restore}>Retry</c2-button></div>{/if}
+   <div class="grid" class:compact={!prices}>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:189:59
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+   </div>
+   {#if failure}<div role="alert">Could not load repairs. <c2-button onclick={restore}>Retry</c2-button></div>{/if}
+   <div class="grid" class:compact={!prices}>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:191:89
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+   <div class="grid" class:compact={!prices}>
+    <div class="row heading"><span>Ticket</span><span>Customer</span><span>Status</span><c2-button id="sort" onclick={()=>{sort=sort==='asc'?'desc':'asc';filter()}}>Due {sort==='asc'?'↑':'↓'}</c2-button>{#if prices}<span>Estimate</span>{/if}</div>
+    {#each rows as r (r.id)}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:191:89
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+   <div class="grid" class:compact={!prices}>
+    <div class="row heading"><span>Ticket</span><span>Customer</span><span>Status</span><c2-button id="sort" onclick={()=>{sort=sort==='asc'?'desc':'asc';filter()}}>Due {sort==='asc'?'↑':'↓'}</c2-button>{#if prices}<span>Estimate</span>{/if}</div>
+    {#each rows as r (r.id)}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:194:7
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+     <div class="row repair" class:chosen={selected?.id===r.id} data-id={r.id} data-status={r.status}>
+      <c2-button id={'row'+r.id} class="ticket" onclick={()=>openTicket(r)}>#{r.id}</c2-button>
+      <span class="customer" title={r.customer}>{r.flagged?'⚑ ':''}{r.customer}</span>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:194:7
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+     <div class="row repair" class:chosen={selected?.id===r.id} data-id={r.id} data-status={r.status}>
+      <c2-button id={'row'+r.id} class="ticket" onclick={()=>openTicket(r)}>#{r.id}</c2-button>
+      <span class="customer" title={r.customer}>{r.flagged?'⚑ ':''}{r.customer}</span>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:201:62
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+     {#if loading}{#each Array(20) as _}<div class="row skeleton"></div>{/each}
+     {:else if !failure}<div class="empty">No repairs found. <c2-button onclick={()=>{status='';query='';filter()}}>Clear filters</c2-button></div>{/if}
+    {/each}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:201:62
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+     {#if loading}{#each Array(20) as _}<div class="row skeleton"></div>{/each}
+     {:else if !failure}<div class="empty">No repairs found. <c2-button onclick={()=>{status='';query='';filter()}}>Clear filters</c2-button></div>{/if}
+    {/each}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:204:29
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+   </div>
+   <div class="line footer"><c2-button disabled={page<=1||loading} onclick={()=>filter(page-1)}>Previous</c2-button>
+    <span>{page} / {Math.ceil(count/20)||1}</span><c2-button disabled={page*20>=count||loading} onclick={()=>filter(page+1)}>Next</c2-button></div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:204:29
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+   </div>
+   <div class="line footer"><c2-button disabled={page<=1||loading} onclick={()=>filter(page-1)}>Previous</c2-button>
+    <span>{page} / {Math.ceil(count/20)||1}</span><c2-button disabled={page*20>=count||loading} onclick={()=>filter(page+1)}>Next</c2-button></div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:205:51
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+   <div class="line footer"><c2-button disabled={page<=1||loading} onclick={()=>filter(page-1)}>Previous</c2-button>
+    <span>{page} / {Math.ceil(count/20)||1}</span><c2-button disabled={page*20>=count||loading} onclick={()=>filter(page+1)}>Next</c2-button></div>
+  </section>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:205:51
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+   <div class="line footer"><c2-button disabled={page<=1||loading} onclick={()=>filter(page-1)}>Previous</c2-button>
+    <span>{page} / {Math.ceil(count/20)||1}</span><c2-button disabled={page*20>=count||loading} onclick={()=>filter(page+1)}>Next</c2-button></div>
+  </section>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:211:58
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+  {#if selected}
+   <div class="line"><small>TICKET #{selected.id}</small><c2-button onclick={()=>close()}>Close</c2-button></div>
+   <h2>{selected.customer}</h2>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:211:58
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+  {#if selected}
+   <div class="line"><small>TICKET #{selected.id}</small><c2-button onclick={()=>close()}>Close</c2-button></div>
+   <h2>{selected.customer}</h2>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:214:39
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+   <div class="line"><span class={'pill '+selected.status}>{selected.status}</span>
+    {#if selected.status!=='Approved'}<c2-button disabled={saving||flagging} onclick={()=>flag(!selected.flagged)}>{selected.flagged?'⚑ Unflag':'Flag for attention'}</c2-button>{/if}
+   </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:214:39
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+   <div class="line"><span class={'pill '+selected.status}>{selected.status}</span>
+    {#if selected.status!=='Approved'}<c2-button disabled={saving||flagging} onclick={()=>flag(!selected.flagged)}>{selected.flagged?'⚑ Unflag':'Flag for attention'}</c2-button>{/if}
+   </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:216:74
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+   </div>
+   <div class="notice" role="status">{#if toast}{toast} {#if undo!==null}<c2-button disabled={flagging} onclick={()=>flag(undo,true)}>Undo</c2-button>{/if}{/if}</div>
+   {#if Object.keys(errors).length}<div id="summary" tabindex="-1" role="alert">{#each Object.entries(errors) as [key,value]}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:216:74
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+   </div>
+   <div class="notice" role="status">{#if toast}{toast} {#if undo!==null}<c2-button disabled={flagging} onclick={()=>flag(undo,true)}>Undo</c2-button>{/if}{/if}</div>
+   {#if Object.keys(errors).length}<div id="summary" tabindex="-1" role="alert">{#each Object.entries(errors) as [key,value]}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:232:6
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+     <c2-checkbox checked={draft.ready} onchange={e=>draft.ready=e.target.checked}>Mark ready</c2-checkbox>
+     <c2-button id="save" type="submit" class="primary" disabled={saving||flagging} onclick={save}>{saving?'Saving…':'Save changes'}</c2-button>
+    </form>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:232:6
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+     <c2-checkbox checked={draft.ready} onchange={e=>draft.ready=e.target.checked}>Mark ready</c2-checkbox>
+     <c2-button id="save" type="submit" class="primary" disabled={saving||flagging} onclick={save}>{saving?'Saving…':'Save changes'}</c2-button>
+    </form>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:239:56
+Warn: Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+    <h3>Work notes</h3><p class="notes">{selected.notes||'No work notes'}</p>
+    {#if user.role==='lead'&&selected.status==='Ready'}<c2-button class="primary" id="save" disabled={saving||flagging} onclick={save}>Approve pickup</c2-button>{/if}
+   {/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:239:56
+Warn: `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+    <h3>Work notes</h3><p class="notes">{selected.notes||'No work notes'}</p>
+    {#if user.role==='lead'&&selected.status==='Ready'}<c2-button class="primary" id="save" disabled={saving||flagging} onclick={save}>Approve pickup</c2-button>{/if}
+   {/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:16:45
+Warn: `dialog` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update (svelte)
+ let loading=$state(false),failure=$state(false),account=$state(false),prices=$state(true),revision=$state(0)
+ let selected=$state(null),draft=$state({}),dialog,errors=$state({}),saving=$state(false),flagging=$state(false)
+ let toast=$state(''),undo=$state(null),timer,sequence=0,searchTimer
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:14:6
+Error: Variable 'rows' implicitly has an 'any[]' type. (js)
+ let user=$state(),email=$state(''),password=$state(''),busy=$state(false),message=$state('')
+ let rows=$state.raw([]),count=$state(0),page=$state(1),query=$state(''),status=$state(''),sort=$state('asc')
+ let loading=$state(false),failure=$state(false),account=$state(false),prices=$state(true),revision=$state(0)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:16:45
+Error: Variable 'dialog' implicitly has type 'any' in some locations where its type cannot be determined. (js)
+ let loading=$state(false),failure=$state(false),account=$state(false),prices=$state(true),revision=$state(0)
+ let selected=$state(null),draft=$state({}),dialog,errors=$state({}),saving=$state(false),flagging=$state(false)
+ let toast=$state(''),undo=$state(null),timer,sequence=0,searchTimer
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:17:41
+Error: Variable 'timer' implicitly has type 'any' in some locations where its type cannot be determined. (js)
+ let selected=$state(null),draft=$state({}),dialog,errors=$state({}),saving=$state(false),flagging=$state(false)
+ let toast=$state(''),undo=$state(null),timer,sequence=0,searchTimer
+ let editable=$derived(user?.role==='mechanic'&&selected?.status==='Open')
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:17:58
+Error: Variable 'searchTimer' implicitly has type 'any' in some locations where its type cannot be determined. (js)
+ let selected=$state(null),draft=$state({}),dialog,errors=$state({}),saving=$state(false),flagging=$state(false)
+ let toast=$state(''),undo=$state(null),timer,sequence=0,searchTimer
+ let editable=$derived(user?.role==='mechanic'&&selected?.status==='Open')
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:18:59
+Error: Property 'status' does not exist on type 'never'. (js)
+ let toast=$state(''),undo=$state(null),timer,sequence=0,searchTimer
+ let editable=$derived(user?.role==='mechanic'&&selected?.status==='Open')
+ const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:20:21
+Error: Parameter 'path' implicitly has an 'any' type. (js)
+ const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+ async function api(path,body,signal){
+  const res=await fetch('/api/'+path,{signal,...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:20:26
+Error: Parameter 'body' implicitly has an 'any' type. (js)
+ const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+ async function api(path,body,signal){
+  const res=await fetch('/api/'+path,{signal,...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:20:31
+Error: Parameter 'signal' implicitly has an 'any' type. (js)
+ const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+ async function api(path,body,signal){
+  const res=await fetch('/api/'+path,{signal,...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:22:54
+Error: Variable 'dialog' implicitly has an 'any' type. (js)
+  const res=await fetch('/api/'+path,{signal,...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})})
+  if(res.status===401&&user){user=null;selected=null;dialog?.close();rows=[];message='Session ended. Sign in again.'}
+  if(!res.ok)throw Error('Request failed')
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:47:39
+Error: Property 'id' does not exist on type 'never'. (js)
+  if(account)p.set('view','account')
+  if(selected)p.set('ticket',selected.id)
+  return (replace?replaceState:pushState)('?'+p,{})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:64:16
+Error: Variable 'searchTimer' implicitly has an 'any' type. (js)
+  if(!user)return
+  clearTimeout(searchTimer)
+  const p=new URLSearchParams(location.search)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:69:25
+Error: Property 'id' does not exist on type 'never'. (js)
+  const id=Number(p.get('ticket'))
+  if(selected&&selected.id!==id)close(false)
+  if(account){sequence++;return}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:83:16
+Error: Variable 'searchTimer' implicitly has an 'any' type. (js)
+ function filter(next=1){
+  clearTimeout(searchTimer);page=next;sync();load()
+ }
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:85:18
+Error: Parameter 'e' implicitly has an 'any' type. (js)
+ }
+ function search(e){
+  query=e.target.value;sequence++;clearTimeout(searchTimer)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:86:48
+Error: Variable 'searchTimer' implicitly has an 'any' type. (js)
+ function search(e){
+  query=e.target.value;sequence++;clearTimeout(searchTimer)
+  searchTimer=setTimeout(()=>filter(),125)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:89:20
+Error: Parameter 'value' implicitly has an 'any' type. (js)
+ }
+ function navigate(value){
+  clearTimeout(searchTimer);sequence++;account=value;sync()
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:90:16
+Error: Variable 'searchTimer' implicitly has an 'any' type. (js)
+ function navigate(value){
+  clearTimeout(searchTimer);sequence++;account=value;sync()
+  if(!account)load()
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:93:28
+Error: Parameter 'row' implicitly has an 'any' type. (js)
+ }
+ async function openTicket(row,write=true){
+  selected={...row};draft={...row,ready:false};errors={};toast='';undo=null
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:97:7
+Error: Variable 'dialog' implicitly has an 'any' type. (js)
+  await tick()
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:97:19
+Error: Variable 'dialog' implicitly has an 'any' type. (js)
+  await tick()
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:98:3
+Error: Variable 'dialog' implicitly has an 'any' type. (js)
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+ }
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:101:22
+Error: Property 'id' does not exist on type 'never'. (js)
+ function close(write=true){
+  const id=selected?.id
+  dialog.close();selected=null;toast='';undo=null
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:102:3
+Error: Variable 'dialog' implicitly has an 'any' type. (js)
+  const id=selected?.id
+  dialog.close();selected=null;toast='';undo=null
+  if(write)sync(true)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:106:18
+Error: Parameter 'text' implicitly has an 'any' type. (js)
+ }
+ function notify(text,reverse=null){
+  clearTimeout(timer);toast=text;undo=reverse
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:107:16
+Error: Variable 'timer' implicitly has an 'any' type. (js)
+ function notify(text,reverse=null){
+  clearTimeout(timer);toast=text;undo=reverse
+  timer=setTimeout(()=>{toast='';undo=null},10000)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:110:18
+Error: Parameter 'row' implicitly has an 'any' type. (js)
+ }
+ function update(row){
+  rows=rows.map(r=>r.id===row.id?row:r)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:112:16
+Error: Property 'id' does not exist on type 'never'. (js)
+  rows=rows.map(r=>r.id===row.id?row:r)
+  if(selected?.id===row.id)selected={...row}
+ }
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:114:22
+Error: Parameter 'value' implicitly has an 'any' type. (js)
+ }
+ async function flag(value,reverse=false){
+  if(flagging||saving)return
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:116:19
+Error: Spread types may only be created from object types. (js)
+  if(flagging||saving)return
+  const previous={...selected}
+  flagging=true;update({...previous,flagged:value})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:118:55
+Error: Argument of type 'boolean | null' is not assignable to parameter of type 'null | undefined'.
+  Type 'false' is not assignable to type 'null | undefined'. (js)
+  flagging=true;update({...previous,flagged:value})
+  notify(value?'Flagged for attention':'Flag removed',reverse?null:!value)
+  try{update(await api('tickets/'+previous.id+'/flag',{flagged:value}))}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:123:17
+Error: Parameter 'id' implicitly has an 'any' type. (js)
+ }
+ function focus(id){document.getElementById(id)?.focus()}
+ async function save(){
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:128:14
+Error: Property 'label' does not exist on type '{}'. (js)
+  if(editable){
+   if(!draft.label||draft.label!==draft.chosen&&draft.label!==selected.label)invalid.model='Choose a model from the list'
+   if(!draft.due)invalid.due='Choose a due date'
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:128:27
+Error: Property 'label' does not exist on type '{}'. (js)
+  if(editable){
+   if(!draft.label||draft.label!==draft.chosen&&draft.label!==selected.label)invalid.model='Choose a model from the list'
+   if(!draft.due)invalid.due='Choose a due date'
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:128:41
+Error: Property 'chosen' does not exist on type '{}'. (js)
+  if(editable){
+   if(!draft.label||draft.label!==draft.chosen&&draft.label!==selected.label)invalid.model='Choose a model from the list'
+   if(!draft.due)invalid.due='Choose a due date'
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:128:55
+Error: Property 'label' does not exist on type '{}'. (js)
+  if(editable){
+   if(!draft.label||draft.label!==draft.chosen&&draft.label!==selected.label)invalid.model='Choose a model from the list'
+   if(!draft.due)invalid.due='Choose a due date'
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:128:63
+Error: 'selected' is possibly 'null'. (js)
+  if(editable){
+   if(!draft.label||draft.label!==draft.chosen&&draft.label!==selected.label)invalid.model='Choose a model from the list'
+   if(!draft.due)invalid.due='Choose a due date'
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:129:14
+Error: Property 'due' does not exist on type '{}'. (js)
+   if(!draft.label||draft.label!==draft.chosen&&draft.label!==selected.label)invalid.model='Choose a model from the list'
+   if(!draft.due)invalid.due='Choose a due date'
+   if(!/^\d+(\.\d{1,2})?$/.test(draft.estimate)||Number(draft.estimate)>9999999.99)invalid.estimate='Enter $0 to $9,999,999.99 with at most two decimals'
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:130:39
+Error: Property 'estimate' does not exist on type '{}'. (js)
+   if(!draft.due)invalid.due='Choose a due date'
+   if(!/^\d+(\.\d{1,2})?$/.test(draft.estimate)||Number(draft.estimate)>9999999.99)invalid.estimate='Enter $0 to $9,999,999.99 with at most two decimals'
+   if(draft.notes.length>500||draft.ready&&!draft.notes.trim())invalid.notes='Enter work notes (up to 500 characters) before marking ready'
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:130:63
+Error: Property 'estimate' does not exist on type '{}'. (js)
+   if(!draft.due)invalid.due='Choose a due date'
+   if(!/^\d+(\.\d{1,2})?$/.test(draft.estimate)||Number(draft.estimate)>9999999.99)invalid.estimate='Enter $0 to $9,999,999.99 with at most two decimals'
+   if(draft.notes.length>500||draft.ready&&!draft.notes.trim())invalid.notes='Enter work notes (up to 500 characters) before marking ready'
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:131:13
+Error: Property 'notes' does not exist on type '{}'. (js)
+   if(!/^\d+(\.\d{1,2})?$/.test(draft.estimate)||Number(draft.estimate)>9999999.99)invalid.estimate='Enter $0 to $9,999,999.99 with at most two decimals'
+   if(draft.notes.length>500||draft.ready&&!draft.notes.trim())invalid.notes='Enter work notes (up to 500 characters) before marking ready'
+  }
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:131:37
+Error: Property 'ready' does not exist on type '{}'. (js)
+   if(!/^\d+(\.\d{1,2})?$/.test(draft.estimate)||Number(draft.estimate)>9999999.99)invalid.estimate='Enter $0 to $9,999,999.99 with at most two decimals'
+   if(draft.notes.length>500||draft.ready&&!draft.notes.trim())invalid.notes='Enter work notes (up to 500 characters) before marking ready'
+  }
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:131:51
+Error: Property 'notes' does not exist on type '{}'. (js)
+   if(!/^\d+(\.\d{1,2})?$/.test(draft.estimate)||Number(draft.estimate)>9999999.99)invalid.estimate='Enter $0 to $9,999,999.99 with at most two decimals'
+   if(draft.notes.length>500||draft.ready&&!draft.notes.trim())invalid.notes='Enter work notes (up to 500 characters) before marking ready'
+  }
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:136:10
+Error: Property 'due' does not exist on type '{}'. (js)
+  saving=true
+  const {due,estimate,notes,ready}=draft
+  try{
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:136:14
+Error: Property 'estimate' does not exist on type '{}'. (js)
+  saving=true
+  const {due,estimate,notes,ready}=draft
+  try{
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:136:23
+Error: Property 'notes' does not exist on type '{}'. (js)
+  saving=true
+  const {due,estimate,notes,ready}=draft
+  try{
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:136:29
+Error: Property 'ready' does not exist on type '{}'. (js)
+  saving=true
+  const {due,estimate,notes,ready}=draft
+  try{
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:139:22
+Error: Property 'label' does not exist on type '{}'. (js)
+   const action=editable?'edit':'approve'
+   const model=draft.label===selected.label?selected.model:draft.model
+   const row=await api('tickets/'+selected.id+'/'+action,{model,due,estimate,notes,ready})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:139:30
+Error: 'selected' is possibly 'null'. (js)
+   const action=editable?'edit':'approve'
+   const model=draft.label===selected.label?selected.model:draft.model
+   const row=await api('tickets/'+selected.id+'/'+action,{model,due,estimate,notes,ready})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:139:45
+Error: 'selected' is possibly 'null'. (js)
+   const action=editable?'edit':'approve'
+   const model=draft.label===selected.label?selected.model:draft.model
+   const row=await api('tickets/'+selected.id+'/'+action,{model,due,estimate,notes,ready})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:139:66
+Error: Property 'model' does not exist on type '{}'. (js)
+   const action=editable?'edit':'approve'
+   const model=draft.label===selected.label?selected.model:draft.model
+   const row=await api('tickets/'+selected.id+'/'+action,{model,due,estimate,notes,ready})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:140:35
+Error: 'selected' is possibly 'null'. (js)
+   const model=draft.label===selected.label?selected.model:draft.model
+   const row=await api('tickets/'+selected.id+'/'+action,{model,due,estimate,notes,ready})
+   update(row)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:142:17
+Error: Property 'id' does not exist on type 'never'. (js)
+   update(row)
+   if(selected?.id===row.id){draft={...row,ready:false};notify(action==='edit'?'Changes saved':'Pickup approved')}
+   load(true)
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:147:16
+Error: Parameter 'q' implicitly has an 'any' type. (js)
+ }
+ const models=(q,signal)=>api('models?q='+encodeURIComponent(q),undefined,signal)
+</script>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:147:18
+Error: Parameter 'signal' implicitly has an 'any' type. (js)
+ }
+ const models=(q,signal)=>api('models?q='+encodeURIComponent(q),undefined,signal)
+</script>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:161:116
+Error: Parameter 'e' implicitly has an 'any' type. (js)
+  <form onsubmit={e=>{e.preventDefault();login()}}>
+   <span>Email</span><c2-text-field aria-label="Email" type="email" autocomplete="username" value={email} oninput={e=>email=e.target.value}></c2-text-field>
+   <span>Password</span><c2-text-field aria-label="Password" type="password" autocomplete="current-password" value={password} oninput={e=>password=e.target.value}></c2-text-field>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:162:136
+Error: Parameter 'e' implicitly has an 'any' type. (js)
+   <span>Email</span><c2-text-field aria-label="Email" type="email" autocomplete="username" value={email} oninput={e=>email=e.target.value}></c2-text-field>
+   <span>Password</span><c2-text-field aria-label="Password" type="password" autocomplete="current-password" value={password} oninput={e=>password=e.target.value}></c2-text-field>
+   {#if message}<div role="alert"><c2-banner message={message}></c2-banner></div>{/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:187:45
+Error: Parameter 'e' implicitly has an 'any' type. (js)
+   <div class="line meta"><b id="count" aria-live="polite" data-rev={revision}>{loading&&!rows.length?'Loading…':count+' repairs'}</b>
+    <c2-checkbox checked={prices} onchange={e=>prices=e.target.checked}>Estimate</c2-checkbox>
+   </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:193:54
+Error: Property 'id' does not exist on type 'never'. (js)
+    {#each rows as r (r.id)}
+     <div class="row repair" class:chosen={selected?.id===r.id} data-id={r.id} data-status={r.status}>
+      <c2-button id={'row'+r.id} class="ticket" onclick={()=>openTicket(r)}>#{r.id}</c2-button>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:211:47
+Error: Property 'id' does not exist on type 'never'. (js)
+  {#if selected}
+   <div class="line"><small>TICKET #{selected.id}</small><c2-button onclick={()=>close()}>Close</c2-button></div>
+   <h2>{selected.customer}</h2>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:212:18
+Error: Property 'customer' does not exist on type 'never'. (js)
+   <div class="line"><small>TICKET #{selected.id}</small><c2-button onclick={()=>close()}>Close</c2-button></div>
+   <h2>{selected.customer}</h2>
+   <div class="line"><span class={'pill '+selected.status}>{selected.status}</span>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:213:52
+Error: Property 'status' does not exist on type 'never'. (js)
+   <h2>{selected.customer}</h2>
+   <div class="line"><span class={'pill '+selected.status}>{selected.status}</span>
+    {#if selected.status!=='Approved'}<c2-button disabled={saving||flagging} onclick={()=>flag(!selected.flagged)}>{selected.flagged?'⚑ Unflag':'Flag for attention'}</c2-button>{/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:213:70
+Error: Property 'status' does not exist on type 'never'. (js)
+   <h2>{selected.customer}</h2>
+   <div class="line"><span class={'pill '+selected.status}>{selected.status}</span>
+    {#if selected.status!=='Approved'}<c2-button disabled={saving||flagging} onclick={()=>flag(!selected.flagged)}>{selected.flagged?'⚑ Unflag':'Flag for attention'}</c2-button>{/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:214:19
+Error: Property 'status' does not exist on type 'never'. (js)
+   <div class="line"><span class={'pill '+selected.status}>{selected.status}</span>
+    {#if selected.status!=='Approved'}<c2-button disabled={saving||flagging} onclick={()=>flag(!selected.flagged)}>{selected.flagged?'⚑ Unflag':'Flag for attention'}</c2-button>{/if}
+   </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:214:97
+Error: 'selected' is possibly 'null'. (js)
+   <div class="line"><span class={'pill '+selected.status}>{selected.status}</span>
+    {#if selected.status!=='Approved'}<c2-button disabled={saving||flagging} onclick={()=>flag(!selected.flagged)}>{selected.flagged?'⚑ Unflag':'Flag for attention'}</c2-button>{/if}
+   </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:214:126
+Error: Property 'flagged' does not exist on type 'never'. (js)
+   <div class="line"><span class={'pill '+selected.status}>{selected.status}</span>
+    {#if selected.status!=='Approved'}<c2-button disabled={saving||flagging} onclick={()=>flag(!selected.flagged)}>{selected.flagged?'⚑ Unflag':'Flag for attention'}</c2-button>{/if}
+   </div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:223:111
+Error: Property 'label' does not exist on type '{}'. (js)
+     <span>Bike model</span>
+     <c2-autocomplete id="model" aria-label="Bike model" dataSource={models} label-field="label" value={draft.label}
+      oninput={e=>draft.label=e.target.value}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:224:16
+Error: Parameter 'e' implicitly has an 'any' type. (js)
+     <c2-autocomplete id="model" aria-label="Bike model" dataSource={models} label-field="label" value={draft.label}
+      oninput={e=>draft.label=e.target.value}
+      onsuggestion-select={e=>{draft.model=e.detail.item.code;draft.chosen=draft.label=e.detail.item.label}}></c2-autocomplete>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:224:25
+Error: Property 'label' does not exist on type '{}'. (js)
+     <c2-autocomplete id="model" aria-label="Bike model" dataSource={models} label-field="label" value={draft.label}
+      oninput={e=>draft.label=e.target.value}
+      onsuggestion-select={e=>{draft.model=e.detail.item.code;draft.chosen=draft.label=e.detail.item.label}}></c2-autocomplete>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:225:28
+Error: Parameter 'e' implicitly has an 'any' type. (js)
+      oninput={e=>draft.label=e.target.value}
+      onsuggestion-select={e=>{draft.model=e.detail.item.code;draft.chosen=draft.label=e.detail.item.label}}></c2-autocomplete>
+     <div class="full">{draft.label}</div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:225:38
+Error: Property 'model' does not exist on type '{}'. (js)
+      oninput={e=>draft.label=e.target.value}
+      onsuggestion-select={e=>{draft.model=e.detail.item.code;draft.chosen=draft.label=e.detail.item.label}}></c2-autocomplete>
+     <div class="full">{draft.label}</div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:225:69
+Error: Property 'chosen' does not exist on type '{}'. (js)
+      oninput={e=>draft.label=e.target.value}
+      onsuggestion-select={e=>{draft.model=e.detail.item.code;draft.chosen=draft.label=e.detail.item.label}}></c2-autocomplete>
+     <div class="full">{draft.label}</div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:225:82
+Error: Property 'label' does not exist on type '{}'. (js)
+      oninput={e=>draft.label=e.target.value}
+      onsuggestion-select={e=>{draft.model=e.detail.item.code;draft.chosen=draft.label=e.detail.item.label}}></c2-autocomplete>
+     <div class="full">{draft.label}</div>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:226:31
+Error: Property 'label' does not exist on type '{}'. (js)
+      onsuggestion-select={e=>{draft.model=e.detail.item.code;draft.chosen=draft.label=e.detail.item.label}}></c2-autocomplete>
+     <div class="full">{draft.label}</div>
+     <label for="due">Due date</label><input id="due" type="date" bind:value={draft.due}/>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:227:85
+Error: Property 'due' does not exist on type '{}'. (js)
+     <div class="full">{draft.label}</div>
+     <label for="due">Due date</label><input id="due" type="date" bind:value={draft.due}/>
+     <span>Estimate (USD)</span><c2-text-field id="estimate" aria-label="Estimate (USD)" value={draft.estimate} oninput={e=>draft.estimate=e.target.value}></c2-text-field>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:228:103
+Error: Property 'estimate' does not exist on type '{}'. (js)
+     <label for="due">Due date</label><input id="due" type="date" bind:value={draft.due}/>
+     <span>Estimate (USD)</span><c2-text-field id="estimate" aria-label="Estimate (USD)" value={draft.estimate} oninput={e=>draft.estimate=e.target.value}></c2-text-field>
+     <span>Work notes</span><c2-textarea id="notes" aria-label="Work notes" rows="3" value={draft.notes} oninput={e=>draft.notes=e.target.value}></c2-textarea>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:228:122
+Error: Parameter 'e' implicitly has an 'any' type. (js)
+     <label for="due">Due date</label><input id="due" type="date" bind:value={draft.due}/>
+     <span>Estimate (USD)</span><c2-text-field id="estimate" aria-label="Estimate (USD)" value={draft.estimate} oninput={e=>draft.estimate=e.target.value}></c2-text-field>
+     <span>Work notes</span><c2-textarea id="notes" aria-label="Work notes" rows="3" value={draft.notes} oninput={e=>draft.notes=e.target.value}></c2-textarea>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:228:131
+Error: Property 'estimate' does not exist on type '{}'. (js)
+     <label for="due">Due date</label><input id="due" type="date" bind:value={draft.due}/>
+     <span>Estimate (USD)</span><c2-text-field id="estimate" aria-label="Estimate (USD)" value={draft.estimate} oninput={e=>draft.estimate=e.target.value}></c2-text-field>
+     <span>Work notes</span><c2-textarea id="notes" aria-label="Work notes" rows="3" value={draft.notes} oninput={e=>draft.notes=e.target.value}></c2-textarea>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:229:99
+Error: Property 'notes' does not exist on type '{}'. (js)
+     <span>Estimate (USD)</span><c2-text-field id="estimate" aria-label="Estimate (USD)" value={draft.estimate} oninput={e=>draft.estimate=e.target.value}></c2-text-field>
+     <span>Work notes</span><c2-textarea id="notes" aria-label="Work notes" rows="3" value={draft.notes} oninput={e=>draft.notes=e.target.value}></c2-textarea>
+     <small id="length">{draft.notes.length} / 500</small>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:229:115
+Error: Parameter 'e' implicitly has an 'any' type. (js)
+     <span>Estimate (USD)</span><c2-text-field id="estimate" aria-label="Estimate (USD)" value={draft.estimate} oninput={e=>draft.estimate=e.target.value}></c2-text-field>
+     <span>Work notes</span><c2-textarea id="notes" aria-label="Work notes" rows="3" value={draft.notes} oninput={e=>draft.notes=e.target.value}></c2-textarea>
+     <small id="length">{draft.notes.length} / 500</small>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:229:124
+Error: Property 'notes' does not exist on type '{}'. (js)
+     <span>Estimate (USD)</span><c2-text-field id="estimate" aria-label="Estimate (USD)" value={draft.estimate} oninput={e=>draft.estimate=e.target.value}></c2-text-field>
+     <span>Work notes</span><c2-textarea id="notes" aria-label="Work notes" rows="3" value={draft.notes} oninput={e=>draft.notes=e.target.value}></c2-textarea>
+     <small id="length">{draft.notes.length} / 500</small>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:230:32
+Error: Property 'notes' does not exist on type '{}'. (js)
+     <span>Work notes</span><c2-textarea id="notes" aria-label="Work notes" rows="3" value={draft.notes} oninput={e=>draft.notes=e.target.value}></c2-textarea>
+     <small id="length">{draft.notes.length} / 500</small>
+     <c2-checkbox checked={draft.ready} onchange={e=>draft.ready=e.target.checked}>Mark ready</c2-checkbox>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:231:34
+Error: Property 'ready' does not exist on type '{}'. (js)
+     <small id="length">{draft.notes.length} / 500</small>
+     <c2-checkbox checked={draft.ready} onchange={e=>draft.ready=e.target.checked}>Mark ready</c2-checkbox>
+     <c2-button id="save" type="submit" class="primary" disabled={saving||flagging} onclick={save}>{saving?'Saving…':'Save changes'}</c2-button>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:231:51
+Error: Parameter 'e' implicitly has an 'any' type. (js)
+     <small id="length">{draft.notes.length} / 500</small>
+     <c2-checkbox checked={draft.ready} onchange={e=>draft.ready=e.target.checked}>Mark ready</c2-checkbox>
+     <c2-button id="save" type="submit" class="primary" disabled={saving||flagging} onclick={save}>{saving?'Saving…':'Save changes'}</c2-button>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:231:60
+Error: Property 'ready' does not exist on type '{}'. (js)
+     <small id="length">{draft.notes.length} / 500</small>
+     <c2-checkbox checked={draft.ready} onchange={e=>draft.ready=e.target.checked}>Mark ready</c2-checkbox>
+     <c2-button id="save" type="submit" class="primary" disabled={saving||flagging} onclick={save}>{saving?'Saving…':'Save changes'}</c2-button>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:235:34
+Error: Property 'label' does not exist on type 'never'. (js)
+   {:else}
+    <h3>Bike model</h3>{selected.label}
+    <h3>Due date</h3>{selected.due}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:236:32
+Error: Property 'due' does not exist on type 'never'. (js)
+    <h3>Bike model</h3>{selected.label}
+    <h3>Due date</h3>{selected.due}
+    <h3>Estimate</h3>{dollars.format(selected.estimate)}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:237:47
+Error: Property 'estimate' does not exist on type 'never'. (js)
+    <h3>Due date</h3>{selected.due}
+    <h3>Estimate</h3>{dollars.format(selected.estimate)}
+    <h3>Work notes</h3><p class="notes">{selected.notes||'No work notes'}</p>
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:238:51
+Error: Property 'notes' does not exist on type 'never'. (js)
+    <h3>Estimate</h3>{dollars.format(selected.estimate)}
+    <h3>Work notes</h3><p class="notes">{selected.notes||'No work notes'}</p>
+    {#if user.role==='lead'&&selected.status==='Ready'}<c2-button class="primary" id="save" disabled={saving||flagging} onclick={save}>Approve pickup</c2-button>{/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/+page.svelte:239:39
+Error: Property 'status' does not exist on type 'never'. (js)
+    <h3>Work notes</h3><p class="notes">{selected.notes||'No work notes'}</p>
+    {#if user.role==='lead'&&selected.status==='Ready'}<c2-button class="primary" id="save" disabled={saving||flagging} onclick={save}>Approve pickup</c2-button>{/if}
+   {/if}
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/api/[...path]/+server.js:11:22
+Error: Parameter 'headers' implicitly has an 'any' type. 
+}).strict().refine(x=>!x.ready||x.notes.trim().length>0)
+async function staff(headers){
+ const session=await auth.api.getSession({headers})
+
+/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/web/src/routes/api/[...path]/+server.js:18:23
+Error: Parameter 'id' implicitly has an 'any' type. 
+}
+async function ticket(id){
+ const result=await pool.query('select '+fields+' from '+join+' where id=$1',[id])
+
+====================================
+svelte-check found 93 errors and 35 warnings in 3 files

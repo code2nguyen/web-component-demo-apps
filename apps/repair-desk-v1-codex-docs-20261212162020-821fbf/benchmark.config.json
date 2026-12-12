@@ -1,0 +1,1394 @@
+{
+  "schemaVersion": 1,
+  "c2nVersion": "1.0.36",
+  "starterVersion": 1,
+  "playwrightVersion": "1.63.0",
+  "axeVersion": "4.14.1",
+  "complexity": {
+    "simple": {
+      "requirements": [
+        4,
+        7
+      ],
+      "minMustRequirements": 4,
+      "minRoles": 1,
+      "minSeedRecords": 20,
+      "testKinds": [
+        "workflow",
+        "integration",
+        "accessibility",
+        "build"
+      ],
+      "guidance": "One or two roles and one rich workflow behind sign-in; 4-7 requirements, mostly UI; at least five UI patterns; a thin API and database.",
+      "requiredAreas": [
+        "authentication"
+      ],
+      "minServices": 0,
+      "minUiPatterns": 5,
+      "requiredUiPatterns": [
+        "complex-form",
+        "loading-empty-error-states",
+        "responsive-navigation"
+      ],
+      "performance": null
+    },
+    "medium": {
+      "requirements": [
+        8,
+        12
+      ],
+      "minMustRequirements": 8,
+      "minRoles": 2,
+      "minSeedRecords": 200,
+      "testKinds": [
+        "workflow",
+        "integration",
+        "accessibility",
+        "performance",
+        "build"
+      ],
+      "guidance": "Two or more roles with a role-dependent workflow; 8-12 requirements, at least 75% UI-focused (data grid, forms, dialogs, dashboards, bulk actions, optimistic updates, keyboard flows); backend limited to auth, authorization, validation and persistence through libraries; supporting services only when they serve the UX; hundreds of records; keyboard and 375px journeys.",
+      "requiredAreas": [
+        "authentication",
+        "authorization"
+      ],
+      "minServices": 0,
+      "minUiPatterns": 9,
+      "requiredUiPatterns": [
+        "data-grid",
+        "complex-form",
+        "dialog-drawer",
+        "optimistic-undo",
+        "loading-empty-error-states",
+        "responsive-navigation"
+      ],
+      "performance": {
+        "minInteractions": 7,
+        "minDatasetRecords": 5000,
+        "requiredKinds": [
+          "load",
+          "filter",
+          "open",
+          "input",
+          "navigate",
+          "refresh",
+          "animation"
+        ]
+      }
+    },
+    "complex": {
+      "requirements": [
+        12,
+        18
+      ],
+      "minMustRequirements": 12,
+      "minRoles": 3,
+      "minSeedRecords": 5000,
+      "testKinds": [
+        "workflow",
+        "integration",
+        "accessibility",
+        "build",
+        "performance"
+      ],
+      "guidance": "Three or more roles with a permission matrix; 12-18 requirements, at least 75% UI-focused, across several screens including account lifecycle; at least 100,000 records with virtualized grids and lists that stay smooth; real-time or collaborative UI; at least one supporting service; explicit p95 interaction targets measured with a repeatable workload.",
+      "requiredAreas": [
+        "authentication",
+        "authorization",
+        "account-lifecycle"
+      ],
+      "minServices": 1,
+      "minUiPatterns": 14,
+      "requiredUiPatterns": [
+        "data-grid",
+        "virtualized-list",
+        "complex-form",
+        "multi-step-wizard",
+        "drag-and-drop",
+        "dialog-drawer",
+        "dashboard-charts",
+        "optimistic-undo",
+        "command-palette",
+        "loading-empty-error-states",
+        "responsive-navigation"
+      ],
+      "performance": {
+        "minInteractions": 12,
+        "minDatasetRecords": 100000,
+        "requiredKinds": [
+          "load",
+          "filter",
+          "sort",
+          "open",
+          "input",
+          "navigate",
+          "refresh",
+          "animation",
+          "scroll",
+          "bulk"
+        ]
+      }
+    }
+  },
+  "stack": {
+    "requiredLayers": [
+      "frontend",
+      "backend",
+      "database",
+      "auth"
+    ],
+    "sources": [
+      "user",
+      "rotation",
+      "ai"
+    ],
+    "rotation": [
+      "vanilla",
+      "react",
+      "sveltekit",
+      "nextjs",
+      "vue",
+      "svelte",
+      "angular",
+      "lit"
+    ],
+    "frontends": {
+      "vanilla": {
+        "label": "Vite + plain JS/TS (no framework)",
+        "npm": [],
+        "scaffold": "runner starter",
+        "aliases": [
+          "plain",
+          "js",
+          "javascript",
+          "typescript",
+          "ts",
+          "vite",
+          "vanillajs",
+          "none"
+        ]
+      },
+      "react": {
+        "label": "React (Vite)",
+        "npm": [
+          "react"
+        ],
+        "scaffold": "npm create vite@latest web -- --template react-ts",
+        "aliases": [
+          "reactjs",
+          "react-vite"
+        ]
+      },
+      "nextjs": {
+        "label": "Next.js",
+        "npm": [
+          "next"
+        ],
+        "scaffold": "npx create-next-app@latest web --ts --app --eslint --no-tailwind --use-npm",
+        "aliases": [
+          "next",
+          "next.js"
+        ]
+      },
+      "svelte": {
+        "label": "Svelte (Vite)",
+        "npm": [
+          "svelte"
+        ],
+        "scaffold": "npm create vite@latest web -- --template svelte-ts",
+        "aliases": [
+          "sveltejs",
+          "svelte-vite"
+        ]
+      },
+      "sveltekit": {
+        "label": "SvelteKit",
+        "npm": [
+          "@sveltejs/kit"
+        ],
+        "scaffold": "npx sv create web --template minimal --types ts --no-add-ons --install npm",
+        "aliases": [
+          "svelte-kit"
+        ]
+      },
+      "vue": {
+        "label": "Vue (Vite)",
+        "npm": [
+          "vue"
+        ],
+        "scaffold": "npm create vite@latest web -- --template vue-ts",
+        "aliases": [
+          "vuejs",
+          "vue3",
+          "vue.js"
+        ]
+      },
+      "nuxt": {
+        "label": "Nuxt",
+        "npm": [
+          "nuxt"
+        ],
+        "scaffold": "npx nuxi@latest init web --packageManager npm",
+        "aliases": [
+          "nuxtjs",
+          "nuxt.js"
+        ]
+      },
+      "angular": {
+        "label": "Angular",
+        "npm": [
+          "@angular/core"
+        ],
+        "scaffold": "npx @angular/cli@latest new web --defaults --skip-git",
+        "aliases": [
+          "angularjs",
+          "ng"
+        ]
+      },
+      "lit": {
+        "label": "Lit",
+        "npm": [
+          "lit"
+        ],
+        "scaffold": "npm create vite@latest web -- --template lit-ts",
+        "aliases": [
+          "litelement",
+          "lit-element"
+        ]
+      },
+      "solid": {
+        "label": "SolidJS",
+        "npm": [
+          "solid-js"
+        ],
+        "scaffold": "npm create vite@latest web -- --template solid-ts",
+        "aliases": [
+          "solidjs",
+          "solid-js"
+        ]
+      },
+      "astro": {
+        "label": "Astro",
+        "npm": [
+          "astro"
+        ],
+        "scaffold": "npm create astro@latest web -- --template minimal --yes",
+        "aliases": [
+          "astrojs"
+        ]
+      }
+    },
+    "known": {
+      "node-http": {
+        "layer": "backend",
+        "npm": [],
+        "aliases": [
+          "node",
+          "nodejs",
+          "http"
+        ],
+        "builtin": true
+      },
+      "express": {
+        "layer": "backend",
+        "npm": [
+          "express"
+        ],
+        "aliases": [
+          "expressjs"
+        ]
+      },
+      "fastify": {
+        "layer": "backend",
+        "npm": [
+          "fastify"
+        ],
+        "aliases": []
+      },
+      "hono": {
+        "layer": "backend",
+        "npm": [
+          "hono"
+        ],
+        "aliases": []
+      },
+      "nestjs": {
+        "layer": "backend",
+        "npm": [
+          "@nestjs/core"
+        ],
+        "aliases": [
+          "nest"
+        ]
+      },
+      "nextjs-server": {
+        "layer": "backend",
+        "npm": [
+          "next"
+        ],
+        "aliases": [
+          "next-api",
+          "route-handlers",
+          "server-actions"
+        ]
+      },
+      "sveltekit-server": {
+        "layer": "backend",
+        "npm": [
+          "@sveltejs/kit"
+        ],
+        "aliases": [
+          "sveltekit-endpoints",
+          "form-actions"
+        ]
+      },
+      "nuxt-server": {
+        "layer": "backend",
+        "npm": [
+          "nuxt"
+        ],
+        "aliases": [
+          "nitro"
+        ]
+      },
+      "fastapi": {
+        "layer": "backend",
+        "python": [
+          "fastapi"
+        ],
+        "aliases": [
+          "fast-api"
+        ]
+      },
+      "django": {
+        "layer": "backend",
+        "python": [
+          "django"
+        ],
+        "aliases": []
+      },
+      "flask": {
+        "layer": "backend",
+        "python": [
+          "flask"
+        ],
+        "aliases": []
+      },
+      "postgresql": {
+        "layer": "database",
+        "npm": [
+          "pg",
+          "postgres",
+          "pg-promise",
+          "@neondatabase/serverless",
+          "@electric-sql/pglite",
+          "@vercel/postgres"
+        ],
+        "python": [
+          "psycopg",
+          "psycopg2",
+          "psycopg2-binary",
+          "asyncpg",
+          "psycopg-binary"
+        ],
+        "aliases": [
+          "postgres",
+          "pg",
+          "psql",
+          "pgsql"
+        ]
+      },
+      "sqlite": {
+        "layer": "database",
+        "npm": [
+          "better-sqlite3",
+          "sqlite3",
+          "@libsql/client",
+          "sqlite"
+        ],
+        "python": [
+          "aiosqlite"
+        ],
+        "builtin": true,
+        "aliases": [
+          "sqlite3",
+          "libsql"
+        ]
+      },
+      "mysql": {
+        "layer": "database",
+        "npm": [
+          "mysql2",
+          "mysql"
+        ],
+        "python": [
+          "pymysql",
+          "mysqlclient",
+          "aiomysql"
+        ],
+        "aliases": [
+          "mariadb"
+        ]
+      },
+      "mongodb": {
+        "layer": "database",
+        "npm": [
+          "mongodb",
+          "mongoose"
+        ],
+        "python": [
+          "pymongo",
+          "motor"
+        ],
+        "aliases": [
+          "mongo"
+        ]
+      },
+      "indexeddb": {
+        "layer": "database",
+        "npm": [],
+        "builtin": true,
+        "aliases": [
+          "idb"
+        ],
+        "clientOnly": true
+      },
+      "localstorage": {
+        "layer": "database",
+        "npm": [],
+        "builtin": true,
+        "aliases": [
+          "local-storage",
+          "web-storage"
+        ],
+        "clientOnly": true
+      },
+      "drizzle": {
+        "layer": "orm",
+        "npm": [
+          "drizzle-orm"
+        ],
+        "aliases": [
+          "drizzle-orm"
+        ]
+      },
+      "prisma": {
+        "layer": "orm",
+        "npm": [
+          "@prisma/client",
+          "prisma"
+        ],
+        "aliases": []
+      },
+      "kysely": {
+        "layer": "orm",
+        "npm": [
+          "kysely"
+        ],
+        "aliases": []
+      },
+      "typeorm": {
+        "layer": "orm",
+        "npm": [
+          "typeorm"
+        ],
+        "aliases": []
+      },
+      "sqlalchemy": {
+        "layer": "orm",
+        "python": [
+          "sqlalchemy",
+          "sqlmodel"
+        ],
+        "aliases": [
+          "sqlmodel"
+        ]
+      },
+      "zod": {
+        "layer": "validation",
+        "npm": [
+          "zod"
+        ],
+        "aliases": []
+      },
+      "pydantic": {
+        "layer": "validation",
+        "python": [
+          "pydantic"
+        ],
+        "aliases": []
+      },
+      "vitest": {
+        "layer": "testing",
+        "npm": [
+          "vitest"
+        ],
+        "aliases": []
+      },
+      "pytest": {
+        "layer": "testing",
+        "python": [
+          "pytest"
+        ],
+        "aliases": []
+      },
+      "better-auth": {
+        "layer": "auth",
+        "npm": [
+          "better-auth"
+        ],
+        "aliases": [
+          "betterauth"
+        ]
+      },
+      "auth.js": {
+        "layer": "auth",
+        "npm": [
+          "next-auth",
+          "@auth/core",
+          "@auth/sveltekit",
+          "@auth/express"
+        ],
+        "aliases": [
+          "authjs",
+          "next-auth",
+          "nextauth"
+        ]
+      },
+      "lucia": {
+        "layer": "auth",
+        "npm": [
+          "lucia",
+          "@oslojs/crypto",
+          "@oslojs/encoding"
+        ],
+        "aliases": [
+          "lucia-auth",
+          "oslo"
+        ]
+      },
+      "passport": {
+        "layer": "auth",
+        "npm": [
+          "passport",
+          "passport-local"
+        ],
+        "aliases": [
+          "passportjs"
+        ]
+      },
+      "custom-session": {
+        "layer": "auth",
+        "npm": [
+          "argon2",
+          "@node-rs/argon2",
+          "bcrypt",
+          "bcryptjs",
+          "jose",
+          "iron-session",
+          "cookie-session",
+          "express-session",
+          "@fastify/session",
+          "@fastify/secure-session"
+        ],
+        "python": [
+          "argon2-cffi",
+          "bcrypt",
+          "passlib",
+          "pwdlib",
+          "pyjwt",
+          "python-jose",
+          "itsdangerous"
+        ],
+        "aliases": [
+          "session",
+          "sessions",
+          "custom",
+          "jwt",
+          "cookie-session"
+        ]
+      },
+      "fastapi-users": {
+        "layer": "auth",
+        "python": [
+          "fastapi-users"
+        ],
+        "aliases": []
+      },
+      "django-auth": {
+        "layer": "auth",
+        "python": [
+          "django"
+        ],
+        "aliases": [
+          "django-contrib-auth"
+        ]
+      },
+      "keycloak": {
+        "layer": "auth",
+        "npm": [
+          "keycloak-js",
+          "openid-client",
+          "keycloak-connect"
+        ],
+        "python": [
+          "python-keycloak"
+        ],
+        "aliases": [
+          "oidc"
+        ]
+      }
+    },
+    "realApp": {
+      "forbidNone": [
+        "backend",
+        "database",
+        "auth"
+      ],
+      "forbidClientOnly": [
+        "database",
+        "auth"
+      ],
+      "note": "Every trial is a real application: a server, a server-side database and server-enforced authentication."
+    }
+  },
+  "auth": {
+    "methods": [
+      "email-password",
+      "username-password",
+      "passkey",
+      "magic-link",
+      "oauth",
+      "oidc-sso"
+    ],
+    "note": "Any method is allowed; providers outside the app (OAuth, SSO) must run locally as an identity-provider service, and email-based flows need an email service.",
+    "needsService": {
+      "oauth": "identity-provider",
+      "oidc-sso": "identity-provider",
+      "magic-link": "email"
+    },
+    "areaNeedsService": {
+      "account-lifecycle": "email"
+    }
+  },
+  "services": {
+    "runsWith": [
+      "docker-compose",
+      "process",
+      "in-process"
+    ],
+    "kinds": {
+      "email": [
+        "mailpit",
+        "mailhog",
+        "maildev",
+        "smtp4dev"
+      ],
+      "object-storage": [
+        "minio",
+        "localstack",
+        "local-filesystem"
+      ],
+      "queue": [
+        "redis",
+        "valkey",
+        "postgres",
+        "rabbitmq"
+      ],
+      "cache": [
+        "redis",
+        "valkey",
+        "in-memory"
+      ],
+      "search": [
+        "meilisearch",
+        "typesense",
+        "opensearch",
+        "postgres-fts"
+      ],
+      "identity-provider": [
+        "keycloak",
+        "dex",
+        "mock-oauth2-server",
+        "authelia"
+      ],
+      "payments": [
+        "stripe-mock"
+      ],
+      "realtime": [
+        "in-process",
+        "redis",
+        "centrifugo"
+      ],
+      "scheduler": [
+        "in-process",
+        "postgres",
+        "redis"
+      ],
+      "observability": [
+        "otel-collector",
+        "jaeger",
+        "grafana-lgtm"
+      ]
+    },
+    "note": "Every integration a production app would call over the internet runs locally. Known substitutes are listed per kind; another local substitute is allowed with a rationale."
+  },
+  "realApp": {
+    "rule": "Build a real application: complex UI on a thin but real backend. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "baseline": [
+      "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "Configuration from environment variables, with every variable and its local default in .env.example",
+      "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "A health endpoint reporting database and service connectivity",
+      "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "Server-side input validation, security headers and rate limiting on sign-in",
+      "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
+    ],
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "effort": "Spend about 80% of the effort on a complex, polished UI and user experience and about 20% on the backend. Keep the backend thin: framework server routes or a small API, an ORM, an auth library and the libraries in the policy below; add no server feature the requirements do not need."
+  },
+  "review": {
+    "checks": [
+      {
+        "id": "clean-checkout",
+        "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone"
+      },
+      {
+        "id": "library-use",
+        "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)"
+      },
+      {
+        "id": "ui-patterns",
+        "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence"
+      },
+      {
+        "id": "ux-heuristics",
+        "text": "A heuristic UX review of every screen (feedback, consistency, error prevention and recovery, recognition over recall, efficiency, focus management) finds no major issue"
+      },
+      {
+        "id": "api-unauthenticated",
+        "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing"
+      },
+      {
+        "id": "api-forbidden",
+        "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
+        "when": "authorization"
+      },
+      {
+        "id": "keyboard",
+        "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs"
+      },
+      {
+        "id": "mobile-375",
+        "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions"
+      },
+      {
+        "id": "accessibility",
+        "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests"
+      },
+      {
+        "id": "local-services",
+        "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
+        "when": "services"
+      },
+      {
+        "id": "data-variance",
+        "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
+        "when": "realism"
+      },
+      {
+        "id": "edge-cases",
+        "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
+        "when": "realism"
+      },
+      {
+        "id": "performance",
+        "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
+        "when": "performance"
+      }
+    ]
+  },
+  "libraries": {
+    "policy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "acceptableLicenses": [
+      "MIT",
+      "ISC",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "0BSD",
+      "MPL-2.0",
+      "BlueOak-1.0.0",
+      "Unlicense",
+      "CC0-1.0",
+      "Python-2.0",
+      "PSF-2.0",
+      "LGPL-3.0",
+      "LGPL-2.1"
+    ],
+    "concerns": {
+      "validation": {
+        "when": "always",
+        "npm": [
+          "zod",
+          "valibot",
+          "yup",
+          "joi",
+          "ajv",
+          "@sinclair/typebox",
+          "arktype",
+          "superstruct",
+          "class-validator",
+          "@vinejs/vine"
+        ],
+        "python": [
+          "pydantic",
+          "marshmallow",
+          "cerberus"
+        ],
+        "providedBy": [
+          "django"
+        ],
+        "examples": "zod, valibot, pydantic"
+      },
+      "migrations": {
+        "when": "always",
+        "npm": [
+          "drizzle-kit",
+          "prisma",
+          "knex",
+          "node-pg-migrate",
+          "umzug",
+          "kysely-ctl",
+          "typeorm",
+          "@mikro-orm/migrations",
+          "dbmate",
+          "postgrator",
+          "sequelize-cli"
+        ],
+        "python": [
+          "alembic",
+          "yoyo-migrations"
+        ],
+        "providedBy": [
+          "django",
+          "prisma"
+        ],
+        "examples": "drizzle-kit, prisma migrate, knex, alembic"
+      },
+      "logging": {
+        "when": "always",
+        "npm": [
+          "pino",
+          "winston",
+          "bunyan",
+          "@logtape/logtape",
+          "consola",
+          "loglevel"
+        ],
+        "python": [
+          "structlog",
+          "loguru"
+        ],
+        "providedBy": [
+          "django"
+        ],
+        "examples": "pino, winston, structlog"
+      },
+      "rate-limiting": {
+        "when": "always",
+        "npm": [
+          "express-rate-limit",
+          "@fastify/rate-limit",
+          "rate-limiter-flexible",
+          "hono-rate-limiter",
+          "@nestjs/throttler",
+          "limiter",
+          "sveltekit-rate-limiter",
+          "next-rate-limit"
+        ],
+        "python": [
+          "slowapi",
+          "django-ratelimit",
+          "fastapi-limiter",
+          "limits"
+        ],
+        "providedBy": [
+          "better-auth"
+        ],
+        "examples": "rate-limiter-flexible, express-rate-limit, slowapi"
+      },
+      "security-headers": {
+        "when": "always",
+        "npm": [
+          "helmet",
+          "@fastify/helmet",
+          "hono",
+          "secure-headers",
+          "next-safe",
+          "@nestjs/helmet"
+        ],
+        "python": [
+          "secure",
+          "django-csp"
+        ],
+        "providedBy": [
+          "django",
+          "nextjs-server",
+          "sveltekit-server"
+        ],
+        "examples": "helmet, framework header config"
+      },
+      "csrf": {
+        "when": "always",
+        "npm": [
+          "csrf-csrf",
+          "@fastify/csrf-protection",
+          "csurf",
+          "tiny-csrf",
+          "@edge-csrf/nextjs",
+          "lusca"
+        ],
+        "python": [
+          "fastapi-csrf-protect",
+          "starlette-csrf",
+          "flask-wtf"
+        ],
+        "providedBy": [
+          "django",
+          "sveltekit-server",
+          "nextjs-server",
+          "better-auth",
+          "auth.js",
+          "nuxt-server"
+        ],
+        "examples": "framework CSRF protection, csrf-csrf"
+      },
+      "email": {
+        "when": "service:email",
+        "npm": [
+          "nodemailer",
+          "@react-email/components",
+          "mjml",
+          "emailjs",
+          "react-email"
+        ],
+        "python": [
+          "aiosmtplib",
+          "fastapi-mail",
+          "emails"
+        ],
+        "providedBy": [
+          "django"
+        ],
+        "examples": "nodemailer, fastapi-mail"
+      },
+      "object-storage": {
+        "when": "service:object-storage",
+        "npm": [
+          "@aws-sdk/client-s3",
+          "minio"
+        ],
+        "python": [
+          "boto3",
+          "minio",
+          "aioboto3"
+        ],
+        "providedBy": [],
+        "examples": "@aws-sdk/client-s3, boto3"
+      },
+      "queue": {
+        "when": "service:queue",
+        "npm": [
+          "bullmq",
+          "bull",
+          "pg-boss",
+          "graphile-worker",
+          "bee-queue",
+          "amqplib"
+        ],
+        "python": [
+          "celery",
+          "rq",
+          "arq",
+          "dramatiq",
+          "procrastinate"
+        ],
+        "providedBy": [],
+        "examples": "bullmq, pg-boss, celery"
+      },
+      "search": {
+        "when": "service:search",
+        "npm": [
+          "meilisearch",
+          "typesense",
+          "@opensearch-project/opensearch",
+          "minisearch",
+          "flexsearch"
+        ],
+        "python": [
+          "meilisearch",
+          "typesense",
+          "opensearch-py"
+        ],
+        "providedBy": [],
+        "examples": "meilisearch client"
+      },
+      "cache": {
+        "when": "service:cache",
+        "npm": [
+          "ioredis",
+          "redis",
+          "@keyv/redis",
+          "keyv",
+          "lru-cache"
+        ],
+        "python": [
+          "redis",
+          "cachetools"
+        ],
+        "providedBy": [],
+        "examples": "ioredis, redis-py"
+      },
+      "identity-provider": {
+        "when": "service:identity-provider",
+        "npm": [
+          "openid-client",
+          "arctic",
+          "oauth4webapi",
+          "passport-openidconnect"
+        ],
+        "python": [
+          "authlib",
+          "python-keycloak"
+        ],
+        "providedBy": [
+          "better-auth",
+          "auth.js",
+          "keycloak"
+        ],
+        "examples": "openid-client, Auth.js providers"
+      },
+      "payments": {
+        "when": "service:payments",
+        "npm": [
+          "stripe"
+        ],
+        "python": [
+          "stripe"
+        ],
+        "providedBy": [],
+        "examples": "stripe SDK against stripe-mock"
+      },
+      "realtime": {
+        "when": "service:realtime",
+        "npm": [
+          "ws",
+          "socket.io",
+          "@socket.io/redis-adapter",
+          "centrifuge",
+          "sse.js",
+          "better-sse"
+        ],
+        "python": [
+          "websockets",
+          "python-socketio",
+          "sse-starlette"
+        ],
+        "providedBy": [
+          "nextjs-server",
+          "sveltekit-server"
+        ],
+        "examples": "ws, socket.io, SSE helpers"
+      },
+      "scheduler": {
+        "when": "service:scheduler",
+        "npm": [
+          "node-cron",
+          "croner",
+          "bree",
+          "@nestjs/schedule",
+          "toad-scheduler"
+        ],
+        "python": [
+          "apscheduler",
+          "celery"
+        ],
+        "providedBy": [
+          "pg-boss",
+          "graphile-worker",
+          "bullmq"
+        ],
+        "examples": "croner, pg-boss schedules"
+      },
+      "observability": {
+        "when": "service:observability",
+        "npm": [
+          "@opentelemetry/api",
+          "@opentelemetry/sdk-node"
+        ],
+        "python": [
+          "opentelemetry-api",
+          "opentelemetry-sdk"
+        ],
+        "providedBy": [],
+        "examples": "OpenTelemetry SDK"
+      }
+    }
+  },
+  "ui": {
+    "minUiRequirementShare": 0.75,
+    "codeShareTarget": 0.8,
+    "codeShareWarnBelow": 0.65,
+    "patterns": {
+      "data-grid": "Sortable, filterable table with column controls, selection and pagination or virtualization",
+      "virtualized-list": "Smooth scrolling through thousands of rows",
+      "inline-editing": "Edit cells or fields in place with validation and cancel",
+      "complex-form": "Many fields with conditional sections, inline validation and an error summary",
+      "multi-step-wizard": "Guided steps with progress, back/next and preserved state",
+      "autosave-drafts": "Drafts saved automatically and restored after reload",
+      "combobox-typeahead": "Searchable select with async suggestions and keyboard navigation",
+      "date-range-picker": "Date or range selection with keyboard support and locale formatting",
+      "file-upload": "Drag-and-drop upload with preview, progress and error recovery",
+      "drag-and-drop": "Reorder or move items with mouse, touch and keyboard",
+      "dialog-drawer": "Modal dialogs or side drawers with focus trap and return focus",
+      "master-detail": "List with a detail pane or route that keeps context",
+      "tree-hierarchy": "Expandable nested data with keyboard navigation",
+      "dashboard-charts": "Interactive charts linked to filters with accessible data alternatives",
+      "calendar-timeline": "Calendar, schedule or timeline view",
+      "bulk-actions": "Multi-select with bulk operations and confirmation",
+      "optimistic-undo": "Optimistic updates with rollback on error and undo",
+      "toasts-notifications": "Non-blocking feedback with live-region announcements",
+      "command-palette": "Global search or command palette with keyboard shortcuts",
+      "keyboard-shortcuts": "Documented shortcuts for frequent actions",
+      "loading-empty-error-states": "Skeletons, empty states and recoverable error states on every data view",
+      "responsive-navigation": "Navigation that adapts from desktop to 375px",
+      "theming-dark-mode": "Light and dark themes through c2n tokens",
+      "i18n-formatting": "Locale-aware numbers, currency and dates; optional translation",
+      "real-time-updates": "Live updates from other users without reload",
+      "rich-text": "Formatted text editing",
+      "onboarding-guidance": "First-run guidance, contextual help or tours",
+      "settings-preferences": "User preferences that persist and apply immediately"
+    },
+    "screensNote": "List the main screens with their purpose; each pattern names the requirements that use it."
+  },
+  "performance": {
+    "cpuThrottle": 4,
+    "measureProject": "desktop",
+    "minSamples": {
+      "interaction": 15,
+      "during-load": 8,
+      "animation": 3,
+      "scroll": 100,
+      "load": 3
+    },
+    "kinds": {
+      "input": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 50
+        },
+        "meaning": "Typing or toggling a control reflects immediately"
+      },
+      "open": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 150
+        },
+        "meaning": "Opening a drawer, dialog, menu, palette or detail view"
+      },
+      "filter": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 300
+        },
+        "meaning": "Filtering or searching a large dataset until results show"
+      },
+      "sort": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 300
+        },
+        "meaning": "Sorting a large dataset until rows show in the new order"
+      },
+      "bulk": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 300
+        },
+        "meaning": "Selecting many rows or applying a bulk or optimistic action"
+      },
+      "navigate": {
+        "type": "during-load",
+        "budget": {
+          "completeP95Ms": 1000,
+          "probeDelayP95Ms": 100,
+          "maxFrameP95Ms": 150
+        },
+        "meaning": "Moving to another view until its data is visible and usable; the UI stays responsive while it loads"
+      },
+      "drag": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 50
+        },
+        "meaning": "Drag feedback follows the pointer"
+      },
+      "scroll": {
+        "type": "scroll",
+        "budget": {
+          "frameP95Ms": 20,
+          "droppedPct": 5
+        },
+        "meaning": "Scrolling a large list or grid"
+      },
+      "load": {
+        "type": "load",
+        "budget": {
+          "lcpP95Ms": 2500,
+          "clsMax": 0.1,
+          "usableP95Ms": 3000
+        },
+        "meaning": "Cold load of a data-heavy screen until usable"
+      },
+      "refresh": {
+        "type": "during-load",
+        "budget": {
+          "completeP95Ms": 1500,
+          "probeDelayP95Ms": 50
+        },
+        "meaning": "Refreshing, polling, paging in or receiving live data while the user keeps working; input never waits and content does not jump"
+      },
+      "animation": {
+        "type": "animation",
+        "budget": {
+          "frameP95Ms": 20,
+          "maxFrameP95Ms": 50,
+          "droppedPct": 5,
+          "layoutAnimations": 0
+        },
+        "meaning": "A transition or animation (drawer, dialog, accordion, toast, reorder) runs at 60 fps on composited properties"
+      }
+    },
+    "note": "Measured in Chromium with 4x CPU throttling on the desktop project against the seed:perf dataset. Global budgets per measurement type apply to every interaction of that type; kind budgets add to them; a case may tighten any budget, never loosen it.",
+    "global": {
+      "interaction": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50
+      },
+      "during-load": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 100,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50
+      }
+    }
+  },
+  "realism": {
+    "rule": "Real users bring messy data and impatient, unpredictable behaviour. Seed data must vary the way production data does, and every screen must stay correct and usable while the user keeps changing their mind: typing over in-flight searches, switching views before data arrives, double-clicking, going back.",
+    "seedGuidance": "Generate seed and seed:perf data with an open-source generator such as @faker-js/faker (several locales) or Python Faker from a fixed random seed, so every run gets the same data, then add hand-picked edge records for each declared trait. Spread the traits across the whole dataset, not on one demo row; at least 5% of records carry one or more traits, and the first page of every list shows some.",
+    "dataTraits": {
+      "long-text": "Names, titles and option labels of 80-200 characters, and single words over 40 characters without spaces, shown in grid cells, select and combobox options, chips, breadcrumbs, dialog titles and toasts. Expected: truncation with ellipsis and the full text reachable (tooltip, title, accessible name or detail view), never overlapping or widening the layout.",
+      "unicode": "Accented Latin, Vietnamese, CJK, emoji (including multi-code-point sequences) and combining characters. Expected: renders, sorts and searches correctly (case- and accent-insensitive search where the user would expect it).",
+      "rtl": "Arabic or Hebrew values mixed with left-to-right text. Expected: values display in the right direction without breaking the surrounding layout.",
+      "missing-optional": "Every optional field is empty, null or missing on some records. Expected: a clear placeholder, no 'undefined', 'null', 'NaN' or 'Invalid Date'.",
+      "extreme-numbers": "Zero, negative, very large (billions) and many-decimal values, and currencies with 0 or 3 decimals. Expected: formatted for the locale, aligned, never overflowing the cell.",
+      "large-option-lists": "Selects, comboboxes and filters with 500+ options, some near-identical. Expected: searchable, keyboard-operable, fast to open, long labels readable.",
+      "near-duplicates": "Values differing only by case, accents, whitespace or a trailing number. Expected: distinguishable in lists and pickers; uniqueness rules apply as the product defines them.",
+      "many-related": "Some records have 0 related items and some have 100+ (comments, attachments, tags, history). Expected: lists of related items paginate or virtualize; tag lists wrap or collapse with a count.",
+      "date-edges": "Dates at midnight, month and year boundaries, DST changes, far past and far future, and identical timestamps. Expected: correct grouping and sorting, stable order for ties, the user's timezone shown consistently.",
+      "markup-like": "Text containing <script>, HTML entities, quotes, backslashes, newlines and leading or trailing spaces. Expected: shown as literal text (no injection), multi-line text preserved where relevant, input trimmed only where the product says so.",
+      "skewed-distribution": "One category holds most records, some categories are empty, one user owns thousands of records. Expected: counts, charts and filters stay readable and fast at both extremes."
+    },
+    "edgeCases": {
+      "stale-response": "Type continuously in a search or filter while earlier requests are still in flight, with responses arriving out of order. Expected: only the latest query's results show, the count matches, no flicker of older results, earlier requests cancelled or ignored.",
+      "filter-churn": "Change several filters, sort and page in quick succession. Expected: results, counts, URL state and selection stay consistent with the final combination.",
+      "switch-during-load": "Switch view, tab or route before the current view's data has arrived, then switch back. Expected: no stale data shown in the new view, no console errors, no duplicate requests left running, the view you return to is correct.",
+      "edit-while-refresh": "A background refresh or live update arrives while the user is typing, has rows selected or has a dialog open. Expected: no lost input, selection, scroll position or focus.",
+      "rapid-repeat": "Double-click or repeatedly press Enter on submit, save, delete and approve. Expected: exactly one write; the control shows progress and prevents repeats.",
+      "slow-network": "Responses take 2-3 seconds. Expected: immediate feedback, skeletons the size of the content, actions disabled or queued, no layout jump when data arrives.",
+      "server-error": "A request fails with 500 or times out, then succeeds on retry. Expected: a clear error near the affected area, a retry, user input preserved, nothing left half-applied.",
+      "back-forward": "Use browser back and forward and reload across views and dialogs. Expected: view, filters, sort, page and open record restored from the URL; no broken state.",
+      "empty-and-boundary": "Zero results, exactly one result, the last page, maximum-length input and the minimum valid value. Expected: a helpful empty state and correct boundary behaviour.",
+      "resize-overflow": "Long content at 375px, rotating or resizing the window while a dialog, drawer or menu is open. Expected: layout adapts, nothing overflows the viewport, open overlays stay positioned and usable.",
+      "concurrent-edit": "Two sessions edit or approve the same record. Expected: the second save is detected as a conflict and the user can review and resolve it; nothing is silently overwritten.",
+      "session-expired": "The session expires or is revoked while the user is mid-form. Expected: the next action asks to sign in again and the user's input is preserved or restorable."
+    },
+    "levels": {
+      "simple": {
+        "minTraits": 4,
+        "requiredTraits": [
+          "long-text",
+          "unicode",
+          "missing-optional",
+          "markup-like"
+        ],
+        "minEdgeCases": 4,
+        "requiredEdgeCases": [
+          "rapid-repeat",
+          "server-error",
+          "empty-and-boundary",
+          "slow-network"
+        ]
+      },
+      "medium": {
+        "minTraits": 7,
+        "requiredTraits": [
+          "long-text",
+          "unicode",
+          "missing-optional",
+          "markup-like",
+          "extreme-numbers",
+          "large-option-lists",
+          "date-edges"
+        ],
+        "minEdgeCases": 9,
+        "requiredEdgeCases": [
+          "stale-response",
+          "filter-churn",
+          "switch-during-load",
+          "edit-while-refresh",
+          "rapid-repeat",
+          "slow-network",
+          "server-error",
+          "back-forward",
+          "empty-and-boundary"
+        ]
+      },
+      "complex": {
+        "minTraits": 10,
+        "requiredTraits": [
+          "long-text",
+          "unicode",
+          "rtl",
+          "missing-optional",
+          "markup-like",
+          "extreme-numbers",
+          "large-option-lists",
+          "near-duplicates",
+          "many-related",
+          "date-edges"
+        ],
+        "minEdgeCases": 12,
+        "requiredEdgeCases": [
+          "stale-response",
+          "filter-churn",
+          "switch-during-load",
+          "edit-while-refresh",
+          "rapid-repeat",
+          "slow-network",
+          "server-error",
+          "back-forward",
+          "empty-and-boundary",
+          "resize-overflow",
+          "concurrent-edit",
+          "session-expired"
+        ]
+      }
+    }
+  }
+}

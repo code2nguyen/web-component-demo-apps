@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "id": "repair-desk-v1",
+  "complexity": "medium",
+  "origin": {
+    "stackRequest": "sveltekit postgres",
+    "stackPins": {
+      "frontend": "sveltekit",
+      "database": "postgresql"
+    },
+    "request": "In web component demo app repos, develop branch, start a medium benchmark with sveltkit, authentication postgres",
+    "specificationMethod": "Independent Product Owner"
+  },
+  "title": "Repair Desk",
+  "domain": "Bicycle workshop",
+  "problem": "Mechanics need to find booked repairs, update estimates and send finished bikes to a lead for pickup clearance from a phone or the shop desk.",
+  "architecture": {
+    "rationale": "One SvelteKit app shares PostgreSQL across repair records and authenticated staff sessions. Bookings arrive as seeded records. The workshop needs no third-party integrations."
+  },
+  "stack": {
+    "frontend": {
+      "choice": "sveltekit",
+      "source": "user",
+      "rationale": "Requested framework for responsive views."
+    },
+    "database": {
+      "choice": "postgresql",
+      "source": "user",
+      "rationale": "Requested shared persistent store."
+    },
+    "backend": {
+      "choice": "sveltekit-server",
+      "source": "ai",
+      "rationale": "Same-origin routes can enforce shop roles and validate tickets."
+    },
+    "auth": {
+      "choice": "better-auth",
+      "source": "ai",
+      "rationale": "Provides password hashing and revocable database sessions for staff."
+    }
+  },
+  "services": [],
+  "auth": {
+    "methods": [
+      "email-password"
+    ],
+    "session": "PostgreSQL session with HttpOnly SameSite=Lax cookie, expires after eight hours without renewal, revoked on sign-out.",
+    "seedAccounts": [
+      {
+        "role": "mechanic",
+        "login": "mechanic@example.test"
+      },
+      {
+        "role": "lead",
+        "login": "lead@example.test"
+      }
+    ],
+    "notes": "Seeded staff only, no registration."
+  },
+  "realApp": {
+    "rule": "Build a real application: complex UI on a thin but real backend. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "baseline": [
+      "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "Configuration from environment variables, with every variable and its local default in .env.example",
+      "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "A health endpoint reporting database and service connectivity",
+      "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "Server-side input validation, security headers and rate limiting on sign-in",
+      "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
+    ],
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "effort": "Spend about 80% of the effort on a complex, polished UI and user experience and about 20% on the backend. Keep the backend thin: framework server routes or a small API, an ORM, an auth library and the libraries in the policy below; add no server feature the requirements do not need."
+  },
+  "users": {
+    "roles": [
+      "mechanic",
+      "lead"
+    ],
+    "expectedUsers": 12,
+    "concurrentUsers": 4
+  },
+  "data": {
+    "seedRecords": 240,
+    "growthRecordsPerMonth": 160,
+    "seedGuidance": "Generate seed and seed:perf data with an open-source generator such as @faker-js/faker (several locales) or Python Faker from a fixed random seed, so every run gets the same data, then add hand-picked edge records for each declared trait. Spread the traits across the whole dataset, not on one demo row; at least 5% of records carry one or more traits, and the first page of every list shows some. Include open, ready and approved tickets on page one and at least 60 of each overall.",
+    "traits": [
+      {
+        "trait": "long-text",
+        "where": "Queue and detail customer names up to 120 characters including an unbroken 60-character word. Provide full values in detail."
+      },
+      {
+        "trait": "unicode",
+        "where": "Queue and detail names include Café Vélo, Nguyễn, 東京 and emoji. Searching cafe velo finds Café Vélo."
+      },
+      {
+        "trait": "missing-optional",
+        "where": "Absent work notes in detail show a placeholder in read mode and an empty editor."
+      },
+      {
+        "trait": "markup-like",
+        "where": "Detail work notes include literal <script>alert(1)</script>, quotes and line breaks. Render safely as text."
+      },
+      {
+        "trait": "extreme-numbers",
+        "where": "Queue and form estimates include $0.00 and $9,999,999.99."
+      },
+      {
+        "trait": "large-option-lists",
+        "where": "Editor offers 520 bike models with distinct codes including similar and long labels."
+      },
+      {
+        "trait": "date-edges",
+        "where": "Queue and detail due dates include leap day and tied year-end dates. Preserve calendar dates across time zones."
+      }
+    ]
+  },
+  "constraints": [
+    "Use @c2n/components for visible controls. Test keyboard and touch at desktop and 375px."
+  ],
+  "ui": {
+    "screens": [
+      {
+        "id": "sign-in",
+        "purpose": "Authenticate staff"
+      },
+      {
+        "id": "queue",
+        "purpose": "Find repairs and monitor progress"
+      },
+      {
+        "id": "ticket",
+        "purpose": "Review, edit or approve in a drawer"
+      },
+      {
+        "id": "account",
+        "purpose": "Verify role and sign out"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "data-grid",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "pattern": "complex-form",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "dialog-drawer",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "pattern": "optimistic-undo",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "pattern": "loading-empty-error-states",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "responsive-navigation",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "pattern": "combobox-typeahead",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "master-detail",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "pattern": "toasts-notifications",
+        "requirementIds": [
+          "R4"
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Show ticket ID, customer, status, due date and USD estimate with an estimate column toggle, selected row indicator and 20-row pages. Server search by exact ID or customer substring ignoring case and accents. Combine status filter with due sorting in either direction, breaking ties by ascending ID. Keep count and URL in sync.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": [
+        "search"
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "Open the selected repair in an animated modal drawer showing full fields including bike and notes. Keep selection in URL, contain keyboard focus, close with Escape and restore focus and list context.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": [
+        "accessibility"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Mechanics edit open tickets via an async keyboard-searchable model picker, due date, USD estimate (0 to 9999999.99, at most two decimals), optional notes up to 500 characters and a ready toggle requiring nonblank notes when checked. Link summary errors to invalid fields, retain drafts on failure and prevent duplicate saves.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": [
+        "validation"
+      ]
+    },
+    {
+      "id": "R4",
+      "text": "Both roles can flag active tickets for attention immediately. Announce the change in a nonblocking toast with Undo available for ten seconds. Persist flags, roll back failures and announce errors.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": [
+        "feedback"
+      ]
+    },
+    {
+      "id": "R5",
+      "text": "Show sized loading placeholders, empty results with clear filters and recoverable errors on data views. Refresh the queue in the background on demand without replacing unsaved edits, scroll, selection or focus.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": [
+        "resilience"
+      ]
+    },
+    {
+      "id": "R6",
+      "text": "Provide keyboard and touch navigation between queue and account showing role and sign-out. Adapt to 375px without horizontal page scroll. Show approval only for leads on ready tickets and show approved repairs as read-only.",
+      "focus": "ui",
+      "priority": "must",
+      "areas": [
+        "accessibility"
+      ]
+    },
+    {
+      "id": "R7",
+      "text": "Authenticate seeded staff, reject bad credentials with an accessible error and return 401 for anonymous ticket API access including after sign-out.",
+      "focus": "backend",
+      "priority": "must",
+      "areas": [
+        "authentication"
+      ]
+    },
+    {
+      "id": "R8",
+      "text": "Server permits only mechanics to edit open tickets or mark them ready, only leads to approve ready tickets and both roles to flag open or ready tickets. Reject wrong roles with 403, invalid fields or transitions with 4xx. Persist successful updates and prevent changes after approval.",
+      "focus": "backend",
+      "priority": "must",
+      "areas": [
+        "authorization",
+        "validation"
+      ]
+    }
+  ],
+  "acceptance": {
+    "testKinds": [
+      "workflow",
+      "integration",
+      "accessibility",
+      "performance",
+      "build"
+    ],
+    "notes": "Run each Playwright journey on desktop and at 375px. Include direct protected API probes, keyboard checks and axe. Measure in Chromium at 4x CPU throttling against the frozen budgets."
+  },
+  "testScenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R6",
+        "R7"
+      ],
+      "steps": [
+        "Probe tickets anonymously and try an incorrect password.",
+        "Sign in as mechanic and open Account by keyboard.",
+        "Navigate to Queue from Account before returning to Account to sign out.",
+        "Replay the previous session against the ticket API."
+      ],
+      "expected": "Both probes return 401. Wrong password announces an error. Account shows mechanic and sign-out returns to login."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R1"
+      ],
+      "steps": [
+        "As mechanic search cafe velo and inspect matches.",
+        "Clear search, filter Open, sort due in both directions and go to page two.",
+        "Hide and restore estimate."
+      ],
+      "expected": "Café Vélo appears. Open count matches the seed, dates sort with stable ID ties, page two shows the next 20 and estimate visibility follows the toggle."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R2",
+        "R6"
+      ],
+      "steps": [
+        "As lead select a long-name repair by keyboard.",
+        "Read full detail and tab through the drawer, then press Escape.",
+        "Run axe on queue and drawer at both widths."
+      ],
+      "expected": "Drawer animates, displays full content and traps focus. Focus returns to the selected trigger. No serious or critical violations or page overflow."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R3",
+        "R8"
+      ],
+      "steps": [
+        "As mechanic edit an open ticket. Try a negative estimate and clear date. Follow summary links and submit a negative estimate directly to the API.",
+        "Search and select a model by keyboard, set a valid date, enter 43.20 and save. Reload.",
+        "Check ready with blank notes, then enter Brake test passed and save again."
+      ],
+      "expected": "Invalid fields receive focus via links and API rejects invalid data. Saved values survive reload. Only the completed note permits Ready."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R4"
+      ],
+      "steps": [
+        "As mechanic flag an unflagged open repair.",
+        "Use Undo in the announced toast and reload.",
+        "Flag again and reload without undo."
+      ],
+      "expected": "Immediate badge disappears after Undo and remains absent after reload. Second flag persists."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "As lead force the queue to fail loading and retry successfully.",
+        "Search for a nonexistent name, clear filters and refresh."
+      ],
+      "expected": "Error offers retry, empty state offers clear filters and refresh restores the original count."
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R6",
+        "R8"
+      ],
+      "steps": [
+        "As mechanic open a seeded ready repair and call approval directly.",
+        "As lead attempt a direct edit of an open repair and approval of an open repair.",
+        "Approve the ready repair via UI, reload and attempt a flag via API."
+      ],
+      "expected": "Mechanic sees no approve and gets 403. Lead edit gets 403 and premature approval fails with 4xx. Approved status persists, editing is unavailable and flagging fails with 4xx."
+    }
+  ],
+  "edgeCases": [
+    {
+      "id": "E1",
+      "kind": "stale-response",
+      "requirementIds": [
+        "R1"
+      ],
+      "steps": [
+        "As mechanic delay the first customer search.",
+        "Search cafe then immediately search 東京 and release the first response."
+      ],
+      "expected": "Only the final matches and count remain, without stale flashes."
+    },
+    {
+      "id": "E2",
+      "kind": "filter-churn",
+      "requirementIds": [
+        "R1"
+      ],
+      "steps": [
+        "As lead switch Open to Ready quickly.",
+        "Reverse due sort and advance one page."
+      ],
+      "expected": "URL, count and rows agree on Ready page two in descending order."
+    },
+    {
+      "id": "E3",
+      "kind": "switch-during-load",
+      "requirementIds": [
+        "R5",
+        "R6"
+      ],
+      "steps": [
+        "As mechanic hold a filtered queue request.",
+        "Open Account, release and return to Queue."
+      ],
+      "expected": "Account stays visible until return and the queue loads correctly without console errors."
+    },
+    {
+      "id": "E4",
+      "kind": "edit-while-refresh",
+      "requirementIds": [
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "steps": [
+        "As mechanic trigger a delayed queue refresh.",
+        "Open an open repair, type notes and release refresh."
+      ],
+      "expected": "Draft, focus, selection and list scroll survive."
+    },
+    {
+      "id": "E5",
+      "kind": "rapid-repeat",
+      "requirementIds": [
+        "R3"
+      ],
+      "steps": [
+        "As mechanic change an open estimate.",
+        "Delay writes and activate Save twice quickly."
+      ],
+      "expected": "One write occurs and Save shows progress until completion."
+    },
+    {
+      "id": "E6",
+      "kind": "slow-network",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "As lead delay initial queue data by three seconds.",
+        "Observe loading and completion."
+      ],
+      "expected": "Stable sized placeholders yield to rows without a layout jump."
+    },
+    {
+      "id": "E7",
+      "kind": "server-error",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ],
+      "steps": [
+        "As mechanic fail a flag request once with 500.",
+        "Fail a note save once and retry."
+      ],
+      "expected": "Flag rolls back with feedback and draft survives until retry persists it."
+    },
+    {
+      "id": "E8",
+      "kind": "back-forward",
+      "requirementIds": [
+        "R1",
+        "R2"
+      ],
+      "steps": [
+        "As lead filter Ready, go to page two and open a repair.",
+        "Use Back then Forward and reload."
+      ],
+      "expected": "Back restores the filtered page and Forward and reload restore that repair."
+    },
+    {
+      "id": "E9",
+      "kind": "empty-and-boundary",
+      "requirementIds": [
+        "R1",
+        "R3"
+      ],
+      "steps": [
+        "As mechanic search a nonexistent ID then an exact open ID.",
+        "Save 500 characters of notes and a zero estimate, reload then visit the final unfiltered page."
+      ],
+      "expected": "Zero then one match, both boundary values persist and Next is unavailable at the end."
+    }
+  ],
+  "performance": {
+    "datasetRecords": 5000,
+    "interactions": [
+      {
+        "id": "P1",
+        "kind": "load",
+        "description": "Cold authenticated queue load until page one and count appear",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P2",
+        "kind": "filter",
+        "description": "Select Open until matching rows and count render",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P3",
+        "kind": "open",
+        "description": "Select an open repair until drawer fields are usable",
+        "scenarioIds": [
+          "S3"
+        ]
+      },
+      {
+        "id": "P4",
+        "kind": "input",
+        "description": "Type in notes until the character appears",
+        "scenarioIds": [
+          "S4"
+        ]
+      },
+      {
+        "id": "P5",
+        "kind": "navigate",
+        "description": "From Account activate Queue until rows appear",
+        "scenarioIds": [
+          "S1"
+        ]
+      },
+      {
+        "id": "P6",
+        "kind": "refresh",
+        "description": "Activate queue refresh until updated count and rows settle",
+        "scenarioIds": [
+          "S6"
+        ]
+      },
+      {
+        "id": "P7",
+        "kind": "animation",
+        "description": "Measure the drawer opening from first motion to rest",
+        "scenarioIds": [
+          "S3"
+        ]
+      }
+    ]
+  }
+}

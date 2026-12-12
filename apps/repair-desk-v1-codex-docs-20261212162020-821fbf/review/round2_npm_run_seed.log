@@ -1,0 +1,73 @@
+
+> c2n-trial-repair-desk-v1-codex-docs-20261212162020-821fbf@0.1.0 seed
+> node --env-file-if-exists=.env web/run.mjs seed
+
+.env not found. Continuing without it.
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  locale provider:   libc
+  LC_COLLATE:  C.UTF-8
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: en_US.utf8
+  LC_MONETARY: C.UTF-8
+  LC_NUMERIC:  C.UTF-8
+  LC_TIME:     C.UTF-8
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory /tmp/c2n-review-repair-desk-v1-codex-docs-20261212162020-821fbf-b09072/web/node_modules/.workshop ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 
+100
+selecting default "shared_buffers" ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/tmp/c2n-review-repair-desk-v1-codex-docs-20261212162020-821fbf-b09072/web/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/c2n-review-repair-desk-v1-codex-docs-20261212162020-821fbf-b09072/web/node_modules/.workshop -l logfile start
+
+
+2026-12-12 16:43:53.458 UTC [13753] LOG:  starting PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-12 16:43:53.458 UTC [13753] LOG:  listening on IPv4 address "127.0.0.1", port 55473
+
+2026-12-12 16:43:53.460 UTC [13758] LOG:  database system was shut down at 2026-12-12 16:43:53 UTC
+
+2026-12-12 16:43:53.461 UTC [13753] LOG:  database system is ready to accept connections
+
+> Migrating files:
+> - 1700000000000_repairs
+### MIGRATION 1700000000000_repairs (UP) ###
+{"level":30,"time":1797093833698,"pid":13725,"hostname":"ae5c3bdad3ac","tickets":240,"msg":"Seeded"}
+2026-12-12 16:43:53.699 UTC [13753] LOG:  received fast shutdown request
+
+2026-12-12 16:43:53.699 UTC [13753] LOG:  aborting any active transactions
+
+2026-12-12 16:43:53.701 UTC [13753] LOG:  background worker "logical replication launcher" (PID 13761) exited with exit code 1
+
+2026-12-12 16:43:53.701 UTC [13756] LOG:  shutting down
+
+2026-12-12 16:43:53.702 UTC [13756] LOG:  checkpoint starting: shutdown fast
+
+2026-12-12 16:43:53.726 UTC [13756] LOG:  checkpoint complete: shutdown fast: wrote 131 buffers (0.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.021 s, total=0.025 s; sync files=80, longest=0.002 s, average=0.001 s; distance=749 kB, estimate=749 kB; lsn=0/018345F0, redo lsn=0/018345F0
+
+2026-12-12 16:43:53.729 UTC [13753] LOG:  database system is shut down
+

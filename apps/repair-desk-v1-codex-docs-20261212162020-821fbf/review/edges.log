@@ -1,0 +1,105 @@
+
+> test
+> playwright test E[1-9] --timeout 12000
+
+
+Running 18 tests using 1 worker
+
+(node:10089) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/workshop.js:17:1 › E1 (2.0s)
+  ✘   2 [desktop] › tests/workshop.js:17:1 › E2 (5.9s)
+(node:10188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [desktop] › tests/workshop.js:17:1 › E3 (612ms)
+  ✓   4 [desktop] › tests/workshop.js:17:1 › E4 (583ms)
+  ✓   5 [desktop] › tests/workshop.js:17:1 › E5 (1.0s)
+loading-empty-error-states []
+  ✓   6 [desktop] › tests/workshop.js:17:1 › E6 (2.8s)
+  ✓   7 [desktop] › tests/workshop.js:17:1 › E7 (329ms)
+  ✓   8 [desktop] › tests/workshop.js:17:1 › E8 (640ms)
+  ✓   9 [desktop] › tests/workshop.js:17:1 › E9 (821ms)
+(node:10379) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [mobile-375] › tests/workshop.js:17:1 › E1 (1.9s)
+  ✘  11 [mobile-375] › tests/workshop.js:17:1 › E2 (6.0s)
+(node:10480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [mobile-375] › tests/workshop.js:17:1 › E3 (729ms)
+  ✓  13 [mobile-375] › tests/workshop.js:17:1 › E4 (535ms)
+  ✓  14 [mobile-375] › tests/workshop.js:17:1 › E5 (1.0s)
+loading-empty-error-states []
+  ✓  15 [mobile-375] › tests/workshop.js:17:1 › E6 (2.8s)
+  ✓  16 [mobile-375] › tests/workshop.js:17:1 › E7 (288ms)
+  ✓  17 [mobile-375] › tests/workshop.js:17:1 › E8 (614ms)
+  ✓  18 [mobile-375] › tests/workshop.js:17:1 › E9 (914ms)
+
+
+  1) [desktop] › tests/workshop.js:17:1 › E2 ───────────────────────────────────────────────────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /page=2/
+    Received string:  "http://127.0.0.1:4173/?page=1&sort=asc&status=Ready"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:4173/?page=1&sort=asc&status=Ready"
+
+
+       at E2.spec.js:7
+
+       5 | journey('E2','lead',async({p,list,hit,rows})=>{
+       6 |  await outOfOrder(p,list,{firstMs:500,stepMs:140});await hit('Open');await hit('Ready');await hit(/Due/);await hit('Next');await p.waitForTimeout(600)
+    >  7 |  await expect(p).toHaveURL(/Ready/);await expect(p).toHaveURL(/page=2/)
+         |                                                     ^
+       8 |  const data=await (await p.request.get('/api/tickets?status=Ready&sort=desc&page=2')).json()
+       9 |  expect(await rows.evaluateAll(rr=>rr.map(r=>+r.dataset.id))).toEqual(data.rows.map(r=>r.id))
+      10 | })
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js:7:53
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E2-E2-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E2-E2-desktop/error-context.md
+
+  2) [mobile-375] › tests/workshop.js:17:1 › E2 ────────────────────────────────────────────────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /page=2/
+    Received string:  "http://127.0.0.1:4173/?page=1&sort=asc&status=Ready"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:4173/?page=1&sort=asc&status=Ready"
+
+
+       at E2.spec.js:7
+
+       5 | journey('E2','lead',async({p,list,hit,rows})=>{
+       6 |  await outOfOrder(p,list,{firstMs:500,stepMs:140});await hit('Open');await hit('Ready');await hit(/Due/);await hit('Next');await p.waitForTimeout(600)
+    >  7 |  await expect(p).toHaveURL(/Ready/);await expect(p).toHaveURL(/page=2/)
+         |                                                     ^
+       8 |  const data=await (await p.request.get('/api/tickets?status=Ready&sort=desc&page=2')).json()
+       9 |  expect(await rows.evaluateAll(rr=>rr.map(r=>+r.dataset.id))).toEqual(data.rows.map(r=>r.id))
+      10 | })
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js:7:53
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E2-E2-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E2-E2-mobile-375/error-context.md
+
+  2 failed
+    [desktop] › tests/workshop.js:17:1 › E2 ────────────────────────────────────────────────────────
+    [mobile-375] › tests/workshop.js:17:1 › E2 ─────────────────────────────────────────────────────
+  16 passed (31.4s)

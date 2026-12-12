@@ -127,7 +127,7 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 
 | Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) | UI share |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| _none yet_ | | | | | | | | | | | | |
+| [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1241 (2) | 88% |
 
 ## Repository layout
 

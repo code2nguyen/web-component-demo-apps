@@ -1,0 +1,29 @@
+
+> c2n-trial-repair-desk-v1-codex-docs-20261212162020-821fbf@0.1.0 seed:perf
+> node --env-file-if-exists=.env web/run.mjs perf
+
+.env not found. Continuing without it.
+2026-12-12 16:44:37.903 UTC [14640] LOG:  starting PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-12 16:44:37.903 UTC [14640] LOG:  listening on IPv4 address "127.0.0.1", port 55473
+
+2026-12-12 16:44:37.904 UTC [14645] LOG:  database system was shut down at 2026-12-12 16:44:37 UTC
+
+2026-12-12 16:44:37.906 UTC [14640] LOG:  database system is ready to accept connections
+
+No migrations to run!
+{"level":30,"time":1797093878042,"pid":14627,"hostname":"ae5c3bdad3ac","tickets":5000,"msg":"Seeded"}
+2026-12-12 16:44:38.043 UTC [14640] LOG:  received fast shutdown request
+
+2026-12-12 16:44:38.043 UTC [14640] LOG:  aborting any active transactions
+
+2026-12-12 16:44:38.044 UTC [14640] LOG:  background worker "logical replication launcher" (PID 14648) exited with exit code 1
+
+2026-12-12 16:44:38.044 UTC [14643] LOG:  shutting down
+
+2026-12-12 16:44:38.045 UTC [14643] LOG:  checkpoint starting: shutdown fast
+
+2026-12-12 16:44:38.050 UTC [14643] LOG:  checkpoint complete: shutdown fast: wrote 146 buffers (0.9%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.003 s, total=0.006 s; sync files=8, longest=0.001 s, average=0.001 s; distance=1760 kB, estimate=1760 kB; lsn=0/01A55280, redo lsn=0/01A55280
+
+2026-12-12 16:44:38.053 UTC [14640] LOG:  database system is shut down
+

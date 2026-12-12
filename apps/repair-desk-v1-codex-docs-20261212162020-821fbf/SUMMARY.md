@@ -1,0 +1,60 @@
+# Repair Desk — trial summary
+
+- Trial: `repair-desk-v1-codex-docs-20261212162020-821fbf`
+- Complexity: medium
+- Agent / model: codex / gpt-6
+- Condition: docs; c2n 1.0.36
+- Product Owner verdict: accepted (independent)
+- First-attempt success: 0/8
+- Final success (developer tests): 8/8
+- Product Owner acceptance (blind tests, round 2): 8/8
+- Correction cycles: 4
+
+## Product and scope
+
+Mechanics need to find booked repairs, update estimates and send finished bikes to a lead for pickup clearance from a phone or the shop desk.
+
+## Requirements
+
+| ID | First attempt | Final | PO acceptance | Evidence |
+| --- | --- | --- | --- | --- |
+| R1 | untested | pass | pass | evidence/final-2-e2e.json — S2, E1, E2, E8, E9 on desktop and mobile-375 |
+| R2 | untested | pass | pass | evidence/final-2-e2e.json — S3, E4, E8 on desktop and mobile-375 |
+| R3 | untested | pass | pass | evidence/final-2-e2e.json — S4, E4, E5, E7, E9 on desktop and mobile-375 |
+| R4 | untested | pass | pass | evidence/final-2-e2e.json — S5, E7 on desktop and mobile-375 |
+| R5 | untested | pass | pass | evidence/final-2-e2e.json — S6, E3, E4, E6 on desktop and mobile-375 |
+| R6 | untested | pass | pass | evidence/final-2-e2e.json — S1, S3, S7, E3 on desktop and mobile-375 |
+| R7 | untested | pass | pass | evidence/final-2-e2e.json — S1 on desktop and mobile-375 |
+| R8 | untested | pass | pass | evidence/final-2-e2e.json — S4, S7 on desktop and mobile-375 |
+
+## Performance
+
+- JavaScript bundle, gzip: 93428 bytes
+- CSS bundle, gzip: 30075 bytes
+- Dataset: 5000 records; 4x CPU throttling on AMD EPYC 9V45 96-Core Processor
+- Budgets met: 7/7
+
+| ID | Kind | Result | Measured (p95) | Budget |
+| --- | --- | --- | --- | --- |
+| P1 | load | pass | lcpP95Ms 216, clsMax 0, tbtP95Ms 0, usableP95Ms 222 | lcpP95Ms ≤ 2500, clsMax ≤ 0.1, usableP95Ms ≤ 3000 |
+| P2 | filter | pass | completeP50Ms 40.1, completeP95Ms 45.3, inpP95Ms 32, blockingP95Ms 0, maxFrameP95Ms 16.8, droppedPct 0, shiftAfterDoneMax 0, forcedLayoutP95Ms 0, layoutP95Ms 5.8, styleP95Ms 24.1 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 300 |
+| P3 | open | pass | completeP50Ms 42.3, completeP95Ms 52.1, inpP95Ms 64, blockingP95Ms 0, maxFrameP95Ms 33.4, droppedPct 14.3, shiftAfterDoneMax 0, forcedLayoutP95Ms 25.3, layoutP95Ms 2.7, styleP95Ms 32.6 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 150 |
+| P4 | input | pass | completeP50Ms 6.3, completeP95Ms 38.2, inpP95Ms 48, blockingP95Ms 0, maxFrameP95Ms 33.3, droppedPct 0, shiftAfterDoneMax 0, forcedLayoutP95Ms 0, layoutP95Ms 1.8, styleP95Ms 0.9 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 50 |
+| P5 | navigate | pass | completeP50Ms 53.9, completeP95Ms 63.3, inpP95Ms 32, blockingP95Ms 0, maxFrameP95Ms 16.8, droppedPct 0, shiftAfterDoneMax 0, forcedLayoutP95Ms 0, layoutP95Ms 6.6, styleP95Ms 15.9, probeDelayP95Ms 24.8, probeDelayMaxMs 26.6 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 150, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1000, probeDelayP95Ms ≤ 100 |
+| P6 | refresh | pass | completeP50Ms 32.9, completeP95Ms 36.4, inpP95Ms 16, blockingP95Ms 0, maxFrameP95Ms 16.8, droppedPct 0, shiftAfterDoneMax 0, forcedLayoutP95Ms 0, layoutP95Ms 1.9, styleP95Ms 4.8, probeDelayP95Ms 14.4, probeDelayMaxMs 15.2 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 100, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1500, probeDelayP95Ms ≤ 50 |
+| P7 | animation | pass | frameP95Ms 16.8, maxFrameP95Ms 33.3, droppedPct 0, layoutAnimations 0, animated transform, layoutsPerFrameP95 0 | frameP95Ms ≤ 20, maxFrameP95Ms ≤ 50, droppedPct ≤ 5, layoutAnimations ≤ 0 |
+
+## c2n recommendations
+
+- **P1:** Expose accessible options for autocomplete suggestions in modal dialogs. (Independent S4 and evidence/round-1-ux.md. Search M102 inside a ticket, inspect the accessibility tree and verify that the highlighted suggestion has an option role.)
+- **P1:** Provide an official Svelte button wrapper with typed click and form submission, forwarding the inner button keyboard behavior without duplicate handlers. (Run npm test and inspect evidence/final-test.txt. Svelte treats c2-button as an unlabelled noninteractive host despite its shadow button. Compare S1 and S3 keyboard results.)
+
+## Proposed c2n components
+
+- None. No repeated complex composition warranted a new control. Individual ticket and navigation actions use the same c2-button API and require no extra coordination.
+
+## Agent workflow improvements
+
+- Use the starter to check secret initialization, socket length and Playwright graceful shutdown before benchmarking. Isolate mutable fixtures between projects.
+
+See [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.

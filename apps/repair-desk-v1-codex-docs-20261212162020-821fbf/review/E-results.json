@@ -1,0 +1,858 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/node_modules/.bin/playwright",
+      "test",
+      "E[1-9]",
+      "--timeout",
+      "12000"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 12000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 12000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../review/acceptance-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "E1.spec.js",
+      "file": "E1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1967,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:52.156Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-85a0547db27ba19e4d53",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1859,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:07.680Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-b65c5a859e33ca0f6103",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "E2.spec.js",
+      "file": "E2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5912,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/page=2/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/page=2/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js:7:53\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js",
+                      "column": 53,
+                      "line": 7
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mE2.spec.js:7\n\n   5 | journey('E2','lead',async({p,list,hit,rows})=>{\n   6 |  await outOfOrder(p,list,{firstMs:500,stepMs:140});await hit('Open');await hit('Ready');await hit(/Due/);await hit('Next');await p.waitForTimeout(600)\n>  7 |  await expect(p).toHaveURL(/Ready/);await expect(p).toHaveURL(/page=2/)\n     |                                                     ^\n   8 |  const data=await (await p.request.get('/api/tickets?status=Ready&sort=desc&page=2')).json()\n   9 |  expect(await rows.evaluateAll(rr=>rr.map(r=>+r.dataset.id))).toEqual(data.rows.map(r=>r.id))\n  10 | })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js",
+                        "column": 53,
+                        "line": 7
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/page=2/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[22m\n\n\n   at E2.spec.js:7\n\n   5 | journey('E2','lead',async({p,list,hit,rows})=>{\n   6 |  await outOfOrder(p,list,{firstMs:500,stepMs:140});await hit('Open');await hit('Ready');await hit(/Due/);await hit('Next');await p.waitForTimeout(600)\n>  7 |  await expect(p).toHaveURL(/Ready/);await expect(p).toHaveURL(/page=2/)\n     |                                                     ^\n   8 |  const data=await (await p.request.get('/api/tickets?status=Ready&sort=desc&page=2')).json()\n   9 |  expect(await rows.evaluateAll(rr=>rr.map(r=>+r.dataset.id))).toEqual(data.rows.map(r=>r.id))\n  10 | })\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js:7:53\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:54.199Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/E2-E2-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/E2-E2-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js",
+                    "column": 53,
+                    "line": 7
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-57b828f47f87b178791c",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5991,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/page=2/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/page=2/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js:7:53\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js",
+                      "column": 53,
+                      "line": 7
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mE2.spec.js:7\n\n   5 | journey('E2','lead',async({p,list,hit,rows})=>{\n   6 |  await outOfOrder(p,list,{firstMs:500,stepMs:140});await hit('Open');await hit('Ready');await hit(/Due/);await hit('Next');await p.waitForTimeout(600)\n>  7 |  await expect(p).toHaveURL(/Ready/);await expect(p).toHaveURL(/page=2/)\n     |                                                     ^\n   8 |  const data=await (await p.request.get('/api/tickets?status=Ready&sort=desc&page=2')).json()\n   9 |  expect(await rows.evaluateAll(rr=>rr.map(r=>+r.dataset.id))).toEqual(data.rows.map(r=>r.id))\n  10 | })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js",
+                        "column": 53,
+                        "line": 7
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/page=2/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:4173/?page=1&sort=asc&status=Ready\"\u001b[22m\n\n\n   at E2.spec.js:7\n\n   5 | journey('E2','lead',async({p,list,hit,rows})=>{\n   6 |  await outOfOrder(p,list,{firstMs:500,stepMs:140});await hit('Open');await hit('Ready');await hit(/Due/);await hit('Next');await p.waitForTimeout(600)\n>  7 |  await expect(p).toHaveURL(/Ready/);await expect(p).toHaveURL(/page=2/)\n     |                                                     ^\n   8 |  const data=await (await p.request.get('/api/tickets?status=Ready&sort=desc&page=2')).json()\n   9 |  expect(await rows.evaluateAll(rr=>rr.map(r=>+r.dataset.id))).toEqual(data.rows.map(r=>r.id))\n  10 | })\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js:7:53\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:09.607Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/E2-E2-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/E2-E2-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/E2.spec.js",
+                    "column": 53,
+                    "line": 7
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-37e11df461446dce5882",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "E3.spec.js",
+      "file": "E3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 612,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:00.446Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-c3aea02b7d6d12b9c3c1",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 729,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:15.926Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-3a2ceb50d16df0774fd5",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "E4.spec.js",
+      "file": "E4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 583,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:01.131Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-dadc6bf951d503ecf119",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 535,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:16.735Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-1b65b3d70de42132deb5",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "E5.spec.js",
+      "file": "E5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1013,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:01.732Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-48ae7c51f5ff97f6e964",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1028,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:17.280Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-2e04f3ccbe5c3dddc914",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "E6.spec.js",
+      "file": "E6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2765,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "loading-empty-error-states []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:02.754Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-386c3158e90f8656663b",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2771,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "loading-empty-error-states []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:18.316Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-42470afd5edd05ff796c",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "E7.spec.js",
+      "file": "E7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 329,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:05.530Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-6ceac57884d759609196",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:21.101Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-8c54a23b702f7074d021",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "E8.spec.js",
+      "file": "E8.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 640,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:05.879Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-0c410e757668a31fd031",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 614,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:21.399Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-402bccbac2ed4d1c7190",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "E9.spec.js",
+      "file": "E9.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 821,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:06.531Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-d9d29331dcab692ade87",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 914,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:22.029Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-12727431da3a05075aea",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T16:37:51.621Z",
+    "duration": 31379.076,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

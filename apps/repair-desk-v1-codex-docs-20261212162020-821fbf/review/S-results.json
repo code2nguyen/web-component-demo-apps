@@ -1,0 +1,995 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/node_modules/.bin/playwright",
+      "test",
+      "S[1-7]|health",
+      "--timeout",
+      "10000"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 10000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 10000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../review/acceptance-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "health.spec.js",
+      "file": "health.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Sign in and health",
+          "file": "health.spec.js",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "anonymous visitor is sent to sign-in and the health endpoint answers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 10000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 822,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:37:08.250Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fa61424c064729e5dd1-a00f008d8019fe3a48ef",
+              "file": "health.spec.js",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "anonymous visitor is sent to sign-in and the health endpoint answers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 10000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 525,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:37:30.724Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fa61424c064729e5dd1-332f3a3bd9bbb3a96f9d",
+              "file": "health.spec.js",
+              "line": 8,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "S1.spec.js",
+      "file": "S1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1208,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "responsive-navigation []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:09.228Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-d971e63f0372868bda37",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 887,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "responsive-navigation []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:31.337Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-77c1b46244ef881b93d5",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "S2.spec.js",
+      "file": "S2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5860,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#count')\nExpected substring: \u001b[32m\"undefined\"\u001b[39m\nReceived string:    \u001b[31m\"120 repairs\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#count') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#count')\u001b[22m\n\u001b[2m    - locator resolved to <b id=\"count\" data-rev=\"3\" aria-live=\"polite\">Loading…</b>\u001b[22m\n\u001b[2m    - unexpected value \"Loading…\"\u001b[22m\n\u001b[2m    13 × locator resolved to <b id=\"count\" data-rev=\"4\" aria-live=\"polite\">120 repairs</b>\u001b[22m\n\u001b[2m       - unexpected value \"120 repairs\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#count')\nExpected substring: \u001b[32m\"undefined\"\u001b[39m\nReceived string:    \u001b[31m\"120 repairs\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#count') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#count')\u001b[22m\n\u001b[2m    - locator resolved to <b id=\"count\" data-rev=\"3\" aria-live=\"polite\">Loading…</b>\u001b[22m\n\u001b[2m    - unexpected value \"Loading…\"\u001b[22m\n\u001b[2m    13 × locator resolved to <b id=\"count\" data-rev=\"4\" aria-live=\"polite\">120 repairs</b>\u001b[22m\n\u001b[2m       - unexpected value \"120 repairs\"\u001b[22m\n\n    at verify (/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:10:36)\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:14:2\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js",
+                      "column": 36,
+                      "line": 10
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mS2.spec.js:10\n\n   8 |  const verify=async(sort,page)=>{\n   9 |  const data=await(await p.request.get('/api/tickets?status=Open&sort='+sort+'&page='+page)).json()\n> 10 |  await expect(p.locator('#count')).toContainText(String(data.total))\n     |                                    ^\n  11 |  await expect.poll(()=>rows.evaluateAll(a=>a.map(x=>+x.dataset.id))).toEqual(data.rows.map(x=>x.id))\n  12 |  const dates=data.rows.map(r=>r.due);expect(dates).toEqual(sort==='asc'?[...dates].sort():[...dates].sort().reverse())\n  13 |  }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js",
+                        "column": 36,
+                        "line": 10
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#count')\nExpected substring: \u001b[32m\"undefined\"\u001b[39m\nReceived string:    \u001b[31m\"120 repairs\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#count') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#count')\u001b[22m\n\u001b[2m    - locator resolved to <b id=\"count\" data-rev=\"3\" aria-live=\"polite\">Loading…</b>\u001b[22m\n\u001b[2m    - unexpected value \"Loading…\"\u001b[22m\n\u001b[2m    13 × locator resolved to <b id=\"count\" data-rev=\"4\" aria-live=\"polite\">120 repairs</b>\u001b[22m\n\u001b[2m       - unexpected value \"120 repairs\"\u001b[22m\n\n\n   at S2.spec.js:10\n\n   8 |  const verify=async(sort,page)=>{\n   9 |  const data=await(await p.request.get('/api/tickets?status=Open&sort='+sort+'&page='+page)).json()\n> 10 |  await expect(p.locator('#count')).toContainText(String(data.total))\n     |                                    ^\n  11 |  await expect.poll(()=>rows.evaluateAll(a=>a.map(x=>+x.dataset.id))).toEqual(data.rows.map(x=>x.id))\n  12 |  const dates=data.rows.map(r=>r.due);expect(dates).toEqual(sort==='asc'?[...dates].sort():[...dates].sort().reverse())\n  13 |  }\n    at verify (/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:10:36)\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:14:2\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "unicode []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:10.445Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S2-S2-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S2-S2-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js",
+                    "column": 36,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-f8518290869c50d4b2a6",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5952,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#count')\nExpected substring: \u001b[32m\"undefined\"\u001b[39m\nReceived string:    \u001b[31m\"120 repairs\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#count') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#count')\u001b[22m\n\u001b[2m    14 × locator resolved to <b id=\"count\" data-rev=\"4\" aria-live=\"polite\">120 repairs</b>\u001b[22m\n\u001b[2m       - unexpected value \"120 repairs\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#count')\nExpected substring: \u001b[32m\"undefined\"\u001b[39m\nReceived string:    \u001b[31m\"120 repairs\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#count') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#count')\u001b[22m\n\u001b[2m    14 × locator resolved to <b id=\"count\" data-rev=\"4\" aria-live=\"polite\">120 repairs</b>\u001b[22m\n\u001b[2m       - unexpected value \"120 repairs\"\u001b[22m\n\n    at verify (/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:10:36)\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:14:2\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js",
+                      "column": 36,
+                      "line": 10
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mS2.spec.js:10\n\n   8 |  const verify=async(sort,page)=>{\n   9 |  const data=await(await p.request.get('/api/tickets?status=Open&sort='+sort+'&page='+page)).json()\n> 10 |  await expect(p.locator('#count')).toContainText(String(data.total))\n     |                                    ^\n  11 |  await expect.poll(()=>rows.evaluateAll(a=>a.map(x=>+x.dataset.id))).toEqual(data.rows.map(x=>x.id))\n  12 |  const dates=data.rows.map(r=>r.due);expect(dates).toEqual(sort==='asc'?[...dates].sort():[...dates].sort().reverse())\n  13 |  }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js",
+                        "column": 36,
+                        "line": 10
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#count')\nExpected substring: \u001b[32m\"undefined\"\u001b[39m\nReceived string:    \u001b[31m\"120 repairs\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#count') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#count')\u001b[22m\n\u001b[2m    14 × locator resolved to <b id=\"count\" data-rev=\"4\" aria-live=\"polite\">120 repairs</b>\u001b[22m\n\u001b[2m       - unexpected value \"120 repairs\"\u001b[22m\n\n\n   at S2.spec.js:10\n\n   8 |  const verify=async(sort,page)=>{\n   9 |  const data=await(await p.request.get('/api/tickets?status=Open&sort='+sort+'&page='+page)).json()\n> 10 |  await expect(p.locator('#count')).toContainText(String(data.total))\n     |                                    ^\n  11 |  await expect.poll(()=>rows.evaluateAll(a=>a.map(x=>+x.dataset.id))).toEqual(data.rows.map(x=>x.id))\n  12 |  const dates=data.rows.map(r=>r.due);expect(dates).toEqual(sort==='asc'?[...dates].sort():[...dates].sort().reverse())\n  13 |  }\n    at verify (/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:10:36)\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:14:2\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "unicode []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:32.232Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S2-S2-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S2-S2-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js",
+                    "column": 36,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-2ea5f418f5b749c92a85",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "S3.spec.js",
+      "file": "S3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1782,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "date-edges []\n"
+                    },
+                    {
+                      "text": "dialog-drawer-long-text []\n"
+                    },
+                    {
+                      "text": "missing-optional-master-detail []\n"
+                    },
+                    {
+                      "text": "markup-like-extreme-numbers []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:16.617Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-636e3d3bd03d3d529c79",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1472,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "date-edges []\n"
+                    },
+                    {
+                      "text": "dialog-drawer-long-text []\n"
+                    },
+                    {
+                      "text": "missing-optional-master-detail []\n"
+                    },
+                    {
+                      "text": "markup-like-extreme-numbers []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:38.565Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-0b694401523596446b99",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "S4.spec.js",
+      "file": "S4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4929,
+                  "error": {
+                    "message": "TimeoutError: locator.press: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert').getByRole('button').first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.press: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert').getByRole('button').first()\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:10:57\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                      "column": 57,
+                      "line": 10
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mS4.spec.js:10\n\n   8 |  await money.fill('-1');await date.fill('');await save();await shot('complex-form-errors')\n   9 |  await expect(d.getByRole('alert')).toBeVisible()\n> 10 |  await d.getByRole('alert').getByRole('button').first().press('Enter')\n     |                                                         ^\n  11 |  expect(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false})).toBe(400)\n  12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')\n  13 |  await pick.press('ArrowDown');await pick.press('Enter')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                        "column": 57,
+                        "line": 10
+                      },
+                      "message": "TimeoutError: locator.press: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert').getByRole('button').first()\u001b[22m\n\n\n   at S4.spec.js:10\n\n   8 |  await money.fill('-1');await date.fill('');await save();await shot('complex-form-errors')\n   9 |  await expect(d.getByRole('alert')).toBeVisible()\n> 10 |  await d.getByRole('alert').getByRole('button').first().press('Enter')\n     |                                                         ^\n  11 |  expect(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false})).toBe(400)\n  12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')\n  13 |  await pick.press('ArrowDown');await pick.press('Enter')\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:10:57\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "complex-form-errors []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:18.479Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S4-S4-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S4-S4-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                    "column": 57,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-531589d61188a87a6026",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4822,
+                  "error": {
+                    "message": "TimeoutError: locator.press: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert').getByRole('button').first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.press: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert').getByRole('button').first()\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:10:57\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                      "column": 57,
+                      "line": 10
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mS4.spec.js:10\n\n   8 |  await money.fill('-1');await date.fill('');await save();await shot('complex-form-errors')\n   9 |  await expect(d.getByRole('alert')).toBeVisible()\n> 10 |  await d.getByRole('alert').getByRole('button').first().press('Enter')\n     |                                                         ^\n  11 |  expect(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false})).toBe(400)\n  12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')\n  13 |  await pick.press('ArrowDown');await pick.press('Enter')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                        "column": 57,
+                        "line": 10
+                      },
+                      "message": "TimeoutError: locator.press: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert').getByRole('button').first()\u001b[22m\n\n\n   at S4.spec.js:10\n\n   8 |  await money.fill('-1');await date.fill('');await save();await shot('complex-form-errors')\n   9 |  await expect(d.getByRole('alert')).toBeVisible()\n> 10 |  await d.getByRole('alert').getByRole('button').first().press('Enter')\n     |                                                         ^\n  11 |  expect(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false})).toBe(400)\n  12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')\n  13 |  await pick.press('ArrowDown');await pick.press('Enter')\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:10:57\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "complex-form-errors []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:40.108Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S4-S4-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S4-S4-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                    "column": 57,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-eb4ae2aa99abb96836f3",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "S5.spec.js",
+      "file": "S5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 625,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "optimistic-undo-toasts-notifications []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:23.787Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-8c59841c4500937fe7fc",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 539,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "optimistic-undo-toasts-notifications []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:45.214Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-13556f2273b12b618cf9",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "S6.spec.js",
+      "file": "S6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 724,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "error []\n"
+                    },
+                    {
+                      "text": "empty []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:24.478Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-2fcb631d4fd1f72ce917",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 637,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "error []\n"
+                    },
+                    {
+                      "text": "empty []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:45.818Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-7af104385e665934b4de",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "S7.spec.js",
+      "file": "S7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S7",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5219,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: /Approve/ })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('button', { name: /Approve/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Approve/ })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: /Approve/ })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('button', { name: /Approve/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Approve/ })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js:6:63\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js",
+                      "column": 63,
+                      "line": 6
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mS7.spec.js:6\n\n  4 | import {outOfOrder,delayResponses,holdResponses,failResponses,countRequests} from './chaos.js'\n  5 | journey('S7','mechanic',async({p,b,open,post,read,hit,mobile})=>{\n> 6 |  const n=mobile?26:2;await open(n);await expect(b(/Approve/)).toHaveCount(0);expect(await post(n+'/approve',{})).toBe(403)\n    |                                                               ^\n  7 |  await p.context().clearCookies();await login(p,'lead')\n  8 |  expect(await post('1/edit',{model:'M001',notes:'',due:'2028-02-29',estimate:100,ready:false})).toBe(403)\n  9 |  expect(String(await post('1/approve',{}))).toMatch(/^4/)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js",
+                        "column": 63,
+                        "line": 6
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: /Approve/ })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('button', { name: /Approve/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Approve/ })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   at S7.spec.js:6\n\n  4 | import {outOfOrder,delayResponses,holdResponses,failResponses,countRequests} from './chaos.js'\n  5 | journey('S7','mechanic',async({p,b,open,post,read,hit,mobile})=>{\n> 6 |  const n=mobile?26:2;await open(n);await expect(b(/Approve/)).toHaveCount(0);expect(await post(n+'/approve',{})).toBe(403)\n    |                                                               ^\n  7 |  await p.context().clearCookies();await login(p,'lead')\n  8 |  expect(await post('1/edit',{model:'M001',notes:'',due:'2028-02-29',estimate:100,ready:false})).toBe(403)\n  9 |  expect(String(await post('1/approve',{}))).toMatch(/^4/)\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js:6:63\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:25.216Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S7-S7-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S7-S7-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js",
+                    "column": 63,
+                    "line": 6
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-754b762adb02c0ead62f",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S7",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 10000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5218,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: /Approve/ })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('button', { name: /Approve/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Approve/ })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: /Approve/ })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('button', { name: /Approve/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Approve/ })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js:6:63\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js",
+                      "column": 63,
+                      "line": 6
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mS7.spec.js:6\n\n  4 | import {outOfOrder,delayResponses,holdResponses,failResponses,countRequests} from './chaos.js'\n  5 | journey('S7','mechanic',async({p,b,open,post,read,hit,mobile})=>{\n> 6 |  const n=mobile?26:2;await open(n);await expect(b(/Approve/)).toHaveCount(0);expect(await post(n+'/approve',{})).toBe(403)\n    |                                                               ^\n  7 |  await p.context().clearCookies();await login(p,'lead')\n  8 |  expect(await post('1/edit',{model:'M001',notes:'',due:'2028-02-29',estimate:100,ready:false})).toBe(403)\n  9 |  expect(String(await post('1/approve',{}))).toMatch(/^4/)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js",
+                        "column": 63,
+                        "line": 6
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: /Approve/ })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('button', { name: /Approve/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Approve/ })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   at S7.spec.js:6\n\n  4 | import {outOfOrder,delayResponses,holdResponses,failResponses,countRequests} from './chaos.js'\n  5 | journey('S7','mechanic',async({p,b,open,post,read,hit,mobile})=>{\n> 6 |  const n=mobile?26:2;await open(n);await expect(b(/Approve/)).toHaveCount(0);expect(await post(n+'/approve',{})).toBe(403)\n    |                                                               ^\n  7 |  await p.context().clearCookies();await login(p,'lead')\n  8 |  expect(await post('1/edit',{model:'M001',notes:'',due:'2028-02-29',estimate:100,ready:false})).toBe(403)\n  9 |  expect(String(await post('1/approve',{}))).toMatch(/^4/)\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js:6:63\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:37:46.471Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S7-S7-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S7-S7-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js",
+                    "column": 63,
+                    "line": 6
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-2caff75e6d2ea9df1f42",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T16:37:07.598Z",
+    "duration": 44122.912,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

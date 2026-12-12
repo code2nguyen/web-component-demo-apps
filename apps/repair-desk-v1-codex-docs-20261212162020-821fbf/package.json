@@ -1,0 +1,20 @@
+{
+  "name": "c2n-trial-repair-desk-v1-codex-docs-20261212162020-821fbf",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env web/run.mjs dev",
+    "build": "npm --prefix web run build && node -e \"const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('web/build/client','dist',{recursive:true})\"",
+    "seed": "node --env-file-if-exists=.env web/run.mjs seed",
+    "seed:perf": "node --env-file-if-exists=.env web/run.mjs perf",
+    "test:perf": "playwright test -c playwright.perf.config.js",
+    "test:e2e": "npm run seed && playwright test",
+    "serve:e2e": "node --env-file-if-exists=.env web/run.mjs serve",
+    "test": "npm --prefix web run check"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0"
+  }
+}

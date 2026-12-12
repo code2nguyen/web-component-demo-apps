@@ -1,0 +1,255 @@
+
+> test
+> playwright test S[1-7]|health --timeout 10000
+
+
+Running 16 tests using 1 worker
+
+(node:9306) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/health.spec.js:8:3 › Sign in and health › anonymous visitor is sent to sign-in and the health endpoint answers (822ms)
+responsive-navigation []
+  ✓   2 [desktop] › tests/workshop.js:17:1 › S1 (1.2s)
+unicode []
+  ✘   3 [desktop] › tests/workshop.js:17:1 › S2 (5.9s)
+(node:9454) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+date-edges []
+dialog-drawer-long-text []
+missing-optional-master-detail []
+markup-like-extreme-numbers []
+  ✓   4 [desktop] › tests/workshop.js:17:1 › S3 (1.8s)
+complex-form-errors []
+  ✘   5 [desktop] › tests/workshop.js:17:1 › S4 (4.9s)
+(node:9598) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+optimistic-undo-toasts-notifications []
+  ✓   6 [desktop] › tests/workshop.js:17:1 › S5 (625ms)
+error []
+empty []
+  ✓   7 [desktop] › tests/workshop.js:17:1 › S6 (724ms)
+  ✘   8 [desktop] › tests/workshop.js:17:1 › S7 (5.2s)
+(node:9703) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [mobile-375] › tests/health.spec.js:8:3 › Sign in and health › anonymous visitor is sent to sign-in and the health endpoint answers (525ms)
+responsive-navigation []
+  ✓  10 [mobile-375] › tests/workshop.js:17:1 › S1 (887ms)
+unicode []
+  ✘  11 [mobile-375] › tests/workshop.js:17:1 › S2 (6.0s)
+(node:9834) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+date-edges []
+dialog-drawer-long-text []
+missing-optional-master-detail []
+markup-like-extreme-numbers []
+  ✓  12 [mobile-375] › tests/workshop.js:17:1 › S3 (1.5s)
+complex-form-errors []
+  ✘  13 [mobile-375] › tests/workshop.js:17:1 › S4 (4.8s)
+(node:9959) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+optimistic-undo-toasts-notifications []
+  ✓  14 [mobile-375] › tests/workshop.js:17:1 › S5 (539ms)
+error []
+empty []
+  ✓  15 [mobile-375] › tests/workshop.js:17:1 › S6 (637ms)
+  ✘  16 [mobile-375] › tests/workshop.js:17:1 › S7 (5.2s)
+
+
+  1) [desktop] › tests/workshop.js:17:1 › S2 ───────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#count')
+    Expected substring: "undefined"
+    Received string:    "120 repairs"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('#count') with timeout 5000ms
+      - waiting for locator('#count')
+        - locator resolved to <b id="count" data-rev="3" aria-live="polite">Loading…</b>
+        - unexpected value "Loading…"
+        13 × locator resolved to <b id="count" data-rev="4" aria-live="polite">120 repairs</b>
+           - unexpected value "120 repairs"
+
+
+       at S2.spec.js:10
+
+       8 |  const verify=async(sort,page)=>{
+       9 |  const data=await(await p.request.get('/api/tickets?status=Open&sort='+sort+'&page='+page)).json()
+    > 10 |  await expect(p.locator('#count')).toContainText(String(data.total))
+         |                                    ^
+      11 |  await expect.poll(()=>rows.evaluateAll(a=>a.map(x=>+x.dataset.id))).toEqual(data.rows.map(x=>x.id))
+      12 |  const dates=data.rows.map(r=>r.due);expect(dates).toEqual(sort==='asc'?[...dates].sort():[...dates].sort().reverse())
+      13 |  }
+        at verify (/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:10:36)
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:14:2
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S2-S2-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S2-S2-desktop/error-context.md
+
+  2) [desktop] › tests/workshop.js:17:1 › S4 ───────────────────────────────────────────────────────
+
+    TimeoutError: locator.press: Timeout 4500ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('alert').getByRole('button').first()
+
+
+       at S4.spec.js:10
+
+       8 |  await money.fill('-1');await date.fill('');await save();await shot('complex-form-errors')
+       9 |  await expect(d.getByRole('alert')).toBeVisible()
+    > 10 |  await d.getByRole('alert').getByRole('button').first().press('Enter')
+         |                                                         ^
+      11 |  expect(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false})).toBe(400)
+      12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')
+      13 |  await pick.press('ArrowDown');await pick.press('Enter')
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:10:57
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S4-S4-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S4-S4-desktop/error-context.md
+
+  3) [desktop] › tests/workshop.js:17:1 › S7 ───────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('button', { name: /Approve/ })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('button', { name: /Approve/ }) with timeout 5000ms
+      - waiting for getByRole('button', { name: /Approve/ })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+       at S7.spec.js:6
+
+      4 | import {outOfOrder,delayResponses,holdResponses,failResponses,countRequests} from './chaos.js'
+      5 | journey('S7','mechanic',async({p,b,open,post,read,hit,mobile})=>{
+    > 6 |  const n=mobile?26:2;await open(n);await expect(b(/Approve/)).toHaveCount(0);expect(await post(n+'/approve',{})).toBe(403)
+        |                                                               ^
+      7 |  await p.context().clearCookies();await login(p,'lead')
+      8 |  expect(await post('1/edit',{model:'M001',notes:'',due:'2028-02-29',estimate:100,ready:false})).toBe(403)
+      9 |  expect(String(await post('1/approve',{}))).toMatch(/^4/)
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js:6:63
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S7-S7-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S7-S7-desktop/error-context.md
+
+  4) [mobile-375] › tests/workshop.js:17:1 › S2 ────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#count')
+    Expected substring: "undefined"
+    Received string:    "120 repairs"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('#count') with timeout 5000ms
+      - waiting for locator('#count')
+        14 × locator resolved to <b id="count" data-rev="4" aria-live="polite">120 repairs</b>
+           - unexpected value "120 repairs"
+
+
+       at S2.spec.js:10
+
+       8 |  const verify=async(sort,page)=>{
+       9 |  const data=await(await p.request.get('/api/tickets?status=Open&sort='+sort+'&page='+page)).json()
+    > 10 |  await expect(p.locator('#count')).toContainText(String(data.total))
+         |                                    ^
+      11 |  await expect.poll(()=>rows.evaluateAll(a=>a.map(x=>+x.dataset.id))).toEqual(data.rows.map(x=>x.id))
+      12 |  const dates=data.rows.map(r=>r.due);expect(dates).toEqual(sort==='asc'?[...dates].sort():[...dates].sort().reverse())
+      13 |  }
+        at verify (/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:10:36)
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S2.spec.js:14:2
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S2-S2-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S2-S2-mobile-375/error-context.md
+
+  5) [mobile-375] › tests/workshop.js:17:1 › S4 ────────────────────────────────────────────────────
+
+    TimeoutError: locator.press: Timeout 4500ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('alert').getByRole('button').first()
+
+
+       at S4.spec.js:10
+
+       8 |  await money.fill('-1');await date.fill('');await save();await shot('complex-form-errors')
+       9 |  await expect(d.getByRole('alert')).toBeVisible()
+    > 10 |  await d.getByRole('alert').getByRole('button').first().press('Enter')
+         |                                                         ^
+      11 |  expect(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false})).toBe(400)
+      12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')
+      13 |  await pick.press('ArrowDown');await pick.press('Enter')
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:10:57
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S4-S4-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S4-S4-mobile-375/error-context.md
+
+  6) [mobile-375] › tests/workshop.js:17:1 › S7 ────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('button', { name: /Approve/ })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('button', { name: /Approve/ }) with timeout 5000ms
+      - waiting for getByRole('button', { name: /Approve/ })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+       at S7.spec.js:6
+
+      4 | import {outOfOrder,delayResponses,holdResponses,failResponses,countRequests} from './chaos.js'
+      5 | journey('S7','mechanic',async({p,b,open,post,read,hit,mobile})=>{
+    > 6 |  const n=mobile?26:2;await open(n);await expect(b(/Approve/)).toHaveCount(0);expect(await post(n+'/approve',{})).toBe(403)
+        |                                                               ^
+      7 |  await p.context().clearCookies();await login(p,'lead')
+      8 |  expect(await post('1/edit',{model:'M001',notes:'',due:'2028-02-29',estimate:100,ready:false})).toBe(403)
+      9 |  expect(String(await post('1/approve',{}))).toMatch(/^4/)
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S7.spec.js:6:63
+        at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S7-S7-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S7-S7-mobile-375/error-context.md
+
+  6 failed
+    [desktop] › tests/workshop.js:17:1 › S2 ────────────────────────────────────────────────────────
+    [desktop] › tests/workshop.js:17:1 › S4 ────────────────────────────────────────────────────────
+    [desktop] › tests/workshop.js:17:1 › S7 ────────────────────────────────────────────────────────
+    [mobile-375] › tests/workshop.js:17:1 › S2 ─────────────────────────────────────────────────────
+    [mobile-375] › tests/workshop.js:17:1 › S4 ─────────────────────────────────────────────────────
+    [mobile-375] › tests/workshop.js:17:1 › S7 ─────────────────────────────────────────────────────
+  10 passed (44.1s)

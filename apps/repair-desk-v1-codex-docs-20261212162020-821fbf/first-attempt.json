@@ -1,0 +1,113 @@
+{
+  "trialId": "repair-desk-v1-codex-docs-20261212162020-821fbf",
+  "at": "2026-12-12T16:27:37.811Z",
+  "caseSha256": "569440ba410ed4cb73ced268caaf1b64582aae3bc8f44c190998ac11b122894e",
+  "promptSha256": "8fb085a33fd8e2eb0fd45a0d81c94b5c25ebd4f5af92e07e79883555eabde029",
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt PostgreSQL socket path exceeded 107 bytes before browser launch. Build also blocked by secret, see evidence/first-build.txt."
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt PostgreSQL socket path exceeded 107 bytes before browser launch. Build also blocked by secret, see evidence/first-build.txt."
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt PostgreSQL socket path exceeded 107 bytes before browser launch. Build also blocked by secret, see evidence/first-build.txt."
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt PostgreSQL socket path exceeded 107 bytes before browser launch. Build also blocked by secret, see evidence/first-build.txt."
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt PostgreSQL socket path exceeded 107 bytes before browser launch. Build also blocked by secret, see evidence/first-build.txt."
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt PostgreSQL socket path exceeded 107 bytes before browser launch. Build also blocked by secret, see evidence/first-build.txt."
+    },
+    {
+      "id": "R7",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt PostgreSQL socket path exceeded 107 bytes before browser launch. Build also blocked by secret, see evidence/first-build.txt."
+    },
+    {
+      "id": "R8",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt PostgreSQL socket path exceeded 107 bytes before browser launch. Build also blocked by secret, see evidence/first-build.txt."
+    }
+  ],
+  "checks": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 1,
+      "durationMs": 2379,
+      "log": "evidence/first-build.txt",
+      "error": null
+    },
+    "test": {
+      "command": "npm test",
+      "exitCode": 1,
+      "durationMs": 2703,
+      "log": "evidence/first-test.txt",
+      "error": null
+    },
+    "e2e": {
+      "command": "npm run test:e2e",
+      "exitCode": 1,
+      "durationMs": 1358,
+      "log": "evidence/first-e2e.txt",
+      "error": null,
+      "report": null,
+      "scenarios": null
+    },
+    "sourceSha256": "cf68324d93e228dfeb7739a20f0e1947a7bf97def2b6b5226341deae189c39e0",
+    "at": "2026-12-12T16:27:27.369Z"
+  },
+  "sourceSha256": {
+    ".env.example": "c7fd3702abd712aae8e9a173d308e7ca08661628171407629383767847302cef",
+    "PROMPT.md": "8fb085a33fd8e2eb0fd45a0d81c94b5c25ebd4f5af92e07e79883555eabde029",
+    "README.md": "8085aabd7867b7977957f3344428db87855ee86c27b70d6bec33dc0ad3975219",
+    "benchmark.config.json": "d648f412669ea5571c67aceb9dfebf231fe3ce0e35ab9fbfdb824264a4958c69",
+    "case.json": "569440ba410ed4cb73ced268caaf1b64582aae3bc8f44c190998ac11b122894e",
+    "e2e/chaos.js": "a9fe159246b57b39d89c46ba964f4c159ea99e3768f9fbd0475f05c47ace1e63",
+    "e2e/desk.spec.js": "1d74939e261272327900b3451fd6cc4a51deb6054bf04e243de17c6665c430f6",
+    "e2e/smoke.spec.js": "e0fa443fd5e6b78e68079837effad271a94dd72bd3dc7cbb3340243a0cb0a91c",
+    "package-lock.json": "01a30f7993b07279d5afa4dab40242638d54214d259cd2d81ffead6871e94429",
+    "package.json": "58ff4755269b081589e06c8eb9a667314d27690a6f59df1efc371631c6fe582a",
+    "perf/desk.perf.js": "7ce0e2060cfedb7e8b644ae78ca599866cd3083c646e3e925162869f7b20082e",
+    "perf/helpers.js": "8ee70b349e9275180703d93afbfc36aa8800bd9ebed155c10f4d6455f578b8ff",
+    "playwright.config.js": "cb47d5573c76dc27726697f566d88e38ab6c0428b9e12f6c3b256e739facdb67",
+    "playwright.perf.config.js": "3f2a93a561c4e266b395c9c43d480826d3eaed24169069386584b1e8119ef7c4",
+    "web/.gitignore": "23d0c730fa2321f7613729953d51dc04df8d9277ef28e867c9cb2f266203ac14",
+    "web/.npmrc": "7151cf397def0c2cb0ab65643701d27d335a72c90f775675b5f826bc7005818a",
+    "web/.vscode/extensions.json": "613d3fbe180f7d0ef4381a7c5cd15e7ff5a7f35313cfe4d96b82c2215c3c796a",
+    "web/README.md": "80311d972a2766c3a6e28bac5a7388c89b406d5cea8543d7cc69823fd228ec67",
+    "web/migrations/1700000000000_repairs.js": "7662e45edfc468076bafca6a507dfc566337b1b92957e54b7f3a59fedb4ee231",
+    "web/package-lock.json": "25bbb28cdbdd440c3fd9ee8fb52e4da65f7d90e553aa76405c5b3eb2fed2b29b",
+    "web/package.json": "73f3d6b7729fe4c8e2c7cda76cc9b72f758957a9eaa89cc75a4e654afa97606a",
+    "web/run.mjs": "8449db83c3c29a89cf3c9d845a1b1c7502d1af35c1baea3295e28ca4ab9efc2a",
+    "web/src/app.d.ts": "3d450fc2fc7b0f10b6a9493a682769aac34f8b612f0f5d1bc4845a7b0bfe9f0a",
+    "web/src/app.html": "824aebe3df873b559437d5e9dbf97f09f35c3b006608950cb582bcfbeae85faa",
+    "web/src/hooks.server.js": "ae59c7104cf1fa2d24d05f8e2c4a3c3ec92181ae8e15dff86a0f9d3086ae5211",
+    "web/src/lib/assets/favicon.svg": "d7d9227f0fe5bfb4189fb6ba4dd9e2d524f6a1dfd02bd901c65330987675c0b3",
+    "web/src/lib/index.ts": "78c1e80903c1207997c9a4384727c08717561f5d615fedd714a4f91807d80862",
+    "web/src/lib/server/db.mjs": "181b8136e1cb4119a309b504112cbb8742bfafbbcb2a377d043445e71ce8000f",
+    "web/src/routes/+layout.svelte": "d445fe6319ae37282bdafd145320263b47ce13d623c7728e82b40665c8f70e5b",
+    "web/src/routes/+page.js": "e162395b4aa715ed65fe0fd017cf03d068254ffcead39505bdf917f237274f6e",
+    "web/src/routes/+page.svelte": "ba6ab67c62f6943c912d27eae476d607de5ad0ac1e2ec6656509b078d746abae",
+    "web/src/routes/api/[...path]/+server.js": "48bfbdc2ef42a5bda932100cda1ec3ff85522374b5f957c70d2a2938bd3f64ee",
+    "web/src/routes/desk.css": "1e247701406e5fa4c21e0efba26d3bc273e1ca91be07006bb7f9294341fc4c56",
+    "web/static/robots.txt": "b033243267bcbdab84cb01e940811d6d77a894d78f0470faaf0eb43f8e4efcc9",
+    "web/tsconfig.json": "6209b86185ddea344e7480c7455db74779887815d18289553bdf8a7b3543f4f9",
+    "web/vite.config.ts": "8ed44eab94e43800497b0fe53b02dd8e1399916885e118198ce3a958b533fac8"
+  }
+}

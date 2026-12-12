@@ -1,0 +1,492 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/node_modules/.bin/playwright",
+      "test",
+      "S[247]|E2",
+      "--timeout",
+      "14000"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 14000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 14000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../review/acceptance-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "E2.spec.js",
+      "file": "E2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 14000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1361,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:34.159Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-57b828f47f87b178791c",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "E2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 14000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1312,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:43.020Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-37e11df461446dce5882",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "S2.spec.js",
+      "file": "S2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 14000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1113,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "unicode []\n"
+                    },
+                    {
+                      "text": "data-grid []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:35.618Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-f8518290869c50d4b2a6",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 14000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 974,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "unicode []\n"
+                    },
+                    {
+                      "text": "data-grid []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:44.400Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-2ea5f418f5b749c92a85",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "S4.spec.js",
+      "file": "S4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 14000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4915,
+                  "error": {
+                    "message": "TimeoutError: locator.waitFor: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option').first() to be visible\u001b[22m\n",
+                    "stack": "TimeoutError: locator.waitFor: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option').first() to be visible\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:12:97\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                      "column": 97,
+                      "line": 12
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mS4.spec.js:12\n\n  10 |  await d.getByRole('alert').getByRole('link').first().press('Enter')\n  11 |  expect(String(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false}))).toMatch(/^4/)\n> 12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')\n     |                                                                                                 ^\n  13 |  await pick.press('ArrowDown');await pick.press('Enter')\n  14 |  await date.fill('2028-02-29');await money.fill('43.20');await notes.fill('');await save()\n  15 |  await expect.poll(async()=> (await read(n)).estimate).toBe('43.20')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                        "column": 97,
+                        "line": 12
+                      },
+                      "message": "TimeoutError: locator.waitFor: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option').first() to be visible\u001b[22m\n\n\n   at S4.spec.js:12\n\n  10 |  await d.getByRole('alert').getByRole('link').first().press('Enter')\n  11 |  expect(String(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false}))).toMatch(/^4/)\n> 12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')\n     |                                                                                                 ^\n  13 |  await pick.press('ArrowDown');await pick.press('Enter')\n  14 |  await date.fill('2028-02-29');await money.fill('43.20');await notes.fill('');await save()\n  15 |  await expect.poll(async()=> (await read(n)).estimate).toBe('43.20')\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:12:97\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "complex-form-errors []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:36.740Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S4-S4-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S4-S4-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                    "column": 97,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-531589d61188a87a6026",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 14000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4864,
+                  "error": {
+                    "message": "TimeoutError: locator.waitFor: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option').first() to be visible\u001b[22m\n",
+                    "stack": "TimeoutError: locator.waitFor: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option').first() to be visible\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:12:97\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                      "column": 97,
+                      "line": 12
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mS4.spec.js:12\n\n  10 |  await d.getByRole('alert').getByRole('link').first().press('Enter')\n  11 |  expect(String(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false}))).toMatch(/^4/)\n> 12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')\n     |                                                                                                 ^\n  13 |  await pick.press('ArrowDown');await pick.press('Enter')\n  14 |  await date.fill('2028-02-29');await money.fill('43.20');await notes.fill('');await save()\n  15 |  await expect.poll(async()=> (await read(n)).estimate).toBe('43.20')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                        "column": 97,
+                        "line": 12
+                      },
+                      "message": "TimeoutError: locator.waitFor: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option').first() to be visible\u001b[22m\n\n\n   at S4.spec.js:12\n\n  10 |  await d.getByRole('alert').getByRole('link').first().press('Enter')\n  11 |  expect(String(await post(n+'/edit',{model:'M102',due:'2028-04-04',estimate:'-1',notes:'',ready:false}))).toMatch(/^4/)\n> 12 |  const pick=p.getByRole('combobox');await pick.fill('M102');await p.getByRole('option').first().waitFor();await shot('combobox-typeahead-large-option-lists')\n     |                                                                                                 ^\n  13 |  await pick.press('ArrowDown');await pick.press('Enter')\n  14 |  await date.fill('2028-02-29');await money.fill('43.20');await notes.fill('');await save()\n  15 |  await expect.poll(async()=> (await read(n)).estimate).toBe('43.20')\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js:12:97\n    at /workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/workshop.js:21:2"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "complex-form-errors []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:45.382Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S4-S4-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/test-results/S4-S4-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/repair-desk-v1-codex-docs-20261212162020-821fbf/acceptance/tests/S4.spec.js",
+                    "column": 97,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-eb4ae2aa99abb96836f3",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "S7.spec.js",
+      "file": "S7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 14000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 664,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:41.995Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-754b762adb02c0ead62f",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "S7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 14000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 562,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T16:38:50.604Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-2caff75e6d2ea9df1f42",
+          "file": "workshop.js",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T16:38:33.706Z",
+    "duration": 17544.327999999998,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
