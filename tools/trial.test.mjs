@@ -5,8 +5,24 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
+import { sourceDigest } from './review.mjs'
 
 const source = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+
+async function fillReview(app, overrides = {}) {
+  const review = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
+  await mkdir(join(app, 'review'), { recursive: true })
+  await writeFile(join(app, 'review', 'evidence.txt'), 'observed\n')
+  for (const item of [...review.scenarios, ...review.requirements, ...review.baseline, ...review.checks]) Object.assign(item, { result: 'pass', evidence: ['review/evidence.txt'] })
+  Object.assign(review, {
+    reviewer: { agent: 'subagent c2n-product-owner', independent: true },
+    cleanCheckout: { path: '/tmp/clean', commands: [{ command: 'npm install', exitCode: 0, log: 'review/evidence.txt' }] },
+    summary: 'All criteria observed.', verdict: 'accepted'
+  }, overrides)
+  if (overrides.change) overrides.change(review)
+  delete review.change
+  await writeFile(join(app, 'review.json'), JSON.stringify(review, null, 2))
+}
 
 test('a trial keeps its case and first attempt frozen through final review', async () => {
   const root = await mkdtemp(join(tmpdir(), 'c2n-trial-test-'))
@@ -16,6 +32,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await mkdir(join(root, 'templates'))
     await cp(join(source, 'tools', 'trial.mjs'), join(root, 'tools', 'trial.mjs'))
     await cp(join(source, 'tools', 'stack.mjs'), join(root, 'tools', 'stack.mjs'))
+    await cp(join(source, 'tools', 'review.mjs'), join(root, 'tools', 'review.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
@@ -57,22 +74,32 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await writeFile(aiPath, `${JSON.stringify(ai, null, 2)}\n`)
     assert.equal(run('checkpoint', id).status, 0)
     assert.notEqual(run('checkpoint', id).status, 0)
+    await writeFile(join(app, 'REPORT.md'), '# Report\n\nThis contains a substantive test fixture report with observations and evidence for the final review.\n')
+    await writeFile(join(app, 'README.md'), '# Fixture app\n\nThis test fixture describes the app, its frozen specification, how to install dependencies, and how to run tests and build it.\n')
     const after = JSON.parse(await readFile(aiPath, 'utf8'))
-    after.requirements[0].firstAttempt = 'pass'
     for (const r of after.requirements) { r.final = 'pass'; r.finalEvidence = 'evidence/final-test.txt' }
-    after.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 }, e2e: { exitCode: 0 } }
-    after.reviewer = { independent: false, verdict: 'accepted', evidence: 'REPORT.md#review' }
+    after.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 }, e2e: { exitCode: 0 }, sourceSha256: await sourceDigest(app) }
     after.improvementProposals = [{ priority: 'P2', summary: 'Improve one documented API', evidence: 'REPORT.md#proposal' }]
     after.workflowImprovements = ['Check package exports before writing markup.']
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
-    await writeFile(join(app, 'REPORT.md'), '# Report\n\nThis contains a substantive test fixture report with observations and evidence for the final review.\n')
-    await writeFile(join(app, 'README.md'), '# Fixture app\n\nThis test fixture describes the app, its frozen specification, how to install dependencies, and how to run tests and build it.\n')
-    assert.equal(run('summary', id).status, 0)
-    assert.match(run('validate', id).stderr, /\.env\.example is missing/)
+    assert.match(run('validate', id).stderr, /Missing review\.json/)
+    assert.equal(run('review-start', id).status, 0)
+    await fillReview(app)
     await writeFile(join(app, '.env.example'), 'DATABASE_URL=file:./dev.db\n')
-    assert.match(run('validate', id).stderr, /First-attempt result changed/)
-    after.requirements[0].firstAttempt = 'fail'
+    assert.match(run('review', id).stderr, /source changed since the last final check/)
+    after.checks.final.sourceSha256 = await sourceDigest(app)
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
+    assert.equal(run('review', id).status, 0)
+    assert.equal(JSON.parse(await readFile(aiPath, 'utf8')).reviewer.verdict, 'accepted')
+    assert.equal(run('summary', id).status, 0)
+    assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /Product Owner acceptance \(blind tests, round 1\): 3\/3/)
+    assert.equal(run('validate', id).status, 0, run('validate', id).stderr)
+    const stamped = JSON.parse(await readFile(aiPath, 'utf8'))
+    stamped.requirements[0].firstAttempt = 'pass'
+    await writeFile(aiPath, `${JSON.stringify(stamped, null, 2)}\n`)
+    assert.match(run('validate', id).stderr, /First-attempt result changed/)
+    stamped.requirements[0].firstAttempt = 'fail'
+    await writeFile(aiPath, `${JSON.stringify(stamped, null, 2)}\n`)
     assert.equal(run('validate', id).status, 0)
     await writeFile(join(app, 'PROMPT.md'), `${prompt}\nA changed instruction.\n`)
     assert.match(run('validate', id).stderr, /Frozen developer prompt changed/)
@@ -96,6 +123,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await mkdir(join(root, 'cases'))
     await cp(join(source, 'tools', 'trial.mjs'), join(root, 'tools', 'trial.mjs'))
     await cp(join(source, 'tools', 'stack.mjs'), join(root, 'tools', 'stack.mjs'))
+    await cp(join(source, 'tools', 'review.mjs'), join(root, 'tools', 'review.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -127,7 +155,7 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -186,7 +214,7 @@ test('every case is a real app with server-side data and authentication', async 
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -229,5 +257,78 @@ test('every case is a real app with server-side data and authentication', async 
     assert.match(prompt, /email: .*Local: \*\*mailpit\*\* \(docker-compose\)\. Exercised by R8/)
     assert.match(prompt, /## Full stack, run locally/)
     assert.match(prompt, /versioned migrations/)
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
+
+test('the Product Owner review is complete, derived from results, bound to source and repeatable', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'c2n-trial-test-'))
+  try {
+    await mkdir(join(root, 'tools'))
+    await mkdir(join(root, 'cases'))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
+    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
+    const id = run('start', '--case', 'expense-v1', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stdout.trim()
+    const app = join(root, 'apps', id)
+    const aiPath = join(app, 'ai.json')
+    const finalCheck = async () => {
+      const ai = JSON.parse(await readFile(aiPath, 'utf8'))
+      ai.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 }, e2e: { exitCode: 0 }, sourceSha256: await sourceDigest(app) }
+      await writeFile(aiPath, JSON.stringify(ai, null, 2))
+    }
+
+    assert.match(run('review', id).stderr, /No review\.json/)
+    assert.equal(run('review-start', id).status, 0)
+    await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
+    const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
+    assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'])
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services'])
+    assert.equal(opened.baseline.length, 8)
+    assert.match(run('review-start', id).stderr, /review\.json is open/)
+    assert.match(run('review', id).stderr, /Run check --phase final/)
+    await finalCheck()
+    assert.match(run('review', id).stderr, /result must be pass\|fail\|blocked/)
+
+    await fillReview(app, { change: review => { review.scenarios.find(s => s.id === 'S7').result = 'fail' } })
+    let result = run('review', id)
+    assert.match(result.stderr, /R7 passes but scenario S7 did not/)
+    assert.match(result.stderr, /S7: a fail result needs notes/)
+    assert.match(result.stderr, /verdict is accepted; the recorded results make it rejected/)
+    await fillReview(app, { verdict: 'rejected', failedCriteria: ['S7: employee approve returned 200'], change: review => {
+      Object.assign(review.scenarios.find(s => s.id === 'S7'), { result: 'fail', notes: 'Employee approve returned 200.' })
+      Object.assign(review.requirements.find(r => r.id === 'R7'), { result: 'fail', notes: 'Server does not check the role.', evidence: ['review/missing.txt'] })
+    } })
+    assert.match(run('review', id).stderr, /Evidence file review\/missing\.txt does not exist/)
+    await writeFile(join(app, 'review', 'missing.txt'), '403 expected, got 200\n')
+    assert.equal(run('review', id).status, 0)
+    let ai = JSON.parse(await readFile(aiPath, 'utf8'))
+    assert.equal(ai.reviewer.verdict, 'rejected')
+    assert.equal(ai.correctionCycles, 1)
+    assert.equal(ai.requirements.find(r => r.id === 'R7').acceptance, 'fail')
+    assert.match(run('review', id).stderr, /already recorded/)
+
+    await mkdir(join(app, 'src'), { recursive: true })
+    await writeFile(join(app, 'src', 'fix.js'), 'export const fixed = true\n')
+    assert.match(run('validate', id).stderr, /source changed after the Product Owner review/)
+    await finalCheck()
+    assert.equal(run('review-start', id).status, 0)
+    await readFile(join(app, 'review', 'rounds', 'round-1.json'))
+    assert.equal(JSON.parse(await readFile(join(app, 'review.json'), 'utf8')).round, 2)
+    await fillReview(app)
+    assert.equal(run('review', id).status, 0)
+    ai = JSON.parse(await readFile(aiPath, 'utf8'))
+    assert.deepEqual(ai.reviewRounds.map(r => [r.round, r.verdict]), [[1, 'rejected'], [2, 'accepted']])
+
+    await mkdir(join(app, 'node_modules', 'x'), { recursive: true })
+    await writeFile(join(app, '.env'), 'SECRET=1\n')
+    await writeFile(join(app, '.env.example'), 'SECRET=\n')
+    await writeFile(join(app, 'dev.db'), 'data')
+    const copyTo = join(root, 'clean')
+    assert.equal(run('review-copy', id, '--to', copyTo).stdout.trim(), copyTo)
+    const copied = spawnSync('find', [copyTo, '-printf', '%P\n'], { encoding: 'utf8' }).stdout.split('\n')
+    for (const name of ['package.json', 'case.json', '.env.example', 'src/fix.js']) assert.ok(copied.includes(name), name)
+    for (const name of ['node_modules', '.env', 'dev.db', 'review.json', 'review', 'acceptance', 'ai.json']) assert.ok(!copied.includes(name), name)
   } finally { await rm(root, { recursive: true, force: true }) }
 })

@@ -26,7 +26,7 @@ TODO: List components used, how each was discovered, actual APIs, incorrect gues
 
 ## Product Owner review
 
-TODO: Give the independent or self-review verdict, criteria, evidence, rejections and fixes.
+TODO: Give each review round's verdict from review.json (independent or self-review), the failed criteria and evidence, the fixes made, and the gap between developer-test and Product Owner acceptance results.
 
 ## Proposed c2n improvements
 

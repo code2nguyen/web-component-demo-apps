@@ -29,10 +29,10 @@ if (rows.length === 0) {
   process.exit(0)
 }
 
-console.log('| Trial | Case | Stack (frontend / backend / db) | Agent / model | Mode | c2n | First attempt | Final | Verdict | Corrections |')
-console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
+console.log('| Trial | Case | Stack (frontend / backend / db) | Agent / model | Mode | c2n | First attempt | Final | PO acceptance | Verdict | Corrections |')
+console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
 for (const ai of rows) {
-  console.log(`| ${[ai.trialId, ai.caseId, stackOf(ai), `${ai.agent} / ${ai.model}`, ai.mode, ai.c2nVersion, rate(ai.requirements, 'firstAttempt'), rate(ai.requirements, 'final'), ai.reviewer.verdict, ai.correctionCycles].map(cell).join(' | ')} |`)
+  console.log(`| ${[ai.trialId, ai.caseId, stackOf(ai), `${ai.agent} / ${ai.model}`, ai.mode, ai.c2nVersion, rate(ai.requirements, 'firstAttempt'), rate(ai.requirements, 'final'), rate(ai.requirements, 'acceptance'), ai.reviewer.verdict, ai.correctionCycles].map(cell).join(' | ')} |`)
 }
 
 const keys = new Map()
@@ -58,4 +58,5 @@ for (const ai of rows) {
 }
 console.log('\nBy frontend framework (descriptive; cases differ):')
 for (const [name, item] of frameworks) console.log(`- ${name}: ${item.trials} trial(s), first attempt ${Math.round(100 * item.first / item.total)}%, final ${Math.round(100 * item.final / item.total)}%`)
+console.log('\nFinal counts requirements passed by the developer tests; PO acceptance counts requirements passed by the Product Owner blind acceptance run. A gap between them shows misread or untested requirements.')
 console.log('\nRates count every frozen case requirement; untested requirements remain in the denominator. Model version, test environment and tool availability still need review in each report before attributing differences to c2n tooling.')

@@ -688,5 +688,39 @@
       "Server-side input validation, security headers and rate limiting on sign-in",
       "README.md with prerequisites, setup, run, seed, test and reset instructions"
     ]
+  },
+  "review": {
+    "checks": [
+      {
+        "id": "clean-checkout",
+        "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone"
+      },
+      {
+        "id": "api-unauthenticated",
+        "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing"
+      },
+      {
+        "id": "api-forbidden",
+        "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
+        "when": "authorization"
+      },
+      {
+        "id": "keyboard",
+        "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs"
+      },
+      {
+        "id": "mobile-375",
+        "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions"
+      },
+      {
+        "id": "accessibility",
+        "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests"
+      },
+      {
+        "id": "local-services",
+        "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
+        "when": "services"
+      }
+    ]
   }
 }

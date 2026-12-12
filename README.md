@@ -30,6 +30,18 @@ Each trial builds the stack a production app of its kind would really have, so c
 
 Integration tests call the API and local services directly (401/403 responses, mail in Mailpit), and browser tests sign in through the c2n UI. `trial.mjs start` rejects a case that misses any of this, and `validate` checks the baseline files and scripts.
 
+## Product Owner acceptance
+
+The Product Owner agent does not accept an app by reading the developer's logs. It runs it:
+
+1. `trial.mjs review-start` opens a round with every scenario, requirement, production-baseline item and required check marked `pending` in `review.json`.
+2. It writes **blind acceptance tests** in `acceptance/` (Playwright UI and API tests, one per scenario) from `case.json` alone, without reading the developer's tests.
+3. `trial.mjs review-copy` gives it a **clean copy** without dependencies, env files, databases or evidence; it installs, starts services, migrates, seeds and runs the app from the README only.
+4. It runs its tests and **probes** anonymous and wrong-role API access, keyboard-only and 375px journeys, axe accessibility and local services (Mailpit and so on), saving logs and screenshots in `review/`.
+5. `trial.mjs review` checks that every item has a result and existing evidence, derives the verdict (`accepted` only if everything passes), binds it to the hash of the source from the developer's last final check, and records per-requirement `acceptance` in `ai.json`.
+
+`validate` fails without a recorded review, if the source changed after it, or if the review covers code other than the last final check. A rejection counts as a correction cycle and needs a new round. Each trial therefore reports two success rates: the developer's tests (**Final**) and the Product Owner's blind run (**PO acceptance**). The gap shows misunderstood or untested requirements. In Claude Code the Product Owner is a subagent in the same workspace, so blindness relies on its instructions; run it in a separate session for stronger isolation.
+
 ## Choosing the technical stack
 
 Add stack words after the complexity to pin layers; leave them out to let the trial decide:
@@ -56,9 +68,9 @@ Non-vanilla apps keep a small root `package.json` contract (`build`, `test`, `te
 
 Completed and blocked trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
 
-| Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| _none yet_ | | | | | | | | | |
+| Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| _none yet_ | | | | | | | | | | |
 
 ## Repository layout
 
@@ -70,6 +82,8 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 | `tools/stack.mjs` | Stack pins, framework rotation and dependency detection |
 | `tools/results.mjs` | Summarize and compare completed trials |
 | `templates/REPORT.md` | Detailed feedback report template |
+| `templates/acceptance/` | Product Owner blind acceptance-test project copied into each trial at review time |
+| `tools/review.mjs` | Acceptance review rounds, clean copies and source-bound verdicts |
 | `templates/starter/` | Playwright config and axe smoke test copied into apps whose case needs browser or accessibility tests |
 | `benchmark.config.json` | Pinned c2n, Playwright and axe versions, the complexity rubric and the stack catalog |
 | `BASELINE.md` | Verified build baseline for the minimal starter |
@@ -91,7 +105,7 @@ For `$c2n-benchmark medium`, the Product Owner agent chooses a new product and w
 2. Record agent, model, c2n version, condition, available tools and a unique trial ID. Start with `node tools/trial.mjs start --case <case-id> --mode docs|assisted --agent codex|claude --model <model>`.
 3. Implement the app. Before fixing the first implementation, run `node tools/trial.mjs check <trial-id> --phase first`, record each requirement's first-attempt result, and call `node tools/trial.mjs checkpoint <trial-id>`. Do not rewrite this checkpoint.
 4. Fix and retest. Record correction cycles, API mistakes, documentation lookups, component coverage, human intervention, performance and evidence in `ai.json` and `REPORT.md`.
-5. Have the Product Owner role review acceptance criteria and give an `accepted`, `rejected` or `blocked` verdict. Iterate on rejections, retaining failed findings in the report.
+5. Have the Product Owner run its acceptance review (see above) and record an `accepted`, `rejected` or `blocked` verdict with `trial.mjs review`. Iterate on rejections, retaining failed findings in the report.
 6. Run the final check and `node tools/trial.mjs measure <trial-id>` after a successful build. Generate `SUMMARY.md`, run `node tools/trial.mjs validate <trial-id>` and `npm test`, then call `node tools/trial.mjs finish <trial-id>`. Push the completed app and updated catalog. If a metric is unavailable, use `null` and explain why.
 
 The CLI can also be used directly:
@@ -104,6 +118,9 @@ node tools/trial.mjs checkpoint <trial-id>
 node tools/trial.mjs check <trial-id> --phase final
 node tools/trial.mjs measure <trial-id>
 node tools/trial.mjs stack <trial-id>
+node tools/trial.mjs review-start <trial-id>      # Product Owner
+node tools/trial.mjs review-copy <trial-id>       # Product Owner: clean copy to start from the README
+node tools/trial.mjs review <trial-id>            # Product Owner: record and bind the verdict
 node tools/trial.mjs summary <trial-id>
 node tools/trial.mjs validate <trial-id>
 node tools/trial.mjs finish <trial-id>
