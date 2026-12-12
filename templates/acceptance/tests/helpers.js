@@ -63,3 +63,29 @@ export async function renderedComponents(page) {
     return [...found].sort()
   })
 }
+
+// Icon-only controls (no visible text) that lack an accessible name or a hover and
+// focus hint, for the experience-moments check (icon-labels). App shadow roots are
+// searched; c2n's own internals are not, since the c2n element is the control.
+export async function auditHints(page) {
+  return page.evaluate(() => {
+    const problems = []
+    const hinted = el => (el.localName === 'c2-icon-button' && el.getAttribute('tooltip')?.trim())
+      || el.querySelector(':scope > c2-tooltip')
+      || (el.id && el.getRootNode().querySelector(`c2-tooltip[for="${CSS.escape(el.id)}"]`))
+      || (el.nextElementSibling?.localName === 'c2-tooltip' && el.nextElementSibling.getAttribute('target-strategy') === 'previousElement')
+    const visit = root => {
+      for (const el of root.querySelectorAll('button, [role="button"], c2-button, c2-icon-button')) {
+        if (el.closest('[hidden], [inert]') || !el.getClientRects().length) continue
+        if (el.localName === 'button' && el.getRootNode().host?.localName.startsWith('c2-')) continue
+        const text = [...el.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && !['c2-tooltip', 'svg', 'c2-mat-icon', 'img'].includes(n.localName))).map(n => n.textContent).join('').trim()
+        if (text) continue
+        const name = el.getAttribute('aria-label')?.trim() || el.getAttribute('aria-labelledby')?.trim() || el.getAttribute('label')?.trim() || el.getAttribute('title')?.trim()
+        if (!name || !hinted(el)) problems.push({ element: el.outerHTML.slice(0, 160), missing: [!name && 'accessible name', !hinted(el) && 'tooltip'].filter(Boolean) })
+      }
+      for (const host of root.querySelectorAll('*')) if (host.shadowRoot && !host.localName.startsWith('c2-')) visit(host.shadowRoot)
+    }
+    visit(document)
+    return problems
+  })
+}

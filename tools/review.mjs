@@ -45,6 +45,7 @@ function requiredChecks(spec, config, version = 2) {
     : when === 'performance' ? Boolean(spec.performance?.interactions?.length)
     : when === 'realism' ? Boolean(spec.data?.traits?.length || spec.edgeCases?.length)
     : when === 'components' ? Boolean(spec.ui?.components?.length)
+    : when === 'experience' ? Boolean(spec.ui?.experience?.length)
     : areas.has(when)
   const checks = (config.review?.checks ?? []).filter(check => !check.when || applies(check.when))
   // New reviews of older trials also audit selection. Preserve already stamped v1 reviews.

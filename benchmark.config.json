@@ -41,7 +41,16 @@
           "form-basics",
           "feedback"
         ],
-        "focusComponents": 3
+        "focusComponents": 3,
+        "requiredMoments": [
+          "loading",
+          "empty-state",
+          "error-recovery",
+          "action-feedback",
+          "destructive-confirm",
+          "icon-labels",
+          "time-display"
+        ]
       }
     },
     "medium": {
@@ -102,7 +111,23 @@
           "overlays",
           "feedback"
         ],
-        "focusComponents": 6
+        "focusComponents": 6,
+        "requiredMoments": [
+          "loading",
+          "empty-state",
+          "error-recovery",
+          "action-feedback",
+          "destructive-confirm",
+          "icon-labels",
+          "time-display",
+          "page-notice",
+          "unsaved-changes",
+          "contextual-help",
+          "truncated-text",
+          "status-at-a-glance",
+          "number-display",
+          "copy-value"
+        ]
       }
     },
     "complex": {
@@ -176,7 +201,27 @@
           "overlays",
           "feedback"
         ],
-        "focusComponents": 10
+        "focusComponents": 10,
+        "requiredMoments": [
+          "loading",
+          "empty-state",
+          "error-recovery",
+          "action-feedback",
+          "destructive-confirm",
+          "icon-labels",
+          "time-display",
+          "page-notice",
+          "unsaved-changes",
+          "contextual-help",
+          "truncated-text",
+          "status-at-a-glance",
+          "number-display",
+          "copy-value",
+          "long-task",
+          "shortcut-hints",
+          "onboarding",
+          "live-activity"
+        ]
       }
     }
   },
@@ -817,6 +862,11 @@
         "id": "component-coverage",
         "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md",
         "when": "components"
+      },
+      {
+        "id": "experience-moments",
+        "text": "Every moment in case ui.experience is reproduced in the running app, at desktop and 375px, with the chaos helpers where it needs a slow, empty or failing response (loading, empty and failed views, a destructive action, unsaved edits, an icon-only control, truncated text…), and shows its declared c2n component with the expected behaviour; auditHints finds no unnamed icon-only control. Record one row per moment with a screenshot in review/experience-moments.md",
+        "when": "experience"
       },
       {
         "id": "ui-patterns",
@@ -1868,6 +1918,140 @@
         "c2-theme-select",
         "c2-save-bar"
       ]
+    },
+    "experience": {
+      "rule": "Feedback and polish components exist to make an app pleasant and trustworthy, but no feature requirement asks for them, so agents leave them out. The case therefore declares ui.experience: for each required experience moment of its level, where it happens in this product and which c2n component serves it. These components are built and verified like any declared component.",
+      "moments": {
+        "loading": {
+          "when": "A view, panel or page of data is loading or paging in; placeholders keep the layout steady",
+          "components": [
+            "c2-skeleton",
+            "c2-loading-overlay",
+            "c2-navigation-progress",
+            "c2-spinner"
+          ]
+        },
+        "long-task": {
+          "when": "A save, import, upload, export or bulk action takes more than a moment; show that it runs and how far",
+          "components": [
+            "c2-working-indicator",
+            "c2-progress",
+            "c2-loading-overlay"
+          ]
+        },
+        "empty-state": {
+          "when": "A list, search or filter has no results, or a first-use screen has nothing yet; explain why and offer the next step",
+          "components": [
+            "c2-status-panel"
+          ]
+        },
+        "error-recovery": {
+          "when": "A request fails, a page is missing or the user lacks access; say what happened and offer a retry or a way out",
+          "components": [
+            "c2-status-panel",
+            "c2-banner"
+          ]
+        },
+        "action-feedback": {
+          "when": "A change succeeds or fails without leaving the screen; confirm it, and offer undo where possible",
+          "components": [
+            "c2-toast"
+          ]
+        },
+        "page-notice": {
+          "when": "A persistent condition the user must not miss: offline, stale or conflicting data, an expiring session, a form's error summary",
+          "components": [
+            "c2-banner"
+          ]
+        },
+        "destructive-confirm": {
+          "when": "Deleting, rejecting, revoking or discarding asks for confirmation (and a reason where the case needs one)",
+          "components": [
+            "c2-confirm-dialog",
+            "c2-popconfirm"
+          ]
+        },
+        "unsaved-changes": {
+          "when": "A form or settings page with unsaved edits shows it, offers save and discard, and warns before leaving",
+          "components": [
+            "c2-save-bar"
+          ]
+        },
+        "icon-labels": {
+          "when": "Icon-only buttons and compact controls name and explain themselves on hover and focus",
+          "components": [
+            "c2-tooltip",
+            "c2-icon-button"
+          ]
+        },
+        "contextual-help": {
+          "when": "A field, column, setting or metric needs an explanation without leaving the page",
+          "components": [
+            "c2-toggletip",
+            "c2-hover-card",
+            "c2-tooltip"
+          ]
+        },
+        "truncated-text": {
+          "when": "Long names and descriptions cut to fit keep their full value reachable (expand, tooltip or preview)",
+          "components": [
+            "c2-truncate",
+            "c2-tooltip",
+            "c2-hover-card"
+          ]
+        },
+        "status-at-a-glance": {
+          "when": "State, counts and unread or new items are visible at a glance with text, not colour alone",
+          "components": [
+            "c2-badge",
+            "c2-status-light",
+            "c2-indicator"
+          ]
+        },
+        "time-display": {
+          "when": "Times and dates read naturally and in the user's locale (\"3 minutes ago\", localized dates)",
+          "components": [
+            "c2-relative-time",
+            "c2-format-date"
+          ]
+        },
+        "number-display": {
+          "when": "Amounts, percentages and changes are locale-formatted, with direction where it matters",
+          "components": [
+            "c2-format-number",
+            "c2-delta"
+          ]
+        },
+        "copy-value": {
+          "when": "IDs, links, codes and references can be copied in one action with confirmation",
+          "components": [
+            "c2-copy-button"
+          ]
+        },
+        "shortcut-hints": {
+          "when": "Keyboard shortcuts are shown where they apply and listed in one place",
+          "components": [
+            "c2-kbd",
+            "c2-shortcut",
+            "c2-shortcut-sheet"
+          ]
+        },
+        "onboarding": {
+          "when": "A first-time or new feature is introduced in place and can be dismissed for good",
+          "components": [
+            "c2-tour",
+            "c2-beacon"
+          ]
+        },
+        "live-activity": {
+          "when": "Changes by other users or background jobs are signalled without reload",
+          "components": [
+            "c2-indicator",
+            "c2-notification-center",
+            "c2-status-light"
+          ]
+        }
+      }
     }
   },
   "performance": {

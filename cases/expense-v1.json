@@ -570,6 +570,171 @@
           "R12"
         ]
       }
+    ],
+    "experience": [
+      {
+        "moment": "loading",
+        "where": "Grid rows, dashboard cards and the detail drawer while they load or page in; the top bar while a route changes.",
+        "components": [
+          "c2-skeleton",
+          "c2-navigation-progress"
+        ],
+        "requirementIds": [
+          "R2",
+          "R3",
+          "R11"
+        ]
+      },
+      {
+        "moment": "empty-state",
+        "where": "No expenses yet for a new employee, a search or filter with no match, a dashboard month without spend.",
+        "components": [
+          "c2-status-panel"
+        ],
+        "requirementIds": [
+          "R2",
+          "R11"
+        ]
+      },
+      {
+        "moment": "error-recovery",
+        "where": "The grid, drawer or dashboard fails to load, or an employee opens another person's expense: what happened and a retry or a way back.",
+        "components": [
+          "c2-status-panel",
+          "c2-banner"
+        ],
+        "requirementIds": [
+          "R2",
+          "R7"
+        ]
+      },
+      {
+        "moment": "action-feedback",
+        "where": "Submitting, approving, rejecting and bulk approval confirm the result; bulk approval offers undo for five seconds and reports a rollback.",
+        "components": [
+          "c2-toast"
+        ],
+        "requirementIds": [
+          "R3",
+          "R9"
+        ]
+      },
+      {
+        "moment": "page-notice",
+        "where": "The form's error summary, a draft restored after reload, and a session about to expire.",
+        "components": [
+          "c2-banner"
+        ],
+        "requirementIds": [
+          "R1",
+          "R12",
+          "R6"
+        ]
+      },
+      {
+        "moment": "destructive-confirm",
+        "where": "Rejecting an expense requires a reason; discarding a draft asks first.",
+        "components": [
+          "c2-confirm-dialog",
+          "c2-popconfirm"
+        ],
+        "requirementIds": [
+          "R3",
+          "R12"
+        ]
+      },
+      {
+        "moment": "unsaved-changes",
+        "where": "Editing a new or restored expense shows Save and Discard and warns before leaving the page.",
+        "components": [
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R1",
+          "R12"
+        ]
+      },
+      {
+        "moment": "icon-labels",
+        "where": "Icon-only row actions, column settings, filter clear and the palette trigger name themselves on hover and focus.",
+        "components": [
+          "c2-icon-button",
+          "c2-tooltip"
+        ],
+        "requirementIds": [
+          "R2",
+          "R10"
+        ]
+      },
+      {
+        "moment": "contextual-help",
+        "where": "Why an amount is invalid for the currency, and how the per-category totals are computed.",
+        "components": [
+          "c2-toggletip"
+        ],
+        "requirementIds": [
+          "R1",
+          "R4"
+        ]
+      },
+      {
+        "moment": "truncated-text",
+        "where": "Merchants and notes up to 200 characters in grid cells and drawer header keep their full value reachable.",
+        "components": [
+          "c2-truncate",
+          "c2-tooltip"
+        ],
+        "requirementIds": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "moment": "status-at-a-glance",
+        "where": "Expense status in the grid and drawer, and the count of pending expenses on the reviewer's navigation.",
+        "components": [
+          "c2-badge",
+          "c2-indicator"
+        ],
+        "requirementIds": [
+          "R2",
+          "R7"
+        ]
+      },
+      {
+        "moment": "time-display",
+        "where": "Expense dates in the user's locale; submitted and decided times as relative time.",
+        "components": [
+          "c2-format-date",
+          "c2-relative-time"
+        ],
+        "requirementIds": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "moment": "number-display",
+        "where": "Amounts and totals in the expense currency and locale; month-over-month change on the dashboard.",
+        "components": [
+          "c2-format-number",
+          "c2-delta"
+        ],
+        "requirementIds": [
+          "R4",
+          "R11"
+        ]
+      },
+      {
+        "moment": "copy-value",
+        "where": "The expense reference in the drawer can be copied for an email to the reviewer.",
+        "components": [
+          "c2-copy-button"
+        ],
+        "requirementIds": [
+          "R3"
+        ]
+      }
     ]
   },
   "requirements": [

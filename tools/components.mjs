@@ -19,6 +19,37 @@ export function componentCatalog(config) {
   return { settings, familyOf, parts, tier, size: familyOf.size }
 }
 
+// Components a case commits to: its feature components and the ones serving its experience moments.
+export function declaredComponents(caseData) {
+  const declared = new Map()
+  for (const entry of caseData.ui?.components ?? []) declared.set(entry.tag, { tag: entry.tag, where: entry.requirementIds?.join(', ') ?? '' })
+  for (const moment of caseData.ui?.experience ?? []) for (const tag of moment.components ?? []) if (!declared.has(tag)) declared.set(tag, { tag, where: `experience ${moment.moment}` })
+  return [...declared.values()]
+}
+
+function validateExperience(caseData, config, catalog) {
+  const settings = config.components.experience
+  if (!settings) return
+  const required = levelOf(caseData, config)?.requiredMoments ?? []
+  const moments = caseData.ui?.experience
+  if (!Array.isArray(moments)) fail(`Case needs ui.experience: for each experience moment (${required.join(', ')}), { moment, where, components } naming where it happens and the c2n component that serves it; see benchmark.config.json components.experience`)
+  const ids = new Set(caseData.requirements.map(r => r.id))
+  const seen = new Set()
+  for (const entry of moments) {
+    const moment = settings.moments[entry?.moment]
+    if (!moment) fail(`ui.experience moment ${entry?.moment} is unknown; use one of ${Object.keys(settings.moments).join(', ')}`)
+    if (seen.has(entry.moment)) fail(`ui.experience declares ${entry.moment} twice`)
+    seen.add(entry.moment)
+    if (!entry.where?.trim()) fail(`ui.experience ${entry.moment} needs where: the screens and situations where it happens in this product`)
+    if (!Array.isArray(entry.components) || !entry.components.length) fail(`ui.experience ${entry.moment} needs components from ${moment.components.join(', ')}`)
+    for (const tag of entry.components) if (!moment.components.includes(tag) && !catalog.familyOf.has(tag)) fail(`ui.experience ${entry.moment} names ${tag}, which is not a c2n component`)
+    if (!entry.components.some(tag => moment.components.includes(tag))) fail(`ui.experience ${entry.moment} needs one of ${moment.components.join(', ')}`)
+    if (entry.requirementIds !== undefined && (!Array.isArray(entry.requirementIds) || entry.requirementIds.some(id => !ids.has(id)))) fail(`ui.experience ${entry.moment} requirementIds must name existing requirements`)
+  }
+  const missing = required.filter(id => !seen.has(id))
+  if (missing.length) fail(`A ${caseData.complexity} case needs ui.experience moments: ${missing.join(', ')}`)
+}
+
 export const componentRulesApply = (caseData, config) => Boolean(config?.components) && !(config.components.exemptCases ?? []).includes(caseData.id)
 const levelOf = (caseData, config) => config.complexity?.[caseData.complexity]?.components ?? null
 
@@ -57,8 +88,9 @@ export function validateComponents(caseData, config) {
     if (!entry.requirementIds?.length || entry.requirementIds.some(id => !ids.has(id))) fail(`ui.components ${tag} needs requirementIds naming existing requirements`)
     if (entry.source !== undefined && !['rotation', 'ai'].includes(entry.source)) fail(`ui.components ${tag} source must be "rotation" or "ai"`)
   }
+  validateExperience(caseData, config, catalog)
   if (level) {
-    const errors = thresholdErrors(summarize([...seen], catalog), level, `A ${caseData.complexity} case declares`)
+    const errors = thresholdErrors(summarize(declaredComponents(caseData).map(d => d.tag), catalog), level, `A ${caseData.complexity} case declares`)
     if (errors.length) fail(errors.join('; '))
   }
   // Components the plan rotated in must be built, unless swapped for one of the same family.
@@ -87,7 +119,10 @@ export function renderComponents(caseData, config) {
     groups.set(family, [...(groups.get(family) ?? []), entry])
   }
   const lines = [...groups].map(([family, entries]) => `- ${catalog?.settings.families[family]?.label ?? family}: ${entries.map(e => `\`${e.tag}\`${e.source === 'rotation' ? ' (focus)' : ''} — ${e.use} (${e.requirementIds.join(', ')})`).join('; ')}`).join('\n')
-  return `## c2n components to build with\n\nThe product is specified around these c2n components. Build each one into the workflow that names it and exercise its specialized behaviour (not only render it). A component marked focus was rotated in so the benchmark covers the whole library; give it a real role. Use any other suitable c2n component as well. If a declared component cannot meet the requirement, keep a working alternative and record \`{ tag, reason, alternative, evidence }\` in ai.json.componentFallbacks with the reproducible limitation; that gap is a benchmark finding. Do not replace a declared component with hand-written markup to save time.\n\n${lines}\n\n`
+  const settings = config.components?.experience
+  const experience = (caseData.ui?.experience ?? []).map(e => `- **${e.moment}** — ${settings?.moments[e.moment]?.when ?? ''}. Here: ${e.where} Use ${e.components.map(tag => `\`${tag}\``).join(', ')}.`).join('\n')
+  const experienceSection = experience ? `\n### Experience moments\n\nThese moments are part of the requirements even where a requirement does not name them. Build each with its c2n component wherever it occurs, not only in the first place listed, and test it in the workflow that reaches it (force slow, empty and failing responses where needed).\n\n${experience}\n` : ''
+  return `## c2n components to build with\n\nThe product is specified around these c2n components. Build each one into the workflow that names it and exercise its specialized behaviour (not only render it). A component marked focus was rotated in so the benchmark covers the whole library; give it a real role. Use any other suitable c2n component as well. If a declared component cannot meet the requirement, keep a working alternative and record \`{ tag, reason, alternative, evidence }\` in ai.json.componentFallbacks with the reproducible limitation; that gap is a benchmark finding. Do not replace a declared component with hand-written markup to save time.\n\n${lines}\n${experienceSection}\n`
 }
 
 // Static usage: c2- tags written in UI source (markup, JSX, templates, createElement).
@@ -121,9 +156,9 @@ export async function componentErrors(app, spec, ai, config) {
     if (!fallback?.tag || !fallback.reason?.trim() || !fallback.alternative?.trim() || !fallback.evidence?.trim()) { errors.push(`componentFallbacks ${fallback?.tag ?? 'entry'} needs tag, reason, alternative and evidence`); continue }
     if (!await stat(join(app, fallback.evidence)).then(() => true, () => false)) errors.push(`componentFallbacks ${fallback.tag} evidence ${fallback.evidence} does not exist`)
   }
-  for (const entry of spec.ui.components) {
+  for (const entry of declaredComponents(spec)) {
     if (used.has(entry.tag) || fallbacks.some(f => f.tag === entry.tag)) continue
-    errors.push(`Declared component ${entry.tag} (${entry.requirementIds.join(', ')}) is not used in the UI source; build it or record a componentFallbacks entry`)
+    errors.push(`Declared component ${entry.tag} (${entry.where}) is not used in the UI source; build it or record a componentFallbacks entry`)
   }
   const level = levelOf(spec, config)
   if (level) {
@@ -206,6 +241,7 @@ export async function planComponents(complexity, config, appsDir) {
     libraryCoverage: { catalogSize: catalog.size, testedInEarlierTrials: catalog.size - untested, untested },
     families: Object.fromEntries(Object.entries(catalog.settings.families).map(([family, entry]) => [family, { tier: entry.tier, label: entry.label, tags: entry.tags }])),
     parts: catalog.settings.parts,
-    patternCandidates: catalog.settings.patternCandidates
+    patternCandidates: catalog.settings.patternCandidates,
+    experience: catalog.settings.experience ? { rule: catalog.settings.experience.rule, required: level?.requiredMoments ?? [], moments: catalog.settings.experience.moments } : null
   }
 }
