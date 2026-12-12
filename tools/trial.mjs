@@ -1,0 +1,250 @@
+#!/usr/bin/env node
+import { createHash, randomBytes } from 'node:crypto'
+import { spawnSync } from 'node:child_process'
+import { cp, mkdir, open, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { dirname, join, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { gzipSync } from 'node:zlib'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const apps = join(root, 'apps')
+const lockPath = join(root, 'tools', 'trial-lock.json')
+const idPattern = /^[a-z0-9][a-z0-9-]*$/
+
+const json = async path => JSON.parse(await readFile(path, 'utf8'))
+const save = async (path, value) => writeFile(path, `${JSON.stringify(value, null, 2)}\n`)
+const hash = value => createHash('sha256').update(value).digest('hex')
+const fail = message => { throw new Error(message) }
+const assertId = id => idPattern.test(id ?? '') || fail(`Invalid ID: ${id}`)
+
+function argsOf(argv) {
+  const options = {}
+  for (let i = 0; i < argv.length; i++) {
+    const key = argv[i]
+    if (!key.startsWith('--') || !argv[i + 1] || argv[i + 1].startsWith('--')) fail(`Expected value after ${key}`)
+    options[key.slice(2)] = argv[++i]
+  }
+  return options
+}
+
+function validateCase(caseData) {
+  assertId(caseData.id)
+  if (caseData.schemaVersion !== 1 || !['simple', 'medium', 'complex'].includes(caseData.complexity)) fail('Case schemaVersion or complexity is invalid')
+  if (!Array.isArray(caseData.requirements) || caseData.requirements.length === 0) fail('Case needs requirements')
+  const ids = new Set()
+  for (const requirement of caseData.requirements) {
+    if (!/^R[1-9][0-9]*$/.test(requirement.id) || !requirement.text?.trim() || ids.has(requirement.id)) fail('Case requirement IDs and text must be unique and valid')
+    ids.add(requirement.id)
+  }
+}
+
+async function writeStarter(app, trialId, caseData, c2nVersion) {
+  await mkdir(join(app, 'src'), { recursive: true })
+  await save(join(app, 'package.json'), {
+    name: `c2n-trial-${trialId}`, private: true, version: '0.1.0', type: 'module',
+    scripts: { dev: 'vite --host 0.0.0.0', build: 'vite build' },
+    dependencies: { '@c2n/components': c2nVersion },
+    devDependencies: { vite: '^7.3.0' }
+  })
+  await writeFile(join(app, 'index.html'), '<!doctype html>\n<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c2n benchmark</title></head><body><main id="app"></main><script type="module" src="/src/main.js"></script></body></html>\n')
+  await writeFile(join(app, 'src', 'main.js'), "import '@c2n/components/theme.css'\nimport '@c2n/components/button'\nimport './style.css'\n\ndocument.querySelector('#app').innerHTML = '<h1>c2n app starter</h1><c2-button>Ready</c2-button>'\n")
+  await writeFile(join(app, 'src', 'style.css'), 'body { margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; }\nmain { padding: 2rem; }\n')
+  await writeFile(join(app, 'README.md'), `# ${caseData.title}\n\nTrial: \`${trialId}\`\n\n## Run\n\n\`\`\`bash\nnpm install\nnpm run dev\nnpm run build\n\`\`\`\n\nReplace this starter README with architecture, data setup and test instructions.\n`)
+  await cp(join(root, 'templates', 'REPORT.md'), join(app, 'REPORT.md'))
+}
+
+async function start(options) {
+  const { agent, case: caseId, mode, model } = options
+  assertId(caseId)
+  if (!['codex', 'claude'].includes(agent) || !['docs', 'assisted'].includes(mode) || !model?.trim()) fail('start requires --case, --mode docs|assisted, --agent codex|claude and --model')
+  const casePath = join(root, 'cases', `${caseId}.json`)
+  const caseText = await readFile(casePath, 'utf8')
+  const caseData = JSON.parse(caseText)
+  validateCase(caseData)
+  if (caseData.id !== caseId) fail('Case filename and ID differ')
+  const config = await json(join(root, 'benchmark.config.json'))
+  const c2nVersion = options['c2n-version'] ?? config.c2nVersion
+  if (!/^\d+\.\d+\.\d+$/.test(c2nVersion)) fail('c2n version must be exact, such as 1.0.36')
+  const id = `${caseId}-${agent}-${mode}-${new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}-${randomBytes(3).toString('hex')}`
+  const app = join(apps, id)
+  await mkdir(apps, { recursive: true })
+  const lock = await open(lockPath, 'wx').catch(error => error.code === 'EEXIST' ? fail('Another trial is active; finish it before starting a new app') : Promise.reject(error))
+  try {
+    await save(lockPath, { trialId: id, startedAt: new Date().toISOString() })
+    await mkdir(app)
+    await cp(casePath, join(app, 'case.json'))
+    await writeStarter(app, id, caseData, c2nVersion)
+    await save(join(app, 'ai.json'), {
+      schemaVersion: 1, trialId: id, caseId, complexity: caseData.complexity, mode, agent, model,
+      c2nVersion, caseSha256: hash(caseText), startedAt: new Date().toISOString(), firstAttemptAt: null, finishedAt: null,
+      status: 'in_progress', availableTools: [],
+      requirements: caseData.requirements.map(({ id }) => ({ id, firstAttempt: 'pending', firstEvidence: null, final: 'pending', finalEvidence: null })),
+      checks: { first: null, final: null },
+      reviewer: { independent: false, verdict: 'pending', evidence: null },
+      correctionCycles: 0, humanInterventions: [], apiMistakes: [], documentationLookups: [], componentsUsed: [], customImplementations: [],
+      metrics: { inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null },
+      measurementNotes: []
+    })
+  } catch (error) {
+    await rm(app, { recursive: true, force: true })
+    await rm(lockPath, { force: true })
+    throw error
+  } finally { await lock.close() }
+  console.log(id)
+}
+
+function appPath(id) { assertId(id); return join(apps, id) }
+
+async function check(id, options) {
+  const phase = options.phase
+  if (!['first', 'final'].includes(phase)) fail('check needs --phase first|final')
+  const app = appPath(id)
+  const ai = await json(join(app, 'ai.json'))
+  if (ai.checks[phase]) fail(`${phase} checks already recorded; preserve the original evidence`)
+  if (phase === 'first' && ai.firstAttemptAt) fail('First attempt is already frozen')
+  if (phase === 'final' && !ai.firstAttemptAt) fail('Run the first-attempt checkpoint before final checks')
+  await mkdir(join(app, 'evidence'), { recursive: true })
+  const results = {}
+  for (const [label, command] of [['build', ['run', 'build']], ['test', ['test', '--if-present']]]) {
+    const started = Date.now()
+    const result = spawnSync('npm', command, { cwd: app, encoding: 'utf8', timeout: 180000, maxBuffer: 8 * 1024 * 1024, env: { ...process.env, npm_config_cache: process.env.npm_config_cache ?? '/tmp/c2n-benchmark-npm-cache' } })
+    const log = `evidence/${phase}-${label}.txt`
+    await writeFile(join(app, log), `$ npm ${command.join(' ')}\nexit: ${result.status ?? 'unknown'}\n\n${result.stdout ?? ''}${result.stderr ?? ''}`)
+    results[label] = { command: `npm ${command.join(' ')}`, exitCode: result.status, durationMs: Date.now() - started, log, error: result.error?.message ?? null }
+  }
+  ai.checks[phase] = results
+  await save(join(app, 'ai.json'), ai)
+  console.log(JSON.stringify(results, null, 2))
+}
+
+async function sourceHashes(app) {
+  const result = {}
+  async function visit(path) {
+    for (const entry of await readdir(path, { withFileTypes: true })) {
+      if (['node_modules', 'dist', 'evidence', 'coverage', 'test-results', '.git'].includes(entry.name)) continue
+      const file = join(path, entry.name)
+      if (entry.isDirectory()) await visit(file)
+      else if (entry.isFile() && !['ai.json', 'first-attempt.json', 'SUMMARY.md', 'REPORT.md'].includes(entry.name)) result[relative(app, file)] = hash(await readFile(file))
+    }
+  }
+  await visit(app)
+  return result
+}
+
+async function measure(id) {
+  const app = appPath(id)
+  const ai = await json(join(app, 'ai.json'))
+  const dist = join(app, 'dist')
+  const totals = { js: 0, css: 0 }
+  let count = 0
+  async function visit(path) {
+    for (const entry of await readdir(path, { withFileTypes: true })) {
+      const file = join(path, entry.name)
+      if (entry.isDirectory()) await visit(file)
+      else if (entry.isFile()) {
+        const kind = file.endsWith('.js') ? 'js' : file.endsWith('.css') ? 'css' : null
+        if (kind) { totals[kind] += gzipSync(await readFile(file)).length; count++ }
+      }
+    }
+  }
+  await visit(dist).catch(error => error.code === 'ENOENT' ? fail('No dist directory; run a successful build first') : Promise.reject(error))
+  if (!count) fail('No JS or CSS assets found in dist')
+  ai.metrics.bundleJsGzipBytes = totals.js
+  ai.metrics.bundleCssGzipBytes = totals.css
+  await save(join(app, 'ai.json'), ai)
+  console.log(JSON.stringify(totals))
+}
+
+async function summary(id) {
+  const app = appPath(id)
+  const ai = await json(join(app, 'ai.json'))
+  const spec = await json(join(app, 'case.json'))
+  const successes = field => `${ai.requirements.filter(r => r[field] === 'pass').length}/${ai.requirements.length}`
+  const table = ai.requirements.map(r => `| ${r.id} | ${r.firstAttempt} | ${r.final} | ${r.finalEvidence ?? '—'} |`).join('\n')
+  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success: ${successes('final')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | Evidence |\n| --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n- Interaction p95: ${ai.metrics.interactionP95Ms ?? 'unavailable'} ms (target ${spec.performance?.interactionP95Ms ?? 'not set'} ms)\n- Initial load p95: ${ai.metrics.initialLoadP95Ms ?? 'unavailable'} ms (target ${spec.performance?.initialLoadP95Ms ?? 'not set'} ms)\n\n## Recommendations\n\nSee [REPORT.md](REPORT.md) for c2n and workflow improvement proposals with evidence.\n`
+  await writeFile(join(app, 'SUMMARY.md'), content)
+  console.log(`Wrote ${relative(root, join(app, 'SUMMARY.md'))}`)
+}
+
+async function checkpoint(id) {
+  const app = appPath(id)
+  const ai = await json(join(app, 'ai.json'))
+  const frozen = await json(join(app, 'case.json'))
+  validateCase(frozen)
+  if (hash(await readFile(join(app, 'case.json'))) !== ai.caseSha256) fail('Frozen case changed')
+  if (!ai.checks.first) fail('Run check --phase first before checkpoint')
+  if (ai.requirements.some(r => !['pass', 'fail', 'untested'].includes(r.firstAttempt) || !r.firstEvidence?.trim())) fail('Every first-attempt result needs status and evidence or a reason')
+  const snapshot = { trialId: id, at: new Date().toISOString(), caseSha256: ai.caseSha256, requirements: ai.requirements.map(({ id, firstAttempt, firstEvidence }) => ({ id, firstAttempt, firstEvidence })), checks: ai.checks.first, sourceSha256: await sourceHashes(app) }
+  const file = await open(join(app, 'first-attempt.json'), 'wx').catch(error => error.code === 'EEXIST' ? fail('First attempt already frozen') : Promise.reject(error))
+  try { await file.writeFile(`${JSON.stringify(snapshot, null, 2)}\n`) } finally { await file.close() }
+  ai.firstAttemptAt = snapshot.at
+  await save(join(app, 'ai.json'), ai)
+  console.log(`Frozen first attempt for ${id}`)
+}
+
+async function validate(id, { complete = false } = {}) {
+  const app = appPath(id)
+  const ai = await json(join(app, 'ai.json'))
+  const caseText = await readFile(join(app, 'case.json'))
+  const spec = JSON.parse(caseText)
+  validateCase(spec)
+  const errors = []
+  if (ai.caseSha256 !== hash(caseText)) errors.push('Frozen case changed')
+  if (ai.trialId !== id || ai.caseId !== spec.id || ai.complexity !== spec.complexity) errors.push('Trial metadata differs from case')
+  const pkg = await json(join(app, 'package.json'))
+  if (pkg.dependencies?.['@c2n/components'] !== ai.c2nVersion) errors.push('App c2n dependency differs from recorded version')
+  let first
+  try { first = await json(join(app, 'first-attempt.json')) } catch { errors.push('Missing first-attempt.json') }
+  if (first) {
+    if (first.at !== ai.firstAttemptAt || first.caseSha256 !== ai.caseSha256 || JSON.stringify(first.checks) !== JSON.stringify(ai.checks.first)) errors.push('First-attempt checkpoint metadata changed')
+    for (const frozen of first.requirements) {
+      const current = ai.requirements.find(r => r.id === frozen.id)
+      if (!current || current.firstAttempt !== frozen.firstAttempt || current.firstEvidence !== frozen.firstEvidence) errors.push(`First-attempt result changed for ${frozen.id}`)
+    }
+  }
+  if (ai.requirements.length !== spec.requirements.length) errors.push('Requirement count differs from case')
+  for (const requirement of spec.requirements) {
+    const result = ai.requirements.find(r => r.id === requirement.id)
+    if (!result || !['pass', 'fail', 'untested'].includes(result.final) || !result.finalEvidence?.trim()) errors.push(`Final result or evidence missing for ${requirement.id}`)
+  }
+  if (!ai.checks.final) errors.push('Missing final build/test checks')
+  if (!['accepted', 'rejected', 'blocked'].includes(ai.reviewer?.verdict) || !ai.reviewer.evidence?.trim()) errors.push('Missing Product Owner verdict and evidence')
+  for (const name of ['README.md', 'REPORT.md', 'SUMMARY.md']) {
+    try {
+      const content = await readFile(join(app, name), 'utf8')
+      if (content.length < 100 || content.includes('TODO:') || content.includes('Replace this starter README')) errors.push(`${name} is incomplete`)
+    } catch { errors.push(`${name} is missing`) }
+  }
+  if (complete && ai.reviewer.verdict === 'rejected') errors.push('Product Owner rejected the app')
+  if (errors.length) fail(errors.join('\n'))
+  console.log(`Valid trial: ${id}`)
+}
+
+async function finish(id) {
+  await validate(id, { complete: true })
+  const app = appPath(id)
+  const ai = await json(join(app, 'ai.json'))
+  const lock = await json(lockPath)
+  if (lock.trialId !== id) fail('Active trial lock belongs to another app')
+  ai.finishedAt = new Date().toISOString()
+  ai.status = ai.reviewer.verdict === 'accepted' ? 'completed' : 'blocked'
+  await save(join(app, 'ai.json'), ai)
+  await rm(lockPath)
+  console.log(`${ai.status}: ${id}`)
+}
+
+async function main() {
+  const [command, id, ...rest] = process.argv.slice(2)
+  if (command === 'start') await start(argsOf([id, ...rest].filter(Boolean)))
+  else if (command === 'check') await check(id, argsOf(rest))
+  else if (command === 'checkpoint') await checkpoint(id)
+  else if (command === 'measure') await measure(id)
+  else if (command === 'summary') await summary(id)
+  else if (command === 'validate') await validate(id)
+  else if (command === 'finish') await finish(id)
+  else if (command === 'validate-all') {
+    for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) if (entry.isDirectory()) await validate(entry.name)
+  } else fail('Usage: trial.mjs start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final | checkpoint ID | measure ID | summary ID | validate ID | finish ID | validate-all')
+}
+
+main().catch(error => { console.error(error.message); process.exitCode = 1 })

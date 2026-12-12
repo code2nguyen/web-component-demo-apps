@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import test from 'node:test'
+
+const source = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+
+test('a trial keeps its case and first attempt frozen through final review', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'c2n-trial-test-'))
+  try {
+    await mkdir(join(root, 'tools'))
+    await mkdir(join(root, 'cases'))
+    await mkdir(join(root, 'templates'))
+    await cp(join(source, 'tools', 'trial.mjs'), join(root, 'tools', 'trial.mjs'))
+    await cp(join(source, 'templates', 'REPORT.md'), join(root, 'templates', 'REPORT.md'))
+    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
+    const spec = { schemaVersion: 1, id: 'fixture', complexity: 'simple', title: 'Fixture app', problem: 'Test the trial runner.', requirements: [{ id: 'R1', text: 'Show a page.', priority: 'must' }] }
+    await writeFile(join(root, 'cases', 'fixture.json'), `${JSON.stringify(spec)}\n`)
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
+    const started = run('start', '--case', 'fixture', '--mode', 'docs', '--agent', 'codex', '--model', 'test-model')
+    assert.equal(started.status, 0, started.stderr)
+    const id = started.stdout.trim()
+    const app = join(root, 'apps', id)
+    const aiPath = join(app, 'ai.json')
+    const ai = JSON.parse(await readFile(aiPath, 'utf8'))
+    ai.checks.first = { build: { exitCode: 1 }, test: { exitCode: 0 } }
+    ai.requirements[0].firstAttempt = 'fail'
+    ai.requirements[0].firstEvidence = 'evidence/first-build.txt'
+    await writeFile(aiPath, `${JSON.stringify(ai, null, 2)}\n`)
+    assert.equal(run('checkpoint', id).status, 0)
+    assert.notEqual(run('checkpoint', id).status, 0)
+    const after = JSON.parse(await readFile(aiPath, 'utf8'))
+    after.requirements[0].firstAttempt = 'pass'
+    after.requirements[0].final = 'pass'
+    after.requirements[0].finalEvidence = 'evidence/final-test.txt'
+    after.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 } }
+    after.reviewer = { independent: false, verdict: 'accepted', evidence: 'REPORT.md#review' }
+    await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
+    await writeFile(join(app, 'REPORT.md'), '# Report\n\nThis contains a substantive test fixture report with observations and evidence for the final review.\n')
+    await writeFile(join(app, 'README.md'), '# Fixture app\n\nThis test fixture describes the app, its frozen specification, how to install dependencies, and how to run tests and build it.\n')
+    assert.equal(run('summary', id).status, 0)
+    assert.match(run('validate', id).stderr, /First-attempt result changed/)
+    after.requirements[0].firstAttempt = 'fail'
+    await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
+    assert.equal(run('validate', id).status, 0)
+    const changed = { ...spec, title: 'Changed case' }
+    await writeFile(join(app, 'case.json'), `${JSON.stringify(changed)}\n`)
+    assert.match(run('validate', id).stderr, /Frozen case changed/)
+    await writeFile(join(app, 'case.json'), `${JSON.stringify(spec)}\n`)
+    assert.equal(run('finish', id).status, 0)
+    assert.equal(JSON.parse(await readFile(aiPath, 'utf8')).status, 'completed')
+  } finally { await rm(root, { recursive: true, force: true }) }
+})

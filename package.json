@@ -1,0 +1,11 @@
+{
+  "name": "c2n-app-benchmarks",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tools/*.test.mjs",
+    "results": "node tools/results.mjs",
+    "validate": "node tools/trial.mjs validate-all"
+  }
+}

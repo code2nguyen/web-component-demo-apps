@@ -1,0 +1,9 @@
+# c2n benchmark repository
+
+Use this repository to create one independent c2n application per trial. Apply `.agents/skills/c2n-benchmark/SKILL.md` when asked for a c2n benchmark or an app of simple, medium or complex scope. The user's requested complexity is sufficient input: choose the product, domain, backend, database, data volume, audience and performance targets without asking for routine decisions.
+
+Every app must use `@c2n/components`. Keep each trial under `apps/<trial-id>/` and preserve its frozen case, first-attempt checkpoint, tests, source, `ai.json`, `SUMMARY.md` and `REPORT.md`. Do not run two app implementations at once. Do not modify the c2n library from this repository; document upstream proposals with evidence.
+
+Use a separate Product Owner agent for specification and acceptance review when the host supports subagents. Give it `.agents/roles/product-owner.md`. If subagents are unavailable, perform the role explicitly and record that the review was self-review. Never claim independence in that case.
+
+Do not silently enable the c2n authoring skill or MCP in a `docs` trial. Keep case, model, c2n version and test criteria fixed for paired comparisons. Record unavailable metrics as `null`. Run the app's build and tests and `node tools/trial.mjs validate <trial-id>` before marking a trial complete. Push completed work to this repository; report a concrete push blocker if one occurs.

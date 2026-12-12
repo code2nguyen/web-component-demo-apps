@@ -1,0 +1,46 @@
+---
+name: c2n-benchmark
+description: Build one independent app using c2n and measure how effectively an AI agent can discover, use and evaluate the library.
+---
+
+# c2n benchmark
+
+## Invocation
+
+Accept a complexity (`simple`, `medium`, `complex`) or a case ID, optionally followed by `docs` or `assisted`. If mode is omitted, use `docs` and state that choice. A complexity alone is enough: decide the product and implementation details autonomously. Work on one app trial at a time.
+
+## 1. Product Owner and frozen case
+
+Read `AGENTS.md` and `.agents/roles/product-owner.md`. If the host supports a separate agent, delegate the Product Owner role to it for case drafting and final acceptance review. Ask it to write the specification and requirements, but keep implementation with the developer. If no separate agent is available, perform the role and mark `reviewer.independent` false in `ai.json`.
+
+For a named case, read `cases/<id>.json`. For a complexity, select an app concept that exercises several relevant c2n capabilities and create a new case with a unique ID. Decide users, expected concurrency, features, business rules, frontend, backend, database, seed data, dataset size, performance targets and test strategy. Backend and database may be local or omitted when the chosen scope makes them unnecessary; explain the choice. Use the `expense-v1` case as a shape example. Freeze the case before implementation; do not rewrite it to make failures pass. Have the Product Owner validate that each must-have requirement is testable.
+
+## 2. Condition and trial identity
+
+Run the trial from a fresh agent session when making a controlled comparison. The `docs` condition permits the `@c2n/components` package, its types, README and public docs, but no c2n authoring skill or c2n MCP. The `assisted` condition adds the official `c2n-components` skill and c2n MCP if available. The benchmark skill and this repo's instructions apply in both conditions. Do not copy component API hints from an assisted run into a docs run. In `assisted`, use the official `@c2n/skill` installer inside the trial app; check its current instructions before relying on MCP. Record if the skill or MCP could not be activated.
+
+Record exact agent, model, model version if exposed, c2n package version, condition, case ID and available tools. Keep these fixed in a paired comparison. Run:
+
+```bash
+node tools/trial.mjs start --case <case-id> --mode docs|assisted --agent codex|claude --model <model-id>
+```
+
+The command prints the unique trial ID and creates `apps/<trial-id>/`. Install dependencies there and commit the lockfile. The starter imports the c2n theme and one real component; replace it with the app. Inspect actual package APIs and examples before use. Record intended versus actual APIs and documentation lookups as they occur, including failed guesses.
+
+## 3. First attempt
+
+Implement against the frozen case. Add app tests before this checkpoint. Do not patch failures before the first checkpoint. Run `node tools/trial.mjs check <trial-id> --phase first` to capture build and test output, plus functional and accessibility checks as appropriate. Set each requirement's `firstAttempt` to `pass`, `fail` or `untested` in `ai.json` with an evidence path or reason. Run `node tools/trial.mjs checkpoint <trial-id>` exactly once. It stores a timestamped, immutable snapshot of those results and the source hashes. If tests cannot run, record the blocker and mark affected requirements `untested`; do not infer a pass.
+
+## 4. Correct, test and review
+
+Fix failures and run `node tools/trial.mjs check <trial-id> --phase final`. Exercise keyboard and mobile behavior. After a successful production build, run `node tools/trial.mjs measure <trial-id>` for bundle size. If p95 targets are included, run a repeatable workload and record sample count, hardware/browser, method and results; otherwise use `null` and explain the gap. Track correction cycles and human interventions. Keep a log of component use, missing c2n functionality, custom implementations, MCP/skill usefulness, accessibility and performance findings.
+
+For every case requirement, set final result and evidence. Ask the Product Owner agent for a verdict using the frozen case and test evidence. A rejection triggers another correction cycle. Do not claim acceptance from a self-review as independent. Rejected or blocked findings stay visible in the report. Stop if a real blocker prevents progress and report it.
+
+## 5. Deliverables
+
+Each app needs a `README.md` with local commands, the frozen `case.json`, tested source, `ai.json`, `SUMMARY.md` and `REPORT.md`. `SUMMARY.md` states product scope, delivered features, Product Owner verdict, performance versus targets, first-attempt and final success rates, and recommendations. `REPORT.md` includes architecture, test commands and evidence, API mistakes, documentation lookups, component coverage, bundle and p95 measurements, missing capabilities, workarounds, priority-ranked proposals with reproduction and suggested fixes, and what the agent would change in its own workflow.
+
+Set missing metrics to `null` with a reason. Do not fabricate token usage or elapsed time. Name actual model and tools. Run `node tools/trial.mjs summary <trial-id>` to generate the executive summary, then `node tools/trial.mjs validate <trial-id>`; fix validation errors. Run `npm test` at the repo root and `node tools/trial.mjs finish <trial-id>` to release the single-app lock. When the trial is complete, update the README catalog, commit and push to this repo. A push failure must be reported with the exact branch and error. Do not change the c2n library without a separate request.
+
+To compare trials, run `node tools/results.mjs [case-id]`. Treat comparisons across different cases, c2n versions or model versions as descriptive only.
