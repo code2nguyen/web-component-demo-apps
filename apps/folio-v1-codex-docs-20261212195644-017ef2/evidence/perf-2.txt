@@ -1,0 +1,121 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-folio-v1-codex-docs-20261212195644-017ef2@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 20 tests using 1 worker
+
+  ✓   1 [desktop] › perf/folio.perf.js:19:1 › P1 load (4.0s)
+  ✓   2 [desktop] › perf/folio.perf.js:25:1 › P2 filter (9.4s)
+  ✓   3 [desktop] › perf/folio.perf.js:36:1 › P3 value order (11.3s)
+  ✓   4 [desktop] › perf/folio.perf.js:47:1 › P4 P8 drawer (12.0s)
+  ✓   5 [desktop] › perf/folio.perf.js:64:1 › P5 type (6.7s)
+  ✓   6 [desktop] › perf/folio.perf.js:73:1 › P6 navigate (5.5s)
+  ✓   7 [desktop] › perf/folio.perf.js:81:1 › P7 refresh (4.8s)
+  ✓   8 [desktop] › perf/folio.perf.js:106:1 › P9 scroll (10.4s)
+  ✘   9 [desktop] › perf/folio.perf.js:110:1 › P10 placement (1.8s)
+  ✓  10 [desktop] › perf/folio.perf.js:127:1 › P11 P12 commands (12.8s)
+  ✓  11 [mobile-375] › perf/folio.perf.js:19:1 › P1 load (3.6s)
+  ✓  12 [mobile-375] › perf/folio.perf.js:25:1 › P2 filter (9.6s)
+  ✓  13 [mobile-375] › perf/folio.perf.js:36:1 › P3 value order (10.7s)
+  ✓  14 [mobile-375] › perf/folio.perf.js:47:1 › P4 P8 drawer (11.8s)
+  ✓  15 [mobile-375] › perf/folio.perf.js:64:1 › P5 type (6.5s)
+  ✓  16 [mobile-375] › perf/folio.perf.js:73:1 › P6 navigate (5.3s)
+  ✓  17 [mobile-375] › perf/folio.perf.js:81:1 › P7 refresh (4.8s)
+  ✓  18 [mobile-375] › perf/folio.perf.js:106:1 › P9 scroll (10.2s)
+  ✘  19 [mobile-375] › perf/folio.perf.js:110:1 › P10 placement (2.1s)
+  ✓  20 [mobile-375] › perf/folio.perf.js:127:1 › P11 P12 commands (12.9s)
+
+
+  1) [desktop] › perf/folio.perf.js:110:1 › P10 placement ──────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.toast')
+    Expected substring: "4 objects"
+    Error: strict mode violation: locator('.toast') resolved to 2 elements:
+        1) <c2-toast class="toast" role="status" close-label="Dismiss" action-placement="end">…</c2-toast> aka locator('c2-toast')
+        2) <div class="toast" role="status" part="container" aria-atomic="true">…</div> aka locator('c2-toast').getByRole('status')
+
+    Call log:
+      - Expect "toContainText" locator('.toast') with timeout 5000ms
+      - waiting for locator('.toast')
+
+
+      114 |       if (i) {
+      115 |         await click(p, "Undo");
+    > 116 |         await expect(p.locator(".toast")).toContainText("4 objects");
+          |                                           ^
+      117 |         await expect(button(p, "Undo")).toHaveCount(0);
+      118 |       }
+      119 |       await select(p);
+        at reset (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/perf/folio.perf.js:116:43)
+        at sampleRuns (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/perf/helpers.js:177:16)
+        at measureInteraction (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/perf/helpers.js:210:16)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/perf/folio.perf.js:111:3
+
+    Error Context: test-results/perf/folio.perf.js-P10-placement-desktop/error-context.md
+
+  2) [mobile-375] › perf/folio.perf.js:110:1 › P10 placement ───────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.toast')
+    Expected substring: "4 objects"
+    Error: strict mode violation: locator('.toast') resolved to 2 elements:
+        1) <c2-toast class="toast" role="status" close-label="Dismiss" action-placement="end">…</c2-toast> aka locator('c2-toast')
+        2) <div class="toast" role="status" part="container" aria-atomic="true">…</div> aka locator('c2-toast').getByRole('status')
+
+    Call log:
+      - Expect "toContainText" locator('.toast') with timeout 5000ms
+      - waiting for locator('.toast')
+
+
+      114 |       if (i) {
+      115 |         await click(p, "Undo");
+    > 116 |         await expect(p.locator(".toast")).toContainText("4 objects");
+          |                                           ^
+      117 |         await expect(button(p, "Undo")).toHaveCount(0);
+      118 |       }
+      119 |       await select(p);
+        at reset (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/perf/folio.perf.js:116:43)
+        at sampleRuns (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/perf/helpers.js:177:16)
+        at measureInteraction (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/perf/helpers.js:210:16)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/perf/folio.perf.js:111:3
+
+    Error Context: test-results/perf/folio.perf.js-P10-placement-mobile-375/error-context.md
+
+  2 failed
+    [desktop] › perf/folio.perf.js:110:1 › P10 placement ───────────────────────────────────────────
+    [mobile-375] › perf/folio.perf.js:110:1 › P10 placement ────────────────────────────────────────
+  18 passed (2.7m)
+[WebServer] (node:32889) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 12/Dec/2026:20:27:43 +0000: Starting PostgREST 13.0.7...
+[WebServer] 12/Dec/2026:20:27:43 +0000: API server listening on 127.0.0.1:3417
+[WebServer] 12/Dec/2026:20:27:43 +0000: Successfully connected to PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+[WebServer] 12/Dec/2026:20:27:43 +0000: Connection Pool initialized with a maximum size of 10 connections
+[WebServer] 12/Dec/2026:20:27:43 +0000: Listening for database notifications on the "pgrst" channel
+[WebServer] 12/Dec/2026:20:27:43 +0000: Config reloaded
+[WebServer] 12/Dec/2026:20:27:43 +0000: Schema cache queried in 2.3 milliseconds
+[WebServer] 12/Dec/2026:20:27:43 +0000: Schema cache loaded 3 Relations, 0 Relationships, 0 Functions, 0 Domain Representations, 4 Media Type Handlers, 598 Timezones
+[WebServer] 12/Dec/2026:20:27:43 +0000: Schema cache loaded in 0.3 milliseconds
+[WebServer] 12/Dec/2026:20:27:43 +0000: Successfully connected to PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+[WebServer] 12/Dec/2026:20:27:43 +0000: Connection Pool initialized with a maximum size of 10 connections
+[WebServer] 12/Dec/2026:20:27:43 +0000: Config reloaded
+[WebServer] (node:32941) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 12/Dec/2026:20:27:43 +0000: Schema cache queried in 1.4 milliseconds
+[WebServer] 12/Dec/2026:20:27:43 +0000: Schema cache loaded 3 Relations, 0 Relationships, 0 Functions, 0 Domain Representations, 4 Media Type Handlers, 598 Timezones
+[WebServer] 12/Dec/2026:20:27:43 +0000: Schema cache loaded in 0.3 milliseconds
+(node:32950) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33695) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34527) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

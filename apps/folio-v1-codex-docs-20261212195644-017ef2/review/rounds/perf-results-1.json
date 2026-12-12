@@ -1,0 +1,348 @@
+{
+  "results": [
+    {
+      "id": "P1",
+      "kind": "load",
+      "type": "load",
+      "budget": {
+        "lcpP95Ms": 2500,
+        "clsMax": 0.1,
+        "usableP95Ms": 3000
+      },
+      "measured": {
+        "lcpP95Ms": 468,
+        "clsMax": 0.03,
+        "tbtP95Ms": 183,
+        "usableP95Ms": 498
+      },
+      "samples": 5,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P2",
+      "kind": "filter",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 300
+      },
+      "measured": {
+        "completeP50Ms": 71.4,
+        "completeP95Ms": 149.4,
+        "inpP95Ms": 64,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 33.4,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 11.6,
+        "layoutP95Ms": 7.1,
+        "styleP95Ms": 22.5
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P3",
+      "kind": "sort",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 300
+      },
+      "measured": {
+        "completeP50Ms": 86.6,
+        "completeP95Ms": 183.2,
+        "inpP95Ms": 64,
+        "blockingP95Ms": 35,
+        "maxFrameP95Ms": 100,
+        "droppedPct": 11.1,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 10.8,
+        "layoutP95Ms": 13.9,
+        "styleP95Ms": 72.8
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P4",
+      "kind": "open",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 150
+      },
+      "measured": {
+        "completeP50Ms": 108.5,
+        "completeP95Ms": 189.3,
+        "inpP95Ms": 168,
+        "blockingP95Ms": 96,
+        "maxFrameP95Ms": 133.3,
+        "droppedPct": 12.5,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 65,
+        "layoutP95Ms": 7.8,
+        "styleP95Ms": 82.3
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": false,
+      "problems": [
+        "forcedLayoutP95Ms 65 > 50",
+        "completeP95Ms 189.3 > 150"
+      ]
+    },
+    {
+      "id": "P5",
+      "kind": "input",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 50
+      },
+      "measured": {
+        "completeP50Ms": 7.9,
+        "completeP95Ms": 16.9,
+        "inpP95Ms": 16,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 33.3,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 0,
+        "layoutP95Ms": 1.5,
+        "styleP95Ms": 1
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P6",
+      "kind": "navigate",
+      "type": "during-load",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 150,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 1000,
+        "probeDelayP95Ms": 100
+      },
+      "measured": {
+        "completeP50Ms": 22.9,
+        "completeP95Ms": 28.8,
+        "inpP95Ms": 48,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 16.8,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 0,
+        "layoutP95Ms": 4.5,
+        "styleP95Ms": 18.7,
+        "probeDelayP95Ms": 38.5,
+        "probeDelayMaxMs": 38.5
+      },
+      "samples": 8,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P7",
+      "kind": "refresh",
+      "type": "during-load",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 100,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 1500,
+        "probeDelayP95Ms": 50
+      },
+      "measured": {
+        "completeP50Ms": 32.6,
+        "completeP95Ms": 33.9,
+        "inpP95Ms": 16,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 16.8,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 0,
+        "layoutP95Ms": 2,
+        "styleP95Ms": 2.7,
+        "probeDelayP95Ms": 8.5,
+        "probeDelayMaxMs": 10.1
+      },
+      "samples": 8,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P8",
+      "kind": "animation",
+      "type": "animation",
+      "budget": {
+        "frameP95Ms": 20,
+        "maxFrameP95Ms": 50,
+        "droppedPct": 5,
+        "layoutAnimations": 0
+      },
+      "measured": {
+        "frameP95Ms": 50,
+        "maxFrameP95Ms": 183.3,
+        "droppedPct": 3.6,
+        "layoutAnimations": 0,
+        "layoutAnimated": [],
+        "paintAnimated": [],
+        "animated": [],
+        "layoutsPerFrameP95": 0.1
+      },
+      "samples": 5,
+      "mobile": null,
+      "pass": false,
+      "problems": [
+        "no CSS or Web Animations animation was running; animate with CSS transitions or the Web Animations API so it can be verified",
+        "frameP95Ms 50 > 20",
+        "maxFrameP95Ms 183.3 > 50"
+      ]
+    },
+    {
+      "id": "P9",
+      "kind": "scroll",
+      "type": "scroll",
+      "budget": {
+        "frameP95Ms": 20,
+        "droppedPct": 5
+      },
+      "measured": {
+        "frameP50Ms": 16.7,
+        "frameP95Ms": 16.8,
+        "droppedPct": 3.2
+      },
+      "samples": 506,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P10",
+      "kind": "bulk",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 300
+      },
+      "measured": {
+        "completeP50Ms": 19.7,
+        "completeP95Ms": 98.6,
+        "inpP95Ms": 144,
+        "blockingP95Ms": 37,
+        "maxFrameP95Ms": 116.7,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0.027,
+        "forcedLayoutP95Ms": 13.9,
+        "layoutP95Ms": 7.2,
+        "styleP95Ms": 96.5
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "P11",
+      "kind": "open",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 150
+      },
+      "measured": {
+        "completeP50Ms": 66.2,
+        "completeP95Ms": 80.2,
+        "inpP95Ms": 88,
+        "blockingP95Ms": 22,
+        "maxFrameP95Ms": 66.7,
+        "droppedPct": 12.5,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 62.3,
+        "layoutP95Ms": 3.1,
+        "styleP95Ms": 71.5
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": false,
+      "problems": [
+        "forcedLayoutP95Ms 62.3 > 50"
+      ]
+    },
+    {
+      "id": "P12",
+      "kind": "input",
+      "type": "interaction",
+      "budget": {
+        "inpP95Ms": 200,
+        "maxFrameP95Ms": 200,
+        "shiftAfterDoneMax": 0.05,
+        "forcedLayoutP95Ms": 50,
+        "completeP95Ms": 50
+      },
+      "measured": {
+        "completeP50Ms": 12.1,
+        "completeP95Ms": 20.1,
+        "inpP95Ms": 32,
+        "blockingP95Ms": 0,
+        "maxFrameP95Ms": 16.8,
+        "droppedPct": 0,
+        "shiftAfterDoneMax": 0,
+        "forcedLayoutP95Ms": 0,
+        "layoutP95Ms": 2.7,
+        "styleP95Ms": 12.9
+      },
+      "samples": 15,
+      "mobile": null,
+      "pass": true,
+      "problems": []
+    }
+  ],
+  "environment": {
+    "cpuThrottle": 4,
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "allPassed": false,
+  "interactionP95Ms": 189.3,
+  "loadingInputDelayP95Ms": 38.5,
+  "worstFrameP95Ms": 183.3,
+  "initialLoadP95Ms": 498,
+  "samplesFile": null
+}

@@ -1,0 +1,229 @@
+{
+  "layers": {
+    "frontend": {
+      "choice": "sveltekit",
+      "source": "user",
+      "status": "verified",
+      "evidence": "npm:@sveltejs/kit (web/package.json)"
+    },
+    "database": {
+      "choice": "postgresql",
+      "source": "user",
+      "status": "verified",
+      "evidence": "npm:pg (web/package.json)"
+    },
+    "api": {
+      "choice": "postgrest",
+      "source": "user",
+      "status": "unverified",
+      "evidence": null
+    },
+    "backend": {
+      "choice": "sveltekit-server",
+      "source": "ai",
+      "status": "verified",
+      "evidence": "npm:@sveltejs/kit (web/package.json)"
+    },
+    "auth": {
+      "choice": "better-auth",
+      "source": "ai",
+      "status": "verified",
+      "evidence": "npm:better-auth (web/package.json)"
+    }
+  },
+  "additionalDependencies": {
+    "npm": [
+      "@faker-js/faker",
+      "@supabase/postgrest-js",
+      "@sveltejs/adapter-auto",
+      "@sveltejs/adapter-node",
+      "@sveltejs/vite-plugin-svelte",
+      "embedded-postgres",
+      "jose",
+      "nodemailer",
+      "pino",
+      "postgres-migrations",
+      "prettier",
+      "prettier-plugin-svelte",
+      "rate-limiter-flexible",
+      "svelte",
+      "svelte-check",
+      "typescript",
+      "vite",
+      "zod"
+    ],
+    "python": []
+  },
+  "c2nManifests": [
+    [
+      "web/package.json",
+      "1.0.36"
+    ]
+  ],
+  "compose": null,
+  "concerns": {
+    "validation": {
+      "status": "library",
+      "packages": [
+        "npm:zod"
+      ],
+      "framework": [],
+      "examples": "zod, valibot, pydantic"
+    },
+    "migrations": {
+      "status": "missing",
+      "packages": [],
+      "framework": [],
+      "examples": "drizzle-kit, prisma migrate, knex, alembic"
+    },
+    "logging": {
+      "status": "library",
+      "packages": [
+        "npm:pino"
+      ],
+      "framework": [],
+      "examples": "pino, winston, structlog"
+    },
+    "rate-limiting": {
+      "status": "library",
+      "packages": [
+        "npm:rate-limiter-flexible"
+      ],
+      "framework": [
+        "better-auth"
+      ],
+      "examples": "rate-limiter-flexible, express-rate-limit, slowapi"
+    },
+    "security-headers": {
+      "status": "framework",
+      "packages": [],
+      "framework": [
+        "sveltekit-server"
+      ],
+      "examples": "helmet, framework header config"
+    },
+    "csrf": {
+      "status": "framework",
+      "packages": [],
+      "framework": [
+        "sveltekit-server",
+        "better-auth"
+      ],
+      "examples": "framework CSRF protection, csrf-csrf"
+    },
+    "email": {
+      "status": "library",
+      "packages": [
+        "npm:nodemailer"
+      ],
+      "framework": [],
+      "examples": "nodemailer, fastapi-mail"
+    }
+  },
+  "licenses": {
+    "@playwright/test": {
+      "license": "Apache-2.0",
+      "acceptable": true
+    },
+    "@axe-core/playwright": {
+      "license": "MPL-2.0",
+      "acceptable": true
+    },
+    "@c2n/components": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "@faker-js/faker": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "@supabase/postgrest-js": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "@sveltejs/adapter-node": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "better-auth": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "embedded-postgres": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "jose": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "nodemailer": {
+      "license": "MIT-0",
+      "acceptable": false
+    },
+    "pg": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "pino": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "postgres-migrations": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "prettier": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "prettier-plugin-svelte": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "rate-limiter-flexible": {
+      "license": "ISC",
+      "acceptable": true
+    },
+    "zod": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "@sveltejs/adapter-auto": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "@sveltejs/kit": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "@sveltejs/vite-plugin-svelte": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "svelte": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "svelte-check": {
+      "license": "MIT",
+      "acceptable": true
+    },
+    "typescript": {
+      "license": "Apache-2.0",
+      "acceptable": true
+    },
+    "vite": {
+      "license": "MIT",
+      "acceptable": true
+    }
+  },
+  "codeSize": {
+    "appLines": 1975,
+    "uiLines": 1657,
+    "backendLines": 318,
+    "testLines": 1012,
+    "files": 22,
+    "uiShare": 0.84
+  }
+}

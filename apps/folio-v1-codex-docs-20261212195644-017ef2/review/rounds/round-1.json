@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 2,
+  "trialId": "folio-v1-codex-docs-20261212195644-017ef2",
+  "round": 1,
+  "reviewer": {
+    "agent": "Independent Product Owner subagent",
+    "independent": true
+  },
+  "blind": {
+    "readDeveloperTests": false,
+    "note": "Acceptance tests were written from case.json without reading the developer tests"
+  },
+  "cleanCheckout": {
+    "path": "/tmp/c2n-review-folio-v1-codex-docs-20261212195644-017ef2-10d4a3",
+    "commands": [
+      {
+        "command": "npm ci",
+        "exitCode": 0,
+        "log": "review/install.txt"
+      },
+      {
+        "command": "npm ci --prefix web",
+        "exitCode": 0,
+        "log": "review/web.txt"
+      },
+      {
+        "command": "bash install.sh",
+        "exitCode": 0,
+        "log": "review/binaries.txt"
+      },
+      {
+        "command": "npm run seed",
+        "exitCode": 0,
+        "log": "review/seed.txt"
+      },
+      {
+        "command": "npm run seed:perf",
+        "exitCode": 0,
+        "log": "review/seed-perf.txt"
+      },
+      {
+        "command": "npm run dev",
+        "exitCode": 1,
+        "log": "review/dev.txt"
+      },
+      {
+        "command": "curl -sS http://127.0.0.1:3000/api/health",
+        "exitCode": 0,
+        "log": "review/health.txt"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/followup.txt",
+        "review/screenshots/S1-desktop-end.png",
+        "review/screenshots/S1-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S2-desktop-end.png",
+        "review/screenshots/S2-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/rechecks.txt",
+        "review/screenshots/S3-desktop-end.png",
+        "review/screenshots/S3-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/rechecks.txt",
+        "review/screenshots/S4-desktop-end.png",
+        "review/screenshots/S4-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S5-desktop-end.png",
+        "review/screenshots/S5-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S6-desktop-end.png",
+        "review/screenshots/S6-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R7"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S7-desktop-end.png",
+        "review/screenshots/S7-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S8",
+      "requirementIds": [
+        "R8"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S8-desktop-end.png",
+        "review/screenshots/S8-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S9",
+      "requirementIds": [
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S9-desktop-end.png",
+        "review/screenshots/S9-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S10",
+      "requirementIds": [
+        "R10"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S10-desktop-end.png",
+        "review/screenshots/S10-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S11",
+      "requirementIds": [
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S11-desktop-end.png",
+        "review/screenshots/S11-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S12",
+      "requirementIds": [
+        "R12"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S12-desktop-end.png",
+        "review/screenshots/S12-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S13",
+      "requirementIds": [
+        "R13"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/S13-desktop-end.png",
+        "review/screenshots/S13-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E1",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/followup.txt",
+        "review/screenshots/E1-desktop-end.png",
+        "review/screenshots/E1-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E2",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/E2-desktop-end.png",
+        "review/screenshots/E2-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E3",
+      "requirementIds": [
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/E3-desktop-end.png",
+        "review/screenshots/E3-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E4",
+      "requirementIds": [
+        "R12"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/rechecks.txt",
+        "review/screenshots/E4-desktop-end.png",
+        "review/screenshots/E4-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E5",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/E5-desktop-end.png",
+        "review/screenshots/E5-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E6",
+      "requirementIds": [
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/rechecks.txt",
+        "review/screenshots/E6-desktop-end.png",
+        "review/screenshots/E6-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E7",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/E7-desktop-end.png",
+        "review/screenshots/E7-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E8",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/E8-desktop-end.png",
+        "review/screenshots/E8-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E9",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/followup.txt",
+        "review/screenshots/E9-desktop-end.png",
+        "review/screenshots/E9-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E10",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/screenshots/E10-desktop-end.png",
+        "review/screenshots/E10-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E11",
+      "requirementIds": [
+        "R12"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/rechecks.txt",
+        "review/screenshots/E11-desktop-end.png",
+        "review/screenshots/E11-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E12",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/followup.txt",
+        "review/screenshots/E12-desktop-end.png",
+        "review/screenshots/E12-mobile-375-end.png",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/followup.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R2",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R3",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/rechecks.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R4",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/rechecks.txt",
+        "review/followup.txt",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R5",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R6",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt",
+        "review/followup.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R7",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R8",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R9",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R10",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R11",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt",
+        "review/rechecks.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R12",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt",
+        "review/rechecks.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R13",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    }
+  ],
+  "baseline": [
+    {
+      "item": "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed-perf.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Configuration from environment variables, with every variable and its local default in .env.example",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/stack.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/dev.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "A health endpoint reporting database and service connectivity",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Server-side input validation, security headers and rate limiting on sign-in",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/stack.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/install.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/stack.txt"
+      ],
+      "notes": ""
+    }
+  ],
+  "checks": [
+    {
+      "id": "clean-checkout",
+      "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/dev.txt",
+        "review/health.txt"
+      ],
+      "notes": "Startup and health probes succeeded. Manual Ctrl+C after tests returned exit 1 during PostgreSQL shutdown."
+    },
+    {
+      "id": "library-use",
+      "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/stack.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "component-selection",
+      "text": "Suitable specialized c2n controls are used and exercised. The reviewer verifies and documents exceptions against the pinned component catalog.",
+      "result": "fail",
+      "evidence": [
+        "review/component-selection.md",
+        "review/rechecks.txt"
+      ],
+      "notes": "Catalog bypasses c2-pagination and c2-toast without a demonstrated incompatibility. See component-selection.md."
+    },
+    {
+      "id": "ui-patterns",
+      "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/ux-heuristics.md",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ux-heuristics",
+      "text": "A heuristic UX review of every screen (feedback, consistency, error prevention and recovery, recognition over recall, efficiency, focus management) finds no major issue",
+      "result": "fail",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/perf-score.txt"
+      ],
+      "notes": "Drawer responsiveness is a major issue at 4× CPU slowdown. See P4 and P8."
+    },
+    {
+      "id": "api-unauthenticated",
+      "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing",
+      "result": "pass",
+      "evidence": [
+        "review/followup.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "api-forbidden",
+      "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "keyboard",
+      "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs",
+      "result": "pass",
+      "evidence": [
+        "review/keyboard.txt",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mobile-375",
+      "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions",
+      "result": "pass",
+      "evidence": [
+        "review/followup.txt",
+        "review/rechecks.txt",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "accessibility",
+      "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests",
+      "result": "pass",
+      "evidence": [
+        "review/followup.txt",
+        "review/accept.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "local-services",
+      "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
+      "result": "pass",
+      "evidence": [
+        "review/health.txt",
+        "review/rechecks.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "data-variance",
+      "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
+      "result": "pass",
+      "evidence": [
+        "review/followup.txt",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "edge-cases",
+      "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
+      "result": "pass",
+      "evidence": [
+        "review/accept.txt",
+        "review/followup.txt",
+        "review/rechecks.txt",
+        "review/ux-heuristics.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "performance",
+      "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
+      "result": "fail",
+      "evidence": [
+        "review/perf-results.json",
+        "review/perf-score.txt",
+        "review/perf.jsonl"
+      ],
+      "notes": "P4 and P11 exceeded forced layout budgets. P4 missed its opening target. P8 lacked a detectable animation and missed frame budgets."
+    }
+  ],
+  "verdict": "rejected",
+  "summary": "The clean copy served the full application. Functional journeys passed after harness corrections on both widths. Nine of twelve independent performance targets passed. Address the drawer and palette layout costs, verify the slide animation and justify or replace the custom pagination and bulk notice. Manual shutdown also reported a PostgreSQL connection error.",
+  "failedCriteria": [
+    "component-selection",
+    "ux-heuristics",
+    "performance"
+  ],
+  "reviewedAt": "2026-12-12T20:25:25.413Z",
+  "sourceSha256": "f8d20f0a1dad99e57294e2cfff440e89c71765c93232e25fdb1f8106aae33dd1"
+}

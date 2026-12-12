@@ -1,0 +1,21 @@
+
+> test
+> playwright test keyboard.spec.js --reporter=list --output=test-results/keyboard
+
+
+Running 2 tests using 1 worker
+
+(node:28394) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+After drawer close { tag: 'button', host: 'c2-button', label: '' }
+Command palette { tag: 'input', host: 'c2-command', label: 'Command' }
+After command close { tag: 'button', host: 'c2-button', label: '' }
+  ✓  1 [desktop] › tests/keyboard.spec.js:4:1 › Keyboard and visible focus (2.0s)
+(node:28543) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+After drawer close { tag: 'button', host: 'c2-button', label: '' }
+Command palette { tag: 'input', host: 'c2-command', label: 'Command' }
+After command close { tag: 'button', host: 'c2-button', label: '' }
+  ✓  2 [mobile-375] › tests/keyboard.spec.js:4:1 › Keyboard and visible focus (2.0s)
+
+  2 passed (5.2s)

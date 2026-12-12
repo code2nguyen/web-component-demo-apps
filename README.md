@@ -148,6 +148,7 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | seedbank-v1 | medium | Vite / none / localStorage | docs | Codex / GPT-6 | 1.0.36 | 5/6 | 6/6 | [6/6](apps/seedbank-v1-codex-docs-20261212153613-58b57f/REPORT.md#product-owner-review) | accepted | — | — |
 | [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1255 (2) | 89% |
+| [Folio](apps/folio-v1-codex-docs-20261212195644-017ef2/SUMMARY.md) | folio-v1 | complex | SvelteKit / SvelteKit server + PostgREST / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/13 (untested) | 13/13 | 13/13 | accepted | 2071 (1) | 84% |
 
 ## Repository layout
 
@@ -253,3 +254,4 @@ See the [Trial catalog](#trial-catalog) for first attempts, stack details and bl
 | --- | --- | --- | --- | --- |
 | [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | Medium · garden seed inventory | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 6/6 | [Report](apps/seedbank-v1-codex-docs-20261212153613-58b57f/REPORT.md) |
 | [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | Medium · bicycle repair tickets | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 8/8 | [Report](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/REPORT.md) |
+| [Folio](apps/folio-v1-codex-docs-20261212195644-017ef2/SUMMARY.md) | Complex · museum exhibition planning with PostgREST and Better Auth | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 13/13 | [Report](apps/folio-v1-codex-docs-20261212195644-017ef2/REPORT.md) |

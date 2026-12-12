@@ -1,0 +1,20 @@
+{
+  "name": "c2n-trial-folio-v1-codex-docs-20261212195644-017ef2",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node web/run.js",
+    "build": "npm --prefix web run build && node copy.js",
+    "seed": "node web/run.js seed",
+    "seed:perf": "npm run seed",
+    "test:perf": "playwright test -c playwright.perf.config.js",
+    "test:e2e": "playwright test",
+    "serve:e2e": "node web/run.js test",
+    "test": "node --check web/run.js && npm --prefix web run check"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0"
+  }
+}
