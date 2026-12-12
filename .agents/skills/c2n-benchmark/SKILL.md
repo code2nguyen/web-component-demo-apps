@@ -60,6 +60,14 @@ Fix failures and run `node tools/trial.mjs check <trial-id> --phase final`. Exer
 
 For every case requirement, set final result and evidence, then run `node tools/trial.mjs check <trial-id> --phase final` on the exact code to review (it may be re-run; earlier runs stay in `checks.finalHistory`).
 
+## 4a. Skill and MCP improvements
+
+**Review the shared skill and MCP server separately.** Every trial must propose an evidence-backed improvement to the `c2n-components` authoring skill and another to the c2n MCP server. Record both in `ai.json.toolingReview`. In docs mode keep both tools disabled and label recommendations as hypotheses based on observed app or discovery problems. Never infer a tool failure from a trial that did not use it.
+
+For each of `toolingReview.skill` and `toolingReview.mcp`, set `usage` (`excluded` in docs mode, or `used`, `unavailable`, `unused` in assisted mode), `priority`, `finding`, `evidence` (a nonempty trial-relative file), `proposal` and `verification`. Trace a concrete discovery or API mistake to its impact. Propose a specific instruction or example for the skill and a specific query, ranking or response change for MCP. Give a reproducible task and expected result for each. When a tool was used, describe its actual behavior. When it was unavailable or unused, explain why and keep the proposed change hypothetical.
+
+Run `node tools/trial.mjs summary <trial-id>` before independent review and again after the verdict. It writes the recommendations to `SUMMARY.md` and updates the marked section in `REPORT.md` from the metadata. Keep hand-written analysis outside those markers. Revisit the proposals when the Product Owner finds a missed component. Validation and finish require current recommendations in both files.
+
 ## 4b. Product Owner acceptance review
 
 The independent reviewer must complete the `component-selection` check, including verification of any fallback against the pinned APIs.

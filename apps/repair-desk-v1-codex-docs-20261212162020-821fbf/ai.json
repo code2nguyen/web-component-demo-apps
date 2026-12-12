@@ -1995,5 +1995,23 @@
       "previousFinishedAt": "2026-12-12T16:45:58.064Z",
       "reason": "Specialized password and search fields and component selection audit"
     }
-  ]
+  ],
+  "toolingReview": {
+    "skill": {
+      "usage": "excluded",
+      "priority": "P1",
+      "finding": "The original sign-in and queue used generic text fields even though dedicated password and search controls shipped in 1.0.36. The later audit also identified a suitable date editor and pager.",
+      "evidence": "review/rounds/component-selection3.md",
+      "proposal": "Add an intent-first selection step to the shared c2n-components skill. Before choosing a generic input or custom composition, check the installed catalog for a dedicated control. Show password → c2-password-field, search → c2-search-field, date → c2-date-input and paging → c2-pagination. Require a demonstrated limitation for a fallback.",
+      "verification": "Give a fresh assisted client the same four tasks without naming tags. Inspect the first implementation for all four components and test reveal, Escape, date focus and Next at 375px. Compare with a docs-only run using the same case and package version."
+    },
+    "mcp": {
+      "usage": "excluded",
+      "priority": "P1",
+      "finding": "A generic input can satisfy the functional tests while hiding the dedicated control from the developer. The independent audit confirmed the specialized controls work and documented a valid exception for raw decimal drafts.",
+      "evidence": "review/component-selection.md",
+      "proposal": "Rank dedicated components before generic matches in c2n MCP discovery for natural-language tasks. Return the matching tag, import, relevant events and limitations from the pinned package. Explain when a generic alternative preserves behavior the specialized control cannot.",
+      "verification": "Query “hide and reveal a login password” and “clear a customer search with Escape”. Expect c2-password-field and c2-search-field first, with reveal-change and search respectively. For “preserve invalid decimal text”, check that the response explains numeric sanitization and offers c2-text-field."
+    }
+  }
 }

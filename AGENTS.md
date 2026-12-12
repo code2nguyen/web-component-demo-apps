@@ -6,6 +6,8 @@ Every app focuses about 80% of its effort on a complex UI and user experience an
 
 **Prefer specialized c2n components.** Before choosing a generic field, native control or custom composition, inspect the pinned package's public component catalog and types for a control designed for the task. Use it when it meets the case, including keyboard, touch and accessibility needs. For example, prefer `c2-password-field` for passwords and `c2-search-field` for search over changing the type of `c2-text-field`. Exercise the specialized behavior in a workflow. For each fallback, record the candidate, specific unmet requirement or reproducible issue, source location and chosen alternative in `REPORT.md`.
 
+**Review the shared skill and MCP server separately.** Every trial must propose an evidence-backed improvement to the `c2n-components` authoring skill and another to the c2n MCP server. Record both in `ai.json.toolingReview`. In docs mode keep both tools disabled and label recommendations as hypotheses based on observed app or discovery problems. Never infer a tool failure from a trial that did not use it.
+
 A complexity-only invocation creates a new case and product. Reuse an existing case only when the user names its ID for a controlled comparison. The case must include detailed acceptance scenarios; the runner renders and freezes the identical developer `PROMPT.md` for paired conditions.
 
 Use a separate Product Owner agent for specification and acceptance review when the host supports subagents. Give it `.agents/roles/product-owner.md`. If subagents are unavailable, perform the role explicitly and record that the review was self-review. Never claim independence in that case.

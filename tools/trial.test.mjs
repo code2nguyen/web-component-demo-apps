@@ -95,6 +95,28 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
     let checked = run('validate', id).stderr
     assert.match(checked, /Missing review\.json/)
+    assert.match(checked, /Missing toolingReview.skill.proposal/)
+    assert.match(checked, /Missing toolingReview.mcp.proposal/)
+    for (const [target, entry] of Object.entries(after.toolingReview)) {
+      assert.equal(entry.usage, 'excluded')
+      Object.assign(entry, {
+        priority: 'P1', finding: 'A manual input hid the search affordance.',
+        evidence: 'case.json', verification: 'Ask for search and check the first match.',
+        proposal: target === 'skill' ? 'Document task-based lookup.' : 'Rank the dedicated search field first.'
+      })
+    }
+    const mcpProposal = after.toolingReview.mcp.proposal
+    after.toolingReview.mcp.proposal = after.toolingReview.skill.proposal
+    after.toolingReview.skill.usage = 'used'
+    after.toolingReview.mcp.evidence = 'missing-file.md'
+    await writeFile(aiPath, JSON.stringify(after))
+    const invalidTools = run('validate', id).stderr
+    assert.match(invalidTools, /distinct recommendations/)
+    after.toolingReview.mcp.proposal = mcpProposal
+    assert.match(invalidTools, /toolingReview.skill.usage must be excluded/)
+    assert.match(invalidTools, /toolingReview.mcp.evidence must name a nonempty file/)
+    after.toolingReview.skill.usage = 'excluded'
+    after.toolingReview.mcp.evidence = 'case.json'
     assert.match(checked, /No workflow test names scenario S1/)
     assert.match(checked, /No workflow test names edge case E2/)
     after.checks.final.e2e.scenarios = { S1: { tests: 2, passed: true }, E1: { tests: 2, passed: true }, E2: { tests: 2, passed: true }, E3: { tests: 2, passed: true }, E4: { tests: 2, passed: true } }
@@ -119,6 +141,18 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /Product Owner acceptance \(blind tests, round 1\): 4\/4/)
     assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /## Proposed c2n components\n\n- None\./)
     assert.equal(run('validate', id).status, 0, run('validate', id).stderr)
+    const reportPath = join(app, 'REPORT.md')
+    const report = await readFile(reportPath, 'utf8')
+    assert.match(report, /substantive test fixture report/)
+    assert.match(report, /Hypothesis to test/)
+    for (const { proposal } of Object.values(after.toolingReview)) {
+      assert.ok(report.includes(proposal))
+      assert.ok((await readFile(join(app, 'SUMMARY.md'), 'utf8')).includes(proposal))
+    }
+    await writeFile(reportPath, report.replace(after.toolingReview.mcp.proposal, 'Removed'))
+    assert.match(run('finish', id).stderr, /REPORT.md needs current skill and MCP proposals/)
+    assert.equal(run('summary', id).status, 0)
+    assert.equal(await readFile(reportPath, 'utf8'), report)
     const stamped = JSON.parse(await readFile(aiPath, 'utf8'))
     stamped.requirements[0].firstAttempt = 'pass'
     await writeFile(aiPath, `${JSON.stringify(stamped, null, 2)}\n`)
@@ -138,6 +172,21 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     const assisted = run('start', '--case', 'fixture', '--mode', 'assisted', '--agent', 'codex', '--model', 'test-model')
     assert.equal(assisted.status, 0, assisted.stderr)
     assert.equal(await readFile(join(root, 'apps', assisted.stdout.trim(), 'PROMPT.md'), 'utf8'), prompt)
+    const assistedId = assisted.stdout.trim()
+    const assistedPath = join(root, 'apps', assistedId, 'ai.json')
+    const assistedAi = JSON.parse(await readFile(assistedPath, 'utf8'))
+    assert.equal(assistedAi.toolingReview.skill.usage, null)
+    assistedAi.toolingReview = after.toolingReview
+    await writeFile(assistedPath, JSON.stringify(assistedAi))
+    assert.match(run('summary', assistedId).stderr, /usage must be used or unavailable or unused/)
+    assistedAi.toolingReview.skill.usage = 'used'
+    assistedAi.toolingReview.mcp.usage = 'unavailable'
+    await writeFile(assistedPath, JSON.stringify(assistedAi))
+    assert.equal(run('summary', assistedId).status, 0)
+    const assistedReport = await readFile(join(root, 'apps', assistedId, 'REPORT.md'), 'utf8')
+    assert.match(assistedReport, /Used in the trial/)
+    assert.match(assistedReport, /Unavailable during the trial/)
+    assert.equal(assistedReport.match(/## Skill and MCP improvements/g).length, 1)
   } finally { await rm(root, { recursive: true, force: true }) }
 })
 

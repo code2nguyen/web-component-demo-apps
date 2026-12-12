@@ -268,6 +268,7 @@ async function start(options) {
       checks: { first: null, final: null }, browserTestsRequired: needsBrowser(caseData),
       reviewer: { independent: false, verdict: 'pending', evidence: null }, reviewRounds: [],
       correctionCycles: 0, humanInterventions: [], apiMistakes: [], documentationLookups: [], componentsUsed: [], customImplementations: [],
+      toolingReview: initialToolReview(mode),
       improvementProposals: [], componentProposals: [], componentProposalsNote: null, repeatedPatterns: null, workflowImprovements: [],
       metrics: { firstCodeSize: null, finalCodeSize: null, inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null },
       measurementNotes: []
@@ -389,16 +390,83 @@ function perfSummary(ai) {
   return `- Dataset: ${measured.datasetRecords} records; ${measured.environment?.cpuThrottle ?? '?'}x CPU throttling on ${measured.environment?.cpu ?? 'unknown CPU'}\n- Budgets met: ${measured.results.filter(r => r.pass).length}/${measured.results.length}\n\n| ID | Kind | Result | Measured (p95) | Budget |\n| --- | --- | --- | --- | --- |\n${rows}\n`
 }
 
+const toolsToReview = { skill: 'c2n-components skill', mcp: 'c2n MCP server' }
+const toolUsage = {
+  excluded: 'Excluded by docs mode',
+  used: 'Used in the trial',
+  unavailable: 'Unavailable during the trial',
+  unused: 'Available but unused'
+}
+const toolStart = '<!-- c2n-tooling:start -->'
+const toolEnd = '<!-- c2n-tooling:end -->'
+
+function initialToolReview(mode) {
+  return Object.fromEntries(Object.keys(toolsToReview).map(key => [key, {
+    usage: mode === 'docs' ? 'excluded' : null,
+    priority: '', finding: '', evidence: '', proposal: '', verification: ''
+  }]))
+}
+
+async function toolingErrors(app, ai) {
+  const errors = []
+  const allowed = ai.mode === 'docs' ? ['excluded'] : ['used', 'unavailable', 'unused']
+  for (const key of Object.keys(toolsToReview)) {
+    const item = ai.toolingReview?.[key]
+    const path = `toolingReview.${key}`
+    if (!allowed.includes(item?.usage)) errors.push(`${path}.usage must be ${allowed.join(' or ')} in ${ai.mode} mode`)
+    for (const field of ['priority', 'finding', 'proposal', 'verification']) {
+      if (typeof item?.[field] !== 'string' || !item[field].trim()) errors.push(`Missing ${path}.${field}`)
+    }
+    const file = item?.evidence
+    if (typeof file !== 'string' || file.includes('\n') || file.startsWith('/') ||
+        file.split('/').includes('..') || !await stat(join(app, file)).then(s => s.isFile() && s.size > 0, () => false)) {
+      errors.push(`${path}.evidence must name a nonempty file relative to the trial`)
+    }
+  }
+  const { skill, mcp } = ai.toolingReview ?? {}
+  if (typeof skill?.proposal === 'string' && skill.proposal.trim() && typeof mcp?.proposal === 'string' && skill.proposal.trim() === mcp.proposal.trim()) {
+    errors.push('Provide distinct recommendations for the skill and MCP server')
+  }
+  return errors
+}
+
+function toolingSection(ai, brief = false) {
+  const entries = Object.entries(toolsToReview).map(([key, title]) => {
+    const t = ai.toolingReview[key]
+    const label = t.usage === 'used' ? 'Proposal' : 'Hypothesis to test'
+    if (brief) return `- **${title} (${t.priority})** — ${toolUsage[t.usage]}. ${t.proposal}`
+    return `### ${title} (${t.priority})\n\n${toolUsage[t.usage]}. ${t.finding}\n\n**${label}** — ${t.proposal}\n\n**Verification** — ${t.verification}\n\n[Trial evidence](${t.evidence.split('/').map(encodeURIComponent).join('/')})`
+  })
+  const body = '## Skill and MCP improvements\n\n' + entries.join(brief ? '\n' : '\n\n')
+  return brief ? body : `${toolStart}\n${body}\n${toolEnd}`
+}
+
+function updateToolingSection(report, section) {
+  const start = report.indexOf(toolStart)
+  const end = report.indexOf(toolEnd)
+  if (start < 0 && end < 0) return report.trimEnd() + '\n\n' + section + '\n'
+  if (start < 0 || end < start || start !== report.lastIndexOf(toolStart) || end !== report.lastIndexOf(toolEnd)) {
+    fail('Repair the c2n-tooling markers in REPORT.md before regenerating')
+  }
+  return report.slice(0, start) + section + report.slice(end + toolEnd.length)
+}
+
 async function summary(id) {
   const app = appPath(id)
   const ai = await json(join(app, 'ai.json'))
   const spec = await json(join(app, 'case.json'))
+  const errors = await toolingErrors(app, ai)
+  if (errors.length) fail(errors.join('\n'))
+  const reportPath = join(app, 'REPORT.md')
+  const report = await readFile(reportPath, 'utf8')
+  const updated = updateToolingSection(report, toolingSection(ai))
+  if (report !== updated) await writeFile(reportPath, updated)
   const successes = field => `${ai.requirements.filter(r => r[field] === 'pass').length}/${ai.requirements.length}`
   const table = ai.requirements.map(r => `| ${r.id} | ${r.firstAttempt} | ${r.final} | ${r.acceptance ?? 'pending'} | ${r.finalEvidence ?? '—'} |`).join('\n')
   const proposals = (ai.improvementProposals ?? []).slice(0, 3).map(p => `- **${p.priority}:** ${p.summary} (${p.evidence})`).join('\n') || '- No c2n proposal recorded yet.'
   const components = (ai.componentProposals ?? []).map(p => `- **${p.name}** (${p.priority}): ${p.summary} Replaces ${p.replaces.join(', ')}; repeated ${p.occurrences.length} times (${[...new Set(p.occurrences.map(o => o.file))].join(', ')}).`).join('\n') || `- None. ${ai.componentProposalsNote ?? ''}`.trim()
   const workflow = (ai.workflowImprovements ?? []).slice(0, 3).map(p => `- ${p}`).join('\n') || '- No agent workflow improvement recorded yet.'
-  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n${perfSummary(ai)}\n## c2n recommendations\n\n${proposals}\n\n## Proposed c2n components\n\n${components}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
+  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n${perfSummary(ai)}\n## c2n recommendations\n\n${proposals}\n\n## Proposed c2n components\n\n${components}\n\n${toolingSection(ai, true)}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
   await writeFile(join(app, 'SUMMARY.md'), content)
   console.log(`Wrote ${relative(root, join(app, 'SUMMARY.md'))}`)
 }
@@ -490,9 +558,14 @@ async function validate(id, { complete = false } = {}) {
   if (!Array.isArray(ai.improvementProposals) || !ai.improvementProposals.some(p => p.summary?.trim() && p.priority?.trim() && p.evidence?.trim())) errors.push('Add an evidence-backed c2n improvement proposal')
   errors.push(...await componentProposalErrors(app, { ...ai, componentProposals: ai.componentProposals ?? [] }))
   if (!Array.isArray(ai.workflowImprovements) || !ai.workflowImprovements.some(p => typeof p === 'string' && p.trim())) errors.push('Add an agent workflow improvement')
+  const tooling = await toolingErrors(app, ai)
+  errors.push(...tooling)
   for (const name of ['README.md', 'REPORT.md', 'SUMMARY.md']) {
     try {
       const content = await readFile(join(app, name), 'utf8')
+      if (!tooling.length && name !== 'README.md' && !content.includes(toolingSection(ai, name === 'SUMMARY.md'))) {
+        errors.push(`${name} needs current skill and MCP proposals. Run node tools/trial.mjs summary ${id}`)
+      }
       if (content.length < 100 || content.includes('TODO:') || content.includes('Replace this starter README')) errors.push(`${name} is incomplete`)
     } catch { errors.push(`${name} is missing`) }
   }

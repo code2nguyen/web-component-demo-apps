@@ -54,6 +54,30 @@ No complex c2n composition required a new element. Repeated buttons use the exis
 
 The first independent review identified a data coverage error missed by the developer workflows. The original seed produced 120 Open, 80 Ready and 40 Approved tickets. The corrected seed cycles through three statuses evenly. S2 now checks the full distribution and that all three appear on the first page, accounting for transitions made by the earlier viewport. The build also refreshes dist before staging the current client assets. [Round one](review/rounds/round-1.json) retains the rejection.
 
+<!-- c2n-tooling:start -->
+## Skill and MCP improvements
+
+### c2n-components skill (P1)
+
+Excluded by docs mode. The original sign-in and queue used generic text fields even though dedicated password and search controls shipped in 1.0.36. The later audit also identified a suitable date editor and pager.
+
+**Hypothesis to test** — Add an intent-first selection step to the shared c2n-components skill. Before choosing a generic input or custom composition, check the installed catalog for a dedicated control. Show password → c2-password-field, search → c2-search-field, date → c2-date-input and paging → c2-pagination. Require a demonstrated limitation for a fallback.
+
+**Verification** — Give a fresh assisted client the same four tasks without naming tags. Inspect the first implementation for all four components and test reveal, Escape, date focus and Next at 375px. Compare with a docs-only run using the same case and package version.
+
+[Trial evidence](review/rounds/component-selection3.md)
+
+### c2n MCP server (P1)
+
+Excluded by docs mode. A generic input can satisfy the functional tests while hiding the dedicated control from the developer. The independent audit confirmed the specialized controls work and documented a valid exception for raw decimal drafts.
+
+**Hypothesis to test** — Rank dedicated components before generic matches in c2n MCP discovery for natural-language tasks. Return the matching tag, import, relevant events and limitations from the pinned package. Explain when a generic alternative preserves behavior the specialized control cannot.
+
+**Verification** — Query “hide and reveal a login password” and “clear a customer search with Escape”. Expect c2-password-field and c2-search-field first, with reveal-change and search respectively. For “preserve invalid decimal text”, check that the response explains numeric sanitization and offers c2-text-field.
+
+[Trial evidence](review/component-selection.md)
+<!-- c2n-tooling:end -->
+
 ## Measured results
 
 The runner counted 1255 application lines (1112 UI, 143 server) and 813 test lines. UI share was 89%. The classification is path-based and includes shared UI logic. Total gzip size of the clean adapter client directory was 155783 bytes of JS and 30061 bytes of CSS. This sums all client assets, including lazy chunks.

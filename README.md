@@ -89,6 +89,14 @@ Trials should look like real projects, which assemble maintained libraries rathe
 
 **Prefer specialized c2n components.** Before choosing a generic field, native control or custom composition, inspect the pinned package's public component catalog and types for a control designed for the task. Use it when it meets the case, including keyboard, touch and accessibility needs. For example, prefer `c2-password-field` for passwords and `c2-search-field` for search over changing the type of `c2-text-field`. Exercise the specialized behavior in a workflow. For each fallback, record the candidate, specific unmet requirement or reproducible issue, source location and chosen alternative in `REPORT.md`.
 
+## Skill and MCP improvements
+
+**Review the shared skill and MCP server separately.** Every trial must propose an evidence-backed improvement to the `c2n-components` authoring skill and another to the c2n MCP server. Record both in `ai.json.toolingReview`. In docs mode keep both tools disabled and label recommendations as hypotheses based on observed app or discovery problems. Never infer a tool failure from a trial that did not use it.
+
+For each of `toolingReview.skill` and `toolingReview.mcp`, set `usage` (`excluded` in docs mode, or `used`, `unavailable`, `unused` in assisted mode), `priority`, `finding`, `evidence` (a nonempty trial-relative file), `proposal` and `verification`. Trace a concrete discovery or API mistake to its impact. Propose a specific instruction or example for the skill and a specific query, ranking or response change for MCP. Give a reproducible task and expected result for each. When a tool was used, describe its actual behavior. When it was unavailable or unused, explain why and keep the proposed change hypothetical.
+
+Run `node tools/trial.mjs summary <trial-id>` before independent review and again after the verdict. It writes the recommendations to `SUMMARY.md` and updates the marked section in `REPORT.md` from the metadata. Keep hand-written analysis outside those markers. Revisit the proposals when the Product Owner finds a missed component. Validation and finish require current recommendations in both files.
+
 ## Product Owner acceptance
 
 The Product Owner agent does not accept an app by reading the developer's logs. It runs it:
@@ -169,7 +177,7 @@ For `$c2n-benchmark medium`, the Product Owner agent chooses a new product and w
 1. The Product Owner role writes or selects a case with measurable acceptance criteria, user scale, data volume and performance targets. Freeze the case before implementation.
 2. Record agent, model, c2n version, condition, available tools and a unique trial ID. Start with `node tools/trial.mjs start --case <case-id> --mode docs|assisted --agent codex|claude --model <model>`.
 3. Implement the app. Before fixing the first implementation, run `node tools/trial.mjs check <trial-id> --phase first`, record each requirement's first-attempt result, and call `node tools/trial.mjs checkpoint <trial-id>`. Do not rewrite this checkpoint.
-4. Fix and retest. Record correction cycles, API mistakes, documentation lookups, component coverage, human intervention, performance and evidence in `ai.json` and `REPORT.md`.
+4. Fix and retest. Complete the [skill and MCP review](#skill-and-mcp-improvements) and run `trial.mjs summary` before independent review. Record correction cycles, API mistakes, documentation lookups, component coverage, human intervention, performance and evidence in `ai.json` and `REPORT.md`.
 5. Have the Product Owner run its acceptance review (see above) and record an `accepted`, `rejected` or `blocked` verdict with `trial.mjs review`. Iterate on rejections, retaining failed findings in the report.
 6. Run the final check and `node tools/trial.mjs measure <trial-id>` after a successful build. Generate `SUMMARY.md`, run `node tools/trial.mjs validate <trial-id>` and `npm test`, then call `node tools/trial.mjs finish <trial-id>`. Push the completed app and updated catalog. If a metric is unavailable, use `null` and explain why.
 
@@ -187,6 +195,7 @@ node tools/trial.mjs patterns <trial-id>             # repeated c2n compositions
 node tools/trial.mjs perf <trial-id>                # after npm run seed:perf: measures P1, P2… against budgets
 node tools/trial.mjs perf-check <trial-id> --file review/perf.jsonl   # Product Owner: score its own measurements
 node tools/trial.mjs stack <trial-id>
+node tools/trial.mjs summary <trial-id>           # Render skill and MCP proposals for review
 node tools/trial.mjs review-start <trial-id>      # Product Owner
 node tools/trial.mjs review-copy <trial-id>       # Product Owner: clean copy to start from the README
 node tools/trial.mjs review <trial-id>            # Product Owner: record and bind the verdict

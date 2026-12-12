@@ -53,6 +53,11 @@ Mechanics need to find booked repairs, update estimates and send finished bikes 
 
 - None. No repeated complex composition warranted a new control. Individual ticket and navigation actions use the same c2-button API and require no extra coordination.
 
+## Skill and MCP improvements
+
+- **c2n-components skill (P1)** — Excluded by docs mode. Add an intent-first selection step to the shared c2n-components skill. Before choosing a generic input or custom composition, check the installed catalog for a dedicated control. Show password → c2-password-field, search → c2-search-field, date → c2-date-input and paging → c2-pagination. Require a demonstrated limitation for a fallback.
+- **c2n MCP server (P1)** — Excluded by docs mode. Rank dedicated components before generic matches in c2n MCP discovery for natural-language tasks. Return the matching tag, import, relevant events and limitations from the pinned package. Explain when a generic alternative preserves behavior the specialized control cannot.
+
 ## Agent workflow improvements
 
 - Use the starter to check secret initialization, socket length and Playwright graceful shutdown before benchmarking. Isolate mutable fixtures between projects.

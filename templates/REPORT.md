@@ -40,6 +40,12 @@ TODO: State the dataset size, CPU throttling, hardware and browser. For each int
 
 TODO: List components used, how each was discovered, actual APIs, incorrect guesses, documentation lookups, MCP/skill usefulness, missing capabilities and workarounds.
 
+<!-- c2n-tooling:start -->
+## Skill and MCP improvements
+
+TODO: Complete ai.json.toolingReview.skill and ai.json.toolingReview.mcp with usage, priority, finding, evidence, proposal and verification. Run trial.mjs summary to populate this section.
+<!-- c2n-tooling:end -->
+
 ## Product Owner review
 
 TODO: Give each review round's verdict from review.json (independent or self-review), the failed criteria and evidence, the fixes made, and the gap between developer-test and Product Owner acceptance results.
