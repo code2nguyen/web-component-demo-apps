@@ -26,6 +26,10 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     const id = started.stdout.trim()
     const app = join(root, 'apps', id)
     const aiPath = join(app, 'ai.json')
+    const pkgPath = join(app, 'package.json')
+    const pkg = JSON.parse(await readFile(pkgPath, 'utf8'))
+    pkg.scripts.test = 'node --test'
+    await writeFile(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`)
     const ai = JSON.parse(await readFile(aiPath, 'utf8'))
     ai.checks.first = { build: { exitCode: 1 }, test: { exitCode: 0 } }
     ai.requirements[0].firstAttempt = 'fail'
@@ -39,6 +43,8 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     after.requirements[0].finalEvidence = 'evidence/final-test.txt'
     after.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 } }
     after.reviewer = { independent: false, verdict: 'accepted', evidence: 'REPORT.md#review' }
+    after.improvementProposals = [{ priority: 'P2', summary: 'Improve one documented API', evidence: 'REPORT.md#proposal' }]
+    after.workflowImprovements = ['Check package exports before writing markup.']
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
     await writeFile(join(app, 'REPORT.md'), '# Report\n\nThis contains a substantive test fixture report with observations and evidence for the final review.\n')
     await writeFile(join(app, 'README.md'), '# Fixture app\n\nThis test fixture describes the app, its frozen specification, how to install dependencies, and how to run tests and build it.\n')

@@ -62,4 +62,6 @@ node tools/results.mjs expense-v1
 
 Measure requirements at first attempt and final result separately. Use the same case for cross-agent or tool comparisons. Capture build and test commands, exit codes, logs and dates. Distinguish observed failures from inferred problems. Do not invent token counts, elapsed time, p95 latency or MCP usage; report `null` when the host does not expose them. Record the c2n version used by each app and note version drift before comparing results. See the skill for the complete workflow and report contract.
 
+Each finished trial includes at least one evidence-backed c2n improvement proposal and a concrete improvement to the agent's own process. The generated `SUMMARY.md` presents both; `REPORT.md` supplies reproduction and verification details.
+
 This repository evaluates AI use of c2n. The [c2n component lab](https://github.com/code2nguyen/web-components/tree/develop/lab) in the library repo separately tests component behavior in product scenarios. Findings here can be proposed upstream with a reproduction, impact and suggested fix.

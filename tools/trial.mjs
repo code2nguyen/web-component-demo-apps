@@ -82,6 +82,7 @@ async function start(options) {
       checks: { first: null, final: null },
       reviewer: { independent: false, verdict: 'pending', evidence: null },
       correctionCycles: 0, humanInterventions: [], apiMistakes: [], documentationLookups: [], componentsUsed: [], customImplementations: [],
+      improvementProposals: [], workflowImprovements: [],
       metrics: { inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null },
       measurementNotes: []
     })
@@ -161,7 +162,9 @@ async function summary(id) {
   const spec = await json(join(app, 'case.json'))
   const successes = field => `${ai.requirements.filter(r => r[field] === 'pass').length}/${ai.requirements.length}`
   const table = ai.requirements.map(r => `| ${r.id} | ${r.firstAttempt} | ${r.final} | ${r.finalEvidence ?? '—'} |`).join('\n')
-  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success: ${successes('final')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | Evidence |\n| --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n- Interaction p95: ${ai.metrics.interactionP95Ms ?? 'unavailable'} ms (target ${spec.performance?.interactionP95Ms ?? 'not set'} ms)\n- Initial load p95: ${ai.metrics.initialLoadP95Ms ?? 'unavailable'} ms (target ${spec.performance?.initialLoadP95Ms ?? 'not set'} ms)\n\n## Recommendations\n\nSee [REPORT.md](REPORT.md) for c2n and workflow improvement proposals with evidence.\n`
+  const proposals = (ai.improvementProposals ?? []).slice(0, 3).map(p => `- **${p.priority}:** ${p.summary} (${p.evidence})`).join('\n') || '- No c2n proposal recorded yet.'
+  const workflow = (ai.workflowImprovements ?? []).slice(0, 3).map(p => `- ${p}`).join('\n') || '- No agent workflow improvement recorded yet.'
+  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success: ${successes('final')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | Evidence |\n| --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n- Interaction p95: ${ai.metrics.interactionP95Ms ?? 'unavailable'} ms (target ${spec.performance?.interactionP95Ms ?? 'not set'} ms)\n- Initial load p95: ${ai.metrics.initialLoadP95Ms ?? 'unavailable'} ms (target ${spec.performance?.initialLoadP95Ms ?? 'not set'} ms)\n\n## c2n recommendations\n\n${proposals}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
   await writeFile(join(app, 'SUMMARY.md'), content)
   console.log(`Wrote ${relative(root, join(app, 'SUMMARY.md'))}`)
 }
@@ -193,6 +196,7 @@ async function validate(id, { complete = false } = {}) {
   if (ai.trialId !== id || ai.caseId !== spec.id || ai.complexity !== spec.complexity) errors.push('Trial metadata differs from case')
   const pkg = await json(join(app, 'package.json'))
   if (pkg.dependencies?.['@c2n/components'] !== ai.c2nVersion) errors.push('App c2n dependency differs from recorded version')
+  if (!pkg.scripts?.test) errors.push('App needs a test script')
   let first
   try { first = await json(join(app, 'first-attempt.json')) } catch { errors.push('Missing first-attempt.json') }
   if (first) {
@@ -208,7 +212,13 @@ async function validate(id, { complete = false } = {}) {
     if (!result || !['pass', 'fail', 'untested'].includes(result.final) || !result.finalEvidence?.trim()) errors.push(`Final result or evidence missing for ${requirement.id}`)
   }
   if (!ai.checks.final) errors.push('Missing final build/test checks')
+  for (const phase of ['first', 'final']) {
+    for (const command of ['build', 'test']) if (!Number.isInteger(ai.checks[phase]?.[command]?.exitCode)) errors.push(`${phase} ${command} exit code missing`)
+  }
   if (!['accepted', 'rejected', 'blocked'].includes(ai.reviewer?.verdict) || !ai.reviewer.evidence?.trim()) errors.push('Missing Product Owner verdict and evidence')
+  if (ai.reviewer?.verdict === 'accepted' && (ai.checks.final?.build?.exitCode !== 0 || ai.checks.final?.test?.exitCode !== 0)) errors.push('Accepted app must pass final build and tests')
+  if (!Array.isArray(ai.improvementProposals) || !ai.improvementProposals.some(p => p.summary?.trim() && p.priority?.trim() && p.evidence?.trim())) errors.push('Add an evidence-backed c2n improvement proposal')
+  if (!Array.isArray(ai.workflowImprovements) || !ai.workflowImprovements.some(p => typeof p === 'string' && p.trim())) errors.push('Add an agent workflow improvement')
   for (const name of ['README.md', 'REPORT.md', 'SUMMARY.md']) {
     try {
       const content = await readFile(join(app, name), 'utf8')
