@@ -6,9 +6,9 @@ Independent applications built with [`@c2n/components`](https://github.com/code2
 
 In this repo, say **fix c2n** or invoke `$c2n-fix` in Codex or `/c2n-fix` in Claude Code. Name a trial, case or app to select it. For example, `$c2n-fix Repair Desk` covers the report’s upstream recommendations, while `$c2n-fix repair-desk-v1 only autocomplete accessibility` narrows the scope. Without a selector, the skill uses the trial in context or the latest completed trial.
 
-The [skill](.agents/skills/c2n-fix/SKILL.md) reads the evidence, checks out [web-components](https://github.com/code2nguyen/web-components) separately and verifies each finding against current develop. It implements and tests fixes, opens or reuses an upstream PR and publishes the verified link under **Upstream pull requests** in the original report. Reruns preserve benchmark measurements and avoid duplicate links. No merge or release is performed.
+The [skill](.agents/skills/c2n-fix/SKILL.md) reads the evidence, checks out [web-components](https://github.com/code2nguyen/web-components) separately and verifies each finding against current develop. It opens or reuses **two PRs**, each targeting its own repository’s `develop` branch. The first contains the tested fixes in `web-components`. The second updates the original report in `web-component-demo-apps` with the verified library PR link under **Upstream pull requests**. The skill returns both PR URLs and a preview of the report. Reruns preserve benchmark measurements and avoid duplicate links. No merge or release is performed.
 
-Use `node tools/c2n-fix.mjs list` to find trial IDs. To resume just the link step after a PR exists, use `node tools/c2n-fix.mjs link "<trial-id>" "<pr-url>" "<findings addressed>"` with authenticated GitHub CLI access. The helper edits the local report. The skill handles validation, commit and push.
+Use `node tools/c2n-fix.mjs list` to find trial IDs. To resume just the link step after a PR exists, use `node tools/c2n-fix.mjs link "<trial-id>" "<pr-url>" "<findings addressed>"` with authenticated GitHub CLI access. The helper edits the local report. The skill validates the report, pushes a feature branch and opens or updates the report PR. Neither repository receives a direct push to `develop`.
 
 ## Run a trial
 
@@ -146,6 +146,7 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 
 | Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) | UI share |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | seedbank-v1 | medium | Vite / none / localStorage | docs | Codex / GPT-6 | 1.0.36 | 5/6 | 6/6 | [6/6](apps/seedbank-v1-codex-docs-20261212153613-58b57f/REPORT.md#product-owner-review) | accepted | — | — |
 | [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1255 (2) | 89% |
 
 ## Repository layout
@@ -246,6 +247,9 @@ This repository evaluates AI use of c2n. The [c2n component lab](https://github.
 
 ## Completed trials
 
-| Application | Scope | Mode | Result |
-| --- | --- | --- | --- |
-| [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | Medium · garden seed inventory | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 6/6 |
+See the [Trial catalog](#trial-catalog) for first attempts, stack details and blocked trials. Each result shows the Product Owner verdict and final requirement count.
+
+| Application | Scope | Mode | Result | Findings |
+| --- | --- | --- | --- | --- |
+| [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | Medium · garden seed inventory | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 6/6 | [Report](apps/seedbank-v1-codex-docs-20261212153613-58b57f/REPORT.md) |
+| [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | Medium · bicycle repair tickets | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 8/8 | [Report](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/REPORT.md) |

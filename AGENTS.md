@@ -1,6 +1,6 @@
 # c2n benchmark repository
 
-When asked to “fix c2n”, “c2n fix” or implement a benchmark report upstream, apply `.agents/skills/c2n-fix/SKILL.md`. This separate workflow checks out `code2nguyen/web-components`, implements and tests the findings, opens a PR against its `develop` branch and publishes the PR link in the originating report. Do not start a new benchmark for this request.
+When asked to “fix c2n”, “c2n fix” or implement a benchmark report upstream, apply `.agents/skills/c2n-fix/SKILL.md`. This separate workflow checks out `code2nguyen/web-components`, implements and tests the findings, and opens or reuses two PRs targeting `develop`, one for the library fixes and one in this repository for the report linking the library PR. Never push directly to either `develop` branch. Do not start a new benchmark for this request.
 
 Use this repository to create one independent c2n application per trial. Apply `.agents/skills/c2n-benchmark/SKILL.md` when asked for a c2n benchmark or an app of simple, medium or complex scope. The user's requested complexity is sufficient input: choose the product, domain, data volume, audience and performance targets without asking for routine decisions. The user may add a technical stack after the complexity (for example `medium nextjs postgresql`). Those pins are mandatory; the Product Owner chooses the remaining layers and the developer may add any other dependency, all recorded through `node tools/trial.mjs plan` and `stack`.
 
