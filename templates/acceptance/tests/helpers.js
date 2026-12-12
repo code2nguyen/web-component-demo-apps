@@ -47,3 +47,19 @@ export async function mailbox() {
 export async function clearMailbox() {
   await fetch(`${mailpit}/api/v1/messages`, { method: 'DELETE' })
 }
+
+// The c2n components rendered on the page, including inside shadow roots, for the
+// component-coverage check: a declared component must render in a journey.
+export async function renderedComponents(page) {
+  return page.evaluate(() => {
+    const found = new Set()
+    const visit = root => {
+      for (const el of root.querySelectorAll('*')) {
+        if (el.localName.startsWith('c2-')) found.add(el.localName)
+        if (el.shadowRoot) visit(el.shadowRoot)
+      }
+    }
+    visit(document)
+    return [...found].sort()
+  })
+}

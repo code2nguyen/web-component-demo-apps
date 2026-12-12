@@ -267,6 +267,309 @@
           "R12"
         ]
       }
+    ],
+    "components": [
+      {
+        "tag": "c2-form",
+        "use": "Expense form with submit, validation and error summary",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-form-field",
+        "use": "Label, hint and inline error around each expense field",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-money-input",
+        "use": "Currency-aware amount that rejects zero, negative and nonnumeric values",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-select",
+        "use": "Currency choice",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-date-input",
+        "use": "Expense date with keyboard entry and locale format",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-autocomplete",
+        "use": "Category combobox with type-ahead",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-textarea",
+        "use": "Note",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-banner",
+        "use": "Error summary linking to invalid fields and the grid's recoverable error state",
+        "requirementIds": [
+          "R1",
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-table",
+        "use": "Expense grid with sorting, selection and column visibility",
+        "requirementIds": [
+          "R2",
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-search-field",
+        "use": "Accent- and case-insensitive search over merchant and note",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-facet-list",
+        "use": "Category and status filters with counts",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-chip-group",
+        "use": "Active filter chips that can be removed one by one",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-view-options",
+        "use": "Column visibility and density of the grid",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-pagination",
+        "use": "Paging through filtered expenses",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-skeleton",
+        "use": "Grid and dashboard placeholders while data loads",
+        "requirementIds": [
+          "R2",
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-status-panel",
+        "use": "Empty and error states with a recovery action",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-badge",
+        "use": "Expense status in the grid and drawer",
+        "requirementIds": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-sheet",
+        "use": "Detail drawer that keeps the grid in view",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-description-list",
+        "use": "Expense fields in the drawer",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-relative-time",
+        "use": "When the expense was submitted and decided",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-modal",
+        "use": "Reject dialog that requires a reason",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-stat",
+        "use": "Total for the active filters",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-format-number",
+        "use": "Locale and currency formatting of amounts and totals",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-bar-list",
+        "use": "Per-category totals ranked by amount",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-app-shell",
+        "use": "Application frame that adapts down to 375px",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-header",
+        "use": "Top bar with account menu and palette trigger",
+        "requirementIds": [
+          "R5",
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-side-nav",
+        "use": "Desktop navigation between expenses and dashboard",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-bottom-nav",
+        "use": "Navigation at 375px",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-page-header",
+        "use": "Screen title with its primary action",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-text-field",
+        "use": "Email on the sign-in screen",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-password-field",
+        "use": "Password with reveal on the sign-in screen",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-button",
+        "use": "Primary and secondary actions",
+        "requirementIds": [
+          "R1",
+          "R3",
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-action-bar",
+        "use": "Selected count and bulk approve",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-toast",
+        "use": "Undo for five seconds and rollback errors",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-command",
+        "use": "Ctrl/Cmd+K palette over expenses and actions",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-shortcut-sheet",
+        "use": "Documented shortcuts N and /",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-kbd",
+        "use": "Shortcut hints in menus and the palette",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-dashboard",
+        "use": "Dashboard layout of charts and totals",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-bar-chart",
+        "use": "Monthly spend by category; a bar filters the grid",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-month-picker",
+        "use": "Month range of the dashboard",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-working-indicator",
+        "use": "Draft saving status",
+        "requirementIds": [
+          "R12"
+        ]
+      },
+      {
+        "tag": "c2-popconfirm",
+        "use": "Confirm discarding a draft",
+        "requirementIds": [
+          "R12"
+        ]
+      }
     ]
   },
   "requirements": [

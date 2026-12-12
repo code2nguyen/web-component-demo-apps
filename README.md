@@ -30,6 +30,7 @@ $c2n-benchmark expense-v1 assisted
 c2n gaps appear in rich interfaces, so each trial is a UI-heavy product on a thin backend:
 
 - Each requirement has `focus: "ui"` or `"backend"`, and at least 75% are UI. The case lists `ui.screens` and `ui.patterns` from a catalog (data grid, virtualized list, complex form, wizard, autosave, combobox, date picker, file upload, drag and drop, dialog and drawer, master-detail, charts, bulk actions, optimistic undo, toasts, command palette, shortcuts, loading/empty/error states, responsive navigation, theming, i18n, real-time…). Each level has a minimum count and required patterns; see `.agents/roles/product-owner.md`.
+- The case also declares `ui.components`, the c2n components the product is built from, chosen from the catalog in `benchmark.config.json` → `components` (268 components grouped into core and advanced families). Each level sets minimums (simple 15 distinct components, medium 30, complex 50, with required families and advanced components), and `trial.mjs plan` rotates in the least-tested advanced components as mandatory focus components so successive trials sweep the library. `trial.mjs check` records `ai.json.componentUsage`; `validate` fails on an unused declared component without a documented `componentFallbacks` entry. `node tools/results.mjs` reports catalog coverage across trials.
 - The prompt asks for about 80% of the effort on UI and UX and a backend kept to framework routes, an ORM and an auth library.
 - The runner splits hand-written lines into UI and backend (`codeSize.uiShare`, shown as "UI share" in results) and warns below 65%.
 - The Product Owner checks every declared pattern on desktop and at 375px (`ui-patterns`) and runs a heuristic UX review of every screen (`ux-heuristics`).
@@ -162,6 +163,7 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 | `templates/acceptance/` | Product Owner blind acceptance-test project copied into each trial at review time |
 | `tools/perf.mjs` | Performance interactions, budgets and scoring |
 | `tools/patterns.mjs` | Repeated c2n compositions and new component proposal checks |
+| `tools/components.mjs` | c2n catalog coverage: case declarations, focus rotation, usage scan and enforcement |
 | `tools/realism.mjs` | Data traits and edge cases: validation and prompt section |
 | `templates/starter/chaos.js` | Edge-case helpers: racing, slow and failing responses, double submits, overflow audit |
 | `templates/perf/` | In-page performance harness and example measurement |
@@ -201,6 +203,7 @@ node tools/trial.mjs check <trial-id> --phase final
 node tools/trial.mjs measure <trial-id>
 node tools/trial.mjs validate-case <case-id>          # check a case before starting a trial
 node tools/trial.mjs patterns <trial-id>             # repeated c2n compositions: candidates for new c2n components
+node tools/trial.mjs components <trial-id>           # c2n components used in the UI source, by family
 node tools/trial.mjs perf <trial-id>                # after npm run seed:perf: measures P1, P2… against budgets
 node tools/trial.mjs perf-check <trial-id> --file review/perf.jsonl   # Product Owner: score its own measurements
 node tools/trial.mjs stack <trial-id>

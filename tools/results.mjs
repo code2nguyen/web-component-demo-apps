@@ -2,6 +2,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { componentCatalog, scanComponents } from './components.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const apps = join(root, 'apps')
@@ -74,6 +75,23 @@ if (proposed.size) {
   console.log('| --- | --- | --- | --- | --- |')
   for (const [name, item] of [...proposed].sort((a, b) => b[1].trials.size - a[1].trials.size || b[1].occurrences - a[1].occurrences)) {
     console.log(`| ${[name, item.trials.size, [...item.stacks].join(', '), item.occurrences, item.summaries[0]].map(cell).join(' | ')} |`)
+  }
+}
+// How much of the c2n catalog the trials exercise: the benchmark only measures what apps use.
+const config = JSON.parse(await readFile(join(root, 'benchmark.config.json'), 'utf8'))
+const catalog = componentCatalog(config)
+if (catalog) {
+  const usedBy = new Map()
+  for (const ai of rows) {
+    const used = ai.componentUsage?.used ?? (await scanComponents(join(apps, ai.trialId), config).catch(() => null))?.used ?? []
+    for (const tag of used) usedBy.set(tag, (usedBy.get(tag) ?? 0) + 1)
+  }
+  console.log(`\nc2n catalog coverage: ${usedBy.size} of ${catalog.size} components used by at least one trial (${Math.round(100 * usedBy.size / catalog.size)}%).`)
+  console.log('| Family | Tier | Used | Never used |')
+  console.log('| --- | --- | --- | --- |')
+  for (const [family, entry] of Object.entries(catalog.settings.families)) {
+    const unused = entry.tags.filter(tag => !usedBy.has(tag))
+    console.log(`| ${[family, entry.tier, `${entry.tags.length - unused.length}/${entry.tags.length}`, unused.length > 8 ? `${unused.slice(0, 8).join(', ')}, … (${unused.length})` : unused.join(', ') || '—'].map(cell).join(' | ')} |`)
   }
 }
 console.log('\nFinal counts requirements passed by the developer tests; PO acceptance counts requirements passed by the Product Owner blind acceptance run. A gap between them shows misread or untested requirements.')
