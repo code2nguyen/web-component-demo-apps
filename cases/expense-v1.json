@@ -239,7 +239,7 @@
     },
     {
       "id": "R2",
-      "text": "Browse expenses in a data grid with category and status filters, sorting by date or amount, pagination, column visibility and skeleton, empty and error states with retry.",
+      "text": "Browse expenses in a data grid with category and status filters, sorting by date or amount, pagination, column visibility and skeleton, empty and error states with retry. The grid refreshes in the background every 30 seconds and on demand without blocking input, losing the selection or making rows jump.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -248,7 +248,7 @@
     },
     {
       "id": "R3",
-      "text": "A reviewer opens an expense in a detail drawer that keeps the grid context, approves it, or rejects it through a dialog that requires a reason; the new status appears immediately.",
+      "text": "A reviewer opens an expense in a detail drawer that slides in smoothly and keeps the grid context, approves it, or rejects it through a dialog that requires a reason; the new status appears immediately.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -361,9 +361,10 @@
         "Sign in as the reviewer with at least 250 seeded records.",
         "Filter by a category and pending status, then sort by amount and by date.",
         "Hide and show a column, page forward, then filter to an empty result.",
-        "Make the API fail once and retry."
+        "Make the API fail once and retry.",
+        "Select two rows and type in the filter while a background refresh brings in a new expense."
       ],
-      "expected": "Skeletons show while loading; every visible row matches both filters and the sort order; column and page changes apply; the empty state explains how to clear filters; the error state offers a working retry."
+      "expected": "Skeletons show while loading; every visible row matches both filters and the sort order; column and page changes apply; the empty state explains how to clear filters; the error state offers a working retry. During the refresh typing stays responsive, the selection is kept, the new expense appears and existing rows do not jump."
     },
     {
       "id": "S3",
@@ -375,7 +376,7 @@
         "Approve it; open another and choose reject without a reason, then with a reason.",
         "Close the drawer."
       ],
-      "expected": "The drawer shows the details with focus inside and the grid still visible on desktop; approval updates the status at once; rejection is blocked until a reason is given; closing returns focus to the row; statuses remain after reload."
+      "expected": "The drawer slides in smoothly, shows the details with focus inside and the grid still visible on desktop; approval updates the status at once; rejection is blocked until a reason is given; closing returns focus to the row; statuses remain after reload."
     },
     {
       "id": "S4",
@@ -548,6 +549,30 @@
         "description": "Select all 50 pending rows on the page and approve them until every row shows approved",
         "scenarioIds": [
           "S9"
+        ]
+      },
+      {
+        "id": "P8",
+        "kind": "navigate",
+        "description": "Move from the expenses grid to the dashboard until the charts show data, then back until the grid rows are visible",
+        "scenarioIds": [
+          "S11"
+        ]
+      },
+      {
+        "id": "P9",
+        "kind": "refresh",
+        "description": "Trigger the grid refresh (the refresh button or the 30-second timer) on 5,000 records while typing in the filter, until the newly submitted expense is visible",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P10",
+        "kind": "animation",
+        "description": "Open and close the expense detail drawer and watch its slide transition",
+        "scenarioIds": [
+          "S3"
         ]
       }
     ]

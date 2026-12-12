@@ -379,7 +379,7 @@ async function perf(id, options) {
 function perfSummary(ai) {
   const measured = ai.metrics.performance
   if (!measured) return `- Interaction p95: ${ai.metrics.interactionP95Ms ?? 'unavailable'} ms\n- Initial load p95: ${ai.metrics.initialLoadP95Ms ?? 'unavailable'} ms\n`
-  const rows = measured.results.map(r => `| ${r.id} | ${r.kind} | ${r.pass ? 'pass' : 'fail'} | ${Object.entries(r.measured ?? {}).filter(([, v]) => v != null).map(([k, v]) => `${k} ${v}`).join(', ') || '—'} | ${Object.entries(r.budget).map(([k, v]) => `${k} ≤ ${v}`).join(', ')} |`).join('\n')
+  const rows = measured.results.map(r => `| ${r.id} | ${r.kind} | ${r.pass ? 'pass' : 'fail'} | ${Object.entries(r.measured ?? {}).filter(([, v]) => v != null && !(Array.isArray(v) && !v.length)).map(([k, v]) => `${k} ${v}`).join(', ') || '—'} | ${Object.entries(r.budget).map(([k, v]) => `${k} ≤ ${v}`).join(', ')} |`).join('\n')
   return `- Dataset: ${measured.datasetRecords} records; ${measured.environment?.cpuThrottle ?? '?'}x CPU throttling on ${measured.environment?.cpu ?? 'unknown CPU'}\n- Budgets met: ${measured.results.filter(r => r.pass).length}/${measured.results.length}\n\n| ID | Kind | Result | Measured (p95) | Budget |\n| --- | --- | --- | --- | --- |\n${rows}\n`
 }
 

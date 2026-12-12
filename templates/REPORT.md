@@ -26,7 +26,7 @@ TODO: List every requirement and its scenarios with first-attempt and final resu
 
 ## Performance and bundle
 
-TODO: State the dataset size, CPU throttling, hardware and browser. For each interaction P1, P2… give the budget, measured p50/p95, input-to-paint, blocking time and mobile result from ai.metrics.performance, the techniques used (virtualization, server-side filtering, memoization, code splitting) and the cause of any miss, naming the c2n component involved. Add gzip bundle sizes and the c2n version.
+TODO: State the dataset size, CPU throttling, hardware and browser. For each interaction P1, P2… give the budget, measured p50/p95, input-to-paint, longest frame, input delay while loading, layout shift after the result, forced layout, animated properties and mobile result from ai.metrics.performance, the techniques used (virtualization, server-side filtering, memoization, code splitting) and the cause of any miss, naming the c2n component involved. Add gzip bundle sizes and the c2n version.
 
 ## c2n usage and AI experience
 

@@ -35,11 +35,13 @@ For a UI-focused benchmark, performance is part of the experience. From medium u
 | input, drag | 50 ms | input event → visible result |
 | open | 150 ms | click or shortcut → drawer, dialog or palette ready |
 | filter, sort, bulk | 300 ms | input → rows and totals updated |
-| navigate | 500 ms | input → target screen usable |
+| navigate | 1 s; input waits ≤ 100 ms; no frame > 150 ms | input → next view's data visible, while it loads |
+| refresh | 1.5 s; input waits ≤ 50 ms; no frame > 100 ms | refresh, polling, paging or live data arriving while the user works |
+| animation | frame p95 ≤ 20 ms, worst ≤ 50 ms, ≤ 5% dropped, no layout properties animated | drawer, dialog, accordion, toast, reorder transitions |
 | scroll | frame p95 ≤ 20 ms, ≤ 5% dropped frames | while a large list or grid scrolls |
 | load | LCP ≤ 2.5 s, CLS ≤ 0.1, usable ≤ 3 s | cold load of a data-heavy screen |
 
-Every interaction also keeps Event Timing input-to-paint ≤ 200 ms. Measurements run in Chromium with **4x CPU throttling** to stand in for a mid-range device. `templates/perf/perf-helpers.js` measures inside the page: it timestamps the real input event, checks every animation frame until the expected UI state appears (through shadow DOM), and records long tasks, LCP and CLS. `trial.mjs perf` runs `npm run test:perf`, scores each interaction, records the results against the checked source, and `validate` refuses an accepted app that misses a budget. The Product Owner re-measures on the clean copy with `trial.mjs perf-check`. Each trial freezes its `benchmark.config.json`, so later budget changes never alter it.
+Every interaction is also judged on how it feels while it happens: input-to-paint ≤ 200 ms, longest frozen frame ≤ 200 ms (≤ 100 ms while data loads), layout shift after the result appears ≤ 0.05 (no content jumping), forced synchronous layout ≤ 50 ms. While data loads, a probe schedules a task every 50 ms and records how long it waits: that is how long a click or keypress would wait, so a fetch whose parse or render blocks the main thread fails even if the data arrives quickly. Animations are checked for frame times and for animated properties: animating `width`, `height`, `top` or `margin` fails, animating `transform` or `opacity` passes. Medium cases need at least load, filter, open, input, navigate, refresh and animation measurements; complex adds sort, scroll and bulk. Measurements run in Chromium with **4x CPU throttling** to stand in for a mid-range device. `templates/perf/perf-helpers.js` measures inside the page: it timestamps the real input event, checks every animation frame until the expected UI state appears (through shadow DOM), and records long tasks, LCP and CLS. `trial.mjs perf` runs `npm run test:perf`, scores each interaction, records the results against the checked source, and `validate` refuses an accepted app that misses a budget. The Product Owner re-measures on the clean copy with `trial.mjs perf-check`. Each trial freezes its `benchmark.config.json`, so later budget changes never alter it.
 
 ## Full-stack applications, run locally
 

@@ -405,9 +405,13 @@ test('performance budgets are declared, measured on the reviewed source and enfo
     }
     await attempt(spec => { spec.performance.datasetRecords = 500 }, /at least 5000 records/)
     await attempt(spec => { spec.performance.interactions = spec.performance.interactions.filter(i => i.kind !== 'filter') }, /needs a filter performance interaction/)
-    await attempt(spec => { spec.performance.interactions = spec.performance.interactions.slice(0, 3) }, /at least 4 performance interactions/)
+    await attempt(spec => { spec.performance.interactions = spec.performance.interactions.slice(0, 3) }, /at least 7 performance interactions/)
     await attempt(spec => { spec.performance.interactions[1].budget = { completeP95Ms: 900 } }, /looser than the default 300/)
     await attempt(spec => { spec.performance.interactions[1].kind = 'teleport' }, /kind must be one of/)
+    await attempt(spec => { spec.performance.interactions = spec.performance.interactions.filter(i => i.kind !== 'refresh') }, /needs a refresh performance interaction/)
+    await attempt(spec => { spec.performance.interactions = spec.performance.interactions.filter(i => i.kind !== 'animation') }, /needs a animation performance interaction/)
+    await attempt(spec => { spec.performance.interactions[8].budget = { probeDelayP95Ms: 80 } }, /probeDelayP95Ms=80 is looser than the default 50/)
+    await attempt(spec => { spec.performance.interactions[1].budget = { shiftAfterDoneMax: 0.2 } }, /looser than the default 0.05/)
     await attempt(spec => { spec.performance.interactions[1].scenarioIds = ['S99'] }, /scenarioIds/)
 
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -415,20 +419,28 @@ test('performance budgets are declared, measured on the reviewed source and enfo
     const app = join(root, 'apps', id)
     const prompt = await readFile(join(app, 'PROMPT.md'), 'utf8')
     assert.match(prompt, /## Performance: smooth with large data/)
-    assert.match(prompt, /\| P2 \| filter \| .* \| S2, S4 \| completeP95Ms ≤ 300 \|/)
-    assert.match(prompt, /\| P6 \| open \| .* \| completeP95Ms ≤ 100 \|/)
+    assert.match(prompt, /\| P2 \| filter \| .* \| S2, S4 \| inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 300 \|/)
+    assert.match(prompt, /\| P6 \| open \| .*completeP95Ms ≤ 100 \|/)
+    assert.match(prompt, /\| P9 \| refresh \| .*maxFrameP95Ms ≤ 100, .*probeDelayP95Ms ≤ 50 \|/)
+    assert.match(prompt, /\| P10 \| animation \| .*layoutAnimations ≤ 0 \|/)
+    assert.match(prompt, /Never let data loading block the UI/)
     const pkg = JSON.parse(await readFile(join(app, 'package.json'), 'utf8'))
     assert.match(pkg.scripts['seed:perf'], /seed 5000 records/)
     for (const file of ['playwright.perf.config.js', 'perf/helpers.js', 'perf/example.perf.js', 'benchmark.config.json']) await readFile(join(app, file))
 
-    // Fake measurement run: P1-P6 meet their budgets, P7 misses it, nothing else measured on mobile.
+    // Fake measurement run: P1-P6 and P8 meet their budgets; P7 is slow, P9 blocks input while loading
+    // and makes rows jump, P10 animates width.
+    const smooth = { maxFrameP95Ms: 40, droppedPct: 0, shiftAfterDoneMax: 0, forcedLayoutP95Ms: 0 }
     const lines = [
       { type: 'load', id: 'P1', samples: 5, lcpP95Ms: 900, clsMax: 0.01, usableP95Ms: 1200 },
-      ...['P2', 'P3'].map(id => ({ type: 'interaction', id, samples: 20, completeP50Ms: 80, completeP95Ms: 140, inpP95Ms: 40 })),
-      { type: 'interaction', id: 'P4', samples: 20, completeP50Ms: 60, completeP95Ms: 90, inpP95Ms: 30 },
-      { type: 'interaction', id: 'P5', samples: 20, completeP50Ms: 20, completeP95Ms: 35, inpP95Ms: 24 },
-      { type: 'interaction', id: 'P6', samples: 20, completeP50Ms: 40, completeP95Ms: 70, inpP95Ms: 32 },
-      { type: 'interaction', id: 'P7', samples: 20, completeP50Ms: 310, completeP95Ms: 480, inpP95Ms: 260 }
+      ...['P2', 'P3'].map(id => ({ type: 'interaction', id, samples: 20, completeP50Ms: 80, completeP95Ms: 140, inpP95Ms: 40, ...smooth })),
+      { type: 'interaction', id: 'P4', samples: 20, completeP50Ms: 60, completeP95Ms: 90, inpP95Ms: 30, ...smooth },
+      { type: 'interaction', id: 'P5', samples: 20, completeP50Ms: 20, completeP95Ms: 35, inpP95Ms: 24, ...smooth },
+      { type: 'interaction', id: 'P6', samples: 20, completeP50Ms: 40, completeP95Ms: 70, inpP95Ms: 32, ...smooth },
+      { type: 'interaction', id: 'P7', samples: 20, completeP50Ms: 310, completeP95Ms: 480, inpP95Ms: 260, ...smooth },
+      { type: 'during-load', id: 'P8', samples: 10, completeP95Ms: 600, inpP95Ms: 30, probeSamples: 40, probeDelayP95Ms: 30, ...smooth },
+      { type: 'during-load', id: 'P9', samples: 10, completeP95Ms: 900, inpP95Ms: 30, probeSamples: 60, probeDelayP95Ms: 416, ...smooth, maxFrameP95Ms: 400, shiftAfterDoneMax: 0.12 },
+      { type: 'animation', id: 'P10', samples: 5, frameP95Ms: 16.8, maxFrameP95Ms: 17, droppedPct: 0, layoutAnimations: 1, layoutAnimated: ['width'], animated: ['width'], detected: true }
     ].map(line => JSON.stringify({ ...line, project: 'desktop', cpuThrottle: 4, cpu: 'test cpu', viewport: { width: 1366, height: 768 } })).join('\n')
     await writeFile(join(app, 'fake-perf.mjs'), `import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.C2N_PERF_JSON, ${JSON.stringify(lines + '\n')})\nif (process.env.C2N_CPU_THROTTLE !== '4') process.exit(3)\n`)
     pkg.scripts['test:perf'] = 'node fake-perf.mjs'
@@ -437,11 +449,16 @@ test('performance budgets are declared, measured on the reviewed source and enfo
     const measured = run('perf', id)
     assert.equal(measured.status, 0, measured.stderr)
     assert.match(measured.stdout, /PASS P2 filter/)
-    assert.match(measured.stdout, /FAIL P7 bulk .*completeP95Ms 480 > 300; inpP95Ms 260 > 200/)
+    assert.match(measured.stdout, /FAIL P7 bulk .*inpP95Ms 260 > 200; completeP95Ms 480 > 300/)
+    assert.match(measured.stdout, /PASS P8 navigate/)
+    assert.match(measured.stdout, /FAIL P9 refresh .*maxFrameP95Ms 400 > 100; shiftAfterDoneMax 0.12 > 0.05; .*probeDelayP95Ms 416 > 50/)
+    assert.match(measured.stdout, /FAIL P10 animation .*layoutAnimations 1 > 0; animates layout properties: width/)
     assert.match(measured.stdout, /Performance budgets missed/)
     let ai = JSON.parse(await readFile(join(app, 'ai.json'), 'utf8'))
     assert.equal(ai.metrics.performance.exitCode, 0)
     assert.equal(ai.metrics.interactionP95Ms, 480)
+    assert.equal(ai.metrics.performance.loadingInputDelayP95Ms, 416)
+    assert.equal(ai.metrics.performance.worstFrameP95Ms, 400)
     assert.equal(ai.metrics.initialLoadP95Ms, 1200)
     assert.equal(ai.metrics.performance.allPassed, false)
 
@@ -450,7 +467,7 @@ test('performance budgets are declared, measured on the reviewed source and enfo
     await writeFile(join(app, 'ai.json'), JSON.stringify(ai))
     const checked = run('validate', id).stderr
     assert.match(checked, /measured on different source than the last final check/)
-    assert.match(checked, /must meet every performance budget: P7 completeP95Ms 480 > 300/)
+    assert.match(checked, /must meet every performance budget: P7 inpP95Ms 260 > 200, completeP95Ms 480 > 300; P9 maxFrameP95Ms 400/)
 
     await writeFile(join(app, 'fake-perf.mjs'), `import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.C2N_PERF_JSON, ${JSON.stringify(lines.split('\n').slice(0, 6).join('\n') + '\n')})\n`)
     assert.equal(run('perf', id).status, 0)
@@ -462,6 +479,6 @@ test('performance budgets are declared, measured on the reviewed source and enfo
     await writeFile(join(app, 'review', 'perf.jsonl'), lines + '\n')
     const scored = run('perf-check', id, '--file', 'review/perf.jsonl')
     assert.match(scored.stdout, /FAIL P7 bulk/)
-    assert.equal(JSON.parse(await readFile(join(app, 'review', 'perf-results.json'), 'utf8')).results.length, 7)
+    assert.equal(JSON.parse(await readFile(join(app, 'review', 'perf-results.json'), 'utf8')).results.length, 10)
   } finally { await rm(root, { recursive: true, force: true }) }
 })

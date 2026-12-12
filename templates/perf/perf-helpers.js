@@ -1,7 +1,13 @@
 // c2n benchmark performance harness. Measures what users feel, inside the page:
 // - interaction: from the real input event to the frame where the expected UI
-//   state appears (completeMs), plus Event Timing input-to-paint (inpMs; 0 means
-//   every event finished under the browser's 16 ms reporting threshold);
+//   state appears (completeMs), Event Timing input-to-paint (inpMs; 0 means every
+//   event finished under the browser's 16 ms reporting threshold), the longest
+//   frame and dropped frames while it happens, layout shift after the result
+//   appears (content jumping), and style/layout cost;
+// - during load: the same while data loads or refreshes, plus a responsiveness
+//   probe that measures how long a user input would wait (probeDelayMs);
+// - animation: frame times while an animation runs and which properties it
+//   animates (layout-triggering properties are flagged);
 // - scroll: frame times while a scroller moves (frameP95Ms, droppedPct);
 // - load: LCP, CLS, total blocking time and time until the page is usable.
 // Every run uses CPU throttling (default 4x) to stand in for a mid-range device.
@@ -13,12 +19,29 @@ export const CPU_THROTTLE = Number(process.env.C2N_CPU_THROTTLE ?? 4)
 
 const pageScript = () => {
   if (window.__c2nPerf) return
-  const perf = window.__c2nPerf = { events: [], longtasks: [], lcp: 0, cls: 0, armedAt: null, inputAt: null }
+  const perf = window.__c2nPerf = { events: [], longtasks: [], loafs: [], shifts: [], frames: [], probes: [], lcp: 0, cls: 0, armedAt: null, inputAt: null, recording: false }
   const observe = (type, handler, extra = {}) => { try { new PerformanceObserver(list => list.getEntries().forEach(handler)).observe({ type, buffered: true, ...extra }) } catch {} }
   observe('event', e => perf.events.push({ name: e.name, start: e.startTime, duration: e.duration }), { durationThreshold: 16 })
   observe('longtask', e => perf.longtasks.push({ start: e.startTime, duration: e.duration }))
   observe('largest-contentful-paint', e => { perf.lcp = e.startTime })
-  observe('layout-shift', e => { if (!e.hadRecentInput) perf.cls += e.value })
+  observe('layout-shift', e => { perf.shifts.push({ start: e.startTime, value: e.value }); if (!e.hadRecentInput) perf.cls += e.value })
+  observe('long-animation-frame', e => perf.loafs.push({ start: e.startTime, duration: e.duration, blocking: e.blockingDuration ?? 0, forced: e.scripts?.reduce((sum, s) => sum + (s.forcedStyleAndLayoutDuration ?? 0), 0) ?? 0 }))
+  const frameLoop = now => { if (perf.recording) { perf.frames.push(now); requestAnimationFrame(frameLoop) } }
+  perf.record = () => { perf.frames = []; if (!perf.recording) { perf.recording = true; requestAnimationFrame(frameLoop) } }
+  perf.stopRecording = () => { perf.recording = false }
+  // Responsiveness probe: a task every intervalMs; its queueing delay is what a user input would wait.
+  perf.startProbe = (intervalMs = 50) => {
+    perf.probes = []; perf.probing = true
+    const tick = expected => setTimeout(() => { const now = performance.now(); perf.probes.push({ at: now, delay: Math.max(0, now - expected) }); if (perf.probing) tick(now + intervalMs) }, intervalMs)
+    tick(performance.now() + intervalMs)
+  }
+  perf.stopProbe = () => { perf.probing = false }
+  const frameStats = (from, to) => {
+    const times = perf.frames.filter(t => t >= from && t <= to)
+    const deltas = times.slice(1).map((t, i) => t - times[i])
+    return { maxFrameMs: deltas.length ? Math.max(...deltas) : 0, droppedPct: deltas.length ? 100 * deltas.filter(d => d > 25).length / deltas.length : 0, frames: deltas.length }
+  }
+  perf.frameStats = frameStats
   for (const type of ['pointerdown', 'mousedown', 'keydown', 'input', 'wheel', 'touchstart', 'dragstart']) {
     addEventListener(type, event => { if (perf.armedAt !== null && perf.inputAt === null) perf.inputAt = event.timeStamp || performance.now() }, { capture: true, passive: true })
   }
@@ -40,8 +63,10 @@ const pageScript = () => {
     if (cond.changed && snapshot(cond) === initial) return false
     return true
   }
-  perf.arm = cond => {
+  perf.arm = (cond, { probe = false } = {}) => {
     perf.armedAt = performance.now(); perf.inputAt = null; perf.events.length = 0
+    perf.record()
+    if (probe) perf.startProbe()
     const initial = cond.changed ? snapshot(cond) : null
     perf.done = new Promise((resolve, reject) => {
       const limit = performance.now() + (cond.timeoutMs ?? 15000)
@@ -53,14 +78,46 @@ const pageScript = () => {
       requestAnimationFrame(check)
     })
   }
-  perf.collect = async () => {
+  perf.collect = async ({ settleMs = 1000 } = {}) => {
     const doneAt = await perf.done
+    await new Promise(resolve => setTimeout(resolve, settleMs))
+    perf.stopRecording(); perf.stopProbe()
     const start = perf.inputAt
     const inp = perf.events.filter(e => e.start >= start - 1).reduce((max, e) => Math.max(max, e.duration), 0)
     const blocking = perf.longtasks.filter(t => t.start >= start - 1 && t.start <= doneAt).reduce((sum, t) => sum + Math.max(0, t.duration - 50), 0)
+    const frames = frameStats(start, doneAt + 100)
+    const shiftAfterDone = perf.shifts.filter(s => s.start > doneAt && s.start <= doneAt + settleMs).reduce((sum, s) => sum + s.value, 0)
+    const forcedLayoutMs = perf.loafs.filter(l => l.start + l.duration >= start && l.start <= doneAt).reduce((sum, l) => sum + l.forced, 0)
+    const probeDelays = perf.probes.filter(p => p.at >= start && p.at <= doneAt + 100).map(p => p.delay)
     perf.armedAt = null
-    return { completeMs: doneAt - start, inpMs: inp, blockingMs: blocking }
+    return { completeMs: doneAt - start, inpMs: inp, blockingMs: blocking, maxFrameMs: frames.maxFrameMs, droppedPct: frames.droppedPct, shiftAfterDone, forcedLayoutMs, probeDelays }
   }
+  const metaKeys = new Set(['offset', 'computedOffset', 'easing', 'composite'])
+  const composited = new Set(['transform', 'opacity', 'filter', 'backdropFilter', 'translate', 'scale', 'rotate'])
+  const layoutProps = /^(width|height|min|max|top|left|right|bottom|inset|margin|padding|border.*Width|fontSize|lineHeight|letterSpacing|flex|grid|gap|columnGap|rowGap|display|position)/
+  // Records frames and the properties of every running CSS/WAAPI animation for durationMs.
+  perf.watchAnimations = durationMs => new Promise(resolve => {
+    const props = new Map()
+    const begin = performance.now()
+    perf.record()
+    const scan = () => {
+      for (const animation of document.getAnimations()) {
+        if (animation.playState !== 'running') continue
+        const target = animation.effect?.target
+        for (const frame of animation.effect?.getKeyframes?.() ?? []) for (const key of Object.keys(frame)) if (!metaKeys.has(key)) props.set(key, target?.localName ?? '?')
+      }
+      if (performance.now() - begin < durationMs) requestAnimationFrame(scan)
+      else {
+        perf.stopRecording()
+        const stats = frameStats(begin, performance.now())
+        const animated = [...props.keys()]
+        const times = perf.frames
+        const deltas = times.slice(1).map((t, i) => t - times[i]).sort((a, b) => a - b)
+        resolve({ ...stats, frameP95Ms: deltas.length ? deltas[Math.ceil(0.95 * deltas.length) - 1] : 0, animated, layoutAnimated: animated.filter(p => layoutProps.test(p)), paintAnimated: animated.filter(p => !composited.has(p) && !layoutProps.test(p)), targets: [...new Set(props.values())] })
+      }
+    }
+    requestAnimationFrame(scan)
+  })
   perf.scroll = (selector, { distance = 20000, durationMs = 3000 } = {}) => new Promise(resolve => {
     const target = selector ? deepAll(selector)[0] : document.scrollingElement
     if (!target) throw new Error(`no scroller ${selector}`)
@@ -93,11 +150,52 @@ function record(entry, testInfo) {
 }
 
 // Call once per test before navigating.
+const sessions = new WeakMap()
+
 export async function preparePerf(page) {
   await page.addInitScript(pageScript)
   const client = await page.context().newCDPSession(page)
   await client.send('Emulation.setCPUThrottlingRate', { rate: CPU_THROTTLE })
+  await client.send('Performance.enable')
+  sessions.set(page, client)
   return client
+}
+
+// Chrome's own counters: layouts, style recalculations and their durations.
+async function renderCost(page) {
+  const client = sessions.get(page)
+  if (!client) return null
+  const { metrics } = await client.send('Performance.getMetrics')
+  const get = name => metrics.find(m => m.name === name)?.value ?? 0
+  return { layoutCount: get('LayoutCount'), layoutMs: get('LayoutDuration') * 1000, styleCount: get('RecalcStyleCount'), styleMs: get('RecalcStyleDuration') * 1000 }
+}
+const costDelta = (before, after) => before && after ? Object.fromEntries(Object.keys(after).map(key => [key, after[key] - before[key]])) : null
+
+async function sampleRuns(page, { action, until, reset, samples, warmup, probe, settleMs }) {
+  const runs = []
+  for (let i = 0; i < samples + warmup; i++) {
+    if (reset) await reset(i)
+    const before = await renderCost(page)
+    await page.evaluate(([cond, options]) => window.__c2nPerf.arm(cond, options), [until, { probe }])
+    await action(i)
+    const sample = await page.evaluate(options => window.__c2nPerf.collect(options), { settleMs })
+    const cost = costDelta(before, await renderCost(page))
+    if (i >= warmup) runs.push({ ...sample, ...(cost ?? {}) })
+  }
+  return runs
+}
+
+function summarize(runs) {
+  const pick = key => runs.map(r => r[key]).filter(v => v !== undefined)
+  return {
+    samples: runs.length,
+    completeP50Ms: percentile(pick('completeMs'), 50), completeP95Ms: percentile(pick('completeMs'), 95), maxMs: percentile(pick('completeMs'), 100),
+    inpP95Ms: percentile(pick('inpMs'), 95), blockingP95Ms: percentile(pick('blockingMs'), 95),
+    maxFrameP95Ms: percentile(pick('maxFrameMs'), 95), droppedPct: percentile(pick('droppedPct'), 50),
+    shiftAfterDoneMax: Math.round(Math.max(0, ...pick('shiftAfterDone')) * 1000) / 1000,
+    forcedLayoutP95Ms: percentile(pick('forcedLayoutMs'), 95),
+    layoutP95Ms: percentile(pick('layoutMs'), 95), styleP95Ms: percentile(pick('styleMs'), 95), layoutCountP95: percentile(pick('layoutCount'), 95)
+  }
 }
 
 /**
@@ -108,17 +206,43 @@ export async function preparePerf(page) {
  *   { selector, count | minCount | text | visible | changed: true, attribute?, timeoutMs? }
  * reset(i): optional, restores the starting state between samples (not timed).
  */
-export async function measureInteraction(page, testInfo, id, { action, until, reset, samples = 20, warmup = 2 }) {
+export async function measureInteraction(page, testInfo, id, { action, until, reset, samples = 20, warmup = 2, settleMs = 1000 }) {
+  const runs = await sampleRuns(page, { action, until, reset, samples, warmup, probe: false, settleMs })
+  return record({ type: 'interaction', id, ...summarize(runs) }, testInfo)
+}
+
+/**
+ * Measures a data load or refresh (navigation that fetches, a refresh button, polling,
+ * a real-time update, infinite scroll) and whether the UI stays responsive meanwhile.
+ * action(i) starts the load (for polling, trigger it, e.g. by advancing a test hook or
+ * clicking refresh); until is the state once the new data is visible.
+ * probeDelayP95Ms is how long a click or keypress would have waited while loading.
+ */
+export async function measureDuringLoad(page, testInfo, id, { action, until, reset, samples = 10, warmup = 1, settleMs = 1000 }) {
+  const runs = await sampleRuns(page, { action, until, reset, samples, warmup, probe: true, settleMs })
+  const delays = runs.flatMap(r => r.probeDelays ?? [])
+  return record({ type: 'during-load', id, ...summarize(runs), probeSamples: delays.length, probeDelayP95Ms: percentile(delays, 95), probeDelayMaxMs: percentile(delays, 100) }, testInfo)
+}
+
+/**
+ * Measures an animation or transition (drawer, dialog, accordion, toast, reorder, theme switch).
+ * action(i) starts it; it is observed for durationMs. Reports frame times and the animated
+ * CSS properties: layoutAnimated lists layout-triggering properties (width, height, top, margin...),
+ * which should be transform or opacity instead.
+ */
+export async function measureAnimation(page, testInfo, id, { action, reset, durationMs = 1000, samples = 5 }) {
   const runs = []
-  for (let i = 0; i < samples + warmup; i++) {
+  for (let i = 0; i < samples; i++) {
     if (reset) await reset(i)
-    await page.evaluate(cond => window.__c2nPerf.arm(cond), until)
+    const before = await renderCost(page)
+    const watching = page.evaluate(ms => window.__c2nPerf.watchAnimations(ms), durationMs)
     await action(i)
-    const sample = await page.evaluate(() => window.__c2nPerf.collect())
-    if (i >= warmup) runs.push(sample)
+    const run = await watching
+    const cost = costDelta(before, await renderCost(page))
+    runs.push({ ...run, layoutsPerFrame: cost && run.frames ? cost.layoutCount / run.frames : null })
   }
-  const pick = key => runs.map(r => r[key])
-  return record({ type: 'interaction', id, samples: runs.length, completeP50Ms: percentile(pick('completeMs'), 50), completeP95Ms: percentile(pick('completeMs'), 95), inpP95Ms: percentile(pick('inpMs'), 95), blockingP95Ms: percentile(pick('blockingMs'), 95), maxMs: percentile(pick('completeMs'), 100) }, testInfo)
+  const unique = key => [...new Set(runs.flatMap(r => r[key]))]
+  return record({ type: 'animation', id, samples: runs.length, frameP95Ms: percentile(runs.map(r => r.frameP95Ms), 95), maxFrameP95Ms: percentile(runs.map(r => r.maxFrameMs), 95), droppedPct: percentile(runs.map(r => r.droppedPct), 50), animated: unique('animated'), layoutAnimated: unique('layoutAnimated'), layoutAnimations: unique('layoutAnimated').length, paintAnimated: unique('paintAnimated'), targets: unique('targets'), layoutsPerFrameP95: percentile(runs.map(r => r.layoutsPerFrame).filter(v => v !== null), 95), detected: unique('animated').length > 0 }, testInfo)
 }
 
 // Scrolls a list or grid (selector, or the page when null) and measures frame times.
