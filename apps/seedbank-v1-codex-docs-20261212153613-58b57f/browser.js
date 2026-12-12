@@ -146,13 +146,17 @@ async function mobile() {
   await type("Aurora Mint");
   await tab("#kind");
   await press("Enter");
+  await l("#kind[open]").waitFor();
+  await press("Home");
   await press("ArrowDown");
   await press("Enter");
   await tab("#quantity");
   await type("5");
   await tab("#save");
   await press("Enter");
-  await page.reload();
+  await press("Shift+Tab");
+  await press("Shift+Tab");
+  await press("Shift+Tab");
   await tab("#search");
   await type("Aurora Mint");
   await totals(1, 5, 1);
@@ -225,7 +229,7 @@ try {
         console.error(e);
         failed = true;
       } finally {
-        await page.screenshot({ path: "/tmp/" + run.name + ".png" });
+        await page.screenshot({ path: "test-results/" + run.name + ".png" });
       }
     if (failed) process.exitCode = 1;
   }

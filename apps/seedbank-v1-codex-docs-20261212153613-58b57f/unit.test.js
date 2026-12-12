@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { update, status } from "./src/stock";
+import { update, status } from "./src/stock.js";
 test("stock bands and inclusive limits", () => {
   assert.deepEqual([0, 1, 5, 6, 999].map(status), [
     "Empty",

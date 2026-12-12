@@ -11,51 +11,61 @@
   "promptSha256": "6ea857d8581be53eeb4c3058f9308272e7c500acb4cb221621d273e4455b1384",
   "startedAt": "2026-12-12T15:36:13.319Z",
   "firstAttemptAt": "2026-12-12T15:39:36.794Z",
-  "finishedAt": null,
-  "status": "in_progress",
-  "availableTools": [],
+  "finishedAt": "2026-12-12T15:42:14.664Z",
+  "status": "completed",
+  "availableTools": [
+    "shell",
+    "git",
+    "npm",
+    "Node 24.22.3",
+    "Vite",
+    "Playwright Core",
+    "Chromium",
+    "GitHub connector",
+    "Product Owner subagent"
+  ],
   "requirements": [
     {
       "id": "R1",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-browser.txt S1",
-      "final": "pending",
-      "finalEvidence": null
+      "final": "pass",
+      "finalEvidence": "evidence/final-test.txt S1 inventory and bands"
     },
     {
       "id": "R2",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-browser.txt S3",
-      "final": "pending",
-      "finalEvidence": null
+      "final": "pass",
+      "finalEvidence": "evidence/final-test.txt S3 filters and reset"
     },
     {
       "id": "R3",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-browser.txt S2",
-      "final": "pending",
-      "finalEvidence": null
+      "final": "pass",
+      "finalEvidence": "evidence/final-test.txt S2 registration"
     },
     {
       "id": "R4",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-browser.txt S4",
-      "final": "pending",
-      "finalEvidence": null
+      "final": "pass",
+      "finalEvidence": "evidence/final-test.txt S4 packet movements"
     },
     {
       "id": "R5",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-browser.txt S1,S3,S4",
-      "final": "pending",
-      "finalEvidence": null
+      "final": "pass",
+      "finalEvidence": "evidence/final-test.txt S1/S3/S4 matching totals"
     },
     {
       "id": "R6",
       "firstAttempt": "fail",
       "firstEvidence": "evidence/first-browser.txt S5 wrong category",
-      "final": "pending",
-      "finalEvidence": null
+      "final": "pass",
+      "finalEvidence": "evidence/final-test.txt S5 mobile keyboard and persistence"
     }
   ],
   "checks": {
@@ -75,32 +85,70 @@
         "error": null
       }
     },
-    "final": null
+    "final": {
+      "build": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "durationMs": 1777,
+        "log": "evidence/final-build.txt",
+        "error": null
+      },
+      "test": {
+        "command": "npm test --if-present",
+        "exitCode": 0,
+        "durationMs": 4843,
+        "log": "evidence/final-test.txt",
+        "error": null
+      }
+    }
   },
   "reviewer": {
-    "independent": false,
-    "verdict": "pending",
-    "evidence": null
+    "independent": true,
+    "verdict": "accepted",
+    "evidence": "REPORT.md Product Owner review, evidence/final-test.txt S1–S5, evidence/final-build.txt and evidence/performance.txt"
   },
-  "correctionCycles": 0,
+  "correctionCycles": 1,
   "humanInterventions": [],
-  "apiMistakes": [],
+  "apiMistakes": [
+    "Assumed Enter, ArrowDown, Enter would select Herbs from Vegetables. S5 retained Vegetables. Wait for open and anchor with Home."
+  ],
   "documentationLookups": [
     "Package README entry imports and theme",
     "custom-elements.json: looked for c2-input, found c2-text-field.value and prefix-icon, c2-select string[] value with c2-list-item, c2-button button part"
   ],
-  "componentsUsed": [],
-  "customImplementations": [],
-  "improvementProposals": [],
-  "workflowImprovements": [],
+  "componentsUsed": [
+    "c2-text-field",
+    "c2-button",
+    "c2-select",
+    "c2-list-item"
+  ],
+  "customImplementations": [
+    "stock rules and storage",
+    "inventory rows and totals",
+    "native dialog editor"
+  ],
+  "improvementProposals": [
+    {
+      "priority": "P2",
+      "summary": "Document initial keyboard highlight and selection in a preselected c2-select.",
+      "evidence": "evidence/first-browser.txt S5, browser.js and evidence/final-test.txt S5"
+    }
+  ],
+  "workflowImprovements": [
+    "Run browser and Node unit tests independently so an ESM import error cannot suppress browser evidence."
+  ],
   "metrics": {
     "inputTokens": null,
     "outputTokens": null,
     "elapsedSeconds": null,
-    "bundleJsGzipBytes": null,
-    "bundleCssGzipBytes": null,
-    "interactionP95Ms": null,
-    "initialLoadP95Ms": null
+    "bundleJsGzipBytes": 41277,
+    "bundleCssGzipBytes": 30836,
+    "interactionP95Ms": 33.5,
+    "initialLoadP95Ms": 216.5
   },
-  "measurementNotes": []
+  "measurementNotes": [
+    "25 fresh Chromium contexts, nearest-rank p95. See evidence/performance.txt and REPORT.md.",
+    "No token telemetry, model revision or active work timer exposed."
+  ],
+  "modelVersion": null
 }

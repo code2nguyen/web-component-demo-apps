@@ -17,7 +17,7 @@ import {
   Layers,
   TriangleAlert,
 } from "lucide";
-import { categories, seed, status, update } from "./stock";
+import { categories, seed, status, update } from "./stock.js";
 const $ = (s) => document.querySelector(s);
 function icon(shape, slot) {
   const svg = createElement(shape);
@@ -78,6 +78,8 @@ function render() {
   document
     .querySelectorAll(".stats b")
     .forEach((el, i) => (el.textContent = totals[i]));
+  document.querySelector(".stats b").nextSibling.textContent =
+    result.length === 1 ? "Variety" : "Varieties";
   $("#empty").hidden = !!result.length;
   $("#list").replaceChildren(
     ...result.map((r) => {

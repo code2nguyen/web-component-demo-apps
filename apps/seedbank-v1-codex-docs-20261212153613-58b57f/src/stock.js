@@ -6,15 +6,13 @@ const names = [
 ];
 export const seed = () =>
   names.flatMap((list, i) =>
-    list
-      .split("|")
-      .map((name, j) => ({
-        name,
-        category: categories[i],
-        count: [12, 4, 0, 18, 8, 2, 24, 10, 7, 0, 15, 5, 20, 6, 9, 13][
-          (j + 3 * i) % 16
-        ],
-      })),
+    list.split("|").map((name, j) => ({
+      name,
+      category: categories[i],
+      count: [12, 4, 0, 18, 8, 2, 24, 10, 7, 0, 15, 5, 20, 6, 9, 13][
+        (j + 3 * i) % 16
+      ],
+    })),
   );
 export const status = (n) => (n === 0 ? "Empty" : n <= 5 ? "Low" : "Stocked");
 export function update(rows, row, name, category, value, sign) {
