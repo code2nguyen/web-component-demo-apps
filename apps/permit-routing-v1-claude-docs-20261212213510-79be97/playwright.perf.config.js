@@ -13,7 +13,7 @@ export default defineConfig({
   timeout: 300000,
   reporter: [['list']],
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'off', launchOptions: chromium },
-  webServer: { command: 'npm run serve:e2e', url: 'http://127.0.0.1:4173', reuseExistingServer: !process.env.CI, timeout: 180000 },
+  webServer: { command: 'npm run serve:e2e', url: 'http://127.0.0.1:4173', reuseExistingServer: !process.env.CI, timeout: 300000, env: { SEED_MODE: 'perf' } },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } } },
     { name: 'mobile-375', use: { ...devices['Desktop Chrome'], viewport: { width: 375, height: 740 }, hasTouch: true, isMobile: true } }
