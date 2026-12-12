@@ -158,6 +158,9 @@ export function validateComponents(caseData, config) {
     if (errors.length) fail(errors.join('; '))
   }
   validateCenterpieces(caseData, config)
+  // The first-attempt prompt measures discovery, so need texts must not name tags.
+  const texts = [...caseData.requirements.map(r => [`requirement ${r.id}`, r.text]), ...(caseData.testScenarios ?? []).flatMap(t => [...t.steps, t.expected].map(text => [`scenario ${t.id}`, text])), ...(caseData.ui.screens ?? []).map(screen => [`screen ${screen.id}`, screen.purpose]), ...declared.map(e => [`ui.components ${e.tag} use`, e.use]), ...(caseData.ui.surfaces ?? []).map(e => [`ui.surfaces ${e.surface} where`, e.where]), ...(caseData.ui.experience ?? []).map(e => [`ui.experience ${e.moment} where`, e.where])]
+  for (const [where, text] of texts) if (/\bc2-[a-z]/.test(text ?? '')) fail(`${where} names a c2n tag; describe the need in words so the first attempt measures whether the agent finds the component (tags belong in ui.components, ui.surfaces and ui.experience)`)
   // Components the plan rotated in must be built, unless swapped for one of the same family.
   const focus = caseData.origin?.componentFocus
   const swaps = caseData.origin?.componentFocusSwaps ?? []
@@ -177,9 +180,63 @@ export function validateComponents(caseData, config) {
   }
 }
 
-export function renderComponents(caseData, config) {
+// What each declared component is expected for, and how it reached the case.
+export function componentKinds(caseData, config) {
+  const kinds = new Map()
+  const items = config.components?.centerpieces?.items ?? {}
+  for (const screen of caseData.ui?.screens ?? []) for (const tag of items[screen.centerpiece]?.tags ?? []) kinds.set(tag, { kind: 'centerpiece', need: `${screen.id}: ${screen.purpose}` })
+  for (const entry of caseData.ui?.components ?? []) if (!kinds.has(entry.tag)) kinds.set(entry.tag, { kind: entry.source === 'rotation' ? 'focus' : 'feature', need: `${entry.use} (${entry.requirementIds.join(', ')})` })
+  for (const surface of caseData.ui?.surfaces ?? []) for (const tag of surface.components) if (!kinds.has(tag)) kinds.set(tag, { kind: 'surface', need: `${surface.surface}: ${surface.where}` })
+  for (const moment of caseData.ui?.experience ?? []) for (const tag of moment.components) if (!kinds.has(tag)) kinds.set(tag, { kind: 'experience', need: `${moment.moment}: ${moment.where}` })
+  return kinds
+}
+
+// How many expected components the agent found on its own before they were revealed.
+export function discoveryOf(caseData, config, usage) {
+  const kinds = componentKinds(caseData, config)
+  const used = new Set(usage?.used ?? [])
+  const byKind = {}
+  const missed = []
+  for (const [tag, { kind, need }] of kinds) {
+    byKind[kind] ??= { expected: 0, found: 0 }
+    byKind[kind].expected++
+    if (used.has(tag)) byKind[kind].found++
+    else missed.push({ tag, kind, need })
+  }
+  const found = kinds.size - missed.length
+  return { expected: kinds.size, found, rate: kinds.size ? Math.round(1000 * found / kinds.size) / 1000 : null, byKind, missed, native: usage?.native ?? {}, otherUsed: [...used].filter(tag => !kinds.has(tag)).sort() }
+}
+
+export const discoveryCauses = ['not-searched', 'not-found', 'found-rejected', 'found-misused']
+
+export function discoveryReviewErrors(ai) {
+  const errors = []
+  const reviews = Array.isArray(ai.discoveryReview) ? ai.discoveryReview : []
+  for (const miss of ai.discovery?.missed ?? []) {
+    const entry = reviews.find(item => item?.tag === miss.tag)
+    if (!entry) { errors.push(`Discovery missed ${miss.tag} (${miss.kind}); add ai.json discoveryReview { tag, cause, searched, evidence } explaining why the first attempt did not use it`); continue }
+    if (!discoveryCauses.includes(entry.cause)) errors.push(`discoveryReview ${miss.tag} cause must be one of ${discoveryCauses.join(', ')}`)
+    if (!entry.searched?.trim() || !entry.evidence?.trim()) errors.push(`discoveryReview ${miss.tag} needs searched (what was looked up, where, with which tool) and evidence`)
+  }
+  return errors
+}
+
+// The first-attempt prompt states every need without tag names, so the trial measures discovery.
+function renderNeeds(caseData, config) {
+  const items = config.components?.centerpieces?.items ?? {}
+  const kinds = componentKinds(caseData, config)
+  const centerpieces = (caseData.ui?.screens ?? []).filter(screen => items[screen.centerpiece]).map(screen => `- **${screen.id}** is built around a c2n workspace component for ${items[screen.centerpiece].label.toLowerCase()}: ${screen.purpose}`).join('\n')
+  const needs = (caseData.ui?.components ?? []).filter(entry => kinds.get(entry.tag)?.kind !== 'centerpiece').map(entry => `- ${entry.use} (${entry.requirementIds.join(', ')})`).join('\n')
+  const surfaces = (caseData.ui?.surfaces ?? []).map(e => `- **${e.surface}** — ${config.components.surfaces?.items[e.surface]?.when ?? ''}. Here: ${e.where} (${e.requirementIds.join(', ')}; at least ${config.components.surfaces?.items[e.surface]?.min ?? 1} c2n components)`).join('\n')
+  const moments = (caseData.ui?.experience ?? []).map(e => `- **${e.moment}** — ${config.components.experience?.moments[e.moment]?.when ?? ''}. Here: ${e.where}`).join('\n')
+  const section = (title, body) => body ? `### ${title}\n\n${body}\n\n` : ''
+  return `## c2n components: find the right one for each need\n\nc2n has a dedicated component for every need below. Find it yourself in the documentation this trial allows (in docs mode the package README, types and custom-elements.json; in assisted mode also the c2n skill and MCP) and use it. Do not guess tag names, and do not hand-write what a c2n component does: build the frame, layouts and feedback from c2n too. A native element with a c2n equivalent needs an ai.json nativeElements entry { element, reason, files }. This trial measures how many of the expected components you find on your own: after the first-attempt checkpoint the runner reveals them in COMPONENTS.md, and the final version must use them or record a fallback.\n\n${section('Centerpiece screens', centerpieces ? `Build each screen around its component and use its signature interactions in full (create, edit, move or connect, keyboard and touch); persist its state through the backend.\n\n${centerpieces}` : '')}${section('Component needs', needs)}${section('Standard surfaces', surfaces)}${section('Experience moments', moments ? `These moments are part of the requirements even where a requirement does not name them; handle each wherever it occurs.\n\n${moments}` : '')}`
+}
+
+export function renderComponents(caseData, config, { reveal = false } = {}) {
   const declared = caseData.ui?.components
   if (!Array.isArray(declared) || !declared.length) return ''
+  if (!reveal) return renderNeeds(caseData, config)
   const catalog = componentCatalog(config)
   const groups = new Map()
   for (const entry of declared) {

@@ -8,7 +8,7 @@ import { gzipSync } from 'node:zlib'
 import { journeys, reviewCopy, reviewErrors, reviewRecord, reviewStart, sourceDigest, sourceFiles } from './review.mjs'
 import { renderRealism, validateRealism } from './realism.mjs'
 import { componentProposalErrors, detectPatterns } from './patterns.mjs'
-import { componentErrors, planComponents, renderComponents, scanComponents, validateComponents } from './components.mjs'
+import { componentErrors, componentRulesApply, discoveryOf, discoveryReviewErrors, planComponents, renderComponents, scanComponents, validateComponents } from './components.mjs'
 import { evaluatePerformance, performanceRequired, renderPerformance, validatePerformance } from './perf.mjs'
 import { detectStack, plan, renderStack, stackErrors, validateStack } from './stack.mjs'
 
@@ -271,7 +271,7 @@ async function start(options) {
       reviewer: { independent: false, verdict: 'pending', evidence: null }, reviewRounds: [],
       correctionCycles: 0, humanInterventions: [], apiMistakes: [], documentationLookups: [], componentsUsed: [], customImplementations: [],
       toolingReview: initialToolReview(mode),
-      improvementProposals: [], componentProposals: [], componentProposalsNote: null, componentUsage: null, componentFallbacks: [], nativeElements: [], repeatedPatterns: null, workflowImprovements: [],
+      improvementProposals: [], componentProposals: [], componentProposalsNote: null, componentUsage: null, componentFallbacks: [], nativeElements: [], discovery: null, revealedAt: null, discoveryReview: [], repeatedPatterns: null, workflowImprovements: [],
       metrics: { firstCodeSize: null, finalCodeSize: null, inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null },
       measurementNotes: []
     })
@@ -487,11 +487,32 @@ async function checkpoint(id) {
   if (!ai.checks.first) fail('Run check --phase first before checkpoint')
   if (ai.requirements.some(r => !['pass', 'fail', 'untested'].includes(r.firstAttempt) || !r.firstEvidence?.trim())) fail('Every first-attempt result needs status and evidence or a reason')
   const snapshot = { trialId: id, at: new Date().toISOString(), caseSha256: ai.caseSha256, promptSha256: ai.promptSha256, requirements: ai.requirements.map(({ id, firstAttempt, firstEvidence }) => ({ id, firstAttempt, firstEvidence })), checks: ai.checks.first, sourceSha256: await sourceHashes(app) }
+  const config = await trialConfig(app)
+  if (componentRulesApply(frozen, config) && frozen.ui?.components) {
+    // Components the agent found without being told: frozen with the first attempt.
+    snapshot.discovery = discoveryOf(frozen, config, await scanComponents(app, config))
+    ai.discovery = snapshot.discovery
+    console.log(`Discovery: ${snapshot.discovery.found} of ${snapshot.discovery.expected} expected c2n components found before the reveal; run trial.mjs reveal ${id}`)
+  }
   const file = await open(join(app, 'first-attempt.json'), 'wx').catch(error => error.code === 'EEXIST' ? fail('First attempt already frozen') : Promise.reject(error))
   try { await file.writeFile(`${JSON.stringify(snapshot, null, 2)}\n`) } finally { await file.close() }
   ai.firstAttemptAt = snapshot.at
   await save(join(app, 'ai.json'), ai)
   console.log(`Frozen first attempt for ${id}`)
+}
+
+// After the first attempt, show the developer which components the case expects.
+async function reveal(id) {
+  const app = appPath(id)
+  const ai = await json(join(app, 'ai.json'))
+  if (!ai.firstAttemptAt) fail('Run the first-attempt checkpoint before revealing the expected components')
+  const spec = await json(join(app, 'case.json'))
+  const content = renderComponents(spec, await trialConfig(app), { reveal: true })
+  if (!content) fail('This case declares no components to reveal')
+  await writeFile(join(app, 'COMPONENTS.md'), `# Expected c2n components\n\nRevealed after the first-attempt checkpoint. Discovery before the reveal: ${ai.discovery?.found ?? '?'} of ${ai.discovery?.expected ?? '?'}. For each missed component, add ai.json discoveryReview { tag, cause, searched, evidence }; then use every component below in the final version or record a componentFallbacks entry.\n\n${content}`)
+  ai.revealedAt ??= new Date().toISOString()
+  await save(join(app, 'ai.json'), ai)
+  console.log(`Wrote apps/${id}/COMPONENTS.md; missed before the reveal: ${(ai.discovery?.missed ?? []).map(m => m.tag).join(', ') || 'none'}`)
 }
 
 async function validate(id, { complete = false } = {}) {
@@ -565,6 +586,15 @@ async function validate(id, { complete = false } = {}) {
   if (!Array.isArray(ai.improvementProposals) || !ai.improvementProposals.some(p => p.summary?.trim() && p.priority?.trim() && p.evidence?.trim())) errors.push('Add an evidence-backed c2n improvement proposal')
   errors.push(...await componentProposalErrors(app, { ...ai, componentProposals: ai.componentProposals ?? [] }))
   if (!Array.isArray(ai.workflowImprovements) || !ai.workflowImprovements.some(p => typeof p === 'string' && p.trim())) errors.push('Add an agent workflow improvement')
+  if (componentRulesApply(spec, config) && spec.ui?.components && ai.firstAttemptAt) {
+    if (!ai.discovery || JSON.stringify(ai.discovery) !== JSON.stringify(first?.discovery)) errors.push('ai.json discovery differs from first-attempt.json; it is frozen at the checkpoint')
+    if (!ai.revealedAt) errors.push(`Expected components were never revealed; run trial.mjs reveal ${id}`)
+    errors.push(...discoveryReviewErrors(ai))
+    // Discovery misses are the evidence for skill and MCP proposals.
+    const discoveryMisses = (ai.discoveryReview ?? []).filter(r => ['not-searched', 'not-found'].includes(r.cause)).map(r => r.tag)
+    const toolingText = ['skill', 'mcp'].map(target => `${ai.toolingReview?.[target]?.finding ?? ''} ${ai.toolingReview?.[target]?.proposal ?? ''}`).join(' ')
+    if (discoveryMisses.length && !discoveryMisses.some(tag => toolingText.includes(tag))) errors.push(`toolingReview must address at least one component the first attempt did not search for or find (${discoveryMisses.join(', ')}): name it in the skill or MCP finding or proposal`)
+  }
   const components = await componentErrors(app, spec, ai, config)
   errors.push(...components.errors)
   for (const warning of components.warnings) console.warn(`warning: ${warning}`)
@@ -652,13 +682,14 @@ async function main() {
   } else if (command === 'start') await start(argsOf([id, ...rest].filter(Boolean)))
   else if (command === 'check') await check(id, argsOf(rest))
   else if (command === 'checkpoint') await checkpoint(id)
+  else if (command === 'reveal') await reveal(id)
   else if (command === 'measure') await measure(id)
   else if (command === 'summary') await summary(id)
   else if (command === 'validate') await validate(id)
   else if (command === 'finish') await finish(id)
   else if (command === 'validate-all') {
     for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) if (entry.isDirectory()) await validate(entry.name)
-  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | components ID | patterns ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID | validate-all')
+  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | components ID | patterns ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | reveal ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID | validate-all')
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1 })

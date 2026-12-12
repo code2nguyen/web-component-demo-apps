@@ -81,9 +81,12 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     assert.match(prompt, /Original request: Create a simple test app/)
     assert.match(prompt, /Open the page/)
     const aiPath = join(app, 'ai.json')
-    assert.match(prompt, /## c2n components to build with/)
-    assert.match(prompt, /\*\*home\*\* is built around `c2-kanban`/)
-    assert.match(prompt, /\*\*icon-labels\*\* — .*Here: The fixture list\. Use `c2-icon-button`/)
+    // The first-attempt prompt states needs without tag names, so discovery is measured.
+    const needs = prompt.slice(prompt.indexOf('## c2n components: find the right one for each need'))
+    assert.ok(needs.length > 100)
+    assert.doesNotMatch(needs.slice(0, needs.indexOf('\n## ', 5)), /c2-[a-z]/)
+    assert.match(prompt, /\*\*home\*\* is built around a c2n workspace component for work moved through stages/)
+    assert.match(prompt, /\*\*icon-labels\*\* — .*Here: The fixture list\./)
     await mkdir(join(app, 'src'), { recursive: true })
     await writeFile(join(app, 'src', 'page.js'), `export const page = \`${fixtureUsed.map(tag => `<${tag}></${tag}>`).join('\n')}\`\n`)
     const pkgPath = join(app, 'package.json')
@@ -99,7 +102,17 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     ai.checks.first = { build: { exitCode: 1 }, test: { exitCode: 0 }, e2e: { exitCode: 1 } }
     for (const r of ai.requirements) { r.firstAttempt = 'fail'; r.firstEvidence = 'evidence/first-build.txt' }
     await writeFile(aiPath, `${JSON.stringify(ai, null, 2)}\n`)
+    assert.match(run('reveal', id).stderr, /checkpoint before revealing/)
     assert.equal(run('checkpoint', id).status, 0)
+    const discovery = JSON.parse(await readFile(join(app, 'first-attempt.json'), 'utf8')).discovery
+    assert.deepEqual([discovery.found, discovery.expected, discovery.missed], [fixtureUsed.length, fixtureUsed.length, []])
+    assert.equal(discovery.byKind.centerpiece.found, 1)
+    assert.match(run('validate', id).stderr, /never revealed; run trial\.mjs reveal/)
+    assert.equal(run('reveal', id).status, 0)
+    const revealed = await readFile(join(app, 'COMPONENTS.md'), 'utf8')
+    assert.match(revealed, /Discovery before the reveal: 27 of 27/)
+    assert.match(revealed, /\*\*home\*\* is built around `c2-kanban`/)
+    assert.match(revealed, /\*\*icon-labels\*\* — .*Use `c2-icon-button`/)
     assert.notEqual(run('checkpoint', id).status, 0)
     await writeFile(join(app, 'REPORT.md'), '# Report\n\nThis contains a substantive test fixture report with observations and evidence for the final review.\n')
     await writeFile(join(app, 'README.md'), '# Fixture app\n\nThis test fixture describes the app, its frozen specification, how to install dependencies, and how to run tests and build it.\n')
@@ -712,6 +725,9 @@ test('cases are specified around the c2n catalog, rotate in untested components 
     await attempt(spec => { spec.ui.surfaces.find(e => e.surface === 'app-frame').components = ['c2-header', 'c2-side-nav', 'c2-page-header', 'c2-breadcrumb'] }, /app-frame must include c2-app-shell/)
     await attempt(spec => { spec.ui.surfaces.find(e => e.surface === 'app-frame').components = ['c2-app-shell', 'c2-header', 'c2-page-header', 'c2-breadcrumb'] }, /app-frame needs one of c2-side-nav/)
     await attempt(spec => { spec.ui.surfaces.find(e => e.surface === 'page-layout').components = ['c2-card'] }, /page-layout needs at least 4/)
+    // Need texts must not name tags, or the first attempt no longer measures discovery.
+    await attempt(spec => { spec.requirements[0].text += ' Use c2-money-input.' }, /requirement R1 names a c2n tag/)
+    await attempt(spec => { spec.ui.surfaces[0].where = 'A c2-app-shell frame.' }, /ui\.surfaces app-frame where names a c2n tag/)
     // Focus components: the plan's full list, each declared with source "rotation".
     const focusWith = (spec, from, to) => { spec.origin.componentFocus = spec.origin.componentFocus.map(tag => tag === from ? to : tag) }
     await attempt(spec => { delete spec.origin.componentFocus }, /origin\.componentFocus must list the 6 focus/)
@@ -798,6 +814,20 @@ test('cases are specified around the c2n catalog, rotate in untested components 
     assert.ok(!result.errors.some(e => /<header>/.test(e)))
     assert.ok(result.errors.includes('nativeElements nav does not list src/Shell.jsx'))
     await rm(join(app, 'src', 'Shell.jsx'))
+    // Discovery: what the first attempt found unaided, by kind, and a reviewed cause for each miss.
+    const { discoveryOf, discoveryReviewErrors } = await import('./components.mjs')
+    const found = discoveryOf(spec, real, { used: ['c2-button', 'c2-table', 'c2-dashboard', 'c2-tooltip', 'c2-calendar-x'], native: { header: ['src/a.jsx'] } })
+    assert.equal(found.found, 4)
+    assert.equal(found.expected, declaredComponents(spec).length)
+    assert.deepEqual(found.byKind.centerpiece, { expected: 2, found: 1 })
+    assert.equal(found.byKind.experience.found, 1)
+    assert.deepEqual(found.missed.find(m => m.tag === 'c2-comment-thread'), { tag: 'c2-comment-thread', kind: 'centerpiece', need: found.missed.find(m => m.tag === 'c2-comment-thread').need })
+    assert.match(found.missed.find(m => m.tag === 'c2-save-bar').need, /^settings: /)
+    assert.match(found.missed.find(m => m.tag === 'c2-copy-button').need, /^copy-value: /)
+    assert.deepEqual(found.native, { header: ['src/a.jsx'] })
+    const reviewed = { discovery: { missed: [{ tag: 'c2-sheet', kind: 'surface' }, { tag: 'c2-tooltip', kind: 'experience' }] }, discoveryReview: [{ tag: 'c2-sheet', cause: 'not-found', searched: 'README for drawer', evidence: 'REPORT.md' }, { tag: 'c2-tooltip', cause: 'guessed' }] }
+    assert.deepEqual(discoveryReviewErrors(reviewed), ['discoveryReview c2-tooltip cause must be one of not-searched, not-found, found-rejected, found-misused', 'discoveryReview c2-tooltip needs searched (what was looked up, where, with which tool) and evidence'])
+    assert.match(discoveryReviewErrors({ discovery: { missed: [{ tag: 'c2-flow', kind: 'centerpiece' }] } })[0], /Discovery missed c2-flow \(centerpiece\)/)
     result = await componentErrors(app, spec, { componentFallbacks: [] }, real)
     assert.ok(result.errors.some(e => /The app uses 1 distinct c2n components; the level needs at least 30/.test(e)))
     await rm(app, { recursive: true, force: true })

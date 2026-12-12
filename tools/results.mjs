@@ -94,5 +94,23 @@ if (catalog) {
     console.log(`| ${[family, entry.tier, `${entry.tags.length - unused.length}/${entry.tags.length}`, unused.length > 8 ? `${unused.slice(0, 8).join(', ')}, … (${unused.length})` : unused.join(', ') || '—'].map(cell).join(' | ')} |`)
   }
 }
+// Discovery: expected components found before the reveal. Comparing docs with assisted
+// trials of the same case shows what the c2n skill and MCP add; miss causes show where they fail.
+const discovered = rows.filter(ai => ai.discovery?.expected)
+if (discovered.length) {
+  console.log('\nc2n component discovery before the reveal (first attempt):')
+  console.log('| Trial | Case | Mode | Found | Centerpiece | Feature | Focus | Surface | Experience | Misses: not searched / not found / rejected / misused |')
+  console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
+  for (const ai of discovered) {
+    const kind = name => { const k = ai.discovery.byKind[name]; return k ? `${k.found}/${k.expected}` : '—' }
+    const causes = ['not-searched', 'not-found', 'found-rejected', 'found-misused'].map(cause => (ai.discoveryReview ?? []).filter(r => r.cause === cause).length).join(' / ')
+    console.log(`| ${[ai.trialId, ai.caseId, ai.mode, `${ai.discovery.found}/${ai.discovery.expected} (${Math.round(100 * ai.discovery.rate)}%)`, kind('centerpiece'), kind('feature'), kind('focus'), kind('surface'), kind('experience'), causes].map(cell).join(' | ')} |`)
+  }
+  for (const mode of ['docs', 'assisted']) {
+    const group = discovered.filter(ai => ai.mode === mode)
+    if (group.length) console.log(`- ${mode}: ${group.length} trial(s), ${Math.round(100 * group.reduce((n, ai) => n + ai.discovery.found, 0) / group.reduce((n, ai) => n + ai.discovery.expected, 0))}% of expected components found unaided`)
+  }
+  console.log('In assisted trials, "not found" misses are failures of the c2n skill or MCP to surface a component; "not searched" misses mean the agent never recognised the need, which recipes in the skill can address.')
+}
 console.log('\nFinal counts requirements passed by the developer tests; PO acceptance counts requirements passed by the Product Owner blind acceptance run. A gap between them shows misread or untested requirements.')
 console.log('\nRates count every frozen case requirement; untested requirements remain in the denominator. Model version, test environment and tool availability still need review in each report before attributing differences to c2n tooling.')
