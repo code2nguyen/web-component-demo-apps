@@ -1,5 +1,6 @@
-// Starter browser test config for a c2n benchmark trial. Extend it; keep the
-// desktop and 375px mobile projects so every acceptance journey runs on both.
+// Workflow tests for a c2n benchmark trial: one test per acceptance scenario,
+// titled with its ID ("S3 reviewer rejects with a reason"). Keep the desktop
+// and 375px projects so every journey runs on both.
 import { defineConfig, devices } from '@playwright/test'
 
 const chromium = process.env.C2N_CHROMIUM_PATH ? { executablePath: process.env.C2N_CHROMIUM_PATH } : {}
@@ -7,7 +8,8 @@ const chromium = process.env.C2N_CHROMIUM_PATH ? { executablePath: process.env.C
 export default defineConfig({
   testDir: './e2e',
   outputDir: './test-results',
-  reporter: [['list']],
+  // The runner sets C2N_E2E_JSON to map each acceptance scenario to its tests; keep this reporter.
+  reporter: process.env.C2N_E2E_JSON ? [['list'], ['json', { outputFile: process.env.C2N_E2E_JSON }]] : [['list']],
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'off', launchOptions: chromium },
   // serve:e2e in the root package.json must serve the whole app (backend and database included) on port 4173.
   webServer: { command: 'npm run serve:e2e', url: 'http://127.0.0.1:4173', reuseExistingServer: !process.env.CI, timeout: 180000 },

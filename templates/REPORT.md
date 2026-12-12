@@ -22,7 +22,7 @@ TODO: Describe sign-in methods, session handling, password hashing, CSRF protect
 
 ## Test strategy and evidence
 
-TODO: List every requirement, first-attempt and final result, exact test command, observed outcome, browser/viewport and accessibility checks. Link evidence files.
+TODO: List every requirement and its scenarios with first-attempt and final result, the workflow tests that cover each scenario (from checks.*.e2e.scenarios), exact commands, observed outcome, viewport and accessibility checks. Justify any unit test. Link evidence files.
 
 ## Performance and bundle
 

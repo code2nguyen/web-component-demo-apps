@@ -49,7 +49,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
       requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', focus: 'backend', areas: ['authentication'] }, { id: 'R2', text: 'Fill a validated form.', priority: 'must', focus: 'ui' }, { id: 'R3', text: 'See loading and empty states.', priority: 'must', focus: 'ui' }, { id: 'R4', text: 'Navigate at 375px.', priority: 'must', focus: 'ui' }],
       testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3', 'R4'], steps: ['Open the page.'], expected: 'The page is visible.' }],
       ui: { screens: [{ id: 'home', purpose: 'Form and list' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })) },
-      acceptance: { testKinds: ['unit', 'integration', 'browser', 'accessibility', 'build'] }
+      acceptance: { testKinds: ['workflow', 'integration', 'accessibility', 'build'] }
     }
     await writeFile(join(root, 'cases', 'fixture.json'), `${JSON.stringify(spec)}\n`)
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -63,7 +63,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     const aiPath = join(app, 'ai.json')
     const pkgPath = join(app, 'package.json')
     const pkg = JSON.parse(await readFile(pkgPath, 'utf8'))
-    assert.match(pkg.scripts.test, /no app tests yet/)
+    assert.equal(pkg.scripts.test, undefined)
     assert.equal(pkg.scripts['test:e2e'], 'playwright test')
     pkg.scripts.test = 'node --test'
     pkg.scripts.dev = 'node server.js'
@@ -80,12 +80,15 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await writeFile(join(app, 'README.md'), '# Fixture app\n\nThis test fixture describes the app, its frozen specification, how to install dependencies, and how to run tests and build it.\n')
     const after = JSON.parse(await readFile(aiPath, 'utf8'))
     for (const r of after.requirements) { r.final = 'pass'; r.finalEvidence = 'evidence/final-test.txt' }
-    after.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 }, e2e: { exitCode: 0 }, sourceSha256: await sourceDigest(app) }
+    after.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 }, e2e: { exitCode: 0, scenarios: {} }, sourceSha256: await sourceDigest(app) }
     after.improvementProposals = [{ priority: 'P2', summary: 'Improve one documented API', evidence: 'REPORT.md#proposal' }]
     after.workflowImprovements = ['Check package exports before writing markup.']
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
     let checked = run('validate', id).stderr
     assert.match(checked, /Missing review\.json/)
+    assert.match(checked, /No workflow test names scenario S1/)
+    after.checks.final.e2e.scenarios = { S1: { tests: 2, passed: true } }
+    await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
     assert.match(checked, /No open-source library found for logging \(for example pino/)
     assert.doesNotMatch(checked, /library found for (validation|migrations|rate-limiting|security-headers|csrf)/)
     after.customImplementations = [{ concern: 'logging', reason: 'console only', files: ['server.js'], librariesConsidered: [] }]
@@ -146,7 +149,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     assert.match(run('start', '--case', 'too-small', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /medium case needs 8-12 requirements; it has 13/)
     const noBrowser = { ...spec, id: 'no-browser', acceptance: { testKinds: ['unit', 'build'] } }
     await writeFile(join(root, 'cases', 'no-browser.json'), JSON.stringify(noBrowser))
-    assert.match(run('start', '--case', 'no-browser', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /must list test kind "integration"/)
+    assert.match(run('start', '--case', 'no-browser', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /must list test kind "workflow"/)
     const started = run('start', '--case', 'expense-v1', '--mode', 'docs', '--agent', 'claude', '--model', 'm')
     assert.equal(started.status, 0, started.stderr)
     const app = join(root, 'apps', started.stdout.trim())
@@ -158,7 +161,24 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     assert.equal(JSON.parse(await readFile(join(app, 'ai.json'), 'utf8')).browserTestsRequired, true)
     delete pkg.scripts['test:e2e']
     await writeFile(join(app, 'package.json'), JSON.stringify(pkg))
-    assert.match(run('check', started.stdout.trim(), '--phase', 'first').stderr, /add a test:e2e script/)
+    assert.match(run('check', started.stdout.trim(), '--phase', 'first').stderr, /needs a test:e2e script/)
+
+    // A fake Playwright run: S1 passes on both projects, S2 fails on one, S3-S12 have no test.
+    const report = { suites: [{ title: 'S1.spec.js', specs: [{ title: 'S1 creates an expense', ok: true, tests: [{ status: 'expected' }, { status: 'expected' }] }], suites: [] },
+      { title: 'review.spec.js', specs: [], suites: [{ title: 'S2 grid', specs: [{ title: 'filters and sorts', ok: false, tests: [{ status: 'expected' }, { status: 'unexpected' }] }] }] }] }
+    await writeFile(join(app, 'fake-e2e.mjs'), `import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.C2N_E2E_JSON, ${JSON.stringify(JSON.stringify(report))})\nprocess.exit(1)\n`)
+    pkg.scripts = { build: 'node -e 0', 'test:e2e': 'node fake-e2e.mjs' }
+    await writeFile(join(app, 'package.json'), JSON.stringify(pkg))
+    const checkedRun = run('check', started.stdout.trim(), '--phase', 'first')
+    assert.equal(checkedRun.status, 0, checkedRun.stderr)
+    assert.match(checkedRun.stderr, /no workflow test names scenario S3, S4/)
+    const recorded = JSON.parse(await readFile(join(app, 'ai.json'), 'utf8')).checks.first
+    assert.equal(recorded.test, undefined)
+    assert.equal(recorded.e2e.exitCode, 1)
+    assert.equal(recorded.e2e.totalTests, 2)
+    assert.deepEqual(recorded.e2e.scenarios.S1, { tests: 1, passed: true })
+    assert.deepEqual(recorded.e2e.scenarios.S2, { tests: 1, passed: false })
+    assert.deepEqual(recorded.e2e.scenarios.S10, { tests: 0, passed: false })
   } finally { await rm(root, { recursive: true, force: true }) }
 })
 

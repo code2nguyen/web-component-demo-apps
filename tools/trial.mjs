@@ -29,8 +29,28 @@ function argsOf(argv) {
   return options
 }
 
-const placeholderTest = 'c2n-benchmark: no app tests yet'
-const browserKinds = ['browser', 'accessibility']
+const browserKinds = ['workflow', 'browser', 'accessibility']
+
+// Reads Playwright's JSON report and maps each acceptance scenario to the
+// workflow tests whose title path names it (for example "S3 reviewer rejects").
+async function scenarioCoverage(file, spec) {
+  let report
+  try { report = JSON.parse(await readFile(file, 'utf8')) } catch { return null }
+  const tests = []
+  const walk = (suite, path) => {
+    const here = suite.title ? [...path, suite.title] : path
+    for (const item of suite.specs ?? []) tests.push({ title: [...here, item.title].join(' › '), ok: item.ok !== false && (item.tests ?? []).every(t => t.status !== 'unexpected'), runs: (item.tests ?? []).length })
+    for (const child of suite.suites ?? []) walk(child, here)
+  }
+  for (const suite of report.suites ?? []) walk(suite, [])
+  const coverage = {}
+  for (const scenario of spec.testScenarios) {
+    const pattern = new RegExp(`(^|[^A-Za-z0-9])${scenario.id}([^0-9]|$)`)
+    const matching = tests.filter(t => pattern.test(t.title))
+    coverage[scenario.id] = { tests: matching.length, passed: matching.length > 0 && matching.every(t => t.ok) }
+  }
+  return { totalTests: tests.length, scenarios: coverage }
+}
 
 function validateCase(caseData, config) {
   const rubric = config?.complexity
@@ -161,7 +181,7 @@ function renderPrompt(caseData) {
   const bullets = values => values.map(value => `- ${value}`).join('\n')
   const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}${r.focus ? `, ${r.focus}` : ''}): ${r.text}`).join('\n')
   const scenarios = caseData.testScenarios.map(s => `### ${s.id} — ${s.requirementIds.join(', ')}\n${s.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected: ${s.expected}`).join('\n\n')
-  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderUi(caseData)}${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
+  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderUi(caseData)}${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Testing: workflows, not unit tests\n\nThis is a benchmark app, so put test effort into user workflows. Write one Playwright test per acceptance scenario above, titled with its ID (for example \`S3 reviewer rejects with a reason\`), that follows the scenario steps through the real UI against the real backend and database, and checks the expected outcome. Use the \`request\` fixture inside those tests for API-level checks such as 401 and 403 responses, and axe for accessibility. Every test runs on desktop and at 375px. Do not write unit tests for components, routes or routine code; add one only for intricate pure logic where a workflow test cannot pin the cause, and keep it small. The runner reads the Playwright JSON report and fails validation when a scenario has no workflow test.\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
 }
 
 async function writeStarter(app, trialId, caseData, c2nVersion, config) {
@@ -171,7 +191,6 @@ async function writeStarter(app, trialId, caseData, c2nVersion, config) {
     ? { dev: 'vite --host 0.0.0.0', build: 'vite build', preview: 'vite preview --port 4173 --strictPort' }
     : { dev: todo('start every service and the app with one command'), build: todo(`scaffold ${caseData.stack.frontend.choice} and wire the build script`) }
   scripts.seed = todo('add an idempotent seed script for the case seed accounts and records')
-  scripts.test = todo('no app tests yet; replace the test script with real app tests')
   const devDependencies = vanilla ? { vite: '^7.3.0' } : {}
   if (needsBrowser(caseData)) {
     scripts['test:e2e'] = 'playwright test'
@@ -257,21 +276,31 @@ async function check(id, options) {
   const timeoutSeconds = Number(options.timeout ?? 600)
   if (!Number.isFinite(timeoutSeconds) || timeoutSeconds <= 0) fail('--timeout must be a positive number of seconds')
   const pkg = await json(join(app, 'package.json'))
-  if (!pkg.scripts?.test) fail('App needs a test script before checks; tests must exist at the first checkpoint')
-  const steps = [['build', ['run', 'build']], ['test', ['test']]]
-  if (pkg.scripts['test:e2e']) steps.push(['e2e', ['run', 'test:e2e']])
-  else if (ai.browserTestsRequired) fail('Case requires browser/accessibility tests; add a test:e2e script before checks')
+  const spec = await json(join(app, 'case.json'))
+  if (!pkg.scripts?.['test:e2e']) fail('App needs a test:e2e script running the Playwright workflow tests, one per acceptance scenario')
+  const steps = [['build', ['run', 'build']]]
+  if (pkg.scripts.test) steps.push(['test', ['test']])
+  steps.push(['e2e', ['run', 'test:e2e']])
   await mkdir(join(app, 'evidence'), { recursive: true })
   const results = {}
   for (const [label, command] of steps) {
     const started = Date.now()
-    const result = spawnSync('npm', command, { cwd: app, encoding: 'utf8', timeout: timeoutSeconds * 1000, maxBuffer: 8 * 1024 * 1024, env: { ...process.env, npm_config_cache: process.env.npm_config_cache ?? '/tmp/c2n-benchmark-npm-cache' } })
     const round = phase === 'final' ? (ai.checks.finalHistory?.length ?? 0) + (ai.checks.final ? 1 : 0) + 1 : null
-    const log = `evidence/${phase}${round > 1 ? `-${round}` : ''}-${label}.txt`
+    const prefix = `evidence/${phase}${round > 1 ? `-${round}` : ''}`
+    const log = `${prefix}-${label}.txt`
+    const report = `${prefix}-e2e.json`
+    await rm(join(app, report), { force: true })
+    const result = spawnSync('npm', command, { cwd: app, encoding: 'utf8', timeout: timeoutSeconds * 1000, maxBuffer: 8 * 1024 * 1024, env: { ...process.env, C2N_E2E_JSON: join(app, report), npm_config_cache: process.env.npm_config_cache ?? '/tmp/c2n-benchmark-npm-cache' } })
     await writeFile(join(app, log), `$ npm ${command.join(' ')}\nexit: ${result.status ?? 'unknown'}\n\n${result.stdout ?? ''}${result.stderr ?? ''}`)
-    const output = `${result.stdout ?? ''}${result.stderr ?? ''}`
-    results[label] = { command: `npm ${command.join(' ')}`, exitCode: result.status, durationMs: Date.now() - started, log, error: result.error?.message ?? null, placeholder: output.includes(placeholderTest) }
+    results[label] = { command: `npm ${command.join(' ')}`, exitCode: result.status, durationMs: Date.now() - started, log, error: result.error?.message ?? null }
+    if (label === 'e2e') {
+      const coverage = await scenarioCoverage(join(app, report), spec)
+      Object.assign(results.e2e, coverage ? { report, ...coverage } : { report: null, scenarios: null })
+    }
   }
+  const uncovered = results.e2e.scenarios ? Object.entries(results.e2e.scenarios).filter(([, s]) => !s.tests).map(([id]) => id) : null
+  if (!results.e2e.scenarios) console.warn('warning: no Playwright JSON report; keep the C2N_E2E_JSON reporter from the starter playwright.config.js')
+  else if (uncovered.length) console.warn(`warning: no workflow test names scenario ${uncovered.join(', ')}`)
   if (phase === 'final' && ai.checks.final) ai.checks.finalHistory = [...(ai.checks.finalHistory ?? []), ai.checks.final]
   results.sourceSha256 = await sourceDigest(app)
   results.at = new Date().toISOString()
@@ -363,8 +392,10 @@ async function validate(id, { complete = false } = {}) {
   const stackCheck = stackErrors(detected, ai.customImplementations ?? [], config)
   errors.push(...stackCheck.errors)
   for (const warning of stackCheck.warnings) console.warn(`warning: ${warning}`)
-  if (!pkg.scripts?.test || pkg.scripts.test.includes(placeholderTest)) errors.push('App needs a real test script, not the starter placeholder')
-  if (ai.checks.final?.test?.placeholder) errors.push('Final test check ran the starter placeholder, not app tests')
+  if (!pkg.scripts?.['test:e2e']) errors.push('App needs a test:e2e script running the workflow tests')
+  const coverage = ai.checks.final?.e2e?.scenarios
+  if (ai.checks.final && !coverage) errors.push('Final checks have no Playwright JSON report; keep the C2N_E2E_JSON reporter in playwright.config.js')
+  for (const scenario of spec.testScenarios) if (coverage && !coverage[scenario.id]?.tests) errors.push(`No workflow test names scenario ${scenario.id}; title each Playwright test with its scenario ID`)
   let first
   try { first = await json(join(app, 'first-attempt.json')) } catch { errors.push('Missing first-attempt.json') }
   if (first) {
@@ -381,7 +412,7 @@ async function validate(id, { complete = false } = {}) {
   }
   if (!ai.checks.final) errors.push('Missing final build/test checks')
   for (const phase of ['first', 'final']) {
-    const commands = ai.browserTestsRequired ? ['build', 'test', 'e2e'] : ['build', 'test']
+    const commands = ['build', 'e2e', ...(ai.checks[phase]?.test ? ['test'] : [])]
     for (const command of commands) if (!Number.isInteger(ai.checks[phase]?.[command]?.exitCode)) errors.push(`${phase} ${command} exit code missing`)
   }
   if (!['accepted', 'rejected', 'blocked'].includes(ai.reviewer?.verdict) || ai.reviewer.evidence !== 'review.json') errors.push('Missing Product Owner verdict; record review.json with trial.mjs review')
@@ -392,7 +423,7 @@ async function validate(id, { complete = false } = {}) {
     if (review.verdict !== ai.reviewer?.verdict || review.round !== ai.reviewer?.round) errors.push('ai.json reviewer differs from review.json')
     if (review.sourceSha256 && review.sourceSha256 !== ai.checks.final?.sourceSha256) errors.push('The review covers different source than the last final check')
   }
-  if (ai.reviewer?.verdict === 'accepted' && (ai.checks.final?.build?.exitCode !== 0 || ai.checks.final?.test?.exitCode !== 0 || (ai.browserTestsRequired && ai.checks.final?.e2e?.exitCode !== 0))) errors.push('Accepted app must pass final build, tests and required browser tests')
+  if (ai.reviewer?.verdict === 'accepted' && (ai.checks.final?.build?.exitCode !== 0 || ai.checks.final?.e2e?.exitCode !== 0 || (ai.checks.final?.test && ai.checks.final.test.exitCode !== 0))) errors.push('Accepted app must pass the final build and workflow tests')
   if (!Array.isArray(ai.improvementProposals) || !ai.improvementProposals.some(p => p.summary?.trim() && p.priority?.trim() && p.evidence?.trim())) errors.push('Add an evidence-backed c2n improvement proposal')
   if (!Array.isArray(ai.workflowImprovements) || !ai.workflowImprovements.some(p => typeof p === 'string' && p.trim())) errors.push('Add an agent workflow improvement')
   for (const name of ['README.md', 'REPORT.md', 'SUMMARY.md']) {

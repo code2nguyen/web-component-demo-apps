@@ -13,7 +13,7 @@ Every trial is a product a team could deploy, not a UI mock, so c2n is tested in
 - `auth` defines `methods` (email-password, username-password, passkey, magic-link, oauth, oidc-sso), `session` (storage, expiry, sign-out behaviour), `seedAccounts` with one `{ role, login }` per role and no passwords, and optional `notes`. OAuth or SSO requires an `identity-provider` service; magic links and account lifecycle require an `email` service.
 - Requirements carry `areas`, and the rubric's required areas must appear: `authentication` always, `authorization` from medium, `account-lifecycle` (registration or invitation, password reset, session expiry) for complex. Write acceptance steps that prove each through direct API calls (401 anonymous, 403 wrong role) as well as through the UI, and that read local services (for example the Mailpit API) to prove integrations.
 - `realApp` is copied unchanged from `trial.mjs plan`: the production baseline every app implements (migrations, seed script, `.env.example`, one-command `npm run dev`, Docker Compose for containerized services, health endpoint, structured logs and error handling, server validation, security headers and sign-in rate limiting, a complete README).
-- `acceptance.testKinds` always includes `integration` besides unit, browser, accessibility and build.
+- `acceptance.testKinds` is `workflow`, `integration`, `accessibility` and `build` (plus `performance` for complex). Workflow tests are Playwright journeys, one per scenario; there are no required unit tests, so write scenarios as complete user workflows.
 
 ## 80% user experience, 20% backend
 
@@ -30,8 +30,8 @@ Size the case to the requested level. `benchmark.config.json` → `complexity` h
 
 | Level | Requirements (≥75% UI) | Roles | Seed records | UI patterns (min, required) | Services | Required auth areas | Required `acceptance.testKinds` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| simple | 4–7 | ≥1 | ≥20 | 5: complex-form, loading-empty-error-states, responsive-navigation | ≥0 | authentication | unit, integration, browser, accessibility, build |
-| medium | 8–12 | ≥2, role-dependent workflow | ≥200 | 9: data-grid, complex-form, dialog-drawer, optimistic-undo, loading-empty-error-states, responsive-navigation | ≥0 | authentication, authorization | unit, integration, browser, accessibility, build |
+| simple | 4–7 | ≥1 | ≥20 | 5: complex-form, loading-empty-error-states, responsive-navigation | ≥0 | authentication | workflow, integration, accessibility, build |
+| medium | 8–12 | ≥2, role-dependent workflow | ≥200 | 9: data-grid, complex-form, dialog-drawer, optimistic-undo, loading-empty-error-states, responsive-navigation | ≥0 | authentication, authorization | workflow, integration, accessibility, build |
 | complex | 12–18 | ≥3, permission matrix | ≥5000 | 14: medium's plus virtualized-list, multi-step-wizard, drag-and-drop, dashboard-charts, command-palette | ≥1 | authentication, authorization, account-lifecycle | adds performance |
 
 `cases/expense-v1.json` shows a medium case: 12 requirements (9 UI), 16 UI patterns, six screens and a three-requirement backend. Stay inside the rubric so trials of the same level remain comparable; explain an unusual choice in `architecture.rationale`.

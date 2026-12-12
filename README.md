@@ -132,7 +132,7 @@ The CLI can also be used directly:
 ```bash
 node tools/trial.mjs plan --complexity medium --stack "nextjs postgresql"
 node tools/trial.mjs start --case expense-v1 --mode docs --agent codex --model gpt-6
-node tools/trial.mjs check <trial-id> --phase first   # build, npm test, npm run test:e2e when present; --timeout <s>
+node tools/trial.mjs check <trial-id> --phase first   # build, npm test if present, workflow tests (test:e2e); --timeout <s>
 node tools/trial.mjs checkpoint <trial-id>
 node tools/trial.mjs check <trial-id> --phase final
 node tools/trial.mjs measure <trial-id>
@@ -150,7 +150,7 @@ For a new request such as `medium`, the agent creates a new case and freezes it 
 
 ## Measurement rules
 
-Measure requirements at first attempt and final result separately. Use the same case for cross-agent or tool comparisons. Capture build and test commands, exit codes, logs and dates. The starter's `test` script fails until real tests replace it, so a first checkpoint can never record a pass from tests that did not run. Distinguish observed failures from inferred problems. Do not invent token counts, elapsed time, p95 latency or MCP usage; report `null` when the host does not expose them. Record the c2n version used by each app and note version drift before comparing results. See the skill for the complete workflow and report contract.
+Measure requirements at first attempt and final result separately. Use the same case for cross-agent or tool comparisons. Capture build and test commands, exit codes, logs and dates. Tests are workflow tests: one Playwright journey per acceptance scenario, titled with its ID, through the real UI and backend. Unit tests are optional and discouraged. The runner reads the Playwright JSON report, records which scenarios each check covered, and fails final validation while any scenario lacks a workflow test, so a checkpoint cannot pass on tests that never exercised the scenarios. Distinguish observed failures from inferred problems. Do not invent token counts, elapsed time, p95 latency or MCP usage; report `null` when the host does not expose them. Record the c2n version used by each app and note version drift before comparing results. See the skill for the complete workflow and report contract.
 
 Each finished trial includes at least one evidence-backed c2n improvement proposal and a concrete improvement to the agent's own process. The generated `SUMMARY.md` presents both; `REPORT.md` supplies reproduction and verification details.
 
