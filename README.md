@@ -26,6 +26,21 @@ c2n gaps appear in rich interfaces, so each trial is a UI-heavy product on a thi
 - The runner splits hand-written lines into UI and backend (`codeSize.uiShare`, shown as "UI share" in results) and warns below 65%.
 - The Product Owner checks every declared pattern on desktop and at 375px (`ui-patterns`) and runs a heuristic UX review of every screen (`ux-heuristics`).
 
+## Smooth with large data
+
+For a UI-focused benchmark, performance is part of the experience. From medium up, each case declares a dataset (≥ 5,000 records for medium, ≥ 100,000 for complex, loaded by `npm run seed:perf`) and the interactions users repeat most, each with a p95 budget:
+
+| Kind | Default p95 budget | Measured from → to |
+| --- | --- | --- |
+| input, drag | 50 ms | input event → visible result |
+| open | 150 ms | click or shortcut → drawer, dialog or palette ready |
+| filter, sort, bulk | 300 ms | input → rows and totals updated |
+| navigate | 500 ms | input → target screen usable |
+| scroll | frame p95 ≤ 20 ms, ≤ 5% dropped frames | while a large list or grid scrolls |
+| load | LCP ≤ 2.5 s, CLS ≤ 0.1, usable ≤ 3 s | cold load of a data-heavy screen |
+
+Every interaction also keeps Event Timing input-to-paint ≤ 200 ms. Measurements run in Chromium with **4x CPU throttling** to stand in for a mid-range device. `templates/perf/perf-helpers.js` measures inside the page: it timestamps the real input event, checks every animation frame until the expected UI state appears (through shadow DOM), and records long tasks, LCP and CLS. `trial.mjs perf` runs `npm run test:perf`, scores each interaction, records the results against the checked source, and `validate` refuses an accepted app that misses a budget. The Product Owner re-measures on the clean copy with `trial.mjs perf-check`. Each trial freezes its `benchmark.config.json`, so later budget changes never alter it.
+
 ## Full-stack applications, run locally
 
 Each trial builds the stack a production app of its kind would really have, so c2n is exercised in the flows where real gaps appear: sign-in and session expiry, server validation errors, notifications, uploads, loading and empty states, role-dependent screens and permission errors. **The only limit is that everything runs on one machine**: external services are replaced by local substitutes, started by `npm run dev` and Docker Compose.
@@ -102,6 +117,8 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 | `tools/results.mjs` | Summarize and compare completed trials |
 | `templates/REPORT.md` | Detailed feedback report template |
 | `templates/acceptance/` | Product Owner blind acceptance-test project copied into each trial at review time |
+| `tools/perf.mjs` | Performance interactions, budgets and scoring |
+| `templates/perf/` | In-page performance harness and example measurement |
 | `tools/review.mjs` | Acceptance review rounds, clean copies and source-bound verdicts |
 | `templates/starter/` | Playwright config and axe smoke test copied into apps whose case needs browser or accessibility tests |
 | `benchmark.config.json` | Pinned c2n, Playwright and axe versions, the complexity rubric and the stack catalog |
@@ -136,6 +153,8 @@ node tools/trial.mjs check <trial-id> --phase first   # build, npm test if prese
 node tools/trial.mjs checkpoint <trial-id>
 node tools/trial.mjs check <trial-id> --phase final
 node tools/trial.mjs measure <trial-id>
+node tools/trial.mjs perf <trial-id>                # after npm run seed:perf: measures P1, P2… against budgets
+node tools/trial.mjs perf-check <trial-id> --file review/perf.jsonl   # Product Owner: score its own measurements
 node tools/trial.mjs stack <trial-id>
 node tools/trial.mjs review-start <trial-id>      # Product Owner
 node tools/trial.mjs review-copy <trial-id>       # Product Owner: clean copy to start from the README

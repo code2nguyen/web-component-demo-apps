@@ -6,6 +6,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { reviewCopy, reviewErrors, reviewRecord, reviewStart, sourceDigest, sourceFiles } from './review.mjs'
+import { evaluatePerformance, performanceRequired, renderPerformance, validatePerformance } from './perf.mjs'
 import { detectStack, plan, renderStack, stackErrors, validateStack } from './stack.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -69,6 +70,7 @@ function validateCase(caseData, config) {
   validateServices(caseData, config)
   validateAuth(caseData, config)
   validateUi(caseData, config)
+  validatePerformance(caseData, config)
   validateStack(caseData, config)
   if (!caseData.users?.roles?.length || !Number.isInteger(caseData.users.expectedUsers) || !Number.isInteger(caseData.users.concurrentUsers)) fail('Case needs user roles and scale')
   if (!Number.isInteger(caseData.data?.seedRecords) || !Array.isArray(caseData.constraints) || !caseData.constraints.some(item => item.includes('@c2n/components'))) fail('Case needs data scale and c2n constraint')
@@ -153,6 +155,8 @@ function validateServices(caseData, config) {
 }
 
 const loadConfig = () => json(join(root, 'benchmark.config.json'))
+// Each trial keeps the config it started with, so later catalog or budget changes never alter it.
+const trialConfig = app => json(join(app, 'benchmark.config.json')).catch(loadConfig)
 const needsBrowser = spec => (spec.acceptance?.testKinds ?? []).some(kind => browserKinds.includes(kind))
 
 function renderServices(caseData) {
@@ -177,11 +181,11 @@ function renderAuth(caseData) {
   return `## Authentication and real-app expectations\n\nThis is a real application, not a UI mock: a server, a server-side database and server-enforced authentication.\n\nSign-in methods: ${auth.methods.join(', ')}. Session: ${auth.session}.${auth.notes ? ` ${auth.notes}` : ''}\n\nSeed accounts (document their development passwords in README.md, read real secrets from environment variables, never commit production secrets):\n${accounts}\n\n- Hash passwords with a current algorithm (argon2id, scrypt or bcrypt) and protect session cookies (httpOnly, SameSite, Secure outside localhost) and state-changing requests against CSRF.\n- Enforce authentication and every role rule on the server; hiding a control in the UI is not enough.\n- Integration tests must call the API directly and prove that an anonymous request is refused (401 or redirect to sign-in) and that a signed-in user without the role is refused (403).\n- Browser tests sign in through the real sign-in UI built with c2n components.\n- Validate input on the server as well as the client, and show loading, empty and error states.\n`
 }
 
-function renderPrompt(caseData) {
+function renderPrompt(caseData, config) {
   const bullets = values => values.map(value => `- ${value}`).join('\n')
   const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}${r.focus ? `, ${r.focus}` : ''}): ${r.text}`).join('\n')
   const scenarios = caseData.testScenarios.map(s => `### ${s.id} — ${s.requirementIds.join(', ')}\n${s.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected: ${s.expected}`).join('\n\n')
-  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderUi(caseData)}${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Testing: workflows, not unit tests\n\nThis is a benchmark app, so put test effort into user workflows. Write one Playwright test per acceptance scenario above, titled with its ID (for example \`S3 reviewer rejects with a reason\`), that follows the scenario steps through the real UI against the real backend and database, and checks the expected outcome. Use the \`request\` fixture inside those tests for API-level checks such as 401 and 403 responses, and axe for accessibility. Every test runs on desktop and at 375px. Do not write unit tests for components, routes or routine code; add one only for intricate pure logic where a workflow test cannot pin the cause, and keep it small. The runner reads the Playwright JSON report and fails validation when a scenario has no workflow test.\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
+  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderUi(caseData)}${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n${renderPerformance(caseData, config)}## Testing: workflows, not unit tests\n\nThis is a benchmark app, so put test effort into user workflows. Write one Playwright test per acceptance scenario above, titled with its ID (for example \`S3 reviewer rejects with a reason\`), that follows the scenario steps through the real UI against the real backend and database, and checks the expected outcome. Use the \`request\` fixture inside those tests for API-level checks such as 401 and 403 responses, and axe for accessibility. Every test runs on desktop and at 375px. Do not write unit tests for components, routes or routine code; add one only for intricate pure logic where a workflow test cannot pin the cause, and keep it small. The runner reads the Playwright JSON report and fails validation when a scenario has no workflow test.\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
 }
 
 async function writeStarter(app, trialId, caseData, c2nVersion, config) {
@@ -192,6 +196,14 @@ async function writeStarter(app, trialId, caseData, c2nVersion, config) {
     : { dev: todo('start every service and the app with one command'), build: todo(`scaffold ${caseData.stack.frontend.choice} and wire the build script`) }
   scripts.seed = todo('add an idempotent seed script for the case seed accounts and records')
   const devDependencies = vanilla ? { vite: '^7.3.0' } : {}
+  if (performanceRequired(caseData, config)) {
+    scripts['seed:perf'] = todo(`seed ${caseData.performance.datasetRecords} records for performance measurements`)
+    scripts['test:perf'] = 'playwright test -c playwright.perf.config.js'
+    await mkdir(join(app, 'perf'), { recursive: true })
+    await cp(join(root, 'templates', 'starter', 'playwright.perf.config.js'), join(app, 'playwright.perf.config.js'))
+    await cp(join(root, 'templates', 'perf', 'perf-helpers.js'), join(app, 'perf', 'helpers.js'))
+    await cp(join(root, 'templates', 'perf', 'example.perf.js'), join(app, 'perf', 'example.perf.js'))
+  }
   if (needsBrowser(caseData)) {
     scripts['test:e2e'] = 'playwright test'
     scripts['serve:e2e'] = vanilla ? 'npm run build && vite preview --port 4173 --strictPort --host 127.0.0.1' : todo('serve the whole app at http://127.0.0.1:4173')
@@ -240,7 +252,8 @@ async function start(options) {
     await save(lockPath, { trialId: id, startedAt: new Date().toISOString() })
     await mkdir(app)
     await cp(casePath, join(app, 'case.json'))
-    const prompt = renderPrompt(caseData)
+    const prompt = renderPrompt(caseData, config)
+    await save(join(app, 'benchmark.config.json'), { ...config, c2nVersion })
     await writeFile(join(app, 'PROMPT.md'), prompt)
     await writeStarter(app, id, caseData, c2nVersion, config)
     await save(join(app, 'ai.json'), {
@@ -305,7 +318,7 @@ async function check(id, options) {
   results.sourceSha256 = await sourceDigest(app)
   results.at = new Date().toISOString()
   ai.checks[phase] = results
-  ai.stack = await detectStack(app, await json(join(app, 'case.json')), await loadConfig())
+  ai.stack = await detectStack(app, await json(join(app, 'case.json')), await trialConfig(app))
   ai.metrics[phase === 'first' ? 'firstCodeSize' : 'finalCodeSize'] = ai.stack.codeSize
   await save(join(app, 'ai.json'), ai)
   console.log(JSON.stringify(results, null, 2))
@@ -337,6 +350,39 @@ async function measure(id) {
   console.log(JSON.stringify(totals))
 }
 
+async function perf(id, options) {
+  const app = appPath(id)
+  const ai = await json(join(app, 'ai.json'))
+  const spec = await json(join(app, 'case.json'))
+  const config = await trialConfig(app)
+  if (!performanceRequired(spec, config)) fail('This case declares no performance interactions')
+  const pkg = await json(join(app, 'package.json'))
+  if (!pkg.scripts?.['test:perf']) fail('App needs a test:perf script running perf/*.perf.js')
+  const timeoutSeconds = Number(options.timeout ?? 1800)
+  const round = (ai.metrics.performanceHistory?.length ?? 0) + (ai.metrics.performance ? 1 : 0) + 1
+  const base = `evidence/perf${round > 1 ? `-${round}` : ''}`
+  await mkdir(join(app, 'evidence'), { recursive: true })
+  await rm(join(app, `${base}.jsonl`), { force: true })
+  const started = Date.now()
+  const result = spawnSync('npm', ['run', 'test:perf'], { cwd: app, encoding: 'utf8', timeout: timeoutSeconds * 1000, maxBuffer: 16 * 1024 * 1024, env: { ...process.env, C2N_PERF_JSON: join(app, `${base}.jsonl`), C2N_CPU_THROTTLE: String(config.performance.cpuThrottle), npm_config_cache: process.env.npm_config_cache ?? '/tmp/c2n-benchmark-npm-cache' } })
+  await writeFile(join(app, `${base}.txt`), `$ npm run test:perf\nexit: ${result.status ?? 'unknown'}\n\n${result.stdout ?? ''}${result.stderr ?? ''}`)
+  const evaluation = await evaluatePerformance(join(app, `${base}.jsonl`), spec, config)
+  if (ai.metrics.performance) ai.metrics.performanceHistory = [...(ai.metrics.performanceHistory ?? []), ai.metrics.performance]
+  ai.metrics.performance = { at: new Date().toISOString(), sourceSha256: await sourceDigest(app), exitCode: result.status, durationMs: Date.now() - started, log: `${base}.txt`, samplesFile: `${base}.jsonl`, datasetRecords: spec.performance.datasetRecords, ...evaluation }
+  ai.metrics.interactionP95Ms = evaluation.interactionP95Ms
+  ai.metrics.initialLoadP95Ms = evaluation.initialLoadP95Ms
+  await save(join(app, 'ai.json'), ai)
+  for (const r of evaluation.results) console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.id} ${r.kind} ${JSON.stringify(r.measured)}${r.problems.length ? ` — ${r.problems.join('; ')}` : ''}`)
+  console.log(evaluation.allPassed ? 'All performance budgets met' : 'Performance budgets missed')
+}
+
+function perfSummary(ai) {
+  const measured = ai.metrics.performance
+  if (!measured) return `- Interaction p95: ${ai.metrics.interactionP95Ms ?? 'unavailable'} ms\n- Initial load p95: ${ai.metrics.initialLoadP95Ms ?? 'unavailable'} ms\n`
+  const rows = measured.results.map(r => `| ${r.id} | ${r.kind} | ${r.pass ? 'pass' : 'fail'} | ${Object.entries(r.measured ?? {}).filter(([, v]) => v != null).map(([k, v]) => `${k} ${v}`).join(', ') || '—'} | ${Object.entries(r.budget).map(([k, v]) => `${k} ≤ ${v}`).join(', ')} |`).join('\n')
+  return `- Dataset: ${measured.datasetRecords} records; ${measured.environment?.cpuThrottle ?? '?'}x CPU throttling on ${measured.environment?.cpu ?? 'unknown CPU'}\n- Budgets met: ${measured.results.filter(r => r.pass).length}/${measured.results.length}\n\n| ID | Kind | Result | Measured (p95) | Budget |\n| --- | --- | --- | --- | --- |\n${rows}\n`
+}
+
 async function summary(id) {
   const app = appPath(id)
   const ai = await json(join(app, 'ai.json'))
@@ -345,7 +391,7 @@ async function summary(id) {
   const table = ai.requirements.map(r => `| ${r.id} | ${r.firstAttempt} | ${r.final} | ${r.acceptance ?? 'pending'} | ${r.finalEvidence ?? '—'} |`).join('\n')
   const proposals = (ai.improvementProposals ?? []).slice(0, 3).map(p => `- **${p.priority}:** ${p.summary} (${p.evidence})`).join('\n') || '- No c2n proposal recorded yet.'
   const workflow = (ai.workflowImprovements ?? []).slice(0, 3).map(p => `- ${p}`).join('\n') || '- No agent workflow improvement recorded yet.'
-  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n- Interaction p95: ${ai.metrics.interactionP95Ms ?? 'unavailable'} ms (target ${spec.performance?.interactionP95Ms ?? 'not set'} ms)\n- Initial load p95: ${ai.metrics.initialLoadP95Ms ?? 'unavailable'} ms (target ${spec.performance?.initialLoadP95Ms ?? 'not set'} ms)\n\n## c2n recommendations\n\n${proposals}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
+  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n${perfSummary(ai)}\n## c2n recommendations\n\n${proposals}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
   await writeFile(join(app, 'SUMMARY.md'), content)
   console.log(`Wrote ${relative(root, join(app, 'SUMMARY.md'))}`)
 }
@@ -354,7 +400,7 @@ async function checkpoint(id) {
   const app = appPath(id)
   const ai = await json(join(app, 'ai.json'))
   const frozen = await json(join(app, 'case.json'))
-  validateCase(frozen, await loadConfig())
+  validateCase(frozen, await trialConfig(app))
   if (hash(await readFile(join(app, 'case.json'))) !== ai.caseSha256) fail('Frozen case changed')
   if (!ai.checks.first) fail('Run check --phase first before checkpoint')
   if (ai.requirements.some(r => !['pass', 'fail', 'untested'].includes(r.firstAttempt) || !r.firstEvidence?.trim())) fail('Every first-attempt result needs status and evidence or a reason')
@@ -371,12 +417,12 @@ async function validate(id, { complete = false } = {}) {
   const ai = await json(join(app, 'ai.json'))
   const caseText = await readFile(join(app, 'case.json'))
   const spec = JSON.parse(caseText)
-  const config = await loadConfig()
+  const config = await trialConfig(app)
   validateCase(spec, config)
   const errors = []
   if (ai.caseSha256 !== hash(caseText)) errors.push('Frozen case changed')
   const prompt = await readFile(join(app, 'PROMPT.md'), 'utf8').catch(() => '')
-  if (!prompt || ai.promptSha256 !== hash(prompt) || prompt !== renderPrompt(spec)) errors.push('Frozen developer prompt changed')
+  if (!prompt || ai.promptSha256 !== hash(prompt) || prompt !== renderPrompt(spec, config)) errors.push('Frozen developer prompt changed')
   if (ai.trialId !== id || ai.caseId !== spec.id || ai.complexity !== spec.complexity) errors.push('Trial metadata differs from case')
   const pkg = await json(join(app, 'package.json'))
   const detected = await detectStack(app, spec, config)
@@ -411,6 +457,16 @@ async function validate(id, { complete = false } = {}) {
     if (!result || !['pass', 'fail', 'untested'].includes(result.final) || !result.finalEvidence?.trim()) errors.push(`Final result or evidence missing for ${requirement.id}`)
   }
   if (!ai.checks.final) errors.push('Missing final build/test checks')
+  if (performanceRequired(spec, config)) {
+    const measured = ai.metrics.performance
+    if (!pkg.scripts?.['seed:perf'] || pkg.scripts['seed:perf'].includes('c2n-benchmark:')) errors.push(`Root package.json needs a working seed:perf script loading ${spec.performance.datasetRecords} records`)
+    if (!measured) errors.push('Missing performance measurements; run trial.mjs perf after the final check')
+    else {
+      if (measured.sourceSha256 !== ai.checks.final?.sourceSha256) errors.push('Performance was measured on different source than the last final check; run trial.mjs perf again')
+      for (const r of measured.results) if (!r.measured) errors.push(`Performance interaction ${r.id} was not measured (${r.problems.join('; ')})`)
+      if (ai.reviewer?.verdict === 'accepted' && !measured.allPassed) errors.push(`An accepted app must meet every performance budget: ${measured.results.filter(r => !r.pass).map(r => `${r.id} ${r.problems.join(', ')}`).join('; ')}`)
+    }
+  }
   for (const phase of ['first', 'final']) {
     const commands = ['build', 'e2e', ...(ai.checks[phase]?.test ? ['test'] : [])]
     for (const command of commands) if (!Number.isInteger(ai.checks[phase]?.[command]?.exitCode)) errors.push(`${phase} ${command} exit code missing`)
@@ -457,10 +513,23 @@ async function main() {
     console.log(JSON.stringify(await plan({ complexity: options.complexity, stackText: options.stack }, await loadConfig(), apps), null, 2))
   } else if (command === 'stack') {
     const app = appPath(id)
-    console.log(JSON.stringify(await detectStack(app, await json(join(app, 'case.json')), await loadConfig()), null, 2))
+    console.log(JSON.stringify(await detectStack(app, await json(join(app, 'case.json')), await trialConfig(app)), null, 2))
+  } else if (command === 'perf') {
+    await perf(id, argsOf(rest))
+  } else if (command === 'perf-check') {
+    // Scores a measurement file (for example the Product Owner's clean-copy run) against the case budgets.
+    const app = appPath(id)
+    const options = argsOf(rest)
+    if (!options.file) fail('perf-check needs --file <path relative to the trial folder>')
+    const evaluation = await evaluatePerformance(join(app, options.file), await json(join(app, 'case.json')), await trialConfig(app))
+    const out = options.out ?? 'review/perf-results.json'
+    await mkdir(dirname(join(app, out)), { recursive: true })
+    await save(join(app, out), evaluation)
+    for (const r of evaluation.results) console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.id} ${r.kind} ${JSON.stringify(r.measured)}${r.problems.length ? ` — ${r.problems.join('; ')}` : ''}`)
+    console.log(`${evaluation.allPassed ? 'All performance budgets met' : 'Performance budgets missed'}; wrote ${out}`)
   } else if (command === 'review-start') {
     const app = appPath(id)
-    const round = await reviewStart(root, app, id, await json(join(app, 'ai.json')), await json(join(app, 'case.json')), await loadConfig())
+    const round = await reviewStart(root, app, id, await json(join(app, 'ai.json')), await json(join(app, 'case.json')), await trialConfig(app))
     console.log(`Opened review round ${round}: fill apps/${id}/review.json; acceptance tests live in apps/${id}/acceptance/`)
   } else if (command === 'review-copy') {
     const options = argsOf(rest)
@@ -468,7 +537,7 @@ async function main() {
   } else if (command === 'review') {
     const app = appPath(id)
     const ai = await json(join(app, 'ai.json'))
-    const review = await reviewRecord(app, ai, await json(join(app, 'case.json')), await loadConfig(), await sourceDigest(app))
+    const review = await reviewRecord(app, ai, await json(join(app, 'case.json')), await trialConfig(app), await sourceDigest(app))
     await save(join(app, 'ai.json'), ai)
     console.log(`Round ${review.round}: ${review.verdict}`)
   } else if (command === 'start') await start(argsOf([id, ...rest].filter(Boolean)))
@@ -480,7 +549,7 @@ async function main() {
   else if (command === 'finish') await finish(id)
   else if (command === 'validate-all') {
     for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) if (entry.isDirectory()) await validate(entry.name)
-  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | stack ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | measure ID | summary ID | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID | validate-all')
+  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | stack ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID | validate-all')
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1 })

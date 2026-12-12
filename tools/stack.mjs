@@ -143,7 +143,7 @@ async function licenseOf(app, dir, name) {
 
 const codeExtensions = /\.(m?[jt]sx?|cjs|svelte|vue|astro|py|css|scss|html)$/
 const backendPath = /(^|\/)(api|server|backend|db|database|lib\/server|services|routes\/api|app\/api|pages\/api|workers?|jobs)(\/|$)|\.server\.[^/]+$|(^|\/)\+server\.[^/]+$|(^|\/)\+page\.server\.[^/]+$|(^|\/)hooks\.server\.[^/]+$|(^|\/)(middleware|seed|schema)\.[^/]+$|\.py$/
-const testPath = /(^|\/)(tests?|__tests__|e2e|spec)(\/|$)|\.(test|spec)\.[^/]+$/
+const testPath = /(^|\/)(tests?|__tests__|e2e|spec|perf)(\/|$)|\.(test|spec)\.[^/]+$/
 
 // Hand-written source size, split into app code and test code, to compare how much each trial wrote itself.
 export async function codeSize(app) {

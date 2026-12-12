@@ -33,6 +33,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await cp(join(source, 'tools', 'trial.mjs'), join(root, 'tools', 'trial.mjs'))
     await cp(join(source, 'tools', 'stack.mjs'), join(root, 'tools', 'stack.mjs'))
     await cp(join(source, 'tools', 'review.mjs'), join(root, 'tools', 'review.mjs'))
+    await cp(join(source, 'tools', 'perf.mjs'), join(root, 'tools', 'perf.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
@@ -138,6 +139,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await cp(join(source, 'tools', 'trial.mjs'), join(root, 'tools', 'trial.mjs'))
     await cp(join(source, 'tools', 'stack.mjs'), join(root, 'tools', 'stack.mjs'))
     await cp(join(source, 'tools', 'review.mjs'), join(root, 'tools', 'review.mjs'))
+    await cp(join(source, 'tools', 'perf.mjs'), join(root, 'tools', 'perf.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -187,7 +189,7 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -242,7 +244,8 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
     await writeFile(join(app, 'api', 'main.py'), 'app = FastAPI()\n')
     await writeFile(join(app, 'web', 'src', 'routes', 'expenses', 'grid.test.ts'), 't1\nt2\n')
     const size = JSON.parse(run('stack', id).stdout).codeSize
-    assert.deepEqual([size.uiLines, size.backendLines, size.testLines, size.uiShare], [8, 2, 29, 0.8])
+    assert.deepEqual([size.uiLines, size.backendLines, size.uiShare], [8, 2, 0.8])
+    assert.ok(size.testLines > 29, 'workflow and perf harness files count as test code')
     const counts = JSON.parse(run('plan', '--complexity', 'medium').stdout).frontendTrialCounts
     assert.equal(counts.nextjs, 1)
   } finally { await rm(root, { recursive: true, force: true }) }
@@ -253,7 +256,7 @@ test('every case is a real app with server-side data and authentication', async 
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -315,7 +318,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -334,7 +337,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
     const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
     assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12'])
-    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services'])
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'performance'])
     assert.equal(opened.baseline.length, 9)
     assert.match(run('review-start', id).stderr, /review\.json is open/)
     assert.match(run('review', id).stderr, /Run check --phase final/)
@@ -380,5 +383,85 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     const copied = spawnSync('find', [copyTo, '-printf', '%P\n'], { encoding: 'utf8' }).stdout.split('\n')
     for (const name of ['package.json', 'case.json', '.env.example', 'src/fix.js']) assert.ok(copied.includes(name), name)
     for (const name of ['node_modules', '.env', 'dev.db', 'review.json', 'review', 'acceptance', 'ai.json']) assert.ok(!copied.includes(name), name)
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
+
+test('performance budgets are declared, measured on the reviewed source and enforced', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'c2n-trial-test-'))
+  try {
+    await mkdir(join(root, 'tools'))
+    await mkdir(join(root, 'cases'))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
+    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
+    const base = JSON.parse(await readFile(join(source, 'cases', 'expense-v1.json'), 'utf8'))
+    const attempt = async (change, pattern) => {
+      const spec = structuredClone(base)
+      spec.id = 'variant'
+      change(spec)
+      await writeFile(join(root, 'cases', 'variant.json'), JSON.stringify(spec))
+      assert.match(run('start', '--case', 'variant', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, pattern)
+    }
+    await attempt(spec => { spec.performance.datasetRecords = 500 }, /at least 5000 records/)
+    await attempt(spec => { spec.performance.interactions = spec.performance.interactions.filter(i => i.kind !== 'filter') }, /needs a filter performance interaction/)
+    await attempt(spec => { spec.performance.interactions = spec.performance.interactions.slice(0, 3) }, /at least 4 performance interactions/)
+    await attempt(spec => { spec.performance.interactions[1].budget = { completeP95Ms: 900 } }, /looser than the default 300/)
+    await attempt(spec => { spec.performance.interactions[1].kind = 'teleport' }, /kind must be one of/)
+    await attempt(spec => { spec.performance.interactions[1].scenarioIds = ['S99'] }, /scenarioIds/)
+
+    await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
+    const id = run('start', '--case', 'expense-v1', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stdout.trim()
+    const app = join(root, 'apps', id)
+    const prompt = await readFile(join(app, 'PROMPT.md'), 'utf8')
+    assert.match(prompt, /## Performance: smooth with large data/)
+    assert.match(prompt, /\| P2 \| filter \| .* \| S2, S4 \| completeP95Ms ≤ 300 \|/)
+    assert.match(prompt, /\| P6 \| open \| .* \| completeP95Ms ≤ 100 \|/)
+    const pkg = JSON.parse(await readFile(join(app, 'package.json'), 'utf8'))
+    assert.match(pkg.scripts['seed:perf'], /seed 5000 records/)
+    for (const file of ['playwright.perf.config.js', 'perf/helpers.js', 'perf/example.perf.js', 'benchmark.config.json']) await readFile(join(app, file))
+
+    // Fake measurement run: P1-P6 meet their budgets, P7 misses it, nothing else measured on mobile.
+    const lines = [
+      { type: 'load', id: 'P1', samples: 5, lcpP95Ms: 900, clsMax: 0.01, usableP95Ms: 1200 },
+      ...['P2', 'P3'].map(id => ({ type: 'interaction', id, samples: 20, completeP50Ms: 80, completeP95Ms: 140, inpP95Ms: 40 })),
+      { type: 'interaction', id: 'P4', samples: 20, completeP50Ms: 60, completeP95Ms: 90, inpP95Ms: 30 },
+      { type: 'interaction', id: 'P5', samples: 20, completeP50Ms: 20, completeP95Ms: 35, inpP95Ms: 24 },
+      { type: 'interaction', id: 'P6', samples: 20, completeP50Ms: 40, completeP95Ms: 70, inpP95Ms: 32 },
+      { type: 'interaction', id: 'P7', samples: 20, completeP50Ms: 310, completeP95Ms: 480, inpP95Ms: 260 }
+    ].map(line => JSON.stringify({ ...line, project: 'desktop', cpuThrottle: 4, cpu: 'test cpu', viewport: { width: 1366, height: 768 } })).join('\n')
+    await writeFile(join(app, 'fake-perf.mjs'), `import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.C2N_PERF_JSON, ${JSON.stringify(lines + '\n')})\nif (process.env.C2N_CPU_THROTTLE !== '4') process.exit(3)\n`)
+    pkg.scripts['test:perf'] = 'node fake-perf.mjs'
+    pkg.scripts['seed:perf'] = 'node seed.js --records 5000'
+    await writeFile(join(app, 'package.json'), JSON.stringify(pkg))
+    const measured = run('perf', id)
+    assert.equal(measured.status, 0, measured.stderr)
+    assert.match(measured.stdout, /PASS P2 filter/)
+    assert.match(measured.stdout, /FAIL P7 bulk .*completeP95Ms 480 > 300; inpP95Ms 260 > 200/)
+    assert.match(measured.stdout, /Performance budgets missed/)
+    let ai = JSON.parse(await readFile(join(app, 'ai.json'), 'utf8'))
+    assert.equal(ai.metrics.performance.exitCode, 0)
+    assert.equal(ai.metrics.interactionP95Ms, 480)
+    assert.equal(ai.metrics.initialLoadP95Ms, 1200)
+    assert.equal(ai.metrics.performance.allPassed, false)
+
+    ai.checks.final = { build: { exitCode: 0 }, e2e: { exitCode: 0, scenarios: {} }, sourceSha256: 'older-source' }
+    ai.reviewer = { verdict: 'accepted', evidence: 'review.json' }
+    await writeFile(join(app, 'ai.json'), JSON.stringify(ai))
+    const checked = run('validate', id).stderr
+    assert.match(checked, /measured on different source than the last final check/)
+    assert.match(checked, /must meet every performance budget: P7 completeP95Ms 480 > 300/)
+
+    await writeFile(join(app, 'fake-perf.mjs'), `import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.C2N_PERF_JSON, ${JSON.stringify(lines.split('\n').slice(0, 6).join('\n') + '\n')})\n`)
+    assert.equal(run('perf', id).status, 0)
+    ai = JSON.parse(await readFile(join(app, 'ai.json'), 'utf8'))
+    assert.equal(ai.metrics.performanceHistory.length, 1)
+    assert.deepEqual(ai.metrics.performance.results.find(r => r.id === 'P7').problems, ['not measured on the desktop project'])
+    assert.match(run('validate', id).stderr, /Performance interaction P7 was not measured/)
+    await mkdir(join(app, 'review'), { recursive: true })
+    await writeFile(join(app, 'review', 'perf.jsonl'), lines + '\n')
+    const scored = run('perf-check', id, '--file', 'review/perf.jsonl')
+    assert.match(scored.stdout, /FAIL P7 bulk/)
+    assert.equal(JSON.parse(await readFile(join(app, 'review', 'perf-results.json'), 'utf8')).results.length, 7)
   } finally { await rm(root, { recursive: true, force: true }) }
 })

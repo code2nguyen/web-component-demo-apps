@@ -29,7 +29,8 @@
         "complex-form",
         "loading-empty-error-states",
         "responsive-navigation"
-      ]
+      ],
+      "performance": null
     },
     "medium": {
       "requirements": [
@@ -43,6 +44,7 @@
         "workflow",
         "integration",
         "accessibility",
+        "performance",
         "build"
       ],
       "guidance": "Two or more roles with a role-dependent workflow; 8-12 requirements, at least 75% UI-focused (data grid, forms, dialogs, dashboards, bulk actions, optimistic updates, keyboard flows); backend limited to auth, authorization, validation and persistence through libraries; supporting services only when they serve the UX; hundreds of records; keyboard and 375px journeys.",
@@ -59,7 +61,17 @@
         "optimistic-undo",
         "loading-empty-error-states",
         "responsive-navigation"
-      ]
+      ],
+      "performance": {
+        "minInteractions": 4,
+        "minDatasetRecords": 5000,
+        "requiredKinds": [
+          "load",
+          "filter",
+          "open",
+          "input"
+        ]
+      }
     },
     "complex": {
       "requirements": [
@@ -76,7 +88,7 @@
         "build",
         "performance"
       ],
-      "guidance": "Three or more roles with a permission matrix; 12-18 requirements, at least 75% UI-focused, across several screens including account lifecycle; thousands of records with virtualization; real-time or collaborative UI; at least one supporting service; explicit p95 interaction targets measured with a repeatable workload.",
+      "guidance": "Three or more roles with a permission matrix; 12-18 requirements, at least 75% UI-focused, across several screens including account lifecycle; at least 100,000 records with virtualized grids and lists that stay smooth; real-time or collaborative UI; at least one supporting service; explicit p95 interaction targets measured with a repeatable workload.",
       "requiredAreas": [
         "authentication",
         "authorization",
@@ -96,7 +108,20 @@
         "command-palette",
         "loading-empty-error-states",
         "responsive-navigation"
-      ]
+      ],
+      "performance": {
+        "minInteractions": 8,
+        "minDatasetRecords": 100000,
+        "requiredKinds": [
+          "load",
+          "filter",
+          "sort",
+          "open",
+          "input",
+          "scroll",
+          "bulk"
+        ]
+      }
     }
   },
   "stack": {
@@ -761,6 +786,11 @@
         "id": "local-services",
         "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
         "when": "services"
+      },
+      {
+        "id": "performance",
+        "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
+        "when": "performance"
       }
     ]
   },
@@ -1127,5 +1157,84 @@
       "settings-preferences": "User preferences that persist and apply immediately"
     },
     "screensNote": "List the main screens with their purpose; each pattern names the requirements that use it."
+  },
+  "performance": {
+    "cpuThrottle": 4,
+    "measureProject": "desktop",
+    "inpP95Ms": 200,
+    "minSamples": {
+      "interaction": 15,
+      "scroll": 100,
+      "load": 3
+    },
+    "kinds": {
+      "input": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 50
+        },
+        "meaning": "Typing or toggling a control reflects immediately"
+      },
+      "open": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 150
+        },
+        "meaning": "Opening a drawer, dialog, menu, palette or detail view"
+      },
+      "filter": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 300
+        },
+        "meaning": "Filtering or searching a large dataset until results show"
+      },
+      "sort": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 300
+        },
+        "meaning": "Sorting a large dataset until rows show in the new order"
+      },
+      "bulk": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 300
+        },
+        "meaning": "Selecting many rows or applying a bulk or optimistic action"
+      },
+      "navigate": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 500
+        },
+        "meaning": "Moving between screens until the target is usable"
+      },
+      "drag": {
+        "type": "interaction",
+        "budget": {
+          "completeP95Ms": 50
+        },
+        "meaning": "Drag feedback follows the pointer"
+      },
+      "scroll": {
+        "type": "scroll",
+        "budget": {
+          "frameP95Ms": 20,
+          "droppedPct": 5
+        },
+        "meaning": "Scrolling a large list or grid"
+      },
+      "load": {
+        "type": "load",
+        "budget": {
+          "lcpP95Ms": 2500,
+          "clsMax": 0.1,
+          "usableP95Ms": 3000
+        },
+        "meaning": "Cold load of a data-heavy screen until usable"
+      }
+    },
+    "note": "Measured in Chromium with 4x CPU throttling on the desktop project against the seed:perf dataset; budgets may be made stricter per interaction, never looser."
   }
 }

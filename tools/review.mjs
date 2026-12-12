@@ -37,7 +37,8 @@ export async function sourceDigest(app) {
 
 function requiredChecks(spec, config) {
   const areas = new Set(spec.requirements.flatMap(r => r.areas ?? []))
-  return (config.review?.checks ?? []).filter(check => !check.when || (check.when === 'services' ? (spec.services ?? []).length > 0 : areas.has(check.when)))
+  const applies = when => when === 'services' ? (spec.services ?? []).length > 0 : when === 'performance' ? Boolean(spec.performance?.interactions?.length) : areas.has(when)
+  return (config.review?.checks ?? []).filter(check => !check.when || applies(check.when))
 }
 
 function skeleton(id, round, spec, config) {
@@ -73,6 +74,7 @@ export async function reviewStart(root, app, id, ai, spec, config) {
   }
   await mkdir(join(app, 'review'), { recursive: true })
   if (!await exists(join(app, 'acceptance'))) await cp(join(root, 'templates', 'acceptance'), join(app, 'acceptance'), { recursive: true })
+  if (spec.performance?.interactions?.length && !await exists(join(app, 'acceptance', 'tests', 'perf-helpers.js'))) await cp(join(root, 'templates', 'perf', 'perf-helpers.js'), join(app, 'acceptance', 'tests', 'perf-helpers.js'))
   await save(path, skeleton(id, round, spec, config))
   return round
 }

@@ -488,15 +488,76 @@
     }
   ],
   "performance": {
-    "interactionP95Ms": 200,
-    "initialLoadP95Ms": 2000,
-    "datasetRecords": 250
+    "datasetRecords": 5000,
+    "interactions": [
+      {
+        "id": "P1",
+        "kind": "load",
+        "description": "Cold load of the expenses screen as the reviewer until the first page of grid rows and the totals are visible",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P2",
+        "kind": "filter",
+        "description": "Select a category and the pending status until the grid rows and totals reflect both filters",
+        "scenarioIds": [
+          "S2",
+          "S4"
+        ]
+      },
+      {
+        "id": "P3",
+        "kind": "sort",
+        "description": "Sort the filtered grid by amount until the rows show in the new order",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P4",
+        "kind": "open",
+        "description": "Open an expense from the grid until the detail drawer shows its data",
+        "scenarioIds": [
+          "S3"
+        ]
+      },
+      {
+        "id": "P5",
+        "kind": "input",
+        "description": "Type in the category combobox until matching suggestions are visible",
+        "scenarioIds": [
+          "S1"
+        ]
+      },
+      {
+        "id": "P6",
+        "kind": "open",
+        "description": "Press Ctrl/Cmd+K until the command palette is visible with focus in its search field",
+        "scenarioIds": [
+          "S10"
+        ],
+        "budget": {
+          "completeP95Ms": 100
+        }
+      },
+      {
+        "id": "P7",
+        "kind": "bulk",
+        "description": "Select all 50 pending rows on the page and approve them until every row shows approved",
+        "scenarioIds": [
+          "S9"
+        ]
+      }
+    ]
   },
   "acceptance": {
     "testKinds": [
       "workflow",
       "integration",
       "accessibility",
+      "performance",
       "build"
     ],
     "notes": "Exercise every requirement with representative and invalid data; prove authentication and authorization through direct API calls as well as the UI; judge each UI pattern on desktop and at 375px."
