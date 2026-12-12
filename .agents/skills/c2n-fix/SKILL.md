@@ -1,6 +1,6 @@
 ---
 name: c2n-fix
-description: Use when the user says "fix c2n", "c2n fix", or asks to implement benchmark findings upstream. Read the selected demo app report, fix and test code2nguyen/web-components, open a PR against develop, then link it back in the benchmark report.
+description: Use when the user says "fix c2n", "c2n fix", or asks to implement benchmark findings upstream. Read the selected demo app report, fix and test code2nguyen/web-components, open two PRs targeting develop, one for the upstream fixes and one for the linked report in code2nguyen/web-component-demo-apps.
 ---
 
 # Fix c2n from a benchmark
@@ -21,10 +21,19 @@ This is a post-benchmark task. Work in two separate checkouts. The source of fin
 3. Reproduce each issue on the current base and compare with the version pinned in the report. Implement the smallest compatible upstream changes, including examples, docs and generated outputs as required. Add regression coverage for the reported behavior. For discovery improvements, test representative user queries and justified fallback cases against the actual tool. Record evidence for already fixed, unsupported or deferred items. Never manufacture a diff or an empty PR.
 4. Exercise affected package tests and the original workflow or a minimal consumer reproduction. Keep any local-package integration experiment in a disposable copy. Verify keyboard, accessibility and mobile behavior where relevant. For tooling changes follow the architecture guide's build, smoke, reachability and installer checks. Follow the current upstream pre-PR checklist, including repeated code review, security review, applicable modern-web and screenshot reviews, `pnpm run check:pr` and the full browser suite for behavior changes. Resolve findings. Report any unavailable checks honestly.
 
-## Open the PR and close the loop
+## Open two pull requests, one per repository
+
+Use separate feature branches targeting each repository's `develop`. Never push directly to either `develop` branch. Reuse matching PRs and branches on retries. Leave both PRs for review.
+
+### 1. Library PR in web-components
 
 1. Review the diff, stage only intended files, use scoped Conventional Commits and follow the upstream fixup policy. Push the feature branch. Open or update a PR in `code2nguyen/web-components` targeting `develop`. Include the trial ID, benchmark report permalink pinned to its original commit, reproduced issues, implementation, tests, compatibility risks and remaining findings. Attach the PR to the task where supported. Do not merge, release or publish packages.
 2. Verify the actual URL, base, head commit and scope via GitHub. If a matching PR already covers the work, reuse its URL. If no PR exists, do not insert a placeholder. Report concrete blockers and preserve work so the next invocation can resume.
-3. Back in the benchmark root, run `node tools/c2n-fix.mjs link "<trial-id>" "<verified-pr-url>" "<findings addressed>"` for each relevant PR. It uses authenticated `gh api` and writes only the selected REPORT.md. If the CLI is unavailable, verify the PR via the GitHub connector and add the equivalent Markdown link once under **Upstream pull requests**, outside generated sections. Include the findings addressed. Distinguish open work from merged or released changes.
-4. Run `node tools/trial.mjs validate "<trial-id>"` and inspect the report diff. Preserve every benchmark result, source hash, checkpoint, review and generated recommendation. Commit only the report change in the benchmark repo, push it to `develop` and verify the remote link. If the link is already present, verify it is published before skipping the commit. If this push fails, return the existing upstream PR URL and the exact report publication blocker. Never create a second PR just to retry the backlink.
-5. Give the user the upstream PR and updated report URLs, tests run and any outstanding items. If no upstream change was warranted, explain why with evidence.
+
+### 2. Report PR in web-component-demo-apps
+
+1. Search `code2nguyen/web-component-demo-apps` for an existing report PR by trial ID and upstream URL. Resume its branch if open. Otherwise create a branch such as `docs/c2n-fix-<trial-id>` from the latest `origin/develop` before editing the report. If the verified link is already on develop and no update is needed, return the existing report or merged PR without creating an empty PR.
+2. Run `node tools/c2n-fix.mjs link "<trial-id>" "<verified-upstream-pr-url>" "<findings addressed>"` in the benchmark root. The helper verifies the library PR via GitHub and edits only the selected REPORT.md. If the CLI is unavailable, verify via the GitHub connector and add the equivalent link once under **Upstream pull requests**, outside generated sections. Distinguish proposed fixes from merged or released changes.
+3. Run `node tools/trial.mjs validate "<trial-id>"` and inspect the diff against the base. Preserve benchmark results, hashes, checkpoints, reviews and generated recommendations. Commit only the report change and push the feature branch.
+4. Open or update the demo app PR targeting `develop`. Include the trial ID, verified upstream PR URL, findings and validation result. Verify the repository, base, head commit, report diff and upstream link on GitHub. Attach both PRs where supported. If this step fails, preserve the branch and return the upstream URL and exact blocker. Resume just the report PR on retry.
+5. Return both PR URLs, the report URL pinned to the demo app PR head, tests and outstanding items. Do not claim the report is on develop until merged. If no upstream change was warranted, explain why with evidence.

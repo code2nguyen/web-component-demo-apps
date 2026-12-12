@@ -6,9 +6,9 @@ Independent applications built with [`@c2n/components`](https://github.com/code2
 
 In this repo, say **fix c2n** or invoke `$c2n-fix` in Codex or `/c2n-fix` in Claude Code. Name a trial, case or app to select it. For example, `$c2n-fix Repair Desk` covers the report’s upstream recommendations, while `$c2n-fix repair-desk-v1 only autocomplete accessibility` narrows the scope. Without a selector, the skill uses the trial in context or the latest completed trial.
 
-The [skill](.agents/skills/c2n-fix/SKILL.md) reads the evidence, checks out [web-components](https://github.com/code2nguyen/web-components) separately and verifies each finding against current develop. It implements and tests fixes, opens or reuses an upstream PR and publishes the verified link under **Upstream pull requests** in the original report. Reruns preserve benchmark measurements and avoid duplicate links. No merge or release is performed.
+The [skill](.agents/skills/c2n-fix/SKILL.md) reads the evidence, checks out [web-components](https://github.com/code2nguyen/web-components) separately and verifies each finding against current develop. It opens or reuses **two PRs**, each targeting its own repository’s `develop` branch. The first contains the tested fixes in `web-components`. The second updates the original report in `web-component-demo-apps` with the verified library PR link under **Upstream pull requests**. The skill returns both PR URLs and a preview of the report. Reruns preserve benchmark measurements and avoid duplicate links. No merge or release is performed.
 
-Use `node tools/c2n-fix.mjs list` to find trial IDs. To resume just the link step after a PR exists, use `node tools/c2n-fix.mjs link "<trial-id>" "<pr-url>" "<findings addressed>"` with authenticated GitHub CLI access. The helper edits the local report. The skill handles validation, commit and push.
+Use `node tools/c2n-fix.mjs list` to find trial IDs. To resume just the link step after a PR exists, use `node tools/c2n-fix.mjs link "<trial-id>" "<pr-url>" "<findings addressed>"` with authenticated GitHub CLI access. The helper edits the local report. The skill validates the report, pushes a feature branch and opens or updates the report PR. Neither repository receives a direct push to `develop`.
 
 ## Run a trial
 
