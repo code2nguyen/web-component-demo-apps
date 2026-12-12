@@ -146,6 +146,7 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 
 | Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) | UI share |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | seedbank-v1 | medium | Vite / none / localStorage | docs | Codex / GPT-6 | 1.0.36 | 5/6 | 6/6 | [6/6](apps/seedbank-v1-codex-docs-20261212153613-58b57f/REPORT.md#product-owner-review) | accepted | — | — |
 | [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1255 (2) | 89% |
 
 ## Repository layout
@@ -246,6 +247,9 @@ This repository evaluates AI use of c2n. The [c2n component lab](https://github.
 
 ## Completed trials
 
-| Application | Scope | Mode | Result |
-| --- | --- | --- | --- |
-| [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | Medium · garden seed inventory | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 6/6 |
+See the [Trial catalog](#trial-catalog) for first attempts, stack details and blocked trials. Each result shows the Product Owner verdict and final requirement count.
+
+| Application | Scope | Mode | Result | Findings |
+| --- | --- | --- | --- | --- |
+| [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | Medium · garden seed inventory | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 6/6 | [Report](apps/seedbank-v1-codex-docs-20261212153613-58b57f/REPORT.md) |
+| [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | Medium · bicycle repair tickets | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 8/8 | [Report](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/REPORT.md) |
