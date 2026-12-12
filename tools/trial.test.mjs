@@ -35,6 +35,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await cp(join(source, 'tools', 'review.mjs'), join(root, 'tools', 'review.mjs'))
     await cp(join(source, 'tools', 'perf.mjs'), join(root, 'tools', 'perf.mjs'))
     await cp(join(source, 'tools', 'realism.mjs'), join(root, 'tools', 'realism.mjs'))
+    await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
@@ -111,6 +112,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     assert.equal(JSON.parse(await readFile(aiPath, 'utf8')).reviewer.verdict, 'accepted')
     assert.equal(run('summary', id).status, 0)
     assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /Product Owner acceptance \(blind tests, round 1\): 4\/4/)
+    assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /## Proposed c2n components\n\n- None\./)
     assert.equal(run('validate', id).status, 0, run('validate', id).stderr)
     const stamped = JSON.parse(await readFile(aiPath, 'utf8'))
     stamped.requirements[0].firstAttempt = 'pass'
@@ -144,6 +146,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await cp(join(source, 'tools', 'review.mjs'), join(root, 'tools', 'review.mjs'))
     await cp(join(source, 'tools', 'perf.mjs'), join(root, 'tools', 'perf.mjs'))
     await cp(join(source, 'tools', 'realism.mjs'), join(root, 'tools', 'realism.mjs'))
+    await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -185,6 +188,9 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     assert.deepEqual(recorded.e2e.scenarios.S1, { tests: 1, passed: true })
     assert.deepEqual(recorded.e2e.scenarios.S2, { tests: 1, passed: false })
     assert.deepEqual(recorded.e2e.scenarios.S10, { tests: 0, passed: false })
+    const patterns = JSON.parse(await readFile(join(app, 'ai.json'), 'utf8')).repeatedPatterns
+    assert.equal(patterns.phase, 'first')
+    assert.deepEqual(patterns.candidates, [])
   } finally { await rm(root, { recursive: true, force: true }) }
 })
 
@@ -193,7 +199,7 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -260,7 +266,7 @@ test('every case is a real app with server-side data and authentication', async 
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -322,7 +328,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -395,7 +401,7 @@ test('performance budgets are declared, measured on the reviewed source and enfo
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -492,7 +498,7 @@ test('cases declare messy data and edge cases, and every edge case gets a workfl
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -529,4 +535,51 @@ test('cases declare messy data and edge cases, and every edge case gets a workfl
     const planned = JSON.parse(run('plan', '--complexity', 'complex').stdout)
     assert.ok(planned.realism.level.requiredEdgeCases.includes('concurrent-edit'))
   } finally { await rm(root, { recursive: true, force: true }) }
+})
+
+test('repeated c2n compositions are detected and back new component proposals', async () => {
+  const { componentProposalErrors, detectPatterns } = await import('./patterns.mjs')
+  const app = await mkdtemp(join(tmpdir(), 'c2n-patterns-test-'))
+  try {
+    await mkdir(join(app, 'src', 'views'), { recursive: true })
+    await mkdir(join(app, 'src', 'components'), { recursive: true })
+    await mkdir(join(app, 'e2e'), { recursive: true })
+    await mkdir(join(app, 'node_modules', '@c2n', 'components'), { recursive: true })
+    await writeFile(join(app, 'node_modules', '@c2n', 'components', 'custom-elements.json'), JSON.stringify({ modules: [{ declarations: [{ tagName: 'c2-chip' }, { tagName: 'c2-select' }, { tagName: 'c2-search-field' }] }] }))
+    const filterBar = label => `<div class="filters">\n  <c2-search-field label="${label}"></c2-search-field>\n  <c2-select label="Status"></c2-select>\n  <c2-chip-group><c2-chip>All</c2-chip></c2-chip-group>\n</div>`
+    for (const view of ['expenses', 'reports', 'people']) await writeFile(join(app, 'src', 'views', `${view}.js`), `export const render = () => \`\n<h1>${view}</h1>\n${filterBar(view)}\n<c2-data-grid></c2-data-grid>\`\n`)
+    await writeFile(join(app, 'src', 'components', 'EmptyState.jsx'), 'export default function EmptyState() { return <section><c2-icon name="inbox" /><c2-button>Clear filters</c2-button></section> }\n')
+    for (const page of ['A', 'B']) await writeFile(join(app, 'src', `${page}.jsx`), `import EmptyState from './components/EmptyState'\nexport default () => <main><EmptyState /></main>\n`)
+    await writeFile(join(app, 'e2e', 'copy.spec.js'), filterBar('test') + filterBar('test') + filterBar('test'))
+
+    const found = await detectPatterns(app)
+    const markup = found.candidates.find(c => c.kind === 'repeated-markup')
+    assert.ok(markup, JSON.stringify(found, null, 2))
+    assert.match(markup.signature, /^div\(c2-search-field,c2-select,c2-chip-group\(c2-chip\)\)$/)
+    assert.deepEqual(markup.occurrences.map(o => o.file).sort(), ['src/views/expenses.js', 'src/views/people.js', 'src/views/reports.js'])
+    assert.equal(markup.occurrences[0].line, 3)
+    const wrapper = found.candidates.find(c => c.kind === 'wrapper-component')
+    assert.equal(wrapper.signature, 'EmptyState wraps c2-button, c2-icon')
+    assert.equal(wrapper.occurrences.length, 2)
+    assert.ok(!found.candidates.some(c => c.signature.startsWith('c2-chip-group')), 'nested parts of a larger repeat are not reported separately')
+
+    const ai = { repeatedPatterns: found, componentProposals: [] }
+    assert.match((await componentProposalErrors(app, ai)).join('\n'), /repeats 2 c2n composition\(s\).*propose a new c2n component/)
+    assert.deepEqual(await componentProposalErrors(app, { ...ai, componentProposalsNote: 'Each filter bar differs by domain; a shared component would need too many options.' }), [])
+    const proposal = {
+      name: 'c2-filter-bar', priority: 'P2', summary: 'A responsive filter bar that collapses into a drawer at 375px.',
+      pattern: 'search field, status select and chip group above every grid', replaces: ['c2-search-field', 'c2-select', 'c2-chip-group'],
+      whyNotComposition: 'Each view re-implements collapsing, clear-all and URL sync.',
+      api: { properties: ['filters', 'collapsed'], events: ['c2-filter-change'], slots: ['default', 'actions'] },
+      occurrences: markup.occurrences
+    }
+    assert.deepEqual(await componentProposalErrors(app, { ...ai, componentProposals: [proposal] }), [])
+    const errors = (await componentProposalErrors(app, { ...ai, componentProposals: [{ ...proposal, name: 'c2-chip' }, { ...proposal, name: 'FilterBar' }, { ...proposal, api: {}, occurrences: [{ file: 'src/missing.js' }], whyNotComposition: '' }] })).join('\n')
+    assert.match(errors, /c2-chip already exists in c2n; record changes to it in improvementProposals/)
+    assert.match(errors, /FilterBar must be a c2- tag name/)
+    assert.match(errors, /needs whyNotComposition/)
+    assert.match(errors, /needs an api sketch/)
+    assert.match(errors, /needs at least two occurrences/)
+    assert.match(errors, /src\/missing.js does not exist/)
+  } finally { await rm(app, { recursive: true, force: true }) }
 })

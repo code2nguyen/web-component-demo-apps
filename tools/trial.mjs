@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { journeys, reviewCopy, reviewErrors, reviewRecord, reviewStart, sourceDigest, sourceFiles } from './review.mjs'
 import { renderRealism, validateRealism } from './realism.mjs'
+import { componentProposalErrors, detectPatterns } from './patterns.mjs'
 import { evaluatePerformance, performanceRequired, renderPerformance, validatePerformance } from './perf.mjs'
 import { detectStack, plan, renderStack, stackErrors, validateStack } from './stack.mjs'
 
@@ -267,7 +268,7 @@ async function start(options) {
       checks: { first: null, final: null }, browserTestsRequired: needsBrowser(caseData),
       reviewer: { independent: false, verdict: 'pending', evidence: null }, reviewRounds: [],
       correctionCycles: 0, humanInterventions: [], apiMistakes: [], documentationLookups: [], componentsUsed: [], customImplementations: [],
-      improvementProposals: [], workflowImprovements: [],
+      improvementProposals: [], componentProposals: [], componentProposalsNote: null, repeatedPatterns: null, workflowImprovements: [],
       metrics: { firstCodeSize: null, finalCodeSize: null, inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null },
       measurementNotes: []
     })
@@ -323,6 +324,8 @@ async function check(id, options) {
   ai.checks[phase] = results
   ai.stack = await detectStack(app, await json(join(app, 'case.json')), await trialConfig(app))
   ai.metrics[phase === 'first' ? 'firstCodeSize' : 'finalCodeSize'] = ai.stack.codeSize
+  ai.repeatedPatterns = { phase, ...await detectPatterns(app) }
+  if (ai.repeatedPatterns.candidates.length) console.warn(`note: ${ai.repeatedPatterns.candidates.length} repeated c2n composition(s) found; consider proposing new c2n components (node tools/trial.mjs patterns ${id})`)
   await save(join(app, 'ai.json'), ai)
   console.log(JSON.stringify(results, null, 2))
 }
@@ -393,8 +396,9 @@ async function summary(id) {
   const successes = field => `${ai.requirements.filter(r => r[field] === 'pass').length}/${ai.requirements.length}`
   const table = ai.requirements.map(r => `| ${r.id} | ${r.firstAttempt} | ${r.final} | ${r.acceptance ?? 'pending'} | ${r.finalEvidence ?? '—'} |`).join('\n')
   const proposals = (ai.improvementProposals ?? []).slice(0, 3).map(p => `- **${p.priority}:** ${p.summary} (${p.evidence})`).join('\n') || '- No c2n proposal recorded yet.'
+  const components = (ai.componentProposals ?? []).map(p => `- **${p.name}** (${p.priority}): ${p.summary} Replaces ${p.replaces.join(', ')}; repeated ${p.occurrences.length} times (${[...new Set(p.occurrences.map(o => o.file))].join(', ')}).`).join('\n') || `- None. ${ai.componentProposalsNote ?? ''}`.trim()
   const workflow = (ai.workflowImprovements ?? []).slice(0, 3).map(p => `- ${p}`).join('\n') || '- No agent workflow improvement recorded yet.'
-  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n${perfSummary(ai)}\n## c2n recommendations\n\n${proposals}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
+  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n${perfSummary(ai)}\n## c2n recommendations\n\n${proposals}\n\n## Proposed c2n components\n\n${components}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
   await writeFile(join(app, 'SUMMARY.md'), content)
   console.log(`Wrote ${relative(root, join(app, 'SUMMARY.md'))}`)
 }
@@ -484,6 +488,7 @@ async function validate(id, { complete = false } = {}) {
   }
   if (ai.reviewer?.verdict === 'accepted' && (ai.checks.final?.build?.exitCode !== 0 || ai.checks.final?.e2e?.exitCode !== 0 || (ai.checks.final?.test && ai.checks.final.test.exitCode !== 0))) errors.push('Accepted app must pass the final build and workflow tests')
   if (!Array.isArray(ai.improvementProposals) || !ai.improvementProposals.some(p => p.summary?.trim() && p.priority?.trim() && p.evidence?.trim())) errors.push('Add an evidence-backed c2n improvement proposal')
+  errors.push(...await componentProposalErrors(app, { ...ai, componentProposals: ai.componentProposals ?? [] }))
   if (!Array.isArray(ai.workflowImprovements) || !ai.workflowImprovements.some(p => typeof p === 'string' && p.trim())) errors.push('Add an agent workflow improvement')
   for (const name of ['README.md', 'REPORT.md', 'SUMMARY.md']) {
     try {
@@ -522,6 +527,8 @@ async function main() {
     if (caseData.id !== id) fail('Case filename and ID differ')
     if (JSON.stringify(caseData.realApp) !== JSON.stringify(config.realApp)) fail('Case realApp differs from benchmark.config.json; copy the current realApp from trial.mjs plan')
     console.log(`Valid case: ${id}`)
+  } else if (command === 'patterns') {
+    console.log(JSON.stringify(await detectPatterns(appPath(id)), null, 2))
   } else if (command === 'stack') {
     const app = appPath(id)
     console.log(JSON.stringify(await detectStack(app, await json(join(app, 'case.json')), await trialConfig(app)), null, 2))
@@ -560,7 +567,7 @@ async function main() {
   else if (command === 'finish') await finish(id)
   else if (command === 'validate-all') {
     for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) if (entry.isDirectory()) await validate(entry.name)
-  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID | validate-all')
+  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | patterns ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID | validate-all')
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1 })

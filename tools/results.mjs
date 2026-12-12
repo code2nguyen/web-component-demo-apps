@@ -58,5 +58,23 @@ for (const ai of rows) {
 }
 console.log('\nBy frontend framework (descriptive; cases differ):')
 for (const [name, item] of frameworks) console.log(`- ${name}: ${item.trials} trial(s), first attempt ${Math.round(100 * item.first / item.total)}%, final ${Math.round(100 * item.final / item.total)}%`)
+// The same component proposed by independent trials is the strongest signal for c2n.
+const proposed = new Map()
+for (const ai of rows) for (const p of ai.componentProposals ?? []) {
+  const item = proposed.get(p.name) ?? { trials: new Set(), stacks: new Set(), occurrences: 0, summaries: [] }
+  item.trials.add(ai.trialId)
+  item.stacks.add(ai.stack?.layers?.frontend?.choice ?? '?')
+  item.occurrences += p.occurrences?.length ?? 0
+  item.summaries.push(p.summary)
+  proposed.set(p.name, item)
+}
+if (proposed.size) {
+  console.log('\nProposed c2n components (most independent trials first):')
+  console.log('| Component | Trials | Frontends | Repeats in code | First summary |')
+  console.log('| --- | --- | --- | --- | --- |')
+  for (const [name, item] of [...proposed].sort((a, b) => b[1].trials.size - a[1].trials.size || b[1].occurrences - a[1].occurrences)) {
+    console.log(`| ${[name, item.trials.size, [...item.stacks].join(', '), item.occurrences, item.summaries[0]].map(cell).join(' | ')} |`)
+  }
+}
 console.log('\nFinal counts requirements passed by the developer tests; PO acceptance counts requirements passed by the Product Owner blind acceptance run. A gap between them shows misread or untested requirements.')
 console.log('\nRates count every frozen case requirement; untested requirements remain in the denominator. Model version, test environment and tool availability still need review in each report before attributing differences to c2n tooling.')

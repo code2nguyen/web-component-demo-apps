@@ -141,6 +141,7 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 | `templates/REPORT.md` | Detailed feedback report template |
 | `templates/acceptance/` | Product Owner blind acceptance-test project copied into each trial at review time |
 | `tools/perf.mjs` | Performance interactions, budgets and scoring |
+| `tools/patterns.mjs` | Repeated c2n compositions and new component proposal checks |
 | `tools/realism.mjs` | Data traits and edge cases: validation and prompt section |
 | `templates/starter/chaos.js` | Edge-case helpers: racing, slow and failing responses, double submits, overflow audit |
 | `templates/perf/` | In-page performance harness and example measurement |
@@ -179,6 +180,7 @@ node tools/trial.mjs checkpoint <trial-id>
 node tools/trial.mjs check <trial-id> --phase final
 node tools/trial.mjs measure <trial-id>
 node tools/trial.mjs validate-case <case-id>          # check a case before starting a trial
+node tools/trial.mjs patterns <trial-id>             # repeated c2n compositions: candidates for new c2n components
 node tools/trial.mjs perf <trial-id>                # after npm run seed:perf: measures P1, P2… against budgets
 node tools/trial.mjs perf-check <trial-id> --file review/perf.jsonl   # Product Owner: score its own measurements
 node tools/trial.mjs stack <trial-id>
@@ -198,5 +200,26 @@ For a new request such as `medium`, the agent creates a new case and freezes it 
 Measure requirements at first attempt and final result separately. Use the same case for cross-agent or tool comparisons. Capture build and test commands, exit codes, logs and dates. Tests are workflow tests: one Playwright journey per acceptance scenario, titled with its ID, through the real UI and backend. Unit tests are optional and discouraged. The runner reads the Playwright JSON report, records which scenarios each check covered, and fails final validation while any scenario lacks a workflow test, so a checkpoint cannot pass on tests that never exercised the scenarios. Distinguish observed failures from inferred problems. Do not invent token counts, elapsed time, p95 latency or MCP usage; report `null` when the host does not expose them. Record the c2n version used by each app and note version drift before comparing results. See the skill for the complete workflow and report contract.
 
 Each finished trial includes at least one evidence-backed c2n improvement proposal and a concrete improvement to the agent's own process. The generated `SUMMARY.md` presents both; `REPORT.md` supplies reproduction and verification details.
+
+### New component proposals from repeated patterns
+
+When an app keeps building the same thing out of c2n parts, that is a missing c2n component. Every `check` runs `tools/patterns.mjs` over the app's UI source (HTML, JS/TS template strings, JSX, Svelte, Vue, Astro; not tests or backend) and records `ai.json.repeatedPatterns`:
+
+- **repeated-markup**: the same element structure containing at least two c2n elements, written in three or more places, for example `div(c2-search-field,c2-select,c2-chip-group(c2-chip))` above every grid. Smaller repeats inside a larger one are not reported separately.
+- **wrapper-component**: an app component or custom element that combines two or more c2n elements and is used from two or more files, for example `EmptyState wraps c2-button, c2-icon`.
+
+`node tools/trial.mjs patterns <trial-id>` shows the current list. For each repeat that deserves a component, the agent adds an entry to `ai.json.componentProposals`:
+
+```json
+{ "name": "c2-filter-bar", "priority": "P2",
+  "summary": "A responsive filter bar that collapses into a drawer at 375px.",
+  "pattern": "search field, status select and chip group above every grid",
+  "occurrences": [{ "file": "src/views/expenses.js", "line": 3 }, { "file": "src/views/reports.js", "line": 3 }],
+  "replaces": ["c2-search-field", "c2-select", "c2-chip-group"],
+  "whyNotComposition": "Each view re-implements collapsing, clear-all and URL sync.",
+  "api": { "properties": ["filters", "collapsed"], "events": ["c2-filter-change"], "slots": ["default", "actions"] } }
+```
+
+`validate` checks the tag name is a new `c2-*` name, not one the installed c2n package already ships (read from its `custom-elements.json`; changes to existing components belong in `improvementProposals`). It also checks that each proposal has at least two occurrences in files that exist, and an API sketch. When repeats were found but no component is proposed, `componentProposalsNote` must say why. `SUMMARY.md` lists the proposals, and `npm run results` ranks them across trials. A component proposed by several independent trials, on different frontends, is the strongest signal for the c2n roadmap.
 
 This repository evaluates AI use of c2n. The [c2n component lab](https://github.com/code2nguyen/web-components/tree/develop/lab) in the library repo separately tests component behavior in product scenarios. Findings here can be proposed upstream with a reproduction, impact and suggested fix.

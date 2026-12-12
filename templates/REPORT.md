@@ -44,6 +44,10 @@ TODO: Give each review round's verdict from review.json (independent or self-rev
 
 TODO: Prioritize proposals. Give reproduction steps, evidence, impact, suggested fix and a verification method for each.
 
+## Proposed new c2n components
+
+TODO: Start from `ai.json.repeatedPatterns` (or `node tools/trial.mjs patterns <trial-id>`), which lists c2n compositions and wrapper components this app repeated. For each pattern worth a component, describe the proposed `c2-*` element: the problem it solves, where the app repeated it (files and lines), the c2n components and libraries it would replace, why composing existing components is not enough (repeated state handling, keyboard and focus logic, responsive behaviour, accessibility wiring), a sketch of its API (properties, events, slots, parts), the markup it would reduce, and how it behaves with messy data and at 375px. Record each in `ai.json.componentProposals`. If nothing repeated, or a repeat does not justify a component, say why (also in `componentProposalsNote`).
+
 ## Improvements to the agent workflow
 
 TODO: Explain prompt quality, technical decisions, correction cycles, collaboration, wasted work and how a later trial could improve.

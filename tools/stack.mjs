@@ -6,7 +6,7 @@ import { join, relative } from 'node:path'
 
 const fail = message => { throw new Error(message) }
 const key = value => value.trim().toLowerCase().replace(/\s+/g, '-')
-const skipDirs = new Set(['node_modules', 'dist', 'build', '.next', '.svelte-kit', '.nuxt', '.output', '.angular', '.venv', 'venv', '__pycache__', 'evidence', 'test-results', 'playwright-report', 'coverage', '.git'])
+export const skipDirs = new Set(['node_modules', 'dist', 'build', '.next', '.svelte-kit', '.nuxt', '.output', '.angular', '.venv', 'venv', '__pycache__', 'evidence', 'test-results', 'playwright-report', 'coverage', '.git'])
 
 function catalog(config) {
   const stack = config.stack ?? fail('benchmark.config.json needs a stack catalog')
@@ -142,9 +142,9 @@ async function licenseOf(app, dir, name) {
   return null
 }
 
-const codeExtensions = /\.(m?[jt]sx?|cjs|svelte|vue|astro|py|css|scss|html)$/
-const backendPath = /(^|\/)(api|server|backend|db|database|lib\/server|services|routes\/api|app\/api|pages\/api|workers?|jobs)(\/|$)|\.server\.[^/]+$|(^|\/)\+server\.[^/]+$|(^|\/)\+page\.server\.[^/]+$|(^|\/)hooks\.server\.[^/]+$|(^|\/)(middleware|seed|schema)\.[^/]+$|\.py$/
-const testPath = /(^|\/)(tests?|__tests__|e2e|spec|perf)(\/|$)|\.(test|spec)\.[^/]+$/
+export const codeExtensions = /\.(m?[jt]sx?|cjs|svelte|vue|astro|py|css|scss|html)$/
+export const backendPath = /(^|\/)(api|server|backend|db|database|lib\/server|services|routes\/api|app\/api|pages\/api|workers?|jobs)(\/|$)|\.server\.[^/]+$|(^|\/)\+server\.[^/]+$|(^|\/)\+page\.server\.[^/]+$|(^|\/)hooks\.server\.[^/]+$|(^|\/)(middleware|seed|schema)\.[^/]+$|\.py$/
+export const testPath = /(^|\/)(tests?|__tests__|e2e|spec|perf)(\/|$)|\.(test|spec)\.[^/]+$/
 
 // Hand-written source size, split into app code and test code, to compare how much each trial wrote itself.
 export async function codeSize(app) {
