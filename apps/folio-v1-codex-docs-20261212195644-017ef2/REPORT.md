@@ -114,3 +114,7 @@ Excluded by docs mode. Docs-only hypothesis. The public select declarations sepa
 
 [Trial evidence](web/src/lib/Catalog.svelte)
 <!-- c2n-tooling:end -->
+
+## Upstream pull requests
+
+- [web-components#625](https://github.com/code2nguyen/web-components/pull/625) — Proposes accessible searchable select examples and keyboard coverage, clearer select and Undo discovery, complete MCP framework guidance, and Svelte Playwright and pagination recipes.
