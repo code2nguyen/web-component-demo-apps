@@ -243,3 +243,9 @@ When an app keeps building the same thing out of c2n parts, that is a missing c2
 `validate` checks the tag name is a new `c2-*` name, not one the installed c2n package already ships (read from its `custom-elements.json`; changes to existing components belong in `improvementProposals`). It also checks that each proposal has at least two occurrences in files that exist, and an API sketch. When repeats were found but no component is proposed, `componentProposalsNote` must say why. `SUMMARY.md` lists the proposals, and `npm run results` ranks them across trials. A component proposed by several independent trials, on different frontends, is the strongest signal for the c2n roadmap.
 
 This repository evaluates AI use of c2n. The [c2n component lab](https://github.com/code2nguyen/web-components/tree/develop/lab) in the library repo separately tests component behavior in product scenarios. Findings here can be proposed upstream with a reproduction, impact and suggested fix.
+
+## Completed trials
+
+| Application | Scope | Mode | Result |
+| --- | --- | --- | --- |
+| [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | Medium · garden seed inventory | Codex GPT-6 · docs · c2n 1.0.36 | Accepted · 6/6 |

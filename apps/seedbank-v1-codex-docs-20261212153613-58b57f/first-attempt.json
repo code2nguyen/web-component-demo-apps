@@ -1,0 +1,68 @@
+{
+  "trialId": "seedbank-v1-codex-docs-20261212153613-58b57f",
+  "at": "2026-12-12T15:39:36.794Z",
+  "caseSha256": "3fcc07a87ddab4db1c3cda68b24be9c5ba96a07f2478b19c85208feec20316ef",
+  "promptSha256": "6ea857d8581be53eeb4c3058f9308272e7c500acb4cb221621d273e4455b1384",
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S1"
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S3"
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S2"
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S4"
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-browser.txt S1,S3,S4"
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-browser.txt S5 wrong category"
+    }
+  ],
+  "checks": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 2415,
+      "log": "evidence/first-build.txt",
+      "error": null
+    },
+    "test": {
+      "command": "npm test --if-present",
+      "exitCode": 1,
+      "durationMs": 206,
+      "log": "evidence/first-test.txt",
+      "error": null
+    }
+  },
+  "sourceSha256": {
+    "PROMPT.md": "6ea857d8581be53eeb4c3058f9308272e7c500acb4cb221621d273e4455b1384",
+    "README.md": "ece9691952f8e441f97b21576384407785c36c8740d0a4ffc5560ddeb1788547",
+    "browser.js": "d98c1564c8eb99d2ebd19cca14bd645928a2755fbec8cb374b3aae7f9aa72d67",
+    "case.json": "3fcc07a87ddab4db1c3cda68b24be9c5ba96a07f2478b19c85208feec20316ef",
+    "index.html": "4ee1d69d8e21dccf61b51cde76451de0417c7bd2f2cda3834265b9900eeb8789",
+    "package-lock.json": "c2147ca69d10bb7ff2122b110b9331460cb5333dab9c10e9cf3659500bd22ec9",
+    "package.json": "b8592d338dac855c1ba7c7e7ceb088dc49b828e5a959823f73de914e39fe066e",
+    "public/garden.svg": "7761350e95219af66faad27aa54cc05307e795f6e8537b86080c8889290b08c5",
+    "src/main.js": "6d69023a16c0dc7a972347f3667ed98b66b26d865b16d99dd4b1a7b30142bc71",
+    "src/stock.js": "b8f546f9b8b7ae2a5f2de7314056e0837f9a0c59ffa17b1b89996f38641e9eff",
+    "src/style.css": "cf8f25827e6f2ba4440fe41c4fe4d8e494fe6fd802ce6f262385caaad52b511f",
+    "unit.test.js": "63b9389abc9283679ca6508ed4111e448e2645370b6e846703005fb8d83fa917"
+  }
+}
