@@ -10,8 +10,10 @@ const rate = (requirements, field) => {
   const passes = requirements.filter(item => item[field] === 'pass').length
   return `${passes}/${requirements.length} (${Math.round(100 * passes / requirements.length)}%)`
 }
+const stackOf = ai => ['frontend', 'backend', 'database'].map(layer => ai.stack?.layers?.[layer]?.choice ?? '?').join(' / ')
 const cell = value => String(value ?? '—').replaceAll('|', '\\|').replaceAll('\n', ' ')
 
+const frameworks = new Map()
 const rows = []
 for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) {
   if (!entry.isDirectory()) continue
@@ -27,22 +29,33 @@ if (rows.length === 0) {
   process.exit(0)
 }
 
-console.log('| Trial | Case | Agent / model | Mode | c2n | First attempt | Final | Verdict | Corrections |')
-console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- |')
+console.log('| Trial | Case | Stack (frontend / backend / db) | Agent / model | Mode | c2n | First attempt | Final | Verdict | Corrections |')
+console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
 for (const ai of rows) {
-  console.log(`| ${[ai.trialId, ai.caseId, `${ai.agent} / ${ai.model}`, ai.mode, ai.c2nVersion, rate(ai.requirements, 'firstAttempt'), rate(ai.requirements, 'final'), ai.reviewer.verdict, ai.correctionCycles].map(cell).join(' | ')} |`)
+  console.log(`| ${[ai.trialId, ai.caseId, stackOf(ai), `${ai.agent} / ${ai.model}`, ai.mode, ai.c2nVersion, rate(ai.requirements, 'firstAttempt'), rate(ai.requirements, 'final'), ai.reviewer.verdict, ai.correctionCycles].map(cell).join(' | ')} |`)
 }
 
 const keys = new Map()
 for (const ai of rows) {
-  const key = `${ai.caseId} / ${ai.model} / c2n ${ai.c2nVersion}`
+  const key = `${ai.caseId} / ${stackOf(ai)} / ${ai.model} / c2n ${ai.c2nVersion}`
   const group = keys.get(key) ?? []
   group.push(ai)
   keys.set(key, group)
 }
-console.log('\nComparison groups (same case, model and c2n version):')
+console.log('\nComparison groups (same case, stack, model and c2n version):')
 for (const [key, group] of keys) {
   const modes = new Set(group.map(row => row.mode))
   console.log(`- ${key}: ${group.length} trial(s), ${modes.size > 1 ? 'both conditions present' : 'one condition only'}`)
 }
+for (const ai of rows) {
+  const name = ai.stack?.layers?.frontend?.choice ?? '?'
+  const item = frameworks.get(name) ?? { trials: 0, first: 0, final: 0, total: 0 }
+  item.trials++
+  item.total += ai.requirements.length
+  item.first += ai.requirements.filter(r => r.firstAttempt === 'pass').length
+  item.final += ai.requirements.filter(r => r.final === 'pass').length
+  frameworks.set(name, item)
+}
+console.log('\nBy frontend framework (descriptive; cases differ):')
+for (const [name, item] of frameworks) console.log(`- ${name}: ${item.trials} trial(s), first attempt ${Math.round(100 * item.first / item.total)}%, final ${Math.round(100 * item.final / item.total)}%`)
 console.log('\nRates count every frozen case requirement; untested requirements remain in the denominator. Model version, test environment and tool availability still need review in each report before attributing differences to c2n tooling.')

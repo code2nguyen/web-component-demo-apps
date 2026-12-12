@@ -5,6 +5,7 @@ import { cp, mkdir, open, readFile, readdir, rm, stat, writeFile } from 'node:fs
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
+import { detectStack, plan, renderStack, stackErrors, validateStack } from './stack.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const apps = join(root, 'apps')
@@ -30,7 +31,8 @@ function argsOf(argv) {
 const placeholderTest = 'c2n-benchmark: no app tests yet'
 const browserKinds = ['browser', 'accessibility']
 
-function validateCase(caseData, rubric) {
+function validateCase(caseData, config) {
+  const rubric = config?.complexity
   assertId(caseData.id)
   if (caseData.schemaVersion !== 1 || !['simple', 'medium', 'complex'].includes(caseData.complexity)) fail('Case schemaVersion or complexity is invalid')
   if (!Array.isArray(caseData.requirements) || caseData.requirements.length === 0) fail('Case needs requirements')
@@ -40,7 +42,8 @@ function validateCase(caseData, rubric) {
     ids.add(requirement.id)
   }
   if (!caseData.origin?.request?.trim() || !caseData.title?.trim() || !caseData.problem?.trim()) fail('Case needs its original request, title and problem')
-  if (!caseData.architecture?.frontend?.trim() || !caseData.architecture?.backend?.trim() || !caseData.architecture?.database?.trim() || !caseData.architecture?.rationale?.trim()) fail('Case needs frontend, backend, database and rationale; use "none" where appropriate')
+  if (!caseData.architecture?.rationale?.trim()) fail('Case needs architecture.rationale')
+  validateStack(caseData, config)
   if (!caseData.users?.roles?.length || !Number.isInteger(caseData.users.expectedUsers) || !Number.isInteger(caseData.users.concurrentUsers)) fail('Case needs user roles and scale')
   if (!Number.isInteger(caseData.data?.seedRecords) || !Array.isArray(caseData.constraints) || !caseData.constraints.some(item => item.includes('@c2n/components'))) fail('Case needs data scale and c2n constraint')
   if (!Array.isArray(caseData.testScenarios) || !caseData.testScenarios.length) fail('Case needs acceptance scenarios')
@@ -61,28 +64,33 @@ function validateCase(caseData, rubric) {
     if (must < level.minMustRequirements) fail(`A ${caseData.complexity} case needs at least ${level.minMustRequirements} must requirements`)
     if (caseData.users.roles.length < level.minRoles) fail(`A ${caseData.complexity} case needs at least ${level.minRoles} user role(s)`)
     if (caseData.data.seedRecords < level.minSeedRecords) fail(`A ${caseData.complexity} case needs at least ${level.minSeedRecords} seed records`)
-    if (level.persistence && caseData.architecture.backend === 'none' && caseData.architecture.database === 'none' && !caseData.constraints.some(item => /persist/i.test(item))) fail(`A ${caseData.complexity} case needs persisted data: name a backend/database or a persistence constraint`)
+    if (level.persistence && caseData.stack.backend.choice === 'none' && caseData.stack.database.choice === 'none' && !caseData.constraints.some(item => /persist/i.test(item))) fail(`A ${caseData.complexity} case needs persisted data: name a backend/database or a persistence constraint`)
     const kinds = caseData.acceptance?.testKinds ?? []
     for (const kind of level.testKinds) if (!kinds.includes(kind)) fail(`A ${caseData.complexity} case must list test kind "${kind}" in acceptance.testKinds`)
   }
 }
 
-const rubricOf = config => config.complexity ?? null
+const loadConfig = () => json(join(root, 'benchmark.config.json'))
 const needsBrowser = spec => (spec.acceptance?.testKinds ?? []).some(kind => browserKinds.includes(kind))
 
 function renderPrompt(caseData) {
   const bullets = values => values.map(value => `- ${value}`).join('\n')
   const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}): ${r.text}`).join('\n')
   const scenarios = caseData.testScenarios.map(s => `### ${s.id} — ${s.requirementIds.join(', ')}\n${s.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected: ${s.expected}`).join('\n\n')
-  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\nFrontend: ${caseData.architecture.frontend}. Backend: ${caseData.architecture.backend}. Database: ${caseData.architecture.database}. Rationale: ${caseData.architecture.rationale}\n\n## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
+  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderStack(caseData)}\n## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
 }
 
 async function writeStarter(app, trialId, caseData, c2nVersion, config) {
-  await mkdir(join(app, 'src'), { recursive: true })
-  const scripts = { dev: 'vite --host 0.0.0.0', build: 'vite build', preview: 'vite preview --port 4173 --strictPort', test: `node -e "console.error('${placeholderTest}; replace the test script with real app tests'); process.exit(1)"` }
-  const devDependencies = { vite: '^7.3.0' }
+  const vanilla = caseData.stack.frontend.choice === 'vanilla'
+  const todo = what => `node -e "console.error('c2n-benchmark: ${what}'); process.exit(1)"`
+  const scripts = vanilla
+    ? { dev: 'vite --host 0.0.0.0', build: 'vite build', preview: 'vite preview --port 4173 --strictPort' }
+    : { build: todo(`scaffold ${caseData.stack.frontend.choice} and wire the build script`) }
+  scripts.test = todo('no app tests yet; replace the test script with real app tests')
+  const devDependencies = vanilla ? { vite: '^7.3.0' } : {}
   if (needsBrowser(caseData)) {
     scripts['test:e2e'] = 'playwright test'
+    scripts['serve:e2e'] = vanilla ? 'npm run build && vite preview --port 4173 --strictPort --host 127.0.0.1' : todo('serve the whole app at http://127.0.0.1:4173')
     devDependencies['@playwright/test'] = config.playwrightVersion ?? '1.63.0'
     devDependencies['@axe-core/playwright'] = config.axeVersion ?? '4.14.1'
     await mkdir(join(app, 'e2e'), { recursive: true })
@@ -91,12 +99,19 @@ async function writeStarter(app, trialId, caseData, c2nVersion, config) {
   }
   await save(join(app, 'package.json'), {
     name: `c2n-trial-${trialId}`, private: true, version: '0.1.0', type: 'module',
-    scripts, dependencies: { '@c2n/components': c2nVersion }, devDependencies
+    scripts, ...(vanilla ? { dependencies: { '@c2n/components': c2nVersion } } : {}), devDependencies
   })
+  const readme = `# ${caseData.title}\n\nTrial: \`${trialId}\`\n\n## Run\n\n\`\`\`bash\nnpm install\nnpm run build\nnpm test\n\`\`\`\n\nReplace this starter README with architecture, data setup and test instructions.\n`
+  if (!vanilla) {
+    await writeFile(join(app, 'README.md'), readme)
+    await cp(join(root, 'templates', 'REPORT.md'), join(app, 'REPORT.md'))
+    return
+  }
+  await mkdir(join(app, 'src'), { recursive: true })
   await writeFile(join(app, 'index.html'), '<!doctype html>\n<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c2n benchmark</title></head><body><main id="app"></main><script type="module" src="/src/main.js"></script></body></html>\n')
   await writeFile(join(app, 'src', 'main.js'), "import '@c2n/components/theme.css'\nimport '@c2n/components/button'\nimport './style.css'\n\ndocument.querySelector('#app').innerHTML = '<h1>c2n app starter</h1><c2-button>Ready</c2-button>'\n")
   await writeFile(join(app, 'src', 'style.css'), 'body { margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; }\nmain { padding: 2rem; }\n')
-  await writeFile(join(app, 'README.md'), `# ${caseData.title}\n\nTrial: \`${trialId}\`\n\n## Run\n\n\`\`\`bash\nnpm install\nnpm run dev\nnpm run build\n\`\`\`\n\nReplace this starter README with architecture, data setup and test instructions.\n`)
+  await writeFile(join(app, 'README.md'), readme)
   await cp(join(root, 'templates', 'REPORT.md'), join(app, 'REPORT.md'))
 }
 
@@ -107,8 +122,8 @@ async function start(options) {
   const casePath = join(root, 'cases', `${caseId}.json`)
   const caseText = await readFile(casePath, 'utf8')
   const caseData = JSON.parse(caseText)
-  const config = await json(join(root, 'benchmark.config.json'))
-  validateCase(caseData, rubricOf(config))
+  const config = await loadConfig()
+  validateCase(caseData, config)
   if (caseData.id !== caseId) fail('Case filename and ID differ')
   const c2nVersion = options['c2n-version'] ?? config.c2nVersion
   if (!/^\d+\.\d+\.\d+$/.test(c2nVersion)) fail('c2n version must be exact, such as 1.0.36')
@@ -126,7 +141,7 @@ async function start(options) {
     await save(join(app, 'ai.json'), {
       schemaVersion: 1, trialId: id, caseId, complexity: caseData.complexity, mode, agent, model,
       c2nVersion, caseSha256: hash(caseText), promptSha256: hash(prompt), startedAt: new Date().toISOString(), firstAttemptAt: null, finishedAt: null,
-      status: 'in_progress', availableTools: [],
+      status: 'in_progress', availableTools: [], stack: null,
       requirements: caseData.requirements.map(({ id }) => ({ id, firstAttempt: 'pending', firstEvidence: null, final: 'pending', finalEvidence: null })),
       checks: { first: null, final: null }, browserTestsRequired: needsBrowser(caseData),
       reviewer: { independent: false, verdict: 'pending', evidence: null },
@@ -171,6 +186,7 @@ async function check(id, options) {
     results[label] = { command: `npm ${command.join(' ')}`, exitCode: result.status, durationMs: Date.now() - started, log, error: result.error?.message ?? null, placeholder: output.includes(placeholderTest) }
   }
   ai.checks[phase] = results
+  ai.stack = await detectStack(app, await json(join(app, 'case.json')), await loadConfig())
   await save(join(app, 'ai.json'), ai)
   console.log(JSON.stringify(results, null, 2))
 }
@@ -230,7 +246,7 @@ async function checkpoint(id) {
   const app = appPath(id)
   const ai = await json(join(app, 'ai.json'))
   const frozen = await json(join(app, 'case.json'))
-  validateCase(frozen, rubricOf(await json(join(root, 'benchmark.config.json'))))
+  validateCase(frozen, await loadConfig())
   if (hash(await readFile(join(app, 'case.json'))) !== ai.caseSha256) fail('Frozen case changed')
   if (!ai.checks.first) fail('Run check --phase first before checkpoint')
   if (ai.requirements.some(r => !['pass', 'fail', 'untested'].includes(r.firstAttempt) || !r.firstEvidence?.trim())) fail('Every first-attempt result needs status and evidence or a reason')
@@ -247,14 +263,21 @@ async function validate(id, { complete = false } = {}) {
   const ai = await json(join(app, 'ai.json'))
   const caseText = await readFile(join(app, 'case.json'))
   const spec = JSON.parse(caseText)
-  validateCase(spec, rubricOf(await json(join(root, 'benchmark.config.json'))))
+  const config = await loadConfig()
+  validateCase(spec, config)
   const errors = []
   if (ai.caseSha256 !== hash(caseText)) errors.push('Frozen case changed')
   const prompt = await readFile(join(app, 'PROMPT.md'), 'utf8').catch(() => '')
   if (!prompt || ai.promptSha256 !== hash(prompt) || prompt !== renderPrompt(spec)) errors.push('Frozen developer prompt changed')
   if (ai.trialId !== id || ai.caseId !== spec.id || ai.complexity !== spec.complexity) errors.push('Trial metadata differs from case')
   const pkg = await json(join(app, 'package.json'))
-  if (pkg.dependencies?.['@c2n/components'] !== ai.c2nVersion) errors.push('App c2n dependency differs from recorded version')
+  const detected = await detectStack(app, spec, config)
+  const c2n = [...detected.c2nManifests]
+  if (!c2n.length) errors.push('No package.json in the app depends on @c2n/components')
+  for (const [file, version] of c2n) if (version !== ai.c2nVersion) errors.push(`${file} pins @c2n/components ${version}; recorded version is ${ai.c2nVersion}`)
+  const stackCheck = stackErrors(detected)
+  errors.push(...stackCheck.errors)
+  for (const warning of stackCheck.warnings) console.warn(`warning: ${warning}`)
   if (!pkg.scripts?.test || pkg.scripts.test.includes(placeholderTest)) errors.push('App needs a real test script, not the starter placeholder')
   if (ai.checks.final?.test?.placeholder) errors.push('Final test check ran the starter placeholder, not app tests')
   let first
@@ -306,7 +329,13 @@ async function finish(id) {
 
 async function main() {
   const [command, id, ...rest] = process.argv.slice(2)
-  if (command === 'start') await start(argsOf([id, ...rest].filter(Boolean)))
+  if (command === 'plan') {
+    const options = argsOf([id, ...rest].filter(Boolean))
+    console.log(JSON.stringify(await plan({ complexity: options.complexity, stackText: options.stack }, await loadConfig(), apps), null, 2))
+  } else if (command === 'stack') {
+    const app = appPath(id)
+    console.log(JSON.stringify(await detectStack(app, await json(join(app, 'case.json')), await loadConfig()), null, 2))
+  } else if (command === 'start') await start(argsOf([id, ...rest].filter(Boolean)))
   else if (command === 'check') await check(id, argsOf(rest))
   else if (command === 'checkpoint') await checkpoint(id)
   else if (command === 'measure') await measure(id)
@@ -315,7 +344,7 @@ async function main() {
   else if (command === 'finish') await finish(id)
   else if (command === 'validate-all') {
     for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) if (entry.isDirectory()) await validate(entry.name)
-  } else fail('Usage: trial.mjs start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | measure ID | summary ID | validate ID | finish ID | validate-all')
+  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | stack ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | measure ID | summary ID | validate ID | finish ID | validate-all')
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1 })

@@ -3,19 +3,28 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
+const c2nReady = () => [...document.querySelectorAll('*')].some(el => el.localName.startsWith('c2-') && customElements.get(el.localName))
+
 test('page renders c2n components without serious accessibility violations', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('h1')).toBeVisible()
-  await page.waitForFunction(() => customElements.get('c2-button') !== undefined)
+  await page.waitForFunction(c2nReady)
   const { violations } = await new AxeBuilder({ page }).analyze()
   const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact))
   expect(serious, JSON.stringify(serious.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })), null, 2)).toEqual([])
 })
 
-test('primary control is reachable by keyboard', async ({ page }) => {
+test('a c2n control is reachable by keyboard', async ({ page }) => {
   await page.goto('/')
-  await page.waitForFunction(() => customElements.get('c2-button') !== undefined)
-  await page.keyboard.press('Tab')
-  const focused = await page.evaluate(() => document.activeElement?.tagName.toLowerCase())
-  expect(focused).toBe('c2-button')
+  await page.waitForFunction(c2nReady)
+  let reached = false
+  for (let i = 0; i < 25 && !reached; i++) {
+    await page.keyboard.press('Tab')
+    reached = await page.evaluate(() => {
+      let el = document.activeElement
+      while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement
+      for (let node = el; node; node = node.parentNode instanceof ShadowRoot ? node.parentNode.host : node.parentElement) if (node.localName?.startsWith('c2-')) return true
+      return false
+    })
+  }
+  expect(reached, 'Tab should reach a c2-* control within 25 presses').toBe(true)
 })

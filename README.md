@@ -17,13 +17,35 @@ $c2n-benchmark expense-v1 assisted
 
 `docs` permits c2n package types, README and public documentation. `assisted` also permits the official `c2n-components` skill and c2n MCP. The benchmark skill itself is available in both conditions. Record the exact tools available; never claim an unavailable tool was used.
 
+## Choosing the technical stack
+
+Add stack words after the complexity to pin layers; leave them out to let the trial decide:
+
+```text
+/c2n-benchmark medium                                   # frontend from rotation, rest chosen by the Product Owner
+/c2n-benchmark medium nextjs postgresql                 # Next.js and PostgreSQL fixed; backend, ORM and the rest are the AI's choice
+/c2n-benchmark complex sveltekit fastapi postgres orm=sqlalchemy
+/c2n-benchmark medium assisted react backend=hono sqlite
+```
+
+| Who decides | What | How it is recorded |
+| --- | --- | --- |
+| You | Any layer you name. Known names map to a layer automatically (`nextjs` → frontend, `postgres` → database, `drizzle` → orm, `fastapi` → backend); otherwise write `layer=choice`. | `origin.stackPins` and `stack.<layer>.source = "user"` in the case; `start` refuses a case that drops a pin |
+| Rotation | The frontend when you name none: the least-tested framework in `benchmark.config.json` → `stack.rotation`, so coverage spreads across vanilla, React, SvelteKit, Next.js, Vue, Svelte, Angular and Lit | `source = "rotation"` |
+| Product Owner | Remaining required layers (frontend, backend, database), each with a rationale, `none` allowed | `source = "ai"` |
+| Developer | Any other dependency: Drizzle, Prisma, Zod, FastAPI, auth, styling, test tools | Detected from every `package.json`, `requirements*.txt` and `pyproject.toml` into `ai.json.stack.additionalDependencies` |
+
+`node tools/trial.mjs plan --complexity medium --stack "nextjs postgresql"` shows the result before a case is written, and `node tools/trial.mjs stack <trial-id>` shows what an app really uses. `validate` fails when the frontend or a pinned layer is missing from the app's dependencies and warns for other changes. To support a new framework or tool, add it to `stack.frontends` or `stack.known` in `benchmark.config.json` with its detection packages and aliases.
+
+Non-vanilla apps keep a small root `package.json` contract (`build`, `test`, `test:e2e`, `serve:e2e`) and put the scaffolded framework in `web/` and any separate backend in `api/`. Scripts start their own database, for example a disposable PostgreSQL cluster, so checks run unattended.
+
 ## Trial catalog
 
 Completed and blocked trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
 
-| Trial | Case | Complexity | Mode | Agent / model | c2n | First attempt | Final | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| _none yet_ | | | | | | | | |
+| Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| _none yet_ | | | | | | | | | |
 
 ## Repository layout
 
@@ -31,17 +53,18 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 | --- | --- |
 | `cases/` | Reusable product specifications and acceptance criteria |
 | `apps/<trial-id>/` | One independent app, its source, tests, `ai.json`, `SUMMARY.md` and `REPORT.md` |
-| `tools/trial.mjs` | Allocate, checkpoint and validate trials |
+| `tools/trial.mjs` | Plan the stack, allocate, checkpoint and validate trials |
+| `tools/stack.mjs` | Stack pins, framework rotation and dependency detection |
 | `tools/results.mjs` | Summarize and compare completed trials |
 | `templates/REPORT.md` | Detailed feedback report template |
 | `templates/starter/` | Playwright config and axe smoke test copied into apps whose case needs browser or accessibility tests |
-| `benchmark.config.json` | Pinned c2n, Playwright and axe versions, and the machine-checked complexity rubric |
+| `benchmark.config.json` | Pinned c2n, Playwright and axe versions, the complexity rubric and the stack catalog |
 | `BASELINE.md` | Verified build baseline for the minimal starter |
 | `.agents/skills/c2n-benchmark/` | Codex benchmark skill |
 | `.claude/skills/c2n-benchmark/` | Claude Code benchmark skill |
 | `.agents/roles/product-owner.md` | Independent product review contract |
 
-The starter is intentionally small. The Product Owner chooses a frontend framework, backend and database for each new case, including `none` where appropriate. Each app must import and use real c2n components. No central app dependency tree is shared. Commit each app's lockfile and report.
+The starter is intentionally small. Each case records its stack layer by layer, as described above. Each app must import and use real c2n components. No central app dependency tree is shared. Commit each app's lockfile and report.
 
 ## Scenario generation
 
@@ -61,11 +84,13 @@ For `$c2n-benchmark medium`, the Product Owner agent chooses a new product and w
 The CLI can also be used directly:
 
 ```bash
+node tools/trial.mjs plan --complexity medium --stack "nextjs postgresql"
 node tools/trial.mjs start --case expense-v1 --mode docs --agent codex --model gpt-6
 node tools/trial.mjs check <trial-id> --phase first   # build, npm test, npm run test:e2e when present; --timeout <s>
 node tools/trial.mjs checkpoint <trial-id>
 node tools/trial.mjs check <trial-id> --phase final
 node tools/trial.mjs measure <trial-id>
+node tools/trial.mjs stack <trial-id>
 node tools/trial.mjs summary <trial-id>
 node tools/trial.mjs validate <trial-id>
 node tools/trial.mjs finish <trial-id>

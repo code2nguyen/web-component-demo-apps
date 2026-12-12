@@ -2,28 +2,148 @@
   "schemaVersion": 1,
   "id": "expense-v1",
   "complexity": "medium",
-  "origin": { "request": "Create a medium c2n benchmark application.", "specificationMethod": "Product Owner case for controlled comparisons" },
+  "origin": {
+    "request": "Create a medium c2n benchmark application.",
+    "specificationMethod": "Product Owner case for controlled comparisons"
+  },
   "title": "Team expense tracker",
   "domain": "small business finance operations",
   "problem": "A small team needs to record, review and summarize reimbursable expenses.",
-  "architecture": { "frontend": "Vite application; choose a UI framework only if it helps the product", "backend": "Node HTTP API", "database": "SQLite", "rationale": "Shared reviewer state and persistence need a server-backed store; keep the frontend lightweight to expose c2n integration work." },
-  "users": { "roles": ["employee", "reviewer"], "expectedUsers": 25, "concurrentUsers": 5 },
-  "data": { "seedRecords": 250, "growthRecordsPerMonth": 100 },
-  "constraints": ["Use @c2n/components for visible UI controls", "Support keyboard operation", "Store data across reloads"],
+  "architecture": {
+    "rationale": "Shared reviewer state and persistence need a server-backed store; keep the frontend lightweight to expose c2n integration work."
+  },
+  "stack": {
+    "frontend": {
+      "choice": "vanilla",
+      "source": "ai",
+      "rationale": "Plain Vite keeps framework integration out of the way so the comparison isolates c2n usage."
+    },
+    "backend": {
+      "choice": "node-http",
+      "source": "ai",
+      "rationale": "A small Node HTTP API is enough for five concurrent users."
+    },
+    "database": {
+      "choice": "sqlite",
+      "source": "ai",
+      "rationale": "A single-file database persists reviews with no service to run."
+    }
+  },
+  "users": {
+    "roles": [
+      "employee",
+      "reviewer"
+    ],
+    "expectedUsers": 25,
+    "concurrentUsers": 5
+  },
+  "data": {
+    "seedRecords": 250,
+    "growthRecordsPerMonth": 100
+  },
+  "constraints": [
+    "Use @c2n/components for visible UI controls",
+    "Support keyboard operation",
+    "Store data across reloads"
+  ],
   "requirements": [
-    { "id": "R1", "text": "Create an expense with amount, currency, date, category and note; reject invalid amounts.", "priority": "must" },
-    { "id": "R2", "text": "List expenses, filter by category and approval status, and sort by date or amount.", "priority": "must" },
-    { "id": "R3", "text": "A reviewer can approve or reject a pending expense and see the updated status.", "priority": "must" },
-    { "id": "R4", "text": "Show total expenses and category totals for the active filters.", "priority": "must" },
-    { "id": "R5", "text": "Data persists across a reload and the app remains usable at narrow mobile widths.", "priority": "must" }
+    {
+      "id": "R1",
+      "text": "Create an expense with amount, currency, date, category and note; reject invalid amounts.",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "List expenses, filter by category and approval status, and sort by date or amount.",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "A reviewer can approve or reject a pending expense and see the updated status.",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Show total expenses and category totals for the active filters.",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Data persists across a reload and the app remains usable at narrow mobile widths.",
+      "priority": "must"
+    }
   ],
   "testScenarios": [
-    { "id": "S1", "requirementIds": ["R1"], "steps": ["Enter a valid expense with amount 42.50, EUR, a date, category and note.", "Submit it and inspect the saved record.", "Try zero, a negative amount and nonnumeric input."], "expected": "The valid record appears with all values; invalid amounts are rejected with an understandable message." },
-    { "id": "S2", "requirementIds": ["R2"], "steps": ["Load at least 250 records across categories and statuses.", "Filter by a category and pending status.", "Sort the filtered list by amount, then date."], "expected": "Every visible record matches both filters and the requested sort order." },
-    { "id": "S3", "requirementIds": ["R3"], "steps": ["Select a pending expense as a reviewer and approve it.", "Select a different pending expense and reject it."], "expected": "Both new statuses appear immediately and remain correct after reload." },
-    { "id": "S4", "requirementIds": ["R4"], "steps": ["Observe total and category totals for the seeded data.", "Apply a category filter and compare totals with the visible records."], "expected": "Totals equal the sum of records in the active filter, with currency handling explained." },
-    { "id": "S5", "requirementIds": ["R5"], "steps": ["Create and review an expense, then reload.", "Repeat the primary flows with keyboard only and at a 375px viewport."], "expected": "Saved state survives reload and all primary actions remain visible, focusable and operable." }
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1"
+      ],
+      "steps": [
+        "Enter a valid expense with amount 42.50, EUR, a date, category and note.",
+        "Submit it and inspect the saved record.",
+        "Try zero, a negative amount and nonnumeric input."
+      ],
+      "expected": "The valid record appears with all values; invalid amounts are rejected with an understandable message."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Load at least 250 records across categories and statuses.",
+        "Filter by a category and pending status.",
+        "Sort the filtered list by amount, then date."
+      ],
+      "expected": "Every visible record matches both filters and the requested sort order."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R3"
+      ],
+      "steps": [
+        "Select a pending expense as a reviewer and approve it.",
+        "Select a different pending expense and reject it."
+      ],
+      "expected": "Both new statuses appear immediately and remain correct after reload."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R4"
+      ],
+      "steps": [
+        "Observe total and category totals for the seeded data.",
+        "Apply a category filter and compare totals with the visible records."
+      ],
+      "expected": "Totals equal the sum of records in the active filter, with currency handling explained."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Create and review an expense, then reload.",
+        "Repeat the primary flows with keyboard only and at a 375px viewport."
+      ],
+      "expected": "Saved state survives reload and all primary actions remain visible, focusable and operable."
+    }
   ],
-  "performance": { "interactionP95Ms": 200, "initialLoadP95Ms": 2000, "datasetRecords": 250 },
-  "acceptance": { "testKinds": ["unit", "browser", "accessibility", "build"], "notes": "Exercise the five requirements with representative and invalid data." }
+  "performance": {
+    "interactionP95Ms": 200,
+    "initialLoadP95Ms": 2000,
+    "datasetRecords": 250
+  },
+  "acceptance": {
+    "testKinds": [
+      "unit",
+      "browser",
+      "accessibility",
+      "build"
+    ],
+    "notes": "Exercise the five requirements with representative and invalid data."
+  }
 }

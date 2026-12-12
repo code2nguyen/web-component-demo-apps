@@ -15,13 +15,15 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await mkdir(join(root, 'cases'))
     await mkdir(join(root, 'templates'))
     await cp(join(source, 'tools', 'trial.mjs'), join(root, 'tools', 'trial.mjs'))
+    await cp(join(source, 'tools', 'stack.mjs'), join(root, 'tools', 'stack.mjs'))
     await cp(join(source, 'templates', 'REPORT.md'), join(root, 'templates', 'REPORT.md'))
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
     const spec = {
       schemaVersion: 1, id: 'fixture', complexity: 'simple', origin: { request: 'Create a simple test app.' },
       title: 'Fixture app', domain: 'testing', problem: 'Test the trial runner.',
-      architecture: { frontend: 'Vite', backend: 'none', database: 'none', rationale: 'A single static page needs no server.' },
+      architecture: { rationale: 'A single static page needs no server.' },
+      stack: { frontend: { choice: 'vanilla', source: 'ai', rationale: 'Static page.' }, backend: { choice: 'none', source: 'ai', rationale: 'No server.' }, database: { choice: 'none', source: 'ai', rationale: 'No data.' } },
       users: { roles: ['tester'], expectedUsers: 2, concurrentUsers: 1 }, data: { seedRecords: 3 },
       constraints: ['Use @c2n/components'],
       requirements: [{ id: 'R1', text: 'Show a page.', priority: 'must' }, { id: 'R2', text: 'Show a button.', priority: 'must' }, { id: 'R3', text: 'Show a heading.', priority: 'must' }],
@@ -86,6 +88,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
     await cp(join(source, 'tools', 'trial.mjs'), join(root, 'tools', 'trial.mjs'))
+    await cp(join(source, 'tools', 'stack.mjs'), join(root, 'tools', 'stack.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -109,5 +112,63 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     delete pkg.scripts['test:e2e']
     await writeFile(join(app, 'package.json'), JSON.stringify(pkg))
     assert.match(run('check', started.stdout.trim(), '--phase', 'first').stderr, /add a test:e2e script/)
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
+
+test('user stack pins are kept, the frontend rotates, and the real stack is detected', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'c2n-trial-test-'))
+  try {
+    await mkdir(join(root, 'tools'))
+    await mkdir(join(root, 'cases'))
+    for (const file of ['trial.mjs', 'stack.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
+    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
+
+    const planned = JSON.parse(run('plan', '--complexity', 'medium', '--stack', 'Next.js + Postgres, orm=drizzle').stdout)
+    assert.deepEqual(planned.origin.stackPins, { frontend: 'nextjs', database: 'postgresql', orm: 'drizzle' })
+    assert.deepEqual(planned.productOwnerChooses, ['backend'])
+    assert.equal(JSON.parse(run('plan', '--complexity', 'simple').stdout).stack.frontend.source, 'rotation')
+    assert.match(run('plan', '--complexity', 'medium', '--stack', 'mystery').stderr, /layer=choice/)
+
+    const spec = JSON.parse(await readFile(join(source, 'cases', 'expense-v1.json'), 'utf8'))
+    spec.id = 'pinned'
+    spec.origin = { ...spec.origin, stackRequest: 'nextjs postgres', stackPins: { frontend: 'nextjs', database: 'postgresql' } }
+    spec.stack = {
+      frontend: { choice: 'nextjs', source: 'user', rationale: 'Pinned.' },
+      backend: { choice: 'nextjs-server', source: 'ai', rationale: 'Route handlers avoid a second server.' },
+      database: { choice: 'sqlite', source: 'ai', rationale: 'Wrong: ignores the pin.' }
+    }
+    await writeFile(join(root, 'cases', 'pinned.json'), JSON.stringify(spec))
+    assert.match(run('start', '--case', 'pinned', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /pinned database=postgresql/)
+    spec.stack.database = { choice: 'postgresql', source: 'user', rationale: 'Pinned.' }
+    await writeFile(join(root, 'cases', 'pinned.json'), JSON.stringify(spec))
+    const started = run('start', '--case', 'pinned', '--mode', 'docs', '--agent', 'claude', '--model', 'm')
+    assert.equal(started.status, 0, started.stderr)
+    const id = started.stdout.trim()
+    const app = join(root, 'apps', id)
+    const prompt = await readFile(join(app, 'PROMPT.md'), 'utf8')
+    assert.match(prompt, /frontend: \*\*nextjs\*\* \(pinned by the user — mandatory\)/)
+    assert.match(prompt, /serve:e2e/)
+    const rootPkg = JSON.parse(await readFile(join(app, 'package.json'), 'utf8'))
+    assert.match(rootPkg.scripts.build, /scaffold nextjs/)
+    assert.equal(rootPkg.dependencies, undefined)
+
+    await mkdir(join(app, 'web'))
+    await writeFile(join(app, 'web', 'package.json'), JSON.stringify({ dependencies: { next: '16.0.0', react: '19.0.0', '@c2n/components': '1.0.36', 'drizzle-orm': '1.0.0', zod: '4.0.0' } }))
+    let detected = JSON.parse(run('stack', id).stdout)
+    assert.equal(detected.layers.frontend.status, 'verified')
+    assert.equal(detected.layers.database.status, 'missing')
+    assert.ok(detected.additionalDependencies.npm.includes('zod') && detected.additionalDependencies.npm.includes('drizzle-orm'))
+    await mkdir(join(app, 'api'))
+    await writeFile(join(app, 'api', 'requirements.txt'), 'fastapi>=0.115\npsycopg[binary]==3.2\n')
+    detected = JSON.parse(run('stack', id).stdout)
+    assert.equal(detected.layers.database.status, 'verified')
+    assert.match(detected.layers.database.evidence, /python:psycopg/)
+    assert.ok(detected.additionalDependencies.python.includes('fastapi'))
+    assert.deepEqual(detected.c2nManifests, [['web/package.json', '1.0.36']])
+
+    const counts = JSON.parse(run('plan', '--complexity', 'medium').stdout).frontendTrialCounts
+    assert.equal(counts.nextjs, 1)
   } finally { await rm(root, { recursive: true, force: true }) }
 })

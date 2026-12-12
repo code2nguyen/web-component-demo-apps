@@ -9,8 +9,8 @@ export default defineConfig({
   outputDir: './test-results',
   reporter: [['list']],
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'off', launchOptions: chromium },
-  // If the app has its own backend, start it here as a second webServer entry.
-  webServer: { command: 'npm run build && npm run preview -- --host 127.0.0.1', url: 'http://127.0.0.1:4173', reuseExistingServer: !process.env.CI, timeout: 120000 },
+  // serve:e2e in the root package.json must serve the whole app (backend and database included) on port 4173.
+  webServer: { command: 'npm run serve:e2e', url: 'http://127.0.0.1:4173', reuseExistingServer: !process.env.CI, timeout: 180000 },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile-375', use: { ...devices['Desktop Chrome'], viewport: { width: 375, height: 740 }, hasTouch: true, isMobile: true } }

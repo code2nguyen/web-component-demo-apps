@@ -56,5 +56,426 @@
       ],
       "guidance": "Three or more roles with permissions; 8-14 requirements spanning several screens; server backend and database; thousands of records with pagination or virtualization; concurrent edits or real-time updates; explicit p95 targets measured with a repeatable workload."
     }
+  },
+  "stack": {
+    "requiredLayers": [
+      "frontend",
+      "backend",
+      "database"
+    ],
+    "sources": [
+      "user",
+      "rotation",
+      "ai"
+    ],
+    "rotation": [
+      "vanilla",
+      "react",
+      "sveltekit",
+      "nextjs",
+      "vue",
+      "svelte",
+      "angular",
+      "lit"
+    ],
+    "frontends": {
+      "vanilla": {
+        "label": "Vite + plain JS/TS (no framework)",
+        "npm": [],
+        "scaffold": "runner starter",
+        "aliases": [
+          "plain",
+          "js",
+          "javascript",
+          "typescript",
+          "ts",
+          "vite",
+          "vanillajs",
+          "none"
+        ]
+      },
+      "react": {
+        "label": "React (Vite)",
+        "npm": [
+          "react"
+        ],
+        "scaffold": "npm create vite@latest web -- --template react-ts",
+        "aliases": [
+          "reactjs",
+          "react-vite"
+        ]
+      },
+      "nextjs": {
+        "label": "Next.js",
+        "npm": [
+          "next"
+        ],
+        "scaffold": "npx create-next-app@latest web --ts --app --eslint --no-tailwind --use-npm",
+        "aliases": [
+          "next",
+          "next.js"
+        ]
+      },
+      "svelte": {
+        "label": "Svelte (Vite)",
+        "npm": [
+          "svelte"
+        ],
+        "scaffold": "npm create vite@latest web -- --template svelte-ts",
+        "aliases": [
+          "sveltejs",
+          "svelte-vite"
+        ]
+      },
+      "sveltekit": {
+        "label": "SvelteKit",
+        "npm": [
+          "@sveltejs/kit"
+        ],
+        "scaffold": "npx sv create web --template minimal --types ts --no-add-ons --install npm",
+        "aliases": [
+          "svelte-kit"
+        ]
+      },
+      "vue": {
+        "label": "Vue (Vite)",
+        "npm": [
+          "vue"
+        ],
+        "scaffold": "npm create vite@latest web -- --template vue-ts",
+        "aliases": [
+          "vuejs",
+          "vue3",
+          "vue.js"
+        ]
+      },
+      "nuxt": {
+        "label": "Nuxt",
+        "npm": [
+          "nuxt"
+        ],
+        "scaffold": "npx nuxi@latest init web --packageManager npm",
+        "aliases": [
+          "nuxtjs",
+          "nuxt.js"
+        ]
+      },
+      "angular": {
+        "label": "Angular",
+        "npm": [
+          "@angular/core"
+        ],
+        "scaffold": "npx @angular/cli@latest new web --defaults --skip-git",
+        "aliases": [
+          "angularjs",
+          "ng"
+        ]
+      },
+      "lit": {
+        "label": "Lit",
+        "npm": [
+          "lit"
+        ],
+        "scaffold": "npm create vite@latest web -- --template lit-ts",
+        "aliases": [
+          "litelement",
+          "lit-element"
+        ]
+      },
+      "solid": {
+        "label": "SolidJS",
+        "npm": [
+          "solid-js"
+        ],
+        "scaffold": "npm create vite@latest web -- --template solid-ts",
+        "aliases": [
+          "solidjs",
+          "solid-js"
+        ]
+      },
+      "astro": {
+        "label": "Astro",
+        "npm": [
+          "astro"
+        ],
+        "scaffold": "npm create astro@latest web -- --template minimal --yes",
+        "aliases": [
+          "astrojs"
+        ]
+      }
+    },
+    "known": {
+      "node-http": {
+        "layer": "backend",
+        "npm": [],
+        "aliases": [
+          "node",
+          "nodejs",
+          "http"
+        ],
+        "builtin": true
+      },
+      "express": {
+        "layer": "backend",
+        "npm": [
+          "express"
+        ],
+        "aliases": [
+          "expressjs"
+        ]
+      },
+      "fastify": {
+        "layer": "backend",
+        "npm": [
+          "fastify"
+        ],
+        "aliases": []
+      },
+      "hono": {
+        "layer": "backend",
+        "npm": [
+          "hono"
+        ],
+        "aliases": []
+      },
+      "nestjs": {
+        "layer": "backend",
+        "npm": [
+          "@nestjs/core"
+        ],
+        "aliases": [
+          "nest"
+        ]
+      },
+      "nextjs-server": {
+        "layer": "backend",
+        "npm": [
+          "next"
+        ],
+        "aliases": [
+          "next-api",
+          "route-handlers",
+          "server-actions"
+        ]
+      },
+      "sveltekit-server": {
+        "layer": "backend",
+        "npm": [
+          "@sveltejs/kit"
+        ],
+        "aliases": [
+          "sveltekit-endpoints",
+          "form-actions"
+        ]
+      },
+      "nuxt-server": {
+        "layer": "backend",
+        "npm": [
+          "nuxt"
+        ],
+        "aliases": [
+          "nitro"
+        ]
+      },
+      "fastapi": {
+        "layer": "backend",
+        "python": [
+          "fastapi"
+        ],
+        "aliases": [
+          "fast-api"
+        ]
+      },
+      "django": {
+        "layer": "backend",
+        "python": [
+          "django"
+        ],
+        "aliases": []
+      },
+      "flask": {
+        "layer": "backend",
+        "python": [
+          "flask"
+        ],
+        "aliases": []
+      },
+      "postgresql": {
+        "layer": "database",
+        "npm": [
+          "pg",
+          "postgres",
+          "pg-promise",
+          "@neondatabase/serverless",
+          "@electric-sql/pglite",
+          "@vercel/postgres"
+        ],
+        "python": [
+          "psycopg",
+          "psycopg2",
+          "psycopg2-binary",
+          "asyncpg",
+          "psycopg-binary"
+        ],
+        "aliases": [
+          "postgres",
+          "pg",
+          "psql",
+          "pgsql"
+        ]
+      },
+      "sqlite": {
+        "layer": "database",
+        "npm": [
+          "better-sqlite3",
+          "sqlite3",
+          "@libsql/client",
+          "sqlite"
+        ],
+        "python": [
+          "aiosqlite"
+        ],
+        "builtin": true,
+        "aliases": [
+          "sqlite3",
+          "libsql"
+        ]
+      },
+      "mysql": {
+        "layer": "database",
+        "npm": [
+          "mysql2",
+          "mysql"
+        ],
+        "python": [
+          "pymysql",
+          "mysqlclient",
+          "aiomysql"
+        ],
+        "aliases": [
+          "mariadb"
+        ]
+      },
+      "mongodb": {
+        "layer": "database",
+        "npm": [
+          "mongodb",
+          "mongoose"
+        ],
+        "python": [
+          "pymongo",
+          "motor"
+        ],
+        "aliases": [
+          "mongo"
+        ]
+      },
+      "indexeddb": {
+        "layer": "database",
+        "npm": [],
+        "builtin": true,
+        "aliases": [
+          "idb"
+        ]
+      },
+      "localstorage": {
+        "layer": "database",
+        "npm": [],
+        "builtin": true,
+        "aliases": [
+          "local-storage",
+          "web-storage"
+        ]
+      },
+      "drizzle": {
+        "layer": "orm",
+        "npm": [
+          "drizzle-orm"
+        ],
+        "aliases": [
+          "drizzle-orm"
+        ]
+      },
+      "prisma": {
+        "layer": "orm",
+        "npm": [
+          "@prisma/client",
+          "prisma"
+        ],
+        "aliases": []
+      },
+      "kysely": {
+        "layer": "orm",
+        "npm": [
+          "kysely"
+        ],
+        "aliases": []
+      },
+      "typeorm": {
+        "layer": "orm",
+        "npm": [
+          "typeorm"
+        ],
+        "aliases": []
+      },
+      "sqlalchemy": {
+        "layer": "orm",
+        "python": [
+          "sqlalchemy",
+          "sqlmodel"
+        ],
+        "aliases": [
+          "sqlmodel"
+        ]
+      },
+      "zod": {
+        "layer": "validation",
+        "npm": [
+          "zod"
+        ],
+        "aliases": []
+      },
+      "pydantic": {
+        "layer": "validation",
+        "python": [
+          "pydantic"
+        ],
+        "aliases": []
+      },
+      "vitest": {
+        "layer": "testing",
+        "npm": [
+          "vitest"
+        ],
+        "aliases": []
+      },
+      "pytest": {
+        "layer": "testing",
+        "python": [
+          "pytest"
+        ],
+        "aliases": []
+      },
+      "better-auth": {
+        "layer": "auth",
+        "npm": [
+          "better-auth"
+        ],
+        "aliases": []
+      },
+      "auth.js": {
+        "layer": "auth",
+        "npm": [
+          "next-auth",
+          "@auth/core",
+          "@auth/sveltekit"
+        ],
+        "aliases": [
+          "authjs",
+          "next-auth",
+          "nextauth"
+        ]
+      }
+    }
   }
 }
