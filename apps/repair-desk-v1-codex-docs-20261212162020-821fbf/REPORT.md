@@ -137,4 +137,8 @@ Round 1 passed every journey but failed the minimum approved ticket count. Round
 
 ## Upstream pull requests
 
-- [web-components#621](https://github.com/code2nguyen/web-components/pull/621) — Open PR for autocomplete roles and focus, typed Svelte button activation, specialized component selection in the shared skill, and MCP discovery with installed imports and events.
+- [web-components#621](https://github.com/code2nguyen/web-components/pull/621) — Proposed fixes for autocomplete roles and focus, typed Svelte button activation, specialized component selection in the shared skill, and MCP discovery with installed imports and events.
+
+**Upstream verification** at [fe70d1d](https://github.com/code2nguyen/web-components/commit/fe70d1dad5a3861002d64c2b1fe22e7eca91afd1) covered 135 autocomplete and list tests across Chromium, Firefox and WebKit. Chromium already exposed the option roles through ElementInternals, but the original Playwright role lookup missed them. The updated modal passed the M102 keyboard and accessibility tree checks at 375px and 1280px. Spoken screen-reader output remains unverified.
+
+The upstream SvelteKit example passed with zero compiler warnings. MCP returned the expected first result for the password, search and decimal draft queries against the trial’s installed version. The full library suite stopped after five failures. Four passed on rerun and the chart sizing failure also reproduced on the base branch. These checks leave the original benchmark results unchanged.
