@@ -142,11 +142,12 @@ async function licenseOf(app, dir, name) {
 }
 
 const codeExtensions = /\.(m?[jt]sx?|cjs|svelte|vue|astro|py|css|scss|html)$/
+const backendPath = /(^|\/)(api|server|backend|db|database|lib\/server|services|routes\/api|app\/api|pages\/api|workers?|jobs)(\/|$)|\.server\.[^/]+$|(^|\/)\+server\.[^/]+$|(^|\/)\+page\.server\.[^/]+$|(^|\/)hooks\.server\.[^/]+$|(^|\/)(middleware|seed|schema)\.[^/]+$|\.py$/
 const testPath = /(^|\/)(tests?|__tests__|e2e|spec)(\/|$)|\.(test|spec)\.[^/]+$/
 
 // Hand-written source size, split into app code and test code, to compare how much each trial wrote itself.
 export async function codeSize(app) {
-  const size = { appLines: 0, testLines: 0, files: 0 }
+  const size = { appLines: 0, uiLines: 0, backendLines: 0, testLines: 0, files: 0, uiShare: null }
   async function visit(path) {
     for (const entry of await readdir(path, { withFileTypes: true })) {
       const file = join(path, entry.name)
@@ -156,11 +157,14 @@ export async function codeSize(app) {
       if (rel.startsWith('migrations/') || rel.includes('/migrations/') || rel.includes('/drizzle/')) continue
       const lines = (await readFile(file, 'utf8')).split('\n').filter(line => line.trim()).length
       size.files++
-      if (testPath.test(rel)) size.testLines += lines
-      else size.appLines += lines
+      if (testPath.test(rel)) { size.testLines += lines; continue }
+      size.appLines += lines
+      if (backendPath.test(rel)) size.backendLines += lines
+      else size.uiLines += lines
     }
   }
   await visit(app)
+  size.uiShare = size.appLines ? Math.round(100 * size.uiLines / size.appLines) / 100 : null
   return size
 }
 
@@ -239,9 +243,11 @@ async function manifestsWithC2n(app) {
   return found
 }
 
-export function stackErrors(detected, customImplementations = []) {
+export function stackErrors(detected, customImplementations = [], config = {}) {
   const errors = []
   const warnings = []
+  const share = detected.codeSize?.uiShare
+  if (share !== null && share !== undefined && config.ui && share < config.ui.codeShareWarnBelow) warnings.push(`Only ${Math.round(share * 100)}% of hand-written app code is UI (target about ${Math.round(config.ui.codeShareTarget * 100)}%); keep the backend thin and explain the split in REPORT.md`)
   const justified = new Set()
   for (const item of customImplementations) {
     if (typeof item !== 'object' || !item?.concern?.trim() || !item.reason?.trim() || !item.files?.length || !Array.isArray(item.librariesConsidered)) { errors.push('Each ai.json customImplementations entry needs concern, reason, files and librariesConsidered'); continue }

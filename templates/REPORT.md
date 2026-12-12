@@ -4,6 +4,10 @@
 
 TODO: State the product, users, feature scope, frontend, backend, database, data volume and why those choices fit the frozen case.
 
+## User experience
+
+TODO: For every screen and declared UI pattern, state the c2n components and libraries used, keyboard, touch and 375px behaviour, loading, empty and error states, and screenshots. Give the UI/backend code split (codeSize.uiShare) and explain any deviation from about 80/20. List c2n gaps met in complex UI.
+
 ## Libraries and custom code
 
 TODO: List the main open-source libraries per concern with version, license and why each was chosen. List every custom implementation with its reason and the libraries considered. Give hand-written app and test line counts from ai.json metrics.

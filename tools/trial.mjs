@@ -48,6 +48,7 @@ function validateCase(caseData, config) {
   if (config?.realApp && (!caseData.realApp?.rule?.trim() || !caseData.realApp?.baseline?.length)) fail('Case needs realApp (rule and baseline); copy it from trial.mjs plan')
   validateServices(caseData, config)
   validateAuth(caseData, config)
+  validateUi(caseData, config)
   validateStack(caseData, config)
   if (!caseData.users?.roles?.length || !Number.isInteger(caseData.users.expectedUsers) || !Number.isInteger(caseData.users.concurrentUsers)) fail('Case needs user roles and scale')
   if (!Number.isInteger(caseData.data?.seedRecords) || !Array.isArray(caseData.constraints) || !caseData.constraints.some(item => item.includes('@c2n/components'))) fail('Case needs data scale and c2n constraint')
@@ -94,6 +95,26 @@ function validateAuth(caseData, config) {
   if (auth.seedAccounts.some(account => 'password' in account)) fail('Do not put passwords in the case; the app documents its dev seed passwords')
 }
 
+function validateUi(caseData, config) {
+  const settings = config?.ui
+  if (!settings) return
+  for (const r of caseData.requirements) if (!['ui', 'backend'].includes(r.focus)) fail(`Requirement ${r.id} needs focus "ui" or "backend" (where most of its effort goes)`)
+  const share = caseData.requirements.filter(r => r.focus === 'ui').length / caseData.requirements.length
+  if (share < settings.minUiRequirementShare) fail(`At least ${Math.round(settings.minUiRequirementShare * 100)}% of requirements must be UI-focused; this case has ${Math.round(share * 100)}%`)
+  const ui = caseData.ui ?? fail('Case needs ui.screens and ui.patterns')
+  if (!Array.isArray(ui.screens) || !ui.screens.length || ui.screens.some(screen => !screen.id?.trim() || !screen.purpose?.trim())) fail('ui.screens needs entries with id and purpose')
+  if (!Array.isArray(ui.patterns) || ui.patterns.some(p => !settings.patterns[p.pattern])) fail(`ui.patterns entries need a pattern from: ${Object.keys(settings.patterns).join(', ')}`)
+  const ids = new Set(caseData.requirements.map(r => r.id))
+  for (const p of ui.patterns) if (!p.requirementIds?.length || p.requirementIds.some(id => !ids.has(id))) fail(`UI pattern ${p.pattern} needs requirementIds naming existing requirements`)
+  const declared = new Set(ui.patterns.map(p => p.pattern))
+  if (declared.size !== ui.patterns.length) fail('Each UI pattern appears once in ui.patterns')
+  const level = config.complexity?.[caseData.complexity]
+  if (level) {
+    if (declared.size < (level.minUiPatterns ?? 0)) fail(`A ${caseData.complexity} case needs at least ${level.minUiPatterns} UI patterns; it has ${declared.size}`)
+    for (const pattern of level.requiredUiPatterns ?? []) if (!declared.has(pattern)) fail(`A ${caseData.complexity} case needs UI pattern ${pattern}`)
+  }
+}
+
 function validateServices(caseData, config) {
   const settings = config?.services
   if (!settings) return
@@ -119,7 +140,15 @@ function renderServices(caseData) {
   return `## Supporting services\n\n${list}\n\n`
 }
 
-const realAppBaseline = config => `## Full stack, run locally\n\n${config.realApp.rule}\n\nEvery app includes this production baseline:\n${config.realApp.baseline.map(item => `- ${item}`).join('\n')}\n\n${config.realApp.libraryPolicy ? `## Use open-source libraries\n\n${config.realApp.libraryPolicy}\n\n- Use c2n components for UI. When c2n lacks something, record the gap, then prefer an open-source library that works with web components over writing your own.\n- Choose maintained libraries with an OSI-approved license, recent releases and wide use; check the package before adding it.\n- For every custom implementation of common infrastructure, add \`{ concern, reason, files, librariesConsidered }\` to ai.json.customImplementations. \`trial.mjs validate\` fails when a required concern has neither a library, a framework feature nor such an entry.\n\n` : ''}`
+function renderUi(caseData, patterns) {
+  if (!caseData.ui) return ''
+  const screens = caseData.ui.screens.map(screen => `- **${screen.id}**: ${screen.purpose}`).join('\n')
+  const list = caseData.ui.patterns.map(p => `- **${p.pattern}**${p.notes ? ` — ${p.notes}` : ''} (${p.requirementIds.join(', ')})`).join('\n')
+  const share = caseData.requirements.filter(r => r.focus === 'ui').length
+  return `## User experience focus\n\nThis benchmark is about complex UI and user experience: ${share} of ${caseData.requirements.length} requirements are UI-focused. Build every screen and pattern below with c2n components wherever c2n offers them, and make each one complete: keyboard and touch operation, focus management, loading, empty and error states, responsive layout down to 375px, and clear feedback for every action.\n\nScreens:\n${screens}\n\nUI patterns:\n${list}\n\n`
+}
+
+const realAppBaseline = config => `## Full stack, run locally\n\n${config.realApp.rule}${config.realApp.effort ? `\n\n${config.realApp.effort}` : ''}\n\nEvery app includes this production baseline:\n${config.realApp.baseline.map(item => `- ${item}`).join('\n')}\n\n${config.realApp.libraryPolicy ? `## Use open-source libraries\n\n${config.realApp.libraryPolicy}\n\n- Use c2n components for UI. When c2n lacks something, record the gap, then prefer an open-source library that works with web components over writing your own.\n- Choose maintained libraries with an OSI-approved license, recent releases and wide use; check the package before adding it.\n- For every custom implementation of common infrastructure, add \`{ concern, reason, files, librariesConsidered }\` to ai.json.customImplementations. \`trial.mjs validate\` fails when a required concern has neither a library, a framework feature nor such an entry.\n\n` : ''}`
 
 function renderAuth(caseData) {
   const auth = caseData.auth
@@ -130,9 +159,9 @@ function renderAuth(caseData) {
 
 function renderPrompt(caseData) {
   const bullets = values => values.map(value => `- ${value}`).join('\n')
-  const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}): ${r.text}`).join('\n')
+  const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}${r.focus ? `, ${r.focus}` : ''}): ${r.text}`).join('\n')
   const scenarios = caseData.testScenarios.map(s => `### ${s.id} — ${s.requirementIds.join(', ')}\n${s.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected: ${s.expected}`).join('\n\n')
-  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
+  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderUi(caseData)}${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n## Performance targets\n\nInteraction p95: ${caseData.performance?.interactionP95Ms ?? 'not specified'} ms. Initial load p95: ${caseData.performance?.initialLoadP95Ms ?? 'not specified'} ms. Dataset: ${caseData.performance?.datasetRecords ?? caseData.data.seedRecords} records.\n\n## Validation\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
 }
 
 async function writeStarter(app, trialId, caseData, c2nVersion, config) {
@@ -331,7 +360,7 @@ async function validate(id, { complete = false } = {}) {
   const composed = (spec.services ?? []).filter(service => service.runsWith === 'docker-compose')
   if (composed.length && !detected.compose) errors.push('Services run with docker-compose but no docker-compose.yml or compose.yaml exists')
   for (const service of composed) if (detected.compose && !detected.compose.images.some(image => image.toLowerCase().includes(service.local.toLowerCase()))) console.warn(`warning: no compose image matches ${service.kind} service ${service.local}`)
-  const stackCheck = stackErrors(detected, ai.customImplementations ?? [])
+  const stackCheck = stackErrors(detected, ai.customImplementations ?? [], config)
   errors.push(...stackCheck.errors)
   for (const warning of stackCheck.warnings) console.warn(`warning: ${warning}`)
   if (!pkg.scripts?.test || pkg.scripts.test.includes(placeholderTest)) errors.push('App needs a real test script, not the starter placeholder')

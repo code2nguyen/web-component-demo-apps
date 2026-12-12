@@ -8,7 +8,7 @@
   },
   "title": "Team expense tracker",
   "domain": "small business finance operations",
-  "problem": "A small team needs to record, review and summarize reimbursable expenses.",
+  "problem": "A small team needs to record, review and summarize reimbursable expenses quickly, on desktop and phone, with a fast, keyboard-friendly interface.",
   "architecture": {
     "rationale": "Shared reviewer state and persistence need a server-backed store; keep the frontend lightweight to expose c2n integration work."
   },
@@ -67,7 +67,7 @@
     "notes": "There is no self-registration; accounts are seeded."
   },
   "realApp": {
-    "rule": "Build the full stack a production app of this kind would have. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "rule": "Build a real application: complex UI on a thin but real backend. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
     "baseline": [
       "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
       "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
@@ -79,7 +79,8 @@
       "README.md with prerequisites, setup, run, seed, test and reset instructions",
       "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
     ],
-    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered."
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "effort": "Spend about 80% of the effort on a complex, polished UI and user experience and about 20% on the backend. Keep the backend thin: framework server routes or a small API, an ORM, an auth library and the libraries in the policy below; add no server feature the requirements do not need."
   },
   "users": {
     "roles": [
@@ -98,44 +99,176 @@
     "Support keyboard operation",
     "Store data on the server across reloads and restarts"
   ],
+  "ui": {
+    "screens": [
+      {
+        "id": "sign-in",
+        "purpose": "Email and password sign-in with clear errors and redirect back"
+      },
+      {
+        "id": "expenses",
+        "purpose": "Data grid with filters, totals, bulk actions and the detail drawer"
+      },
+      {
+        "id": "expense-detail",
+        "purpose": "Drawer with details, review actions and history"
+      },
+      {
+        "id": "new-expense",
+        "purpose": "Rich expense form with draft autosave"
+      },
+      {
+        "id": "dashboard",
+        "purpose": "Monthly spend charts linked to the grid"
+      },
+      {
+        "id": "command-palette",
+        "purpose": "Global search and actions overlay"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "complex-form",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "pattern": "combobox-typeahead",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "pattern": "date-range-picker",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "pattern": "i18n-formatting",
+        "requirementIds": [
+          "R1",
+          "R4"
+        ]
+      },
+      {
+        "pattern": "data-grid",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "pattern": "loading-empty-error-states",
+        "requirementIds": [
+          "R2",
+          "R11"
+        ]
+      },
+      {
+        "pattern": "master-detail",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "dialog-drawer",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "responsive-navigation",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "bulk-actions",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "pattern": "optimistic-undo",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "pattern": "toasts-notifications",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "pattern": "command-palette",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "pattern": "keyboard-shortcuts",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "pattern": "dashboard-charts",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "pattern": "autosave-drafts",
+        "requirementIds": [
+          "R12"
+        ]
+      }
+    ]
+  },
   "requirements": [
     {
       "id": "R1",
-      "text": "Create an expense with amount, currency, date, category and note; reject invalid amounts.",
+      "text": "Create an expense in a rich form: currency-aware amount input, currency select, date picker, category combobox with type-ahead, note; inline validation with an error summary that links to fields; zero, negative and nonnumeric amounts are rejected; leaving with unsaved changes asks for confirmation.",
       "priority": "must",
+      "focus": "ui",
       "areas": [
         "validation"
       ]
     },
     {
       "id": "R2",
-      "text": "List expenses, filter by category and approval status, and sort by date or amount.",
+      "text": "Browse expenses in a data grid with category and status filters, sorting by date or amount, pagination, column visibility and skeleton, empty and error states with retry.",
       "priority": "must",
+      "focus": "ui",
       "areas": [
         "data-views"
       ]
     },
     {
       "id": "R3",
-      "text": "A reviewer can approve or reject a pending expense and see the updated status.",
+      "text": "A reviewer opens an expense in a detail drawer that keeps the grid context, approves it, or rejects it through a dialog that requires a reason; the new status appears immediately.",
       "priority": "must",
+      "focus": "ui",
       "areas": [
-        "workflow",
-        "authorization"
+        "workflow"
       ]
     },
     {
       "id": "R4",
-      "text": "Show total expenses and category totals for the active filters.",
+      "text": "Show the total and per-category totals for the active filters, formatted for the user's locale and currency.",
       "priority": "must",
+      "focus": "ui",
       "areas": [
         "data-views"
       ]
     },
     {
       "id": "R5",
-      "text": "Data persists across a reload and the app remains usable at narrow mobile widths.",
+      "text": "Every screen works at a 375px width with adaptive navigation, and data persists across reloads.",
       "priority": "must",
+      "focus": "ui",
       "areas": [
         "persistence",
         "responsive"
@@ -145,6 +278,7 @@
       "id": "R6",
       "text": "Users sign in with email and password, stay signed in across reloads until sign-out or expiry, and every page and API except sign-in requires a session.",
       "priority": "must",
+      "focus": "backend",
       "areas": [
         "authentication"
       ]
@@ -153,6 +287,7 @@
       "id": "R7",
       "text": "Employees see and create only their own expenses; only reviewers can list all expenses and approve or reject. The server enforces both rules.",
       "priority": "must",
+      "focus": "backend",
       "areas": [
         "authorization"
       ]
@@ -161,8 +296,45 @@
       "id": "R8",
       "text": "Submitting an expense emails every reviewer, and an approval or rejection emails the employee who submitted it, with the amount, category and new status.",
       "priority": "must",
+      "focus": "backend",
       "areas": [
         "notifications"
+      ]
+    },
+    {
+      "id": "R9",
+      "text": "A reviewer selects several pending expenses and approves them in bulk; the grid updates optimistically, a toast offers undo for five seconds, and a server failure rolls the rows back with an error message.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "workflow"
+      ]
+    },
+    {
+      "id": "R10",
+      "text": "A command palette (Ctrl/Cmd+K) searches expenses and actions, and documented shortcuts create an expense (N) and focus the filters (/).",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "efficiency"
+      ]
+    },
+    {
+      "id": "R11",
+      "text": "A dashboard charts monthly spend by category; selecting a bar filters the grid to that month and category, and an accessible table presents the same data.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "data-views"
+      ]
+    },
+    {
+      "id": "R12",
+      "text": "The new-expense form autosaves a draft and restores it after a reload until it is submitted or discarded.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "persistence"
       ]
     }
   ],
@@ -173,11 +345,12 @@
         "R1"
       ],
       "steps": [
-        "Enter a valid expense with amount 42.50, EUR, a date, category and note.",
-        "Submit it and inspect the saved record.",
-        "Try zero, a negative amount and nonnumeric input."
+        "Open the new-expense form and submit it empty.",
+        "Enter 42.50, EUR, a date from the picker, a category through type-ahead and a note; submit.",
+        "Try zero, a negative amount and nonnumeric input.",
+        "Start another expense, type an amount and navigate away."
       ],
-      "expected": "The valid record appears with all values; invalid amounts are rejected with an understandable message."
+      "expected": "The empty submit shows an error summary whose links focus each invalid field; the valid record appears with all values; invalid amounts are rejected with understandable messages; navigating away asks to confirm discarding changes."
     },
     {
       "id": "S2",
@@ -185,11 +358,12 @@
         "R2"
       ],
       "steps": [
-        "Load at least 250 records across categories and statuses.",
-        "Filter by a category and pending status.",
-        "Sort the filtered list by amount, then date."
+        "Sign in as the reviewer with at least 250 seeded records.",
+        "Filter by a category and pending status, then sort by amount and by date.",
+        "Hide and show a column, page forward, then filter to an empty result.",
+        "Make the API fail once and retry."
       ],
-      "expected": "Every visible record matches both filters and the requested sort order."
+      "expected": "Skeletons show while loading; every visible row matches both filters and the sort order; column and page changes apply; the empty state explains how to clear filters; the error state offers a working retry."
     },
     {
       "id": "S3",
@@ -197,10 +371,11 @@
         "R3"
       ],
       "steps": [
-        "Select a pending expense as a reviewer and approve it.",
-        "Select a different pending expense and reject it."
+        "As the reviewer, open a pending expense from the grid.",
+        "Approve it; open another and choose reject without a reason, then with a reason.",
+        "Close the drawer."
       ],
-      "expected": "Both new statuses appear immediately and remain correct after reload."
+      "expected": "The drawer shows the details with focus inside and the grid still visible on desktop; approval updates the status at once; rejection is blocked until a reason is given; closing returns focus to the row; statuses remain after reload."
     },
     {
       "id": "S4",
@@ -208,10 +383,10 @@
         "R4"
       ],
       "steps": [
-        "Observe total and category totals for the seeded data.",
+        "Observe the totals for the seeded data.",
         "Apply a category filter and compare totals with the visible records."
       ],
-      "expected": "Totals equal the sum of records in the active filter, with currency handling explained."
+      "expected": "Totals equal the sum of records in the active filter, with locale currency formatting and multi-currency handling explained."
     },
     {
       "id": "S5",
@@ -220,9 +395,9 @@
       ],
       "steps": [
         "Create and review an expense, then reload.",
-        "Repeat the primary flows with keyboard only and at a 375px viewport."
+        "Repeat S1 to S3 at a 375px viewport, using the adaptive navigation."
       ],
-      "expected": "Saved state survives reload and all primary actions remain visible, focusable and operable."
+      "expected": "Saved state survives reload; at 375px nothing scrolls horizontally and every action is reachable and operable."
     },
     {
       "id": "S6",
@@ -262,6 +437,54 @@
         "Read the local mailbox through its API."
       ],
       "expected": "The reviewer received one submission email and the employee received one approval email, each naming the amount, category and status; no message left the machine."
+    },
+    {
+      "id": "S9",
+      "requirementIds": [
+        "R9"
+      ],
+      "steps": [
+        "As the reviewer, select three pending expenses and approve them in bulk.",
+        "Press undo in the toast within five seconds.",
+        "Approve them again and let the toast expire, then reload.",
+        "Make the bulk endpoint fail and approve two other expenses."
+      ],
+      "expected": "Rows change to approved immediately; undo restores pending on screen and server; after expiry the approvals persist; on failure the rows roll back and an error is announced; the toast is announced to screen readers."
+    },
+    {
+      "id": "S10",
+      "requirementIds": [
+        "R10"
+      ],
+      "steps": [
+        "Press Ctrl/Cmd+K, type part of an expense note and open the result.",
+        "Open the palette and run the new-expense action.",
+        "Close everything and press N, then /."
+      ],
+      "expected": "The palette opens with focus in the search field, results update as you type and are keyboard selectable; actions run; N opens the new-expense form and / focuses the filters; shortcuts are listed in the help."
+    },
+    {
+      "id": "S11",
+      "requirementIds": [
+        "R11"
+      ],
+      "steps": [
+        "Open the dashboard as the reviewer.",
+        "Select the bar for one category in one month.",
+        "Open the accessible table view."
+      ],
+      "expected": "The chart matches seeded data; selecting a bar opens the grid filtered to that month and category; the table lists the same values and is reachable by keyboard."
+    },
+    {
+      "id": "S12",
+      "requirementIds": [
+        "R12"
+      ],
+      "steps": [
+        "Start a new expense, fill amount and note, and reload.",
+        "Discard the restored draft; start another and submit it, then reopen the form."
+      ],
+      "expected": "After reload the draft is restored with a notice; discarding clears it; after submission the form opens empty."
     }
   ],
   "performance": {
@@ -277,6 +500,6 @@
       "accessibility",
       "build"
     ],
-    "notes": "Exercise every requirement with representative and invalid data; prove authentication and authorization through direct API calls as well as the UI."
+    "notes": "Exercise every requirement with representative and invalid data; prove authentication and authorization through direct API calls as well as the UI; judge each UI pattern on desktop and at 375px."
   }
 }

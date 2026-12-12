@@ -17,6 +17,15 @@ $c2n-benchmark expense-v1 assisted
 
 `docs` permits c2n package types, README and public documentation. `assisted` also permits the official `c2n-components` skill and c2n MCP. The benchmark skill itself is available in both conditions. Record the exact tools available; never claim an unavailable tool was used.
 
+## 80% user experience, 20% backend
+
+c2n gaps appear in rich interfaces, so each trial is a UI-heavy product on a thin backend:
+
+- Each requirement has `focus: "ui"` or `"backend"`, and at least 75% are UI. The case lists `ui.screens` and `ui.patterns` from a catalog (data grid, virtualized list, complex form, wizard, autosave, combobox, date picker, file upload, drag and drop, dialog and drawer, master-detail, charts, bulk actions, optimistic undo, toasts, command palette, shortcuts, loading/empty/error states, responsive navigation, theming, i18n, real-time…). Each level has a minimum count and required patterns; see `.agents/roles/product-owner.md`.
+- The prompt asks for about 80% of the effort on UI and UX and a backend kept to framework routes, an ORM and an auth library.
+- The runner splits hand-written lines into UI and backend (`codeSize.uiShare`, shown as "UI share" in results) and warns below 65%.
+- The Product Owner checks every declared pattern on desktop and at 375px (`ui-patterns`) and runs a heuristic UX review of every screen (`ux-heuristics`).
+
 ## Full-stack applications, run locally
 
 Each trial builds the stack a production app of its kind would really have, so c2n is exercised in the flows where real gaps appear: sign-in and session expiry, server validation errors, notifications, uploads, loading and empty states, role-dependent screens and permission errors. **The only limit is that everything runs on one machine**: external services are replaced by local substitutes, started by `npm run dev` and Docker Compose.
@@ -24,7 +33,7 @@ Each trial builds the stack a production app of its kind would really have, so c
 | Concern | Required | Local substitute examples |
 | --- | --- | --- |
 | Backend, database, auth | Every level (`stack`), never `none` or browser-only | PostgreSQL / SQLite, Better Auth / Auth.js / custom sessions |
-| Supporting services | `services` in the case: ≥1 for medium, ≥2 for complex | Mailpit (email), MinIO (S3), Keycloak or Dex (OAuth/SSO), Redis (queues, cache), Meilisearch (search), stripe-mock (payments) |
+| Supporting services | `services` in the case, only when they serve the experience; ≥1 for complex | Mailpit (email), MinIO (S3), Keycloak or Dex (OAuth/SSO), Redis (queues, cache), Meilisearch (search), stripe-mock (payments) |
 | Authorization | Server-enforced roles from medium, account lifecycle for complex | — |
 | Production baseline | `realApp` in every case, checked at validation | Migrations, seed script, `.env.example`, one-command `dev`, health endpoint, logs, error handling, security headers, rate limiting, README |
 
@@ -78,9 +87,9 @@ Non-vanilla apps keep a small root `package.json` contract (`build`, `test`, `te
 
 Completed and blocked trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
 
-| Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| _none yet_ | | | | | | | | | | | |
+| Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) | UI share |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| _none yet_ | | | | | | | | | | | | |
 
 ## Repository layout
 

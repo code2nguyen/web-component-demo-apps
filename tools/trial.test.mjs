@@ -46,8 +46,9 @@ test('a trial keeps its case and first attempt frozen through final review', asy
       realApp: JSON.parse(await readFile(join(source, 'benchmark.config.json'), 'utf8')).realApp,
       users: { roles: ['tester'], expectedUsers: 2, concurrentUsers: 1 }, data: { seedRecords: 20 },
       constraints: ['Use @c2n/components'],
-      requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', areas: ['authentication'] }, { id: 'R2', text: 'Show a button.', priority: 'must' }, { id: 'R3', text: 'Show a heading.', priority: 'must' }],
-      testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3'], steps: ['Open the page.'], expected: 'The page is visible.' }],
+      requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', focus: 'backend', areas: ['authentication'] }, { id: 'R2', text: 'Fill a validated form.', priority: 'must', focus: 'ui' }, { id: 'R3', text: 'See loading and empty states.', priority: 'must', focus: 'ui' }, { id: 'R4', text: 'Navigate at 375px.', priority: 'must', focus: 'ui' }],
+      testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3', 'R4'], steps: ['Open the page.'], expected: 'The page is visible.' }],
+      ui: { screens: [{ id: 'home', purpose: 'Form and list' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })) },
       acceptance: { testKinds: ['unit', 'integration', 'browser', 'accessibility', 'build'] }
     }
     await writeFile(join(root, 'cases', 'fixture.json'), `${JSON.stringify(spec)}\n`)
@@ -102,7 +103,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     assert.equal(run('review', id).status, 0)
     assert.equal(JSON.parse(await readFile(aiPath, 'utf8')).reviewer.verdict, 'accepted')
     assert.equal(run('summary', id).status, 0)
-    assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /Product Owner acceptance \(blind tests, round 1\): 3\/3/)
+    assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /Product Owner acceptance \(blind tests, round 1\): 4\/4/)
     assert.equal(run('validate', id).status, 0, run('validate', id).stderr)
     const stamped = JSON.parse(await readFile(aiPath, 'utf8'))
     stamped.requirements[0].firstAttempt = 'pass'
@@ -139,9 +140,10 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const spec = JSON.parse(await readFile(join(root, 'cases', 'expense-v1.json'), 'utf8'))
-    const tooSmall = { ...spec, id: 'too-small', services: [{ ...spec.services[0], requirementIds: ['R1'] }], requirements: spec.requirements.slice(0, 4), testScenarios: spec.testScenarios.slice(0, 4) }
+    const extra = { id: 'R13', text: 'One requirement too many.', priority: 'must', focus: 'ui', areas: [] }
+    const tooSmall = { ...spec, id: 'too-small', requirements: [...spec.requirements, extra], testScenarios: [...spec.testScenarios, { id: 'S13', requirementIds: ['R13'], steps: ['Do it.'], expected: 'Done.' }] }
     await writeFile(join(root, 'cases', 'too-small.json'), JSON.stringify(tooSmall))
-    assert.match(run('start', '--case', 'too-small', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /medium case needs 6-9 requirements/)
+    assert.match(run('start', '--case', 'too-small', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /medium case needs 8-12 requirements; it has 13/)
     const noBrowser = { ...spec, id: 'no-browser', acceptance: { testKinds: ['unit', 'build'] } }
     await writeFile(join(root, 'cases', 'no-browser.json'), JSON.stringify(noBrowser))
     assert.match(run('start', '--case', 'no-browser', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /must list test kind "integration"/)
@@ -214,6 +216,13 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
     assert.ok(detected.additionalDependencies.python.includes('fastapi'))
     assert.deepEqual(detected.c2nManifests, [['web/package.json', '1.0.36']])
 
+    await mkdir(join(app, 'web', 'src', 'routes', 'expenses'), { recursive: true })
+    await writeFile(join(app, 'web', 'src', 'routes', 'expenses', '+page.svelte'), 'a\nb\nc\nd\ne\nf\ng\nh\n')
+    await writeFile(join(app, 'web', 'src', 'routes', 'expenses', '+page.server.ts'), 'load\n')
+    await writeFile(join(app, 'api', 'main.py'), 'app = FastAPI()\n')
+    await writeFile(join(app, 'web', 'src', 'routes', 'expenses', 'grid.test.ts'), 't1\nt2\n')
+    const size = JSON.parse(run('stack', id).stdout).codeSize
+    assert.deepEqual([size.uiLines, size.backendLines, size.testLines, size.uiShare], [8, 2, 29, 0.8])
     const counts = JSON.parse(run('plan', '--complexity', 'medium').stdout).frontendTrialCounts
     assert.equal(counts.nextjs, 1)
   } finally { await rm(root, { recursive: true, force: true }) }
@@ -243,7 +252,12 @@ test('every case is a real app with server-side data and authentication', async 
     await attempt(spec => { spec.stack.database.choice = 'localstorage' }, /client-side only/)
     await attempt(spec => { delete spec.auth }, /auth\.methods/)
     await attempt(spec => { spec.auth.methods = ['oauth'] }, /oauth needs a local identity-provider service/)
-    await attempt(spec => { spec.auth.methods = ['email-password', 'magic-link']; spec.services = [] }, /at least 1 supporting service/)
+    await attempt(spec => { spec.auth.methods = ['email-password', 'magic-link']; spec.services = [] }, /magic-link needs a local email service/)
+    await attempt(spec => { spec.requirements.find(r => r.id === 'R1').focus = 'backend' }, /75% of requirements must be UI-focused; this case has 67%/)
+    await attempt(spec => { delete spec.requirements[0].focus }, /needs focus "ui" or "backend"/)
+    await attempt(spec => { spec.ui.patterns = spec.ui.patterns.filter(p => p.pattern !== 'optimistic-undo') }, /needs UI pattern optimistic-undo/)
+    await attempt(spec => { spec.ui.patterns = spec.ui.patterns.slice(0, 8) }, /at least 9 UI patterns/)
+    await attempt(spec => { spec.ui.patterns.push({ pattern: 'carousel', requirementIds: ['R1'] }) }, /ui\.patterns entries need a pattern from/)
     await attempt(spec => { spec.services[0].local = 'sendgrid' }, /not a known local substitute/)
     await attempt(spec => { delete spec.services[0].runsWith }, /runsWith/)
     await attempt(spec => { spec.services[0].requirementIds = ['R99'] }, /requirementIds/)
@@ -268,6 +282,10 @@ test('every case is a real app with server-side data and authentication', async 
     assert.match(prompt, /## Full stack, run locally/)
     assert.match(prompt, /versioned migrations/)
     assert.match(prompt, /## Use open-source libraries/)
+    assert.match(prompt, /## User experience focus/)
+    assert.match(prompt, /9 of 12 requirements are UI-focused/)
+    assert.match(prompt, /\*\*command-palette\*\* \(R10\)/)
+    assert.match(prompt, /about 80% of the effort on a complex, polished UI/)
     assert.match(prompt, /librariesConsidered/)
   } finally { await rm(root, { recursive: true, force: true }) }
 })
@@ -295,8 +313,8 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     assert.equal(run('review-start', id).status, 0)
     await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
     const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
-    assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'])
-    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services'])
+    assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12'])
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services'])
     assert.equal(opened.baseline.length, 9)
     assert.match(run('review-start', id).stderr, /review\.json is open/)
     assert.match(run('review', id).stderr, /Run check --phase final/)
