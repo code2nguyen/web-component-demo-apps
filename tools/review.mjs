@@ -35,9 +35,16 @@ export async function sourceDigest(app) {
   return hash(Object.keys(files).sort().map(name => `${name}\0${files[name]}`).join('\n'))
 }
 
+// Acceptance scenarios (S1, ...) and edge cases (E1, ...): each is a journey the
+// developer and the Product Owner test through the UI.
+export const journeys = spec => [...spec.testScenarios, ...(spec.edgeCases ?? [])]
+
 function requiredChecks(spec, config) {
   const areas = new Set(spec.requirements.flatMap(r => r.areas ?? []))
-  const applies = when => when === 'services' ? (spec.services ?? []).length > 0 : when === 'performance' ? Boolean(spec.performance?.interactions?.length) : areas.has(when)
+  const applies = when => when === 'services' ? (spec.services ?? []).length > 0
+    : when === 'performance' ? Boolean(spec.performance?.interactions?.length)
+    : when === 'realism' ? Boolean(spec.data?.traits?.length || spec.edgeCases?.length)
+    : areas.has(when)
   return (config.review?.checks ?? []).filter(check => !check.when || applies(check.when))
 }
 
@@ -50,7 +57,7 @@ function skeleton(id, round, spec, config) {
     reviewer: { agent: 'TODO: subagent c2n-product-owner, or self', independent: false },
     blind: { readDeveloperTests: false, note: 'Acceptance tests were written from case.json without reading the developer tests' },
     cleanCheckout: { path: null, commands: [] },
-    scenarios: spec.testScenarios.map(s => item({ id: s.id, requirementIds: s.requirementIds })),
+    scenarios: journeys(spec).map(s => item({ id: s.id, requirementIds: s.requirementIds })),
     requirements: spec.requirements.map(r => item({ id: r.id, priority: r.priority ?? 'must' })),
     baseline: (spec.realApp?.baseline ?? []).map(text => item({ item: text })),
     checks: requiredChecks(spec, config).map(check => item({ id: check.id, text: check.text })),
@@ -74,6 +81,7 @@ export async function reviewStart(root, app, id, ai, spec, config) {
   }
   await mkdir(join(app, 'review'), { recursive: true })
   if (!await exists(join(app, 'acceptance'))) await cp(join(root, 'templates', 'acceptance'), join(app, 'acceptance'), { recursive: true })
+  if (!await exists(join(app, 'acceptance', 'tests', 'chaos.js'))) await cp(join(root, 'templates', 'starter', 'chaos.js'), join(app, 'acceptance', 'tests', 'chaos.js'))
   if (spec.performance?.interactions?.length && !await exists(join(app, 'acceptance', 'tests', 'perf-helpers.js'))) await cp(join(root, 'templates', 'perf', 'perf-helpers.js'), join(app, 'acceptance', 'tests', 'perf-helpers.js'))
   await save(path, skeleton(id, round, spec, config))
   return round
@@ -110,7 +118,7 @@ export async function reviewErrors(app, review, spec, config, { digest, stamped 
     const ids = new Set((actual ?? []).map(item => item[key]))
     for (const value of expected) if (!ids.has(value)) errors.push(`review.json ${label} misses ${value}`)
   }
-  coverage('scenarios', spec.testScenarios.map(s => s.id), review.scenarios, 'id')
+  coverage('scenarios', journeys(spec).map(s => s.id), review.scenarios, 'id')
   coverage('requirements', spec.requirements.map(r => r.id), review.requirements, 'id')
   coverage('baseline', spec.realApp?.baseline ?? [], review.baseline, 'item')
   coverage('checks', requiredChecks(spec, config).map(c => c.id), review.checks, 'id')

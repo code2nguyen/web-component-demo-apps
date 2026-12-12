@@ -72,6 +72,7 @@ export async function plan({ complexity, stackText }, config, appsDir) {
     realApp: config.realApp,
     services: config.services,
     auth: config.auth,
+    realism: config.realism ? { rule: config.realism.rule, seedGuidance: config.realism.seedGuidance, level: config.realism.levels?.[complexity] ?? null, dataTraits: config.realism.dataTraits, edgeCases: config.realism.edgeCases } : null,
     origin: { stackRequest: stackText?.trim() || null, stackPins: pins },
     stack,
     productOwnerChooses: config.stack.requiredLayers.filter(layer => !stack[layer]),

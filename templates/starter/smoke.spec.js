@@ -1,7 +1,9 @@
-// Starter smoke test. Keep the accessibility and keyboard checks, and add one
-// spec per acceptance scenario in case.json (name tests after scenario IDs, e.g. "S1").
+// Starter smoke test. Keep the accessibility, keyboard and overflow checks, and
+// add one spec per acceptance scenario and edge case in case.json (name tests
+// after their IDs, e.g. "S1 ..." or "E2 ..."). Edge-case helpers are in chaos.js.
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { expectNoOverflow } from './chaos.js'
 
 const c2nReady = () => [...document.querySelectorAll('*')].some(el => el.localName.startsWith('c2-') && customElements.get(el.localName))
 
@@ -27,4 +29,10 @@ test('a c2n control is reachable by keyboard', async ({ page }) => {
     })
   }
   expect(reached, 'Tab should reach a c2-* control within 25 presses').toBe(true)
+})
+
+test('no text overflows or is clipped without a way to read it', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForFunction(c2nReady)
+  await expectNoOverflow(page)
 })

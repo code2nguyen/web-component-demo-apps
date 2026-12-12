@@ -794,6 +794,16 @@
         "when": "services"
       },
       {
+        "id": "data-variance",
+        "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
+        "when": "realism"
+      },
+      {
+        "id": "edge-cases",
+        "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
+        "when": "realism"
+      },
+      {
         "id": "performance",
         "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
         "when": "performance"
@@ -1275,6 +1285,109 @@
         "maxFrameP95Ms": 100,
         "shiftAfterDoneMax": 0.05,
         "forcedLayoutP95Ms": 50
+      }
+    }
+  },
+  "realism": {
+    "rule": "Real users bring messy data and impatient, unpredictable behaviour. Seed data must vary the way production data does, and every screen must stay correct and usable while the user keeps changing their mind: typing over in-flight searches, switching views before data arrives, double-clicking, going back.",
+    "seedGuidance": "Generate seed and seed:perf data with an open-source generator such as @faker-js/faker (several locales) or Python Faker from a fixed random seed, so every run gets the same data, then add hand-picked edge records for each declared trait. Spread the traits across the whole dataset, not on one demo row; at least 5% of records carry one or more traits, and the first page of every list shows some.",
+    "dataTraits": {
+      "long-text": "Names, titles and option labels of 80-200 characters, and single words over 40 characters without spaces, shown in grid cells, select and combobox options, chips, breadcrumbs, dialog titles and toasts. Expected: truncation with ellipsis and the full text reachable (tooltip, title, accessible name or detail view), never overlapping or widening the layout.",
+      "unicode": "Accented Latin, Vietnamese, CJK, emoji (including multi-code-point sequences) and combining characters. Expected: renders, sorts and searches correctly (case- and accent-insensitive search where the user would expect it).",
+      "rtl": "Arabic or Hebrew values mixed with left-to-right text. Expected: values display in the right direction without breaking the surrounding layout.",
+      "missing-optional": "Every optional field is empty, null or missing on some records. Expected: a clear placeholder, no 'undefined', 'null', 'NaN' or 'Invalid Date'.",
+      "extreme-numbers": "Zero, negative, very large (billions) and many-decimal values, and currencies with 0 or 3 decimals. Expected: formatted for the locale, aligned, never overflowing the cell.",
+      "large-option-lists": "Selects, comboboxes and filters with 500+ options, some near-identical. Expected: searchable, keyboard-operable, fast to open, long labels readable.",
+      "near-duplicates": "Values differing only by case, accents, whitespace or a trailing number. Expected: distinguishable in lists and pickers; uniqueness rules apply as the product defines them.",
+      "many-related": "Some records have 0 related items and some have 100+ (comments, attachments, tags, history). Expected: lists of related items paginate or virtualize; tag lists wrap or collapse with a count.",
+      "date-edges": "Dates at midnight, month and year boundaries, DST changes, far past and far future, and identical timestamps. Expected: correct grouping and sorting, stable order for ties, the user's timezone shown consistently.",
+      "markup-like": "Text containing <script>, HTML entities, quotes, backslashes, newlines and leading or trailing spaces. Expected: shown as literal text (no injection), multi-line text preserved where relevant, input trimmed only where the product says so.",
+      "skewed-distribution": "One category holds most records, some categories are empty, one user owns thousands of records. Expected: counts, charts and filters stay readable and fast at both extremes."
+    },
+    "edgeCases": {
+      "stale-response": "Type continuously in a search or filter while earlier requests are still in flight, with responses arriving out of order. Expected: only the latest query's results show, the count matches, no flicker of older results, earlier requests cancelled or ignored.",
+      "filter-churn": "Change several filters, sort and page in quick succession. Expected: results, counts, URL state and selection stay consistent with the final combination.",
+      "switch-during-load": "Switch view, tab or route before the current view's data has arrived, then switch back. Expected: no stale data shown in the new view, no console errors, no duplicate requests left running, the view you return to is correct.",
+      "edit-while-refresh": "A background refresh or live update arrives while the user is typing, has rows selected or has a dialog open. Expected: no lost input, selection, scroll position or focus.",
+      "rapid-repeat": "Double-click or repeatedly press Enter on submit, save, delete and approve. Expected: exactly one write; the control shows progress and prevents repeats.",
+      "slow-network": "Responses take 2-3 seconds. Expected: immediate feedback, skeletons the size of the content, actions disabled or queued, no layout jump when data arrives.",
+      "server-error": "A request fails with 500 or times out, then succeeds on retry. Expected: a clear error near the affected area, a retry, user input preserved, nothing left half-applied.",
+      "back-forward": "Use browser back and forward and reload across views and dialogs. Expected: view, filters, sort, page and open record restored from the URL; no broken state.",
+      "empty-and-boundary": "Zero results, exactly one result, the last page, maximum-length input and the minimum valid value. Expected: a helpful empty state and correct boundary behaviour.",
+      "resize-overflow": "Long content at 375px, rotating or resizing the window while a dialog, drawer or menu is open. Expected: layout adapts, nothing overflows the viewport, open overlays stay positioned and usable.",
+      "concurrent-edit": "Two sessions edit or approve the same record. Expected: the second save is detected as a conflict and the user can review and resolve it; nothing is silently overwritten.",
+      "session-expired": "The session expires or is revoked while the user is mid-form. Expected: the next action asks to sign in again and the user's input is preserved or restorable."
+    },
+    "levels": {
+      "simple": {
+        "minTraits": 4,
+        "requiredTraits": [
+          "long-text",
+          "unicode",
+          "missing-optional",
+          "markup-like"
+        ],
+        "minEdgeCases": 4,
+        "requiredEdgeCases": [
+          "rapid-repeat",
+          "server-error",
+          "empty-and-boundary",
+          "slow-network"
+        ]
+      },
+      "medium": {
+        "minTraits": 7,
+        "requiredTraits": [
+          "long-text",
+          "unicode",
+          "missing-optional",
+          "markup-like",
+          "extreme-numbers",
+          "large-option-lists",
+          "date-edges"
+        ],
+        "minEdgeCases": 9,
+        "requiredEdgeCases": [
+          "stale-response",
+          "filter-churn",
+          "switch-during-load",
+          "edit-while-refresh",
+          "rapid-repeat",
+          "slow-network",
+          "server-error",
+          "back-forward",
+          "empty-and-boundary"
+        ]
+      },
+      "complex": {
+        "minTraits": 10,
+        "requiredTraits": [
+          "long-text",
+          "unicode",
+          "rtl",
+          "missing-optional",
+          "markup-like",
+          "extreme-numbers",
+          "large-option-lists",
+          "near-duplicates",
+          "many-related",
+          "date-edges"
+        ],
+        "minEdgeCases": 12,
+        "requiredEdgeCases": [
+          "stale-response",
+          "filter-churn",
+          "switch-during-load",
+          "edit-while-refresh",
+          "rapid-repeat",
+          "slow-network",
+          "server-error",
+          "back-forward",
+          "empty-and-boundary",
+          "resize-overflow",
+          "concurrent-edit",
+          "session-expired"
+        ]
       }
     }
   }

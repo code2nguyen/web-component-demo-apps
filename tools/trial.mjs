@@ -5,7 +5,8 @@ import { cp, mkdir, open, readFile, readdir, rm, stat, writeFile } from 'node:fs
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
-import { reviewCopy, reviewErrors, reviewRecord, reviewStart, sourceDigest, sourceFiles } from './review.mjs'
+import { journeys, reviewCopy, reviewErrors, reviewRecord, reviewStart, sourceDigest, sourceFiles } from './review.mjs'
+import { renderRealism, validateRealism } from './realism.mjs'
 import { evaluatePerformance, performanceRequired, renderPerformance, validatePerformance } from './perf.mjs'
 import { detectStack, plan, renderStack, stackErrors, validateStack } from './stack.mjs'
 
@@ -32,8 +33,8 @@ function argsOf(argv) {
 
 const browserKinds = ['workflow', 'browser', 'accessibility']
 
-// Reads Playwright's JSON report and maps each acceptance scenario to the
-// workflow tests whose title path names it (for example "S3 reviewer rejects").
+// Reads Playwright's JSON report and maps each acceptance scenario and edge case
+// to the workflow tests whose title path names it (for example "S3 reviewer rejects").
 async function scenarioCoverage(file, spec) {
   let report
   try { report = JSON.parse(await readFile(file, 'utf8')) } catch { return null }
@@ -45,7 +46,7 @@ async function scenarioCoverage(file, spec) {
   }
   for (const suite of report.suites ?? []) walk(suite, [])
   const coverage = {}
-  for (const scenario of spec.testScenarios) {
+  for (const scenario of journeys(spec)) {
     const pattern = new RegExp(`(^|[^A-Za-z0-9])${scenario.id}([^0-9]|$)`)
     const matching = tests.filter(t => pattern.test(t.title))
     coverage[scenario.id] = { tests: matching.length, passed: matching.length > 0 && matching.every(t => t.ok) }
@@ -71,6 +72,7 @@ function validateCase(caseData, config) {
   validateAuth(caseData, config)
   validateUi(caseData, config)
   validatePerformance(caseData, config)
+  validateRealism(caseData, config)
   validateStack(caseData, config)
   if (!caseData.users?.roles?.length || !Number.isInteger(caseData.users.expectedUsers) || !Number.isInteger(caseData.users.concurrentUsers)) fail('Case needs user roles and scale')
   if (!Number.isInteger(caseData.data?.seedRecords) || !Array.isArray(caseData.constraints) || !caseData.constraints.some(item => item.includes('@c2n/components'))) fail('Case needs data scale and c2n constraint')
@@ -185,7 +187,7 @@ function renderPrompt(caseData, config) {
   const bullets = values => values.map(value => `- ${value}`).join('\n')
   const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}${r.focus ? `, ${r.focus}` : ''}): ${r.text}`).join('\n')
   const scenarios = caseData.testScenarios.map(s => `### ${s.id} — ${s.requirementIds.join(', ')}\n${s.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected: ${s.expected}`).join('\n\n')
-  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderUi(caseData)}${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n${renderPerformance(caseData, config)}## Testing: workflows, not unit tests\n\nThis is a benchmark app, so put test effort into user workflows. Write one Playwright test per acceptance scenario above, titled with its ID (for example \`S3 reviewer rejects with a reason\`), that follows the scenario steps through the real UI against the real backend and database, and checks the expected outcome. Use the \`request\` fixture inside those tests for API-level checks such as 401 and 403 responses, and axe for accessibility. Every test runs on desktop and at 375px. Do not write unit tests for components, routes or routine code; add one only for intricate pure logic where a workflow test cannot pin the cause, and keep it small. The runner reads the Playwright JSON report and fails validation when a scenario has no workflow test.\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
+  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderUi(caseData)}${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n${renderRealism(caseData, config)}${renderPerformance(caseData, config)}## Testing: workflows, not unit tests\n\nThis is a benchmark app, so put test effort into user workflows. Write one Playwright test per acceptance scenario${caseData.edgeCases?.length ? ' and per edge case' : ''} above, titled with its ID (for example \`S3 reviewer rejects with a reason\`), that follows the scenario steps through the real UI against the real backend and database, and checks the expected outcome. Use the \`request\` fixture inside those tests for API-level checks such as 401 and 403 responses, and axe for accessibility. Every test runs on desktop and at 375px. Do not write unit tests for components, routes or routine code; add one only for intricate pure logic where a workflow test cannot pin the cause, and keep it small. Run workflow tests against the seeded data, with its long, empty, unicode and extreme values, not against tidy fixtures. The runner reads the Playwright JSON report and fails validation when a scenario${caseData.edgeCases?.length ? ' or edge case' : ''} has no workflow test.\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
 }
 
 async function writeStarter(app, trialId, caseData, c2nVersion, config) {
@@ -194,7 +196,7 @@ async function writeStarter(app, trialId, caseData, c2nVersion, config) {
   const scripts = vanilla
     ? { dev: 'vite --host 0.0.0.0', build: 'vite build', preview: 'vite preview --port 4173 --strictPort' }
     : { dev: todo('start every service and the app with one command'), build: todo(`scaffold ${caseData.stack.frontend.choice} and wire the build script`) }
-  scripts.seed = todo('add an idempotent seed script for the case seed accounts and records')
+  scripts.seed = todo('add an idempotent seed script for the case seed accounts and records, including every data trait in case.json')
   const devDependencies = vanilla ? { vite: '^7.3.0' } : {}
   if (performanceRequired(caseData, config)) {
     scripts['seed:perf'] = todo(`seed ${caseData.performance.datasetRecords} records for performance measurements`)
@@ -212,6 +214,7 @@ async function writeStarter(app, trialId, caseData, c2nVersion, config) {
     await mkdir(join(app, 'e2e'), { recursive: true })
     await cp(join(root, 'templates', 'starter', 'playwright.config.js'), join(app, 'playwright.config.js'))
     await cp(join(root, 'templates', 'starter', 'smoke.spec.js'), join(app, 'e2e', 'smoke.spec.js'))
+    await cp(join(root, 'templates', 'starter', 'chaos.js'), join(app, 'e2e', 'chaos.js'))
   }
   await save(join(app, 'package.json'), {
     name: `c2n-trial-${trialId}`, private: true, version: '0.1.0', type: 'module',
@@ -313,7 +316,7 @@ async function check(id, options) {
   }
   const uncovered = results.e2e.scenarios ? Object.entries(results.e2e.scenarios).filter(([, s]) => !s.tests).map(([id]) => id) : null
   if (!results.e2e.scenarios) console.warn('warning: no Playwright JSON report; keep the C2N_E2E_JSON reporter from the starter playwright.config.js')
-  else if (uncovered.length) console.warn(`warning: no workflow test names scenario ${uncovered.join(', ')}`)
+  else if (uncovered.length) console.warn(`warning: no workflow test names ${uncovered.join(', ')}`)
   if (phase === 'final' && ai.checks.final) ai.checks.finalHistory = [...(ai.checks.finalHistory ?? []), ai.checks.final]
   results.sourceSha256 = await sourceDigest(app)
   results.at = new Date().toISOString()
@@ -441,7 +444,7 @@ async function validate(id, { complete = false } = {}) {
   if (!pkg.scripts?.['test:e2e']) errors.push('App needs a test:e2e script running the workflow tests')
   const coverage = ai.checks.final?.e2e?.scenarios
   if (ai.checks.final && !coverage) errors.push('Final checks have no Playwright JSON report; keep the C2N_E2E_JSON reporter in playwright.config.js')
-  for (const scenario of spec.testScenarios) if (coverage && !coverage[scenario.id]?.tests) errors.push(`No workflow test names scenario ${scenario.id}; title each Playwright test with its scenario ID`)
+  for (const scenario of journeys(spec)) if (coverage && !coverage[scenario.id]?.tests) errors.push(`No workflow test names ${scenario.id.startsWith('E') ? 'edge case' : 'scenario'} ${scenario.id}; title each Playwright test with its ID`)
   let first
   try { first = await json(join(app, 'first-attempt.json')) } catch { errors.push('Missing first-attempt.json') }
   if (first) {
@@ -511,6 +514,14 @@ async function main() {
   if (command === 'plan') {
     const options = argsOf([id, ...rest].filter(Boolean))
     console.log(JSON.stringify(await plan({ complexity: options.complexity, stackText: options.stack }, await loadConfig(), apps), null, 2))
+  } else if (command === 'validate-case') {
+    assertId(id)
+    const caseData = await json(join(root, 'cases', `${id}.json`))
+    const config = await loadConfig()
+    validateCase(caseData, config)
+    if (caseData.id !== id) fail('Case filename and ID differ')
+    if (JSON.stringify(caseData.realApp) !== JSON.stringify(config.realApp)) fail('Case realApp differs from benchmark.config.json; copy the current realApp from trial.mjs plan')
+    console.log(`Valid case: ${id}`)
   } else if (command === 'stack') {
     const app = appPath(id)
     console.log(JSON.stringify(await detectStack(app, await json(join(app, 'case.json')), await trialConfig(app)), null, 2))
@@ -549,7 +560,7 @@ async function main() {
   else if (command === 'finish') await finish(id)
   else if (command === 'validate-all') {
     for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) if (entry.isDirectory()) await validate(entry.name)
-  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | stack ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID | validate-all')
+  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID | validate-all')
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1 })

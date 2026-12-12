@@ -43,6 +43,27 @@ For a UI-focused benchmark, performance is part of the experience. From medium u
 
 Every interaction is also judged on how it feels while it happens: input-to-paint ≤ 200 ms, longest frozen frame ≤ 200 ms (≤ 100 ms while data loads), layout shift after the result appears ≤ 0.05 (no content jumping), forced synchronous layout ≤ 50 ms. While data loads, a probe schedules a task every 50 ms and records how long it waits: that is how long a click or keypress would wait, so a fetch whose parse or render blocks the main thread fails even if the data arrives quickly. Animations are checked for frame times and for animated properties: animating `width`, `height`, `top` or `margin` fails, animating `transform` or `opacity` passes. Medium cases need at least load, filter, open, input, navigate, refresh and animation measurements; complex adds sort, scroll and bulk. Measurements run in Chromium with **4x CPU throttling** to stand in for a mid-range device. `templates/perf/perf-helpers.js` measures inside the page: it timestamps the real input event, checks every animation frame until the expected UI state appears (through shadow DOM), and records long tasks, LCP and CLS. `trial.mjs perf` runs `npm run test:perf`, scores each interaction, records the results against the checked source, and `validate` refuses an accepted app that misses a budget. The Product Owner re-measures on the clean copy with `trial.mjs perf-check`. Each trial freezes its `benchmark.config.json`, so later budget changes never alter it.
 
+## Messy data and unpredictable users
+
+Real apps fail in the gaps between tidy demos: a 150-character category in a select, a note containing `<script>`, an amount of 999,999,999.99 JPY, a user who keeps typing while the search is still running, or who opens the dashboard before the grid has loaded. Each case therefore declares two lists, checked by `trial.mjs validate-case`:
+
+- **`data.traits`**: the kinds of messy data the seed must contain, and where they appear. The catalog in `benchmark.config.json` `realism.dataTraits` covers long-text, unicode, rtl, missing-optional, extreme-numbers, large-option-lists, near-duplicates, many-related, date-edges, markup-like and skewed-distribution. Simple cases need at least 4 (long-text, unicode, missing-optional, markup-like), medium cases at least 7 (adding extreme-numbers, large-option-lists and date-edges) and complex cases at least 10. Seeds are generated with an open-source generator such as Faker from a fixed seed, so every run gets the same data, and the traits are spread across the dataset rather than kept on one demo row.
+- **`edgeCases`** (E1, E2, …): unpredictable interactions, each with steps and an expected outcome, from the catalog in `realism.edgeCases`: stale-response, filter-churn, switch-during-load, edit-while-refresh, rapid-repeat, slow-network, server-error, back-forward, empty-and-boundary, resize-overflow, concurrent-edit and session-expired. Medium needs at least 9 cases covering the first 9 kinds plus empty-and-boundary; complex needs all 12.
+
+Edge cases are journeys like the acceptance scenarios: each needs a Playwright workflow test titled with its ID, and `validate` fails while one is missing. `templates/starter/chaos.js` (copied to `e2e/chaos.js` and to the Product Owner's `acceptance/tests/`) makes timing reproducible:
+
+| Helper | What it does |
+| --- | --- |
+| `outOfOrder(page, pattern)` | Older requests answer later than newer ones (the stale-result race when typing or changing filters) |
+| `delayResponses(page, pattern, ms)` | Slow network for matching requests |
+| `holdResponses(page, pattern)` | Keeps responses pending until `release()`, to switch views or type mid-load |
+| `failResponses(page, pattern, { status, times, timeout })` | Server errors or timeouts, then recovery |
+| `countRequests(page, pattern, method)` | Proves a double-click sends one write |
+| `watchErrors(page)` | Fails on console errors and unhandled rejections (cancelled fetches excluded) |
+| `auditOverflow(page)` / `expectNoOverflow(page)` | Finds text that spills out of its box, is clipped without an ellipsis, is truncated with no way to read the full value, or makes anything wider than the viewport, including inside c2n shadow roots |
+
+The starter smoke test already runs `expectNoOverflow`. On a demo page the helpers caught every planted bug (an older search result overwriting the newer one, a double POST, an injected `<script>`, and all four overflow kinds) and reported nothing on the fixed page. On a real c2n starter they found that `c2-button` with a long label does not wrap at 375px and pushes the page 351px wider than the viewport. That is the kind of c2n gap these cases exist to surface. The Product Owner adds two review checks, `data-variance` and `edge-cases`, and reproduces every E case in blind acceptance tests.
+
 ## Full-stack applications, run locally
 
 Each trial builds the stack a production app of its kind would really have, so c2n is exercised in the flows where real gaps appear: sign-in and session expiry, server validation errors, notifications, uploads, loading and empty states, role-dependent screens and permission errors. **The only limit is that everything runs on one machine**: external services are replaced by local substitutes, started by `npm run dev` and Docker Compose.
@@ -120,6 +141,8 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 | `templates/REPORT.md` | Detailed feedback report template |
 | `templates/acceptance/` | Product Owner blind acceptance-test project copied into each trial at review time |
 | `tools/perf.mjs` | Performance interactions, budgets and scoring |
+| `tools/realism.mjs` | Data traits and edge cases: validation and prompt section |
+| `templates/starter/chaos.js` | Edge-case helpers: racing, slow and failing responses, double submits, overflow audit |
 | `templates/perf/` | In-page performance harness and example measurement |
 | `tools/review.mjs` | Acceptance review rounds, clean copies and source-bound verdicts |
 | `templates/starter/` | Playwright config and axe smoke test copied into apps whose case needs browser or accessibility tests |
@@ -155,6 +178,7 @@ node tools/trial.mjs check <trial-id> --phase first   # build, npm test if prese
 node tools/trial.mjs checkpoint <trial-id>
 node tools/trial.mjs check <trial-id> --phase final
 node tools/trial.mjs measure <trial-id>
+node tools/trial.mjs validate-case <case-id>          # check a case before starting a trial
 node tools/trial.mjs perf <trial-id>                # after npm run seed:perf: measures P1, P2… against budgets
 node tools/trial.mjs perf-check <trial-id> --file review/perf.jsonl   # Product Owner: score its own measurements
 node tools/trial.mjs stack <trial-id>

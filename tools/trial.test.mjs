@@ -34,6 +34,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await cp(join(source, 'tools', 'stack.mjs'), join(root, 'tools', 'stack.mjs'))
     await cp(join(source, 'tools', 'review.mjs'), join(root, 'tools', 'review.mjs'))
     await cp(join(source, 'tools', 'perf.mjs'), join(root, 'tools', 'perf.mjs'))
+    await cp(join(source, 'tools', 'realism.mjs'), join(root, 'tools', 'realism.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
@@ -45,7 +46,8 @@ test('a trial keeps its case and first attempt frozen through final review', asy
       auth: { methods: ['email-password'], session: 'cookie session', seedAccounts: [{ role: 'tester', login: 'tester@example.test' }] },
       services: [],
       realApp: JSON.parse(await readFile(join(source, 'benchmark.config.json'), 'utf8')).realApp,
-      users: { roles: ['tester'], expectedUsers: 2, concurrentUsers: 1 }, data: { seedRecords: 20 },
+      users: { roles: ['tester'], expectedUsers: 2, concurrentUsers: 1 }, data: { seedRecords: 20, traits: ['long-text', 'unicode', 'missing-optional', 'markup-like'].map(trait => ({ trait, where: 'item names in the list' })) },
+      edgeCases: ['rapid-repeat', 'server-error', 'empty-and-boundary', 'slow-network'].map((kind, i) => ({ id: `E${i + 1}`, kind, requirementIds: ['R2'], steps: ['Submit the form.'], expected: 'One record, clear feedback.' })),
       constraints: ['Use @c2n/components'],
       requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', focus: 'backend', areas: ['authentication'] }, { id: 'R2', text: 'Fill a validated form.', priority: 'must', focus: 'ui' }, { id: 'R3', text: 'See loading and empty states.', priority: 'must', focus: 'ui' }, { id: 'R4', text: 'Navigate at 375px.', priority: 'must', focus: 'ui' }],
       testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3', 'R4'], steps: ['Open the page.'], expected: 'The page is visible.' }],
@@ -88,7 +90,8 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     let checked = run('validate', id).stderr
     assert.match(checked, /Missing review\.json/)
     assert.match(checked, /No workflow test names scenario S1/)
-    after.checks.final.e2e.scenarios = { S1: { tests: 2, passed: true } }
+    assert.match(checked, /No workflow test names edge case E2/)
+    after.checks.final.e2e.scenarios = { S1: { tests: 2, passed: true }, E1: { tests: 2, passed: true }, E2: { tests: 2, passed: true }, E3: { tests: 2, passed: true }, E4: { tests: 2, passed: true } }
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
     assert.match(checked, /No open-source library found for logging \(for example pino/)
     assert.doesNotMatch(checked, /library found for (validation|migrations|rate-limiting|security-headers|csrf)/)
@@ -140,6 +143,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await cp(join(source, 'tools', 'stack.mjs'), join(root, 'tools', 'stack.mjs'))
     await cp(join(source, 'tools', 'review.mjs'), join(root, 'tools', 'review.mjs'))
     await cp(join(source, 'tools', 'perf.mjs'), join(root, 'tools', 'perf.mjs'))
+    await cp(join(source, 'tools', 'realism.mjs'), join(root, 'tools', 'realism.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -173,7 +177,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await writeFile(join(app, 'package.json'), JSON.stringify(pkg))
     const checkedRun = run('check', started.stdout.trim(), '--phase', 'first')
     assert.equal(checkedRun.status, 0, checkedRun.stderr)
-    assert.match(checkedRun.stderr, /no workflow test names scenario S3, S4/)
+    assert.match(checkedRun.stderr, /no workflow test names S3, S4, .*S12, E1, E2, .*E10/)
     const recorded = JSON.parse(await readFile(join(app, 'ai.json'), 'utf8')).checks.first
     assert.equal(recorded.test, undefined)
     assert.equal(recorded.e2e.exitCode, 1)
@@ -189,7 +193,7 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -256,7 +260,7 @@ test('every case is a real app with server-side data and authentication', async 
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -318,7 +322,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -336,8 +340,8 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     assert.equal(run('review-start', id).status, 0)
     await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
     const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
-    assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12'])
-    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'performance'])
+    assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10'])
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
     assert.equal(opened.baseline.length, 9)
     assert.match(run('review-start', id).stderr, /review\.json is open/)
     assert.match(run('review', id).stderr, /Run check --phase final/)
@@ -391,7 +395,7 @@ test('performance budgets are declared, measured on the reviewed source and enfo
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -480,5 +484,49 @@ test('performance budgets are declared, measured on the reviewed source and enfo
     const scored = run('perf-check', id, '--file', 'review/perf.jsonl')
     assert.match(scored.stdout, /FAIL P7 bulk/)
     assert.equal(JSON.parse(await readFile(join(app, 'review', 'perf-results.json'), 'utf8')).results.length, 10)
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
+
+test('cases declare messy data and edge cases, and every edge case gets a workflow test', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'c2n-trial-test-'))
+  try {
+    await mkdir(join(root, 'tools'))
+    await mkdir(join(root, 'cases'))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
+    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
+    const base = JSON.parse(await readFile(join(source, 'cases', 'expense-v1.json'), 'utf8'))
+    const attempt = async (name, change) => {
+      const spec = structuredClone(base)
+      spec.id = name
+      change(spec)
+      await writeFile(join(root, 'cases', `${name}.json`), JSON.stringify(spec))
+      return run('validate-case', name)
+    }
+    assert.match((await attempt('no-traits', s => { delete s.data.traits })).stderr, /Case needs data.traits/)
+    assert.match((await attempt('tidy-data', s => { s.data.traits = s.data.traits.filter(t => t.trait !== 'long-text') })).stderr, /needs data trait long-text/)
+    assert.match((await attempt('few-traits', s => { s.data.traits = s.data.traits.slice(0, 3) })).stderr, /at least 7 data traits/)
+    assert.match((await attempt('bad-trait', s => { s.data.traits[0].trait = 'pretty' })).stderr, /trait from: long-text/)
+    assert.match((await attempt('no-where', s => { s.data.traits[0].where = ' ' })).stderr, /needs where/)
+    assert.match((await attempt('no-edges', s => { delete s.edgeCases })).stderr, /Case needs edgeCases/)
+    assert.match((await attempt('no-race', s => { s.edgeCases = s.edgeCases.filter(e => e.kind !== 'stale-response') })).stderr, /at least 9 edge cases|needs a stale-response edge case/)
+    assert.match((await attempt('no-race-10', s => { s.edgeCases.find(e => e.kind === 'stale-response').kind = 'concurrent-edit' })).stderr, /needs a stale-response edge case/)
+    assert.match((await attempt('bad-edge-id', s => { s.edgeCases[1].id = 'E1' })).stderr, /unique IDs E1/)
+    assert.match((await attempt('bad-edge-req', s => { s.edgeCases[0].requirementIds = ['R99'] })).stderr, /E1 needs requirementIds/)
+    assert.equal((await attempt('ok', () => {})).status, 0)
+
+    await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
+    const id = run('start', '--case', 'expense-v1', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stdout.trim()
+    const app = join(root, 'apps', id)
+    const prompt = await readFile(join(app, 'PROMPT.md'), 'utf8')
+    assert.match(prompt, /## Realistic data and edge cases/)
+    assert.match(prompt, /\*\*long-text\*\* in this app: merchant names/)
+    assert.match(prompt, /#### E1 — stale-response \(R2\)/)
+    assert.match(prompt, /one Playwright test per acceptance scenario and per edge case/)
+    const chaos = await readFile(join(app, 'e2e', 'chaos.js'), 'utf8')
+    for (const name of ['outOfOrder', 'delayResponses', 'failResponses', 'holdResponses', 'countRequests', 'watchErrors', 'auditOverflow']) assert.match(chaos, new RegExp(`export (async )?(function|const) ${name}`))
+    const planned = JSON.parse(run('plan', '--complexity', 'complex').stdout)
+    assert.ok(planned.realism.level.requiredEdgeCases.includes('concurrent-edit'))
   } finally { await rm(root, { recursive: true, force: true }) }
 })

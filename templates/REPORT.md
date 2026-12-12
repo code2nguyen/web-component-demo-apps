@@ -24,6 +24,10 @@ TODO: Describe sign-in methods, session handling, password hashing, CSRF protect
 
 TODO: List every requirement and its scenarios with first-attempt and final result, the workflow tests that cover each scenario (from checks.*.e2e.scenarios), exact commands, observed outcome, viewport and accessibility checks. Justify any unit test. Link evidence files.
 
+## Messy data and edge cases
+
+TODO: For each data trait, say how the seed produces it (library, fixed seed, hand-picked records) and how each screen and c2n component handled it, with screenshots. For each edge case E1, E2…, give the workflow test, how the race or failure was reproduced with chaos.js, the fix (cancellation, URL state, idempotent writes, preserved input) and any remaining problem. Name every c2n component that overflowed, truncated without a way to read the full text, or misbehaved with long, unicode, RTL or empty values.
+
 ## Performance and bundle
 
 TODO: State the dataset size, CPU throttling, hardware and browser. For each interaction P1, P2… give the budget, measured p50/p95, input-to-paint, longest frame, input delay while loading, layout shift after the result, forced layout, animated properties and mobile result from ai.metrics.performance, the techniques used (virtualization, server-side filtering, memoization, code splitting) and the cause of any miss, naming the c2n component involved. Add gzip bundle sizes and the c2n version.

@@ -92,7 +92,49 @@
   },
   "data": {
     "seedRecords": 250,
-    "growthRecordsPerMonth": 100
+    "growthRecordsPerMonth": 100,
+    "traits": [
+      {
+        "trait": "long-text",
+        "where": "merchant names and notes of 80-200 characters and unbroken 50-character words; category names up to 70 characters in the grid, category combobox, filter chips, drawer title, dashboard legend, command palette results and toasts"
+      },
+      {
+        "trait": "unicode",
+        "where": "merchants, notes and employee names in Vietnamese, French, Japanese and with emoji (for example \"Phở Hòa 🍜\", \"Café Müller\", \"東京駅 弁当\"); search finds \"pho hoa\" and \"cafe muller\""
+      },
+      {
+        "trait": "rtl",
+        "where": "some merchant names in Arabic or Hebrew mixed with Latin text in the grid and drawer"
+      },
+      {
+        "trait": "missing-optional",
+        "where": "expenses without a note, receipt or reviewer comment, and employees without a display name"
+      },
+      {
+        "trait": "extreme-numbers",
+        "where": "amounts of 0.01, 999,999,999.99, and currencies with 0 decimals (JPY) and 3 decimals (BHD) in the grid, totals and dashboard"
+      },
+      {
+        "trait": "large-option-lists",
+        "where": "600 categories (most rarely used, several sharing long prefixes) in the category combobox and filter, and 300 merchants in the palette"
+      },
+      {
+        "trait": "near-duplicates",
+        "where": "categories and merchants differing only by accents, case or a trailing number (\"Travel\", \"travel\", \"Travel 2\", \"Trávél\")"
+      },
+      {
+        "trait": "date-edges",
+        "where": "expenses dated at midnight on month and year boundaries, on DST change days, several with the same timestamp, and one dated five years ago; the dashboard months and grid sort must group and order them correctly"
+      },
+      {
+        "trait": "markup-like",
+        "where": "notes containing <script>alert(1)</script>, &amp;, quotes, backslashes and line breaks, shown as literal text in the grid, drawer, emails and toasts"
+      },
+      {
+        "trait": "skewed-distribution",
+        "where": "one category holds 70% of expenses, 400 categories have none, and one employee owns 3,000 of the seed:perf records"
+      }
+    ]
   },
   "constraints": [
     "Use @c2n/components for visible UI controls",
@@ -239,7 +281,7 @@
     },
     {
       "id": "R2",
-      "text": "Browse expenses in a data grid with category and status filters, sorting by date or amount, pagination, column visibility and skeleton, empty and error states with retry. The grid refreshes in the background every 30 seconds and on demand without blocking input, losing the selection or making rows jump.",
+      "text": "Browse expenses in a data grid with a search box over merchant and note (accent- and case-insensitive), category and status filters, sorting by date or amount, pagination, column visibility and skeleton, empty and error states with retry. The grid refreshes in the background every 30 seconds and on demand without blocking input, losing the selection or making rows jump.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -586,5 +628,140 @@
       "build"
     ],
     "notes": "Exercise every requirement with representative and invalid data; prove authentication and authorization through direct API calls as well as the UI; judge each UI pattern on desktop and at 375px."
-  }
+  },
+  "edgeCases": [
+    {
+      "id": "E1",
+      "kind": "stale-response",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Sign in as the reviewer and open the expenses grid",
+        "Make search responses arrive in reverse order",
+        "Type \"café\" one character at a time without pausing, then delete two characters and type \"fe\""
+      ],
+      "expected": "The grid ends showing only matches for the final text, the count and totals match it, older results never flash in, and no console error appears."
+    },
+    {
+      "id": "E2",
+      "kind": "filter-churn",
+      "requirementIds": [
+        "R2",
+        "R4"
+      ],
+      "steps": [
+        "Quickly set a category, a status, sort by amount, go to page 3, then clear the category",
+        "Reload the page"
+      ],
+      "expected": "Rows, totals and the URL match the final combination before and after the reload; the page resets sensibly when filters change."
+    },
+    {
+      "id": "E3",
+      "kind": "switch-during-load",
+      "requirementIds": [
+        "R2",
+        "R11"
+      ],
+      "steps": [
+        "Hold grid responses pending",
+        "Open the dashboard before the grid data arrives, then release the grid responses",
+        "Return to the grid"
+      ],
+      "expected": "The dashboard never shows grid data, no error appears, and the grid shows correct current data when reopened."
+    },
+    {
+      "id": "E4",
+      "kind": "edit-while-refresh",
+      "requirementIds": [
+        "R2",
+        "R9"
+      ],
+      "steps": [
+        "As reviewer select three rows and start typing in the search box",
+        "Trigger the background refresh with a changed record from another session"
+      ],
+      "expected": "Selection, typed text, focus and scroll position survive; the changed record updates in place without rows jumping."
+    },
+    {
+      "id": "E5",
+      "kind": "rapid-repeat",
+      "requirementIds": [
+        "R1",
+        "R3"
+      ],
+      "steps": [
+        "Double-click Submit on a valid new expense",
+        "Press Enter twice on Approve in the drawer"
+      ],
+      "expected": "Exactly one expense is created and one approval is recorded (one POST each), and only one email is sent per action."
+    },
+    {
+      "id": "E6",
+      "kind": "slow-network",
+      "requirementIds": [
+        "R2",
+        "R3"
+      ],
+      "steps": [
+        "Delay every API response by 2.5 seconds",
+        "Open the grid, change a filter and open a drawer"
+      ],
+      "expected": "Skeletons the size of the content show at once, controls stay responsive, actions that need data are disabled with progress, and nothing jumps when data arrives."
+    },
+    {
+      "id": "E7",
+      "kind": "server-error",
+      "requirementIds": [
+        "R1",
+        "R9"
+      ],
+      "steps": [
+        "Fail the next expense submission with 500 and the next bulk approval with a timeout",
+        "Retry both"
+      ],
+      "expected": "A clear error appears near each action with the form input kept and the rows rolled back; the retry succeeds and nothing is applied twice."
+    },
+    {
+      "id": "E8",
+      "kind": "back-forward",
+      "requirementIds": [
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "steps": [
+        "Filter the grid, open an expense drawer, then press Back, Forward and reload"
+      ],
+      "expected": "Each step restores the matching filters, page and open drawer from the URL, and focus lands on a sensible element."
+    },
+    {
+      "id": "E9",
+      "kind": "empty-and-boundary",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "steps": [
+        "Search for text that matches nothing, then text that matches exactly one expense",
+        "Go to the last page",
+        "Enter a note at the maximum length and the amount 0.01"
+      ],
+      "expected": "A helpful empty state with a way to clear filters, a correct single result and totals, a correct last page, and the boundary values accepted and displayed without overflow."
+    },
+    {
+      "id": "E10",
+      "kind": "resize-overflow",
+      "requirementIds": [
+        "R3",
+        "R5"
+      ],
+      "steps": [
+        "At 375px open the expense with the longest merchant, note and category in the drawer, then the category combobox",
+        "Resize to desktop and back while the drawer is open"
+      ],
+      "expected": "Long values truncate or wrap with the full text readable, nothing overflows the viewport (auditOverflow finds nothing), and the drawer and combobox stay positioned and usable."
+    }
+  ]
 }
