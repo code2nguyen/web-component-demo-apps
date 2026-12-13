@@ -6,6 +6,7 @@ import '@c2n/components/header'
 import '@c2n/components/bottom-nav'
 import '@c2n/components/bottom-nav/bottom-nav-item'
 import '@c2n/components/list-item'
+import '@c2n/components/side-nav'
 import '@c2n/components/toast'
 import '@c2n/components/progress/navigation-progress'
 import '@c2n/components/banner'
@@ -22,7 +23,7 @@ import '@c2n/components/status-panel'
 import '@c2n/components/link-button'
 import '@c2n/components/skeleton'
 import '@c2n/components/confirm-dialog'
-import { html, render, nothing } from 'lit'
+import { html, render, nothing } from 'lit-html'
 import { api, onUnauthorized, resetCsrf } from './lib/api.js'
 import { route, start, navigate, currentRoute } from './lib/router.js'
 import { setLocale, t } from './lib/i18n.js'
@@ -68,6 +69,14 @@ const section = () => {
 }
 
 let inboxOpen = false
+let inboxClosedAt = 0
+// c2-icon-button has no popovertarget/commandfor, so it toggles the c2-overlay itself; a click that just
+// light-dismissed the overlay (pointerdown outside it) must not reopen it.
+function toggleInbox() {
+  const overlay = document.querySelector('#inbox-overlay')
+  if (!overlay || performance.now() - inboxClosedAt < 300) return
+  overlay.togglePopover()
+}
 async function openNotification(e) {
   const n = e.detail.notification
   e.preventDefault()
@@ -95,7 +104,7 @@ function shell() {
   const expiring = session.expiringInMinutes()
   return html`
   <c2-navigation-progress label="Loading screen"></c2-navigation-progress>
-  <c2-app-shell desktop-mode="side" tablet-mode="side" navigation-label="Main navigation" close-on-navigate>
+  <c2-app-shell desktop-mode="side" tablet-mode="side">
     ${!navigator.onLine ? html`<c2-banner slot="banner" variant="warning" heading="You are offline" message="Changes cannot be saved until the connection is back. What you type stays on screen."></c2-banner>` : nothing}
     ${expiring !== null ? html`<c2-banner slot="banner" variant="warning" heading="Your session is about to expire" message=${`You will be signed out in about ${expiring} minute${expiring === 1 ? '' : 's'} of inactivity.`} data-testid="session-banner">
         <c2-button slot="actions" @click=${() => session.refresh()}>Stay signed in</c2-button></c2-banner>` : nothing}
@@ -103,11 +112,11 @@ function shell() {
       <a slot="brand" class="brand" href="/queue"><span class="brand-mark" aria-hidden="true">▚</span><span class="brand-name">Permit routing studio</span></a>
       <div slot="actions" class="header-actions">
         <c2-indicator count=${unread} accessible-label=${`${unread} unread notifications`} ?invisible=${!unread}>
-          <c2-icon-button id="inbox-trigger" aria-label=${`${t('inbox')}, ${unread} unread`} tooltip=${t('inbox')} popovertarget="inbox-overlay" data-testid="inbox-trigger">${icons.bell}</c2-icon-button>
+          <c2-icon-button id="inbox-trigger" aria-label=${`${t('inbox')}, ${unread} unread`} tooltip=${t('inbox')} @click=${toggleInbox} data-testid="inbox-trigger">${icons.bell}</c2-icon-button>
         </c2-indicator>
-        <c2-overlay id="inbox-overlay" anchor="inbox-trigger" placement="bottom-end" @toggle=${e => { inboxOpen = e.newState === 'open'; if (inboxOpen) session.loadNotifications() }}>
+        <c2-overlay id="inbox-overlay" anchor="inbox-trigger" placement="bottom-end" @toggle=${e => { inboxOpen = e.newState === 'open'; if (!inboxOpen) inboxClosedAt = performance.now(); if (inboxOpen) session.loadNotifications() }}>
           <div class="inbox-panel">
-            <c2-notification-center label=${t('inbox')} .notifications=${notifications} @notification-click=${openNotification} @read-change=${readChange}>
+            <c2-notification-center data-own-links label=${t('inbox')} .notifications=${notifications} @notification-click=${openNotification} @read-change=${readChange}>
               <c2-status-panel slot="empty" heading="No notifications yet" description="Publications and assignments will show up here." status="neutral" heading-level="3"></c2-status-panel>
             </c2-notification-center>
           </div>
@@ -122,12 +131,14 @@ function shell() {
         </c2-menu>
       </div>
     </c2-header>
-    <div slot="navigation" class="side-nav">
-      ${NAV.map(item => html`<c2-list-item href=${item.href} ?current=${current === item.key}>
-        <span slot="prefix-icon">${item.icon}</span>${t(item.key)}</c2-list-item>`)}
-      <div class="nav-role">Signed in as ${user.role}</div>
-    </div>
-    <div id="outlet" class="outlet"></div>
+    <c2-side-nav class="frame-nav" opened desktop-mode="side" tablet-mode="side">
+      <div slot="side-nav-content" class="side-nav" role="navigation" aria-label="Main navigation">
+        ${NAV.map(item => html`<c2-list-item href=${item.href} ?current=${current === item.key}>
+          <span slot="prefix-icon">${item.icon}</span>${t(item.key)}</c2-list-item>`)}
+        <div class="nav-role">Signed in as ${user.role}</div>
+      </div>
+      <div id="outlet" class="outlet"></div>
+    </c2-side-nav>
     <c2-bottom-nav slot="footer" class="bottom-nav" value=${current} aria-label="Main">
       ${NAV.map(item => html`<c2-bottom-nav-item value=${item.key} href=${item.href} label=${t(item.key)}><span slot="icon">${item.icon}</span></c2-bottom-nav-item>`)}
     </c2-bottom-nav>
@@ -169,6 +180,7 @@ async function show(match) {
   }
   if (!session.user) {
     try { await session.load() } catch {
+      if (location.pathname === '/sign-in') return
       navigate(`/sign-in?next=${encodeURIComponent(location.pathname + location.search)}`, { force: true, replace: true })
       return
     }

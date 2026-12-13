@@ -12,16 +12,17 @@ import '@c2n/components/card'
 import '@c2n/components/reorder-list'
 import '@c2n/components/inline-edit'
 import '@c2n/components/icon-button'
+import '@c2n/components/popconfirm'
 import '@c2n/components/button'
 import '@c2n/components/skeleton'
 import '@c2n/components/status-panel'
 import '@c2n/components/badge'
-import { html, render, nothing } from 'lit'
-import { repeat } from 'lit/directives/repeat.js'
+import { html, render, nothing } from 'lit-html'
+import { repeat } from 'lit-html/directives/repeat.js'
 import { api, newKey } from '../lib/api.js'
 import { session } from '../lib/session.js'
 import { icons } from '../lib/icons.js'
-import { toast, toastError, errorPanel, ask, guardUnsaved } from '../lib/ui.js'
+import { toast, toastError, errorPanel, guardUnsaved } from '../lib/ui.js'
 
 export default function permitTypeSettings(root, params) {
   const s = { pt: null, docs: null, error: null, draft: null, saving: false, adding: false, busy: false }
@@ -78,10 +79,14 @@ export default function permitTypeSettings(root, params) {
     try { s.docs = await api(`/api/permit-types/${params.id}/documents/${doc.id}`, { method: 'PATCH', body: { name } }); toast(`Renamed to “${name}”.`) } catch (error) { e.preventDefault(); toastError(error, 'The document was not renamed') }
     draw()
   }
-  async function remove(doc) {
-    const ok = await ask({ heading: 'Remove this document?', message: `“${doc.name}” leaves the list of documents applicants must provide, and the checklists of open applications.`, confirmLabel: 'Remove', cancelLabel: 'Keep', destructive: true })
-    if (!ok) return
+  // Confirmed through the c2-popconfirm anchored to the row's remove button: its confirm event is
+  // held open (preventDefault + pending) while the request runs.
+  async function remove(doc, e) {
+    const pop = e?.currentTarget
+    e?.preventDefault?.()
+    if (pop) pop.pending = true
     try { s.docs = await api(`/api/permit-types/${params.id}/documents/${doc.id}`, { method: 'DELETE' }); toast(`“${doc.name}” removed.`) } catch (error) { toastError(error, 'The document was not removed') }
+    if (pop) { pop.pending = false; pop.open = false }
     draw()
     root.querySelector('[data-testid="new-doc"]')?.focus?.()
   }
@@ -106,7 +111,10 @@ export default function permitTypeSettings(root, params) {
       ${s.docs.length ? html`<c2-reorder-list editable ranked aria-label="Required documents, in the order applicants provide them" @reorder=${reorder} data-testid="doc-list">
         ${repeat(s.docs, d => d.id, d => html`<div class="doc-row" data-reorder-key=${String(d.id)} data-reorder-label=${d.name} data-testid="doc-row">
           <c2-inline-edit class="doc-name" .value=${d.name} label=${`Rename ${d.name}`} maxlength="200" required @edit-commit=${e => rename(d, e)}></c2-inline-edit>
-          <c2-icon-button aria-label=${`Remove ${d.name}`} tooltip="Remove" @click=${() => remove(d)} data-testid="remove-doc">${icons.trash}</c2-icon-button>
+          <c2-popconfirm heading="Remove this document?" confirm-label="Remove" cancel-label="Keep" placement="top-end" @confirm=${e => remove(d, e)} data-testid="remove-doc-confirm">
+            <c2-icon-button slot="trigger" aria-label=${`Remove ${d.name}`} tooltip="Remove" data-testid="remove-doc">${icons.trash}</c2-icon-button>
+            “${d.name}” leaves the list applicants must provide and the checklists of open applications.
+          </c2-popconfirm>
         </div>`)}
       </c2-reorder-list>
       <p class="muted small">Drag a row, or focus it and use the keyboard to move it; each move is announced. Click a name to rename it.</p>`

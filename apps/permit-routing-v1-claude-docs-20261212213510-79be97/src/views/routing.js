@@ -15,7 +15,7 @@ import '@c2n/components/status-panel'
 import '@c2n/components/skeleton'
 import '@c2n/components/relative-time'
 import '@c2n/components/spinner'
-import { html, render, nothing } from 'lit'
+import { html, render, nothing } from 'lit-html'
 import { api, newKey, latest, isAbort } from '../lib/api.js'
 import { session } from '../lib/session.js'
 import { navigate } from '../lib/router.js'
@@ -253,7 +253,8 @@ export default function routingView(root, params, { pattern }) {
         <c2-button slot="actions" class="secondary" @click=${validate} ?running=${s.validating} data-testid="validate">Validate</c2-button>
         <c2-button slot="actions" primary @click=${publish} ?running=${s.publishing} ?disabled=${s.publishing} data-testid="publish">Publish</c2-button>`
       : session.isDesigner && !versionView ? html`<c2-button slot="actions" primary @click=${() => navigate(`/routing/${params.id}/edit`)}>Edit draft</c2-button>` : nothing}
-      ${published ? html`<span slot="toolbar" class="row muted">Published version link <c2-copy-button value=${versionLink} reveal="always" label="Copy the link to the published version" copied-label="Link copied" data-testid="copy-version-link"></c2-copy-button></span>` : nothing}
+      <span slot="toolbar" class="row muted toolbar-line">${published ? html`Published version link <c2-copy-button value=${versionLink} reveal="always" label="Copy the link to the published version" copied-label="Link copied" data-testid="copy-version-link"></c2-copy-button>`
+        : t ? 'Not published yet: reviewers do not see this routing.' : html`<c2-skeleton variant="text" style="width: 240px"></c2-skeleton>`}</span>
     </c2-page-header>`
   }
 

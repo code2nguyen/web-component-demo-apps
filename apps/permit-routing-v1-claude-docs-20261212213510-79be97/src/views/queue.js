@@ -23,7 +23,7 @@ import '@c2n/components/link-button'
 import '@c2n/components/skeleton'
 import '@c2n/components/confirm-dialog'
 import '@c2n/components/textarea'
-import { html, render, nothing } from 'lit'
+import { html, render, nothing } from 'lit-html'
 import { api, latest, isAbort, newKey } from '../lib/api.js'
 import { query, setQuery, navigate } from '../lib/router.js'
 import { session } from '../lib/session.js'
@@ -90,7 +90,7 @@ export default function queueView(root) {
   const setFilter = patch => { setQuery(patch); }
   const onQueryChange = () => {
     const p = params()
-    if (JSON.stringify(filterKey(p)) !== JSON.stringify(lastFilter)) { lastFilter = filterKey(p); state.selected = []; resolveDistrict(); load() }
+    if (JSON.stringify(filterKey(p)) !== JSON.stringify(lastFilter)) { lastFilter = filterKey(p); resolveDistrict(); load() } // the selection keeps the rows still listed (load filters it)
     syncDrawer()
     draw()
   }
@@ -236,7 +236,7 @@ export default function queueView(root) {
       ${session.isReviewer ? html`<c2-button slot="actions" primary href="/applications/new" @click=${() => navigate('/applications/new')} data-testid="new-application">New application</c2-button>` : nothing}
       <div slot="meta" class="row muted" aria-live="polite">
         ${state.refreshing && !state.loading ? html`<span data-testid="refreshing">Refreshing…</span>` : state.refreshedAt ? html`<span>Updated <c2-relative-time .date=${state.refreshedAt}></c2-relative-time></span>` : nothing}
-        <span data-testid="row-total">${state.loading ? '' : `${state.rows.length} applications`}</span>
+        ${state.loading ? html`<span class="muted">Loading applications…</span>` : html`<span data-testid="row-total">${state.rows.length} applications</span>`}
       </div>
     </c2-page-header>
     <div class="toolbar" role="search">
@@ -263,6 +263,7 @@ export default function queueView(root) {
         @selection-change=${e => { state.selected = (e.detail.value ?? e.detail.keys ?? e.target.value ?? []).map(String); draw() }}
         @row-activate=${e => setQuery({ open: e.detail.row.id }, { replace: false })}
         @row-click=${e => { if (!e.detail.originalEvent?.target?.closest?.('c2-checkbox')) setQuery({ open: e.detail.row.id }, { replace: false }) }}
+        data-loaded-at=${state.loading || !state.refreshedAt ? nothing : state.refreshedAt.getTime()}
         data-testid="queue-table">
         <c2-table-column field="reference" header="Reference" width="150px" pinned="start" .renderCell=${cellRef}></c2-table-column>
         <c2-table-column field="applicant_name" header="Applicant" width="2fr" min-width="140" .renderCell=${cellText}></c2-table-column>

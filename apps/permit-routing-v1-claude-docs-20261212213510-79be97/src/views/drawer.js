@@ -12,6 +12,7 @@ import '@c2n/components/copy-button'
 import '@c2n/components/markdown'
 import '@c2n/components/autocomplete'
 import '@c2n/components/truncate'
+import '@c2n/components/tooltip'
 import '@c2n/components/badge'
 import '@c2n/components/status-light'
 import '@c2n/components/skeleton'
@@ -24,7 +25,7 @@ import '@c2n/components/link-button'
 import '@c2n/components/button'
 import '@c2n/components/status-panel'
 import '@c2n/components/form-field'
-import { html, render, nothing } from 'lit'
+import { html, render, nothing } from 'lit-html'
 import { api, latest, isAbort } from '../lib/api.js'
 import { session } from '../lib/session.js'
 import { toast, toastError, errorPanel } from '../lib/ui.js'
@@ -172,7 +173,7 @@ function body(s) {
           <c2-description-item label="Applicant" empty-text="—"><span dir="auto">${val(a.applicant_name)}</span></c2-description-item>
           <c2-description-item label="Email" empty-text="Not given">${val(a.applicant_email)}</c2-description-item>
           <c2-description-item label="Phone" empty-text="Not given">${val(a.applicant_phone)}</c2-description-item>
-          <c2-description-item label="Permit type"><span dir="auto">${a.permit_type}</span></c2-description-item>
+          <c2-description-item label="Permit type"><span dir="auto">${a.permit_type}</span> <c2-link-button href=${`/routing/${a.permit_type_id}`} data-testid="open-routing">Open its routing</c2-link-button></c2-description-item>
           <c2-description-item label="Property address"><span dir="auto">${[a.address?.line1, a.address?.line2, [a.address?.postalCode, a.address?.city].filter(Boolean).join(' '), a.address?.country].filter(Boolean).join(', ')}</span></c2-description-item>
           <c2-description-item label="District" empty-text="—">${val(a.district)}</c2-description-item>
           <c2-description-item label="Received"><c2-format-date date=${a.received_at} date-style="long" time-style="short"></c2-format-date></c2-description-item>
@@ -212,7 +213,7 @@ function body(s) {
 
 function footer(s) {
   const a = s.app
-  if (!a) return nothing
+  if (!a) return s.error ? nothing : html`<c2-skeleton style="height: 36px; width: 220px; border-radius: 18px" label="Loading the routing actions"></c2-skeleton>`
   if (!session.isReviewer) return html`<span class="muted">Only reviewers can route applications.</span>`
   if (!a.transitions.length) return html`<span class="muted">${a.decided_at ? 'This application is decided.' : s.moving ? 'Moving…' : 'No transition leaves this step.'}</span>`
   return html`<div class="row drawer-actions" role="group" aria-label="Routing actions">
@@ -228,7 +229,7 @@ function draw() {
     <c2-sheet side="right" label=${s.app ? `Application ${s.app.reference}` : 'Application'} class="app-drawer" data-testid="drawer"
       @close=${() => { if (state === s && !s.closing) { state = null; render(nothing, host); s.onClose?.() } }}>
       <div slot="title" class="drawer-title">
-        ${s.app ? html`<c2-truncate style="--c2-truncate__content--line-clamp: 2" title=${s.app.applicant_name}><span dir="auto">${s.app.reference} · ${s.app.applicant_name}</span></c2-truncate>` : html`<c2-skeleton variant="text" style="width: 240px"></c2-skeleton>`}
+        ${s.app ? html`<c2-truncate style="--c2-truncate__content--line-clamp: 2"><span dir="auto">${s.app.reference} · ${s.app.applicant_name}</span><c2-tooltip placement="bottom-start" data-testid="drawer-title-tooltip">${s.app.applicant_name}</c2-tooltip></c2-truncate>` : html`<c2-skeleton variant="text" style="width: 240px; height: 1.45em"></c2-skeleton>`}
       </div>
       ${body(s)}
       <div slot="footer" class="drawer-footer">${footer(s)}<c2-toast-region inline label="Drawer notifications" max-visible="2" data-testid="drawer-toasts"></c2-toast-region></div>

@@ -13,7 +13,7 @@ import '@c2n/components/relative-time'
 import '@c2n/components/badge'
 import '@c2n/components/skeleton'
 import '@c2n/components/banner'
-import { html, render, nothing } from 'lit'
+import { html, render, nothing } from 'lit-html'
 import { api } from '../lib/api.js'
 import { session } from '../lib/session.js'
 import { toast, toastError, ask } from '../lib/ui.js'
@@ -34,9 +34,10 @@ export default function accountView(root) {
   async function loadSessions() {
     s.sessionsError = null
     try {
-      const [list, me] = await Promise.all([api('/api/auth/list-sessions'), api('/api/me')])
-      s.currentId = me.session.id
-      s.sessions = [...list].sort((a, b) => (b.id === s.currentId) - (a.id === s.currentId) || new Date(b.updatedAt) - new Date(a.updatedAt))
+      const r = await api('/api/me/sessions')
+      s.currentId = r.currentId
+      s.sessions = r.sessions
+      s.total = r.total
     } catch (error) { s.sessionsError = error }
     draw()
   }
@@ -94,7 +95,8 @@ export default function accountView(root) {
         <span slot="suffix-icon">${x.id === s.currentId ? html`<c2-badge tone="info">This device</c2-badge>`
           : html`<c2-button class="danger" @click=${() => revoke(x)} data-testid="revoke-session">Revoke</c2-button>`}</span>
       </c2-list-item></div>`)}
-    </div>`
+    </div>
+    ${s.total > s.sessions.length ? html`<p class="muted small" data-testid="sessions-more">Showing the ${s.sessions.length} most recently active of ${s.total} sessions.</p>` : nothing}`
   }
 
   function draw() {

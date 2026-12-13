@@ -109,14 +109,14 @@ export async function moveApp(reviewer, id, transition, reason) {
 
 export async function mailbox() {
   const ctx = await pwRequest.newContext()
-  const res = await ctx.get(`${MAILDEV}/email`)
+  const res = await ctx.get(`${MAILDEV}/api/email?limit=1000`)
   const list = await res.json()
   await ctx.dispose()
   return list
 }
 export async function clearMailbox() {
   const ctx = await pwRequest.newContext()
-  await ctx.delete(`${MAILDEV}/email/all`)
+  await ctx.delete(`${MAILDEV}/api/email/all`)
   await ctx.dispose()
 }
 

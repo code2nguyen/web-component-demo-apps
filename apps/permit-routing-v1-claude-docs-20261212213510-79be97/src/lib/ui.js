@@ -1,6 +1,6 @@
 // Shared feedback: the toast region, confirmations, the top progress bar, and the c2n
 // status panels for loading, empty and error states.
-import { html } from 'lit'
+import { html } from 'lit-html'
 import { confirm } from '@c2n/components/confirm-dialog'
 import { addGuard } from './router.js'
 

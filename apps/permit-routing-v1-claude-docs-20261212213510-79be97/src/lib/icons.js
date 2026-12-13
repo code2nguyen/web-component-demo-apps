@@ -1,6 +1,6 @@
 // Inline stroke icons (Feather-style paths) for icon-only c2n buttons; c2n ships icon sets
 // as separate packages, so the few the app needs are drawn here.
-import { svg, html } from 'lit'
+import { svg, html } from 'lit-html'
 
 const icon = paths => html`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`
 export const icons = {

@@ -75,6 +75,9 @@ export function start(handler) {
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const path = event.composedPath()
+    // Components that report link activation through their own cancelable event (c2-notification-center
+    // marks an item read on notification-click) opt out with data-own-links; their handler navigates.
+    if (path.some(n => n instanceof Element && n.hasAttribute('data-own-links'))) return
     const a = path.find(n => n instanceof Element && (n.localName === 'a' || n.localName.startsWith('c2-')) && n.getAttribute?.('href'))
     if (!a || a.getAttribute('target') === '_blank' || a.hasAttribute('download')) return
     const href = a.getAttribute('href')

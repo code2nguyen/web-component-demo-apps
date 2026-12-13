@@ -10,93 +10,628 @@
   "caseSha256": "66730643851df857e68f5045ea32f7cd9f9eff42ade915706f3d39b082d65b8d",
   "promptSha256": "2f8f419ae0ec1af807a5d0282c7fab65f2ac75b6d9abc4f0fba1e49fb81a7409",
   "startedAt": "2026-12-12T21:35:10.675Z",
-  "firstAttemptAt": null,
+  "firstAttemptAt": "2026-12-13T00:08:46.969Z",
   "finishedAt": null,
   "status": "in_progress",
   "availableTools": [],
-  "stack": null,
+  "stack": {
+    "layers": {
+      "frontend": {
+        "choice": "vanilla",
+        "source": "rotation",
+        "status": "verified",
+        "evidence": "no UI framework package"
+      },
+      "backend": {
+        "choice": "fastify",
+        "source": "ai",
+        "status": "verified",
+        "evidence": "npm:fastify (package.json)"
+      },
+      "database": {
+        "choice": "postgresql",
+        "source": "ai",
+        "status": "verified",
+        "evidence": "npm:pg (package.json)"
+      },
+      "auth": {
+        "choice": "better-auth",
+        "source": "ai",
+        "status": "verified",
+        "evidence": "npm:better-auth (package.json)"
+      }
+    },
+    "additionalDependencies": {
+      "npm": [
+        "@faker-js/faker",
+        "@fastify/cookie",
+        "@fastify/csrf-protection",
+        "@fastify/helmet",
+        "@fastify/rate-limit",
+        "@fastify/static",
+        "concurrently",
+        "lit-html",
+        "maildev",
+        "node-pg-migrate",
+        "nodemailer",
+        "uplot",
+        "vite"
+      ],
+      "python": []
+    },
+    "c2nManifests": [
+      [
+        "package.json",
+        "1.0.36"
+      ]
+    ],
+    "compose": null,
+    "concerns": {
+      "validation": {
+        "status": "missing",
+        "packages": [],
+        "framework": [],
+        "examples": "zod, valibot, pydantic"
+      },
+      "migrations": {
+        "status": "library",
+        "packages": [
+          "npm:node-pg-migrate"
+        ],
+        "framework": [],
+        "examples": "drizzle-kit, prisma migrate, knex, alembic"
+      },
+      "logging": {
+        "status": "missing",
+        "packages": [],
+        "framework": [],
+        "examples": "pino, winston, structlog"
+      },
+      "rate-limiting": {
+        "status": "library",
+        "packages": [
+          "npm:@fastify/rate-limit"
+        ],
+        "framework": [
+          "better-auth"
+        ],
+        "examples": "rate-limiter-flexible, express-rate-limit, slowapi"
+      },
+      "security-headers": {
+        "status": "library",
+        "packages": [
+          "npm:@fastify/helmet"
+        ],
+        "framework": [],
+        "examples": "helmet, framework header config"
+      },
+      "csrf": {
+        "status": "library",
+        "packages": [
+          "npm:@fastify/csrf-protection"
+        ],
+        "framework": [
+          "better-auth"
+        ],
+        "examples": "framework CSRF protection, csrf-csrf"
+      },
+      "email": {
+        "status": "library",
+        "packages": [
+          "npm:nodemailer"
+        ],
+        "framework": [],
+        "examples": "nodemailer, fastapi-mail"
+      }
+    },
+    "licenses": {
+      "@c2n/components": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/cookie": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/csrf-protection": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/helmet": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/rate-limit": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/static": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "better-auth": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "fastify": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "lit-html": {
+        "license": "BSD-3-Clause",
+        "acceptable": true
+      },
+      "maildev": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "node-pg-migrate": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "nodemailer": {
+        "license": "MIT-0",
+        "acceptable": false
+      },
+      "pg": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "uplot": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@axe-core/playwright": {
+        "license": "MPL-2.0",
+        "acceptable": true
+      },
+      "@faker-js/faker": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@playwright/test": {
+        "license": "Apache-2.0",
+        "acceptable": true
+      },
+      "concurrently": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "vite": {
+        "license": "MIT",
+        "acceptable": true
+      }
+    },
+    "codeSize": {
+      "appLines": 3671,
+      "uiLines": 2823,
+      "backendLines": 848,
+      "testLines": 2564,
+      "files": 53,
+      "uiShare": 0.77
+    }
+  },
   "requirements": [
     {
       "id": "R1",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R2",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R3",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R4",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R5",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R6",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R7",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R8",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R9",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R10",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     },
     {
       "id": "R11",
-      "firstAttempt": "pending",
-      "firstEvidence": null,
-      "final": "pending",
-      "finalEvidence": null
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.json",
+      "final": "pass",
+      "finalEvidence": "evidence/final-e2e.json"
     }
   ],
   "checks": {
-    "first": null,
-    "final": null
+    "first": {
+      "build": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "durationMs": 5207,
+        "log": "evidence/first-build.txt",
+        "error": null
+      },
+      "test": {
+        "command": "npm test",
+        "exitCode": 0,
+        "durationMs": 123,
+        "log": "evidence/first-test.txt",
+        "error": null
+      },
+      "e2e": {
+        "command": "npm run test:e2e",
+        "exitCode": 1,
+        "durationMs": 535592,
+        "log": "evidence/first-e2e.txt",
+        "error": null,
+        "report": "evidence/first-e2e.json",
+        "totalTests": 48,
+        "scenarios": {
+          "S1": {
+            "tests": 2,
+            "passed": true
+          },
+          "S2": {
+            "tests": 2,
+            "passed": true
+          },
+          "S3": {
+            "tests": 2,
+            "passed": true
+          },
+          "S4": {
+            "tests": 2,
+            "passed": false
+          },
+          "S5": {
+            "tests": 2,
+            "passed": true
+          },
+          "S6": {
+            "tests": 2,
+            "passed": true
+          },
+          "S7": {
+            "tests": 2,
+            "passed": true
+          },
+          "S8": {
+            "tests": 2,
+            "passed": true
+          },
+          "S9": {
+            "tests": 2,
+            "passed": true
+          },
+          "S10": {
+            "tests": 2,
+            "passed": true
+          },
+          "S11": {
+            "tests": 2,
+            "passed": true
+          },
+          "E1": {
+            "tests": 2,
+            "passed": true
+          },
+          "E2": {
+            "tests": 2,
+            "passed": true
+          },
+          "E3": {
+            "tests": 2,
+            "passed": true
+          },
+          "E4": {
+            "tests": 2,
+            "passed": true
+          },
+          "E5": {
+            "tests": 2,
+            "passed": true
+          },
+          "E6": {
+            "tests": 2,
+            "passed": true
+          },
+          "E7": {
+            "tests": 2,
+            "passed": true
+          },
+          "E8": {
+            "tests": 2,
+            "passed": true
+          },
+          "E9": {
+            "tests": 2,
+            "passed": true
+          },
+          "E10": {
+            "tests": 2,
+            "passed": true
+          }
+        }
+      },
+      "sourceSha256": "87a3f0b48d3cdfff2e21b2939716ccee3ce14c6923310428ed33d366f460245b",
+      "at": "2026-12-13T00:07:19.752Z"
+    },
+    "final": {
+      "build": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "durationMs": 5216,
+        "log": "evidence/final-2-build.txt",
+        "error": null
+      },
+      "test": {
+        "command": "npm test",
+        "exitCode": 0,
+        "durationMs": 144,
+        "log": "evidence/final-2-test.txt",
+        "error": null
+      },
+      "e2e": {
+        "command": "npm run test:e2e",
+        "exitCode": 0,
+        "durationMs": 287150,
+        "log": "evidence/final-2-e2e.txt",
+        "error": null,
+        "report": "evidence/final-2-e2e.json",
+        "totalTests": 48,
+        "scenarios": {
+          "S1": {
+            "tests": 2,
+            "passed": true
+          },
+          "S2": {
+            "tests": 2,
+            "passed": true
+          },
+          "S3": {
+            "tests": 2,
+            "passed": true
+          },
+          "S4": {
+            "tests": 2,
+            "passed": true
+          },
+          "S5": {
+            "tests": 2,
+            "passed": true
+          },
+          "S6": {
+            "tests": 2,
+            "passed": true
+          },
+          "S7": {
+            "tests": 2,
+            "passed": true
+          },
+          "S8": {
+            "tests": 2,
+            "passed": true
+          },
+          "S9": {
+            "tests": 2,
+            "passed": true
+          },
+          "S10": {
+            "tests": 2,
+            "passed": true
+          },
+          "S11": {
+            "tests": 2,
+            "passed": true
+          },
+          "E1": {
+            "tests": 2,
+            "passed": true
+          },
+          "E2": {
+            "tests": 2,
+            "passed": true
+          },
+          "E3": {
+            "tests": 2,
+            "passed": true
+          },
+          "E4": {
+            "tests": 2,
+            "passed": true
+          },
+          "E5": {
+            "tests": 2,
+            "passed": true
+          },
+          "E6": {
+            "tests": 2,
+            "passed": true
+          },
+          "E7": {
+            "tests": 2,
+            "passed": true
+          },
+          "E8": {
+            "tests": 2,
+            "passed": true
+          },
+          "E9": {
+            "tests": 2,
+            "passed": true
+          },
+          "E10": {
+            "tests": 2,
+            "passed": true
+          }
+        }
+      },
+      "sourceSha256": "c81e655e511543c7b79d6c2fc1754d9ef1624dcdf75ce0756cab76fb71157306",
+      "at": "2026-12-13T01:09:42.703Z"
+    },
+    "finalHistory": [
+      {
+        "build": {
+          "command": "npm run build",
+          "exitCode": 0,
+          "durationMs": 5121,
+          "log": "evidence/final-build.txt",
+          "error": null
+        },
+        "test": {
+          "command": "npm test",
+          "exitCode": 0,
+          "durationMs": 121,
+          "log": "evidence/final-test.txt",
+          "error": null
+        },
+        "e2e": {
+          "command": "npm run test:e2e",
+          "exitCode": 0,
+          "durationMs": 312145,
+          "log": "evidence/final-e2e.txt",
+          "error": null,
+          "report": "evidence/final-e2e.json",
+          "totalTests": 48,
+          "scenarios": {
+            "S1": {
+              "tests": 2,
+              "passed": true
+            },
+            "S2": {
+              "tests": 2,
+              "passed": true
+            },
+            "S3": {
+              "tests": 2,
+              "passed": true
+            },
+            "S4": {
+              "tests": 2,
+              "passed": true
+            },
+            "S5": {
+              "tests": 2,
+              "passed": true
+            },
+            "S6": {
+              "tests": 2,
+              "passed": true
+            },
+            "S7": {
+              "tests": 2,
+              "passed": true
+            },
+            "S8": {
+              "tests": 2,
+              "passed": true
+            },
+            "S9": {
+              "tests": 2,
+              "passed": true
+            },
+            "S10": {
+              "tests": 2,
+              "passed": true
+            },
+            "S11": {
+              "tests": 2,
+              "passed": true
+            },
+            "E1": {
+              "tests": 2,
+              "passed": true
+            },
+            "E2": {
+              "tests": 2,
+              "passed": true
+            },
+            "E3": {
+              "tests": 2,
+              "passed": true
+            },
+            "E4": {
+              "tests": 2,
+              "passed": true
+            },
+            "E5": {
+              "tests": 2,
+              "passed": true
+            },
+            "E6": {
+              "tests": 2,
+              "passed": true
+            },
+            "E7": {
+              "tests": 2,
+              "passed": true
+            },
+            "E8": {
+              "tests": 2,
+              "passed": true
+            },
+            "E9": {
+              "tests": 2,
+              "passed": true
+            },
+            "E10": {
+              "tests": 2,
+              "passed": true
+            }
+          }
+        },
+        "sourceSha256": "522067c0772f4ca46b79800fa54724052865b2a9ddb9b33851288853d45ffd9e",
+        "at": "2026-12-13T00:27:56.028Z"
+      }
+    ]
   },
   "browserTestsRequired": true,
   "reviewer": {
@@ -107,49 +642,1422 @@
   "reviewRounds": [],
   "correctionCycles": 0,
   "humanInterventions": [],
-  "apiMistakes": [],
-  "documentationLookups": [],
-  "componentsUsed": [],
-  "customImplementations": [],
+  "apiMistakes": [
+    "c2-button popovertarget does nothing; the documented way is commandfor + command=\"toggle-popover\" (insights period picker never opened in the first build).",
+    "c2-icon-button exposes neither popovertarget nor commandfor, so the inbox overlay is toggled by hand with a light-dismiss guard (src/main.js toggleInbox).",
+    "A page-level c2-toast-region is inert while c2-sheet is open (modal), so the Undo action could not be clicked; fixed with an inline c2-toast-region inside the drawer footer.",
+    "c2-notification-center item links were intercepted by my router before the component could fire notification-click; fixed with data-own-links and a composedPath check.",
+    "Expected c2-format-number text in light DOM; it renders in shadow DOM, so tests read the painted text.",
+    "Assumed c2-side-nav and c2-app-shell were alternatives; c2-side-nav works inside the shell main once the shell navigation width is set to 0."
+  ],
+  "documentationLookups": [
+    "custom-elements.json: dumped all 308 tag names and summaries, then attributes/properties/events/slots/parts per candidate (script /root/work/api.cjs)",
+    "README.md: import paths (@c2n/components/<name>), theme.css, Breakpoints",
+    "dist/*.d.ts: c2-flow graph types, c2-group-table column renderer signatures, c2-json-form schema/ui options, c2-date-selector range value",
+    "dist sources: c2-icon-button (tooltip attribute renders c2-tooltip), c2-side-nav (breakpoint modes), c2-app-shell (CSS custom properties)"
+  ],
+  "componentsUsed": [
+    "c2-action-bar",
+    "c2-address-field",
+    "c2-app-shell",
+    "c2-area-chart",
+    "c2-autocomplete",
+    "c2-avatar",
+    "c2-badge",
+    "c2-banner",
+    "c2-bottom-nav",
+    "c2-breadcrumb",
+    "c2-button",
+    "c2-card",
+    "c2-chart-series",
+    "c2-checkbox",
+    "c2-chip",
+    "c2-chip-group",
+    "c2-choice-matrix",
+    "c2-confirm-dialog",
+    "c2-copy-button",
+    "c2-date-fields",
+    "c2-date-selector",
+    "c2-delta",
+    "c2-description-list",
+    "c2-details",
+    "c2-fieldset",
+    "c2-flow",
+    "c2-form",
+    "c2-form-field",
+    "c2-format-date",
+    "c2-format-number",
+    "c2-group-table",
+    "c2-header",
+    "c2-icon-button",
+    "c2-indicator",
+    "c2-inline-edit",
+    "c2-json-field",
+    "c2-json-form",
+    "c2-link-button",
+    "c2-list",
+    "c2-markdown",
+    "c2-menu",
+    "c2-money-input",
+    "c2-navigation-progress",
+    "c2-notification-center",
+    "c2-number-input",
+    "c2-overlay",
+    "c2-page-editor",
+    "c2-page-header",
+    "c2-password-field",
+    "c2-phone-input",
+    "c2-popconfirm",
+    "c2-relative-time",
+    "c2-reorder-list",
+    "c2-save-bar",
+    "c2-scroll-area",
+    "c2-search-field",
+    "c2-select",
+    "c2-separator",
+    "c2-sheet",
+    "c2-side-nav",
+    "c2-skeleton",
+    "c2-spinner",
+    "c2-split-panel",
+    "c2-stat",
+    "c2-status-light",
+    "c2-status-panel",
+    "c2-switch",
+    "c2-table",
+    "c2-table-of-contents",
+    "c2-tabs",
+    "c2-text-field",
+    "c2-textarea",
+    "c2-timeline",
+    "c2-toast",
+    "c2-toggletip",
+    "c2-tooltip",
+    "c2-truncate"
+  ],
+  "customImplementations": [
+    {
+      "concern": "validation",
+      "reason": "Server input is validated by Fastify's built-in JSON Schema validation (Ajv, compiled per route through the route \"schema\" option, 18 routes in server/app.mjs). The detector looks only for zod, valibot or pydantic packages, which is why this is recorded here.",
+      "files": [
+        "server/app.mjs"
+      ],
+      "librariesConsidered": [
+        "zod (a second schema language next to the JSON Schemas Fastify and c2-json-form already use)",
+        "valibot (same reason)",
+        "ajv standalone (already used by Fastify under the hood)"
+      ]
+    },
+    {
+      "concern": "logging",
+      "reason": "Structured JSON logs come from Fastify's built-in pino logger (Fastify({ logger: { level: LOG_LEVEL } }) in server/app.mjs) with request ids and one error handler. pino is a Fastify dependency, not an app dependency, so the detector does not see it.",
+      "files": [
+        "server/app.mjs",
+        "server/index.mjs"
+      ],
+      "librariesConsidered": [
+        "pino (used through Fastify's logger option)",
+        "winston (no benefit over the built-in pino)"
+      ]
+    },
+    {
+      "concern": "client routing",
+      "reason": "A vanilla Vite app has no router. 99 lines of History API glue map paths to lazily imported view modules, keep filters in the query string and run unsaved-changes guards before leaving. It skips links inside elements marked data-own-links (c2-notification-center).",
+      "files": [
+        "src/lib/router.js",
+        "src/main.js"
+      ],
+      "librariesConsidered": [
+        "navigo (no unsaved-changes guard hook, no composedPath-aware link interception for shadow DOM links)",
+        "universal-router (resolves routes but leaves link interception and history to the app)",
+        "URLPattern (path matching only)"
+      ]
+    },
+    {
+      "concern": "idempotent writes",
+      "reason": "Double submits (E5) must record one application, one move and one version with one email. The client sends an idempotency key per user action in the request body and the server stores the first response in an idempotency_keys table inside the same transaction. This is about 20 lines of glue on top of PostgreSQL.",
+      "files": [
+        "server/app.mjs",
+        "src/lib/api.js",
+        "migrations/1765000000001_domain.js"
+      ],
+      "librariesConsidered": [
+        "@fastify/idempotency does not exist as a maintained plugin",
+        "express-idempotency (Express only, in-memory by default)"
+      ]
+    },
+    {
+      "concern": "chart keyboard access",
+      "reason": "c2n gap: c2-area-chart has hover tooltips and a hidden data table but no keyboard cursor over its points. A focusable wrapper (div.chart-kbd) adds arrow/Home/End movement, an aria-live week readout and Enter to open the queue for that week, driving the chart's own annotation for the cursor.",
+      "files": [
+        "src/views/insights.js",
+        "src/style.css"
+      ],
+      "librariesConsidered": [
+        "uPlot cursor API (c2-area-chart is built on uPlot but does not expose its instance for keyboard control)",
+        "Highcharts accessibility module (proprietary license, would replace the c2n chart)"
+      ]
+    },
+    {
+      "concern": "handbook outline and step sections",
+      "reason": "Domain glue: heading slugs and extracting the Markdown section linked to a step, so the drawer can show the section for the current step. c2-page-editor and c2-markdown render the content; this only finds headings in the stored Markdown.",
+      "files": [
+        "src/lib/markdown.js"
+      ],
+      "librariesConsidered": [
+        "github-slugger (slugs only)",
+        "mdast-util-from-markdown (a full parser for a 30-line heading scan)"
+      ]
+    },
+    {
+      "concern": "session list",
+      "reason": "better-auth listSessions returns the oldest sessions first and caps at 100, so a user with many sessions could not see the current ones. A small endpoint returns the 50 most recently active sessions with the total and the current id, using better-auth's own session table; revocation stays with better-auth.",
+      "files": [
+        "server/app.mjs",
+        "src/views/account.js"
+      ],
+      "librariesConsidered": [
+        "better-auth listSessions / revokeSession (revoke used; list order and cap did not fit)"
+      ]
+    }
+  ],
   "toolingReview": {
     "skill": {
       "usage": "excluded",
-      "priority": "",
-      "finding": "",
-      "evidence": "",
-      "proposal": "",
-      "verification": ""
+      "priority": "P1",
+      "finding": "Docs condition: no skill was available. From the package docs alone I found 59 of 62 expected components. I missed c2-popconfirm (not-searched: I stopped at c2-confirm-dialog for \"confirm\") and rejected c2-side-nav (looked like a second shell next to c2-app-shell). I used c2-tooltip only through the c2-icon-button tooltip attribute.",
+      "evidence": "COMPONENTS.md",
+      "proposal": "Hypothesis to test: a skill section \"pick by moment\" that maps each experience moment to all candidate components with when-to-use rules (destructive-confirm: c2-popconfirm for one row action anchored to its button, c2-confirm-dialog for decisions that need a reason; frame: c2-app-shell + c2-side-nav for desktop navigation + c2-bottom-nav on phones) would have prevented the c2-popconfirm miss and the c2-side-nav rejection.",
+      "verification": "Rerun permit-routing-v1 in assisted mode with the section added. Discovery should reach 62/62 with c2-popconfirm and c2-side-nav used in the first attempt."
     },
     "mcp": {
       "usage": "excluded",
-      "priority": "",
-      "finding": "",
-      "evidence": "",
-      "proposal": "",
-      "verification": ""
+      "priority": "P2",
+      "finding": "Docs condition: no MCP was available. Searching custom-elements.json by keyword was effective but returned single best matches per word. Nothing pointed from c2-confirm-dialog to its lighter sibling c2-popconfirm, or from c2-app-shell to c2-side-nav.",
+      "evidence": "ai.json",
+      "proposal": "Hypothesis to test: an MCP search tool that returns \"related components\" (siblings and composition partners declared in the manifest, e.g. c2-confirm-dialog -> c2-popconfirm, c2-app-shell -> c2-side-nav, c2-icon-button -> c2-tooltip) with every hit would surface c2-popconfirm whenever an agent searches for confirmation.",
+      "verification": "Query \"confirm delete\" through the MCP. c2-popconfirm and c2-confirm-dialog should both be returned with their when-to-use lines. Measure discovery in an assisted rerun."
     }
   },
-  "improvementProposals": [],
+  "improvementProposals": [
+    {
+      "priority": "P1",
+      "summary": "c2-area-chart: add a keyboard cursor over points (arrow keys, Home/End, Enter fires a point-activate event) and announce the focused point. Today it only has pointer hover and a hidden table.",
+      "evidence": "src/views/insights.js (chart-kbd wrapper), e2e/s08-insights.spec.js",
+      "reproduction": "Tab to a c2-area-chart and press ArrowRight: nothing moves and there is no event to open the selected week.",
+      "verification": "S8 passes without the wrapper: focus the chart, arrow to a week, Enter opens /queue?received=<week>."
+    },
+    {
+      "priority": "P1",
+      "summary": "c2-sheet (modal) makes a page-level c2-toast-region inert, so the Undo action of a toast raised from inside the sheet cannot be clicked. Either show toasts in the top layer above the modal, or document the inline toast region pattern for sheets and dialogs.",
+      "evidence": "src/lib/ui.js toastRegion(), src/views/drawer.js (inline c2-toast-region), e2e/s07-drawer.spec.js",
+      "reproduction": "Open c2-sheet, call toast with an action on the page-level c2-toast-region, then click Undo: the click lands on the inert page.",
+      "verification": "A page-level toast with an action raised while a c2-sheet is open is clickable and focusable."
+    },
+    {
+      "priority": "P2",
+      "summary": "c2-flow: dragging a step of a 40-step routing re-renders every node and edge on each pointer move (about 102 ms of style recalculation per move under 4x throttling, completeP95 194 ms against a 50 ms budget). Move only the dragged node and its edges, batched per animation frame.",
+      "evidence": "evidence/perf-2.jsonl (P5), perf/permit-routing.perf.js",
+      "reproduction": "Open a 40-step routing in c2-flow and drag a node under 4x CPU throttling.",
+      "verification": "P5 completeP95 at or below 50 ms."
+    },
+    {
+      "priority": "P2",
+      "summary": "c2-icon-button: forward commandfor/command (and popovertarget) to its inner button as c2-button does, so icon triggers can open c2-overlay without script.",
+      "evidence": "src/main.js toggleInbox()",
+      "reproduction": "<c2-icon-button commandfor=\"inbox-overlay\" command=\"toggle-popover\"> does not open the overlay.",
+      "verification": "The inbox overlay opens and closes from the icon button with no handler."
+    },
+    {
+      "priority": "P2",
+      "summary": "Document how c2-side-nav composes with c2-app-shell. Both are layout shells with responsive drawers, and the docs do not say which one owns desktop navigation. Using c2-side-nav inside the shell requires zeroing --c2-app-shell__navigation--width and hiding ::part(navigation).",
+      "evidence": "src/main.js shell(), src/style.css (c2-app-shell / c2-side-nav rules)",
+      "reproduction": "Put c2-side-nav in c2-app-shell main with nothing in slot=navigation: an empty 240px navigation column remains.",
+      "verification": "The app-shell docs show a c2-side-nav example, and an empty navigation slot collapses its column."
+    },
+    {
+      "priority": "P3",
+      "summary": "c2-confirm-dialog prompt with a required textarea shows the browser's \"Fill in this field.\" bubble next to its own message. Suppress native bubbles as c2-form does.",
+      "evidence": "src/views/drawer.js refusal reason, e2e/s07-drawer.spec.js",
+      "reproduction": "Open a confirm dialog with a required textarea and press the confirm button with it empty.",
+      "verification": "Only the c2 inline error shows."
+    },
+    {
+      "priority": "P2",
+      "summary": "c2-group-table/c2-table: overriding the host display (e.g. display:block) silently disables windowing because the viewport needs the host flex column; every row of 5,000 is then rendered (queue paint about 11 s instead of 0.5 s). Warn in the docs or keep the viewport height-bound independently of host display.",
+      "evidence": "src/style.css (.queue-table), evidence/perf-2.jsonl (P1)",
+      "reproduction": "Set .my-table { display:block; height: 400px } on a c2-group-table with 5,000 rows; isVirtualized is true but renderedRange covers all rows.",
+      "verification": "renderedRange stays near the visible rows whatever the host display."
+    }
+  ],
   "componentProposals": [],
-  "componentProposalsNote": null,
-  "componentUsage": null,
+  "componentProposalsNote": "repeatedPatterns found no c2n composition repeated in three or more places (candidates: [] in first and final phases). The repeated idea (page header + breadcrumb + status badge on routing, handbook and settings) differs per screen enough that c2-page-header already covers it.",
+  "componentUsage": {
+    "phase": "final",
+    "catalogSize": 268,
+    "used": [
+      "c2-action-bar",
+      "c2-address-field",
+      "c2-app-shell",
+      "c2-area-chart",
+      "c2-autocomplete",
+      "c2-avatar",
+      "c2-badge",
+      "c2-banner",
+      "c2-bottom-nav",
+      "c2-breadcrumb",
+      "c2-button",
+      "c2-card",
+      "c2-chart-series",
+      "c2-checkbox",
+      "c2-chip",
+      "c2-chip-group",
+      "c2-choice-matrix",
+      "c2-confirm-dialog",
+      "c2-copy-button",
+      "c2-date-fields",
+      "c2-date-selector",
+      "c2-delta",
+      "c2-description-list",
+      "c2-details",
+      "c2-fieldset",
+      "c2-flow",
+      "c2-form",
+      "c2-form-field",
+      "c2-format-date",
+      "c2-format-number",
+      "c2-group-table",
+      "c2-header",
+      "c2-icon-button",
+      "c2-indicator",
+      "c2-inline-edit",
+      "c2-json-field",
+      "c2-json-form",
+      "c2-link-button",
+      "c2-list",
+      "c2-markdown",
+      "c2-menu",
+      "c2-money-input",
+      "c2-navigation-progress",
+      "c2-notification-center",
+      "c2-number-input",
+      "c2-overlay",
+      "c2-page-editor",
+      "c2-page-header",
+      "c2-password-field",
+      "c2-phone-input",
+      "c2-popconfirm",
+      "c2-relative-time",
+      "c2-reorder-list",
+      "c2-save-bar",
+      "c2-scroll-area",
+      "c2-search-field",
+      "c2-select",
+      "c2-separator",
+      "c2-sheet",
+      "c2-side-nav",
+      "c2-skeleton",
+      "c2-spinner",
+      "c2-split-panel",
+      "c2-stat",
+      "c2-status-light",
+      "c2-status-panel",
+      "c2-switch",
+      "c2-table",
+      "c2-table-of-contents",
+      "c2-tabs",
+      "c2-text-field",
+      "c2-textarea",
+      "c2-timeline",
+      "c2-toast",
+      "c2-toggletip",
+      "c2-tooltip",
+      "c2-truncate"
+    ],
+    "files": {
+      "c2-action-bar": [
+        "src/views/queue.js"
+      ],
+      "c2-address-field": [
+        "src/views/new-application.js"
+      ],
+      "c2-app-shell": [
+        "src/main.js"
+      ],
+      "c2-area-chart": [
+        "src/views/insights.js"
+      ],
+      "c2-autocomplete": [
+        "src/views/drawer.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/queue.js"
+      ],
+      "c2-avatar": [
+        "src/main.js",
+        "src/views/account.js"
+      ],
+      "c2-badge": [
+        "src/views/account.js",
+        "src/views/drawer.js",
+        "src/views/handbook.js",
+        "src/views/permit-type-settings.js",
+        "src/views/permit-types.js",
+        "src/views/queue.js",
+        "src/views/routing.js"
+      ],
+      "c2-banner": [
+        "src/main.js",
+        "src/views/account.js",
+        "src/views/handbook.js",
+        "src/views/routing.js",
+        "src/views/sign-in.js"
+      ],
+      "c2-bottom-nav": [
+        "src/main.js"
+      ],
+      "c2-breadcrumb": [
+        "src/views/handbook.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/routing.js"
+      ],
+      "c2-button": [
+        "src/lib/ui.js",
+        "src/main.js",
+        "src/views/account.js",
+        "src/views/drawer.js",
+        "src/views/handbook.js",
+        "src/views/insights.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/permit-types.js",
+        "src/views/queue.js",
+        "src/views/routing.js",
+        "src/views/sign-in.js"
+      ],
+      "c2-card": [
+        "src/views/account.js",
+        "src/views/insights.js",
+        "src/views/permit-type-settings.js",
+        "src/views/settings.js",
+        "src/views/sign-in.js"
+      ],
+      "c2-chart-series": [
+        "src/views/insights.js"
+      ],
+      "c2-checkbox": [
+        "src/views/drawer.js"
+      ],
+      "c2-chip": [
+        "src/views/queue.js"
+      ],
+      "c2-chip-group": [
+        "src/views/queue.js"
+      ],
+      "c2-choice-matrix": [
+        "src/views/settings.js"
+      ],
+      "c2-confirm-dialog": [
+        "src/views/drawer.js",
+        "src/views/permit-types.js",
+        "src/views/queue.js"
+      ],
+      "c2-copy-button": [
+        "src/views/drawer.js",
+        "src/views/routing.js"
+      ],
+      "c2-date-fields": [
+        "src/views/new-application.js"
+      ],
+      "c2-date-selector": [
+        "src/views/insights.js"
+      ],
+      "c2-delta": [
+        "src/views/insights.js"
+      ],
+      "c2-description-list": [
+        "src/views/drawer.js"
+      ],
+      "c2-details": [
+        "src/views/handbook.js",
+        "src/views/insights.js"
+      ],
+      "c2-fieldset": [
+        "src/views/new-application.js"
+      ],
+      "c2-flow": [
+        "src/views/routing.js"
+      ],
+      "c2-form": [
+        "src/views/account.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/sign-in.js"
+      ],
+      "c2-form-field": [
+        "src/views/account.js",
+        "src/views/drawer.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/settings.js",
+        "src/views/sign-in.js"
+      ],
+      "c2-format-date": [
+        "src/views/drawer.js",
+        "src/views/queue.js",
+        "src/views/settings.js"
+      ],
+      "c2-format-number": [
+        "src/views/drawer.js",
+        "src/views/insights.js",
+        "src/views/queue.js",
+        "src/views/settings.js"
+      ],
+      "c2-group-table": [
+        "src/views/queue.js"
+      ],
+      "c2-header": [
+        "src/main.js"
+      ],
+      "c2-icon-button": [
+        "src/main.js",
+        "src/views/permit-type-settings.js",
+        "src/views/queue.js",
+        "src/views/routing.js"
+      ],
+      "c2-indicator": [
+        "src/main.js"
+      ],
+      "c2-inline-edit": [
+        "src/views/permit-type-settings.js"
+      ],
+      "c2-json-field": [
+        "src/views/inspector.js"
+      ],
+      "c2-json-form": [
+        "src/views/inspector.js"
+      ],
+      "c2-link-button": [
+        "src/lib/ui.js",
+        "src/views/drawer.js",
+        "src/views/handbook.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/permit-types.js",
+        "src/views/routing.js"
+      ],
+      "c2-list": [
+        "src/main.js",
+        "src/views/account.js",
+        "src/views/insights.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-types.js",
+        "src/views/queue.js",
+        "src/views/settings.js"
+      ],
+      "c2-markdown": [
+        "src/views/drawer.js"
+      ],
+      "c2-menu": [
+        "src/main.js"
+      ],
+      "c2-money-input": [
+        "src/views/new-application.js"
+      ],
+      "c2-navigation-progress": [
+        "src/main.js"
+      ],
+      "c2-notification-center": [
+        "src/main.js"
+      ],
+      "c2-number-input": [
+        "src/views/inspector.js"
+      ],
+      "c2-overlay": [
+        "src/main.js",
+        "src/views/insights.js"
+      ],
+      "c2-page-editor": [
+        "src/views/handbook.js"
+      ],
+      "c2-page-header": [
+        "src/views/account.js",
+        "src/views/handbook.js",
+        "src/views/insights.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/permit-types.js",
+        "src/views/queue.js",
+        "src/views/routing.js",
+        "src/views/settings.js"
+      ],
+      "c2-password-field": [
+        "src/views/account.js",
+        "src/views/sign-in.js"
+      ],
+      "c2-phone-input": [
+        "src/views/new-application.js"
+      ],
+      "c2-popconfirm": [
+        "src/views/permit-type-settings.js"
+      ],
+      "c2-relative-time": [
+        "src/views/account.js",
+        "src/views/drawer.js",
+        "src/views/handbook.js",
+        "src/views/queue.js",
+        "src/views/routing.js"
+      ],
+      "c2-reorder-list": [
+        "src/views/permit-type-settings.js"
+      ],
+      "c2-save-bar": [
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/settings.js"
+      ],
+      "c2-scroll-area": [
+        "src/views/inspector.js"
+      ],
+      "c2-search-field": [
+        "src/views/permit-types.js",
+        "src/views/queue.js"
+      ],
+      "c2-select": [
+        "src/views/insights.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/queue.js",
+        "src/views/settings.js"
+      ],
+      "c2-separator": [
+        "src/views/inspector.js"
+      ],
+      "c2-sheet": [
+        "src/views/drawer.js"
+      ],
+      "c2-side-nav": [
+        "src/main.js"
+      ],
+      "c2-skeleton": [
+        "src/views/account.js",
+        "src/views/drawer.js",
+        "src/views/handbook.js",
+        "src/views/insights.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/permit-types.js",
+        "src/views/routing.js"
+      ],
+      "c2-spinner": [
+        "src/views/handbook.js",
+        "src/views/routing.js"
+      ],
+      "c2-split-panel": [
+        "src/views/handbook.js",
+        "src/views/routing.js"
+      ],
+      "c2-stat": [
+        "src/views/insights.js"
+      ],
+      "c2-status-light": [
+        "src/views/drawer.js",
+        "src/views/queue.js"
+      ],
+      "c2-status-panel": [
+        "src/lib/ui.js",
+        "src/main.js",
+        "src/views/drawer.js",
+        "src/views/handbook.js",
+        "src/views/insights.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/permit-types.js",
+        "src/views/queue.js",
+        "src/views/routing.js"
+      ],
+      "c2-switch": [
+        "src/views/queue.js"
+      ],
+      "c2-table": [
+        "src/views/insights.js",
+        "src/views/queue.js"
+      ],
+      "c2-table-of-contents": [
+        "src/views/handbook.js"
+      ],
+      "c2-tabs": [
+        "src/views/drawer.js"
+      ],
+      "c2-text-field": [
+        "src/views/account.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/permit-types.js",
+        "src/views/sign-in.js"
+      ],
+      "c2-textarea": [
+        "src/views/drawer.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/queue.js"
+      ],
+      "c2-timeline": [
+        "src/views/drawer.js"
+      ],
+      "c2-toast": [
+        "src/main.js",
+        "src/views/drawer.js"
+      ],
+      "c2-toggletip": [
+        "src/views/insights.js",
+        "src/views/inspector.js"
+      ],
+      "c2-tooltip": [
+        "src/views/drawer.js",
+        "src/views/permit-types.js"
+      ],
+      "c2-truncate": [
+        "src/views/drawer.js",
+        "src/views/permit-types.js"
+      ]
+    },
+    "distinct": 77,
+    "families": 14,
+    "advanced": 20,
+    "byFamily": {
+      "actions": 7,
+      "specialized-inputs": 5,
+      "layout": 10,
+      "charts": 2,
+      "data-display": 13,
+      "feedback": 5,
+      "navigation": 6,
+      "form-basics": 10,
+      "structured-inputs": 3,
+      "overlays": 6,
+      "date-time": 3,
+      "boards-planning": 3,
+      "data-grids": 2,
+      "content-editors": 2
+    },
+    "coverage": 0.287,
+    "native": {
+      "form": [
+        "src/views/account.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/sign-in.js"
+      ],
+      "aside": [
+        "src/views/handbook.js"
+      ]
+    }
+  },
   "componentFallbacks": [],
-  "nativeElements": [],
-  "discovery": null,
-  "revealedAt": null,
-  "discoveryReview": [],
-  "repeatedPatterns": null,
-  "workflowImprovements": [],
+  "nativeElements": [
+    {
+      "element": "form",
+      "reason": "c2-form is documented as a container around one native <form> (\"Put one <form> in the default slot\"): it owns validation timing, the error summary and valid-submit, while the native form keeps FormData, reset and requestSubmit. Every <form> in these files sits inside a c2-form, except the one-field \"Add document\" row in permit-type-settings.js, where a bare native form only provides Enter-to-submit for a single c2-text-field. An error summary would add nothing there.",
+      "files": [
+        "src/views/account.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/sign-in.js"
+      ]
+    },
+    {
+      "element": "aside",
+      "reason": "The handbook outline is the end pane of a c2-split-panel (slot=\"end\"). c2-split-panel provides the resizable panes but no landmark, so the native <aside aria-label=\"Outline of the handbook\"> provides the complementary landmark around the c2-table-of-contents. A c2-app-shell aside would be a frame-level details panel, not a pane inside a resizable editor.",
+      "files": [
+        "src/views/handbook.js"
+      ]
+    }
+  ],
+  "discovery": {
+    "expected": 62,
+    "found": 59,
+    "rate": 0.952,
+    "byKind": {
+      "centerpiece": {
+        "expected": 2,
+        "found": 2
+      },
+      "feature": {
+        "expected": 32,
+        "found": 31
+      },
+      "focus": {
+        "expected": 6,
+        "found": 6
+      },
+      "surface": {
+        "expected": 7,
+        "found": 7
+      },
+      "experience": {
+        "expected": 15,
+        "found": 13
+      }
+    },
+    "missed": [
+      {
+        "tag": "c2-side-nav",
+        "kind": "feature",
+        "need": "Desktop navigation between queue, routing, handbooks, insights and settings (R9)"
+      },
+      {
+        "tag": "c2-popconfirm",
+        "kind": "experience",
+        "need": "destructive-confirm: Deleting a step with its transitions, removing a required document, refusing an application (reason required) and revoking another session ask first."
+      },
+      {
+        "tag": "c2-tooltip",
+        "kind": "experience",
+        "need": "icon-labels: Icon-only zoom, fit view, add step and validate buttons over the diagram, the drawer close and copy buttons, row actions and the inbox trigger name themselves on hover and focus."
+      }
+    ],
+    "native": {
+      "form": [
+        "src/views/account.js",
+        "src/views/inspector.js",
+        "src/views/new-application.js",
+        "src/views/permit-type-settings.js",
+        "src/views/sign-in.js"
+      ],
+      "aside": [
+        "src/views/handbook.js"
+      ]
+    },
+    "otherUsed": [
+      "c2-chart-series",
+      "c2-checkbox",
+      "c2-chip",
+      "c2-choice-matrix",
+      "c2-details",
+      "c2-inline-edit",
+      "c2-link-button",
+      "c2-list",
+      "c2-markdown",
+      "c2-menu",
+      "c2-overlay",
+      "c2-scroll-area",
+      "c2-separator",
+      "c2-spinner",
+      "c2-table"
+    ]
+  },
+  "revealedAt": "2026-12-13T00:08:49.341Z",
+  "discoveryReview": [
+    {
+      "tag": "c2-side-nav",
+      "cause": "found-rejected",
+      "searched": "Dumped every tag and summary from node_modules/@c2n/components/custom-elements.json and grepped summaries for \"navigation\", \"nav\", \"sidebar\", \"drawer\"; read the full descriptions of c2-app-shell, c2-side-nav, c2-navigation-menu and c2-list-group (script /root/work/api.cjs over custom-elements.json).",
+      "evidence": "c2-side-nav was rejected because its description presents it as a second layout shell (drawer beside the page content, own phone/tablet/desktop modes), and c2-app-shell already exposes a navigation slot and landmark with the same responsive drawer; I put c2-list-item href rows into c2-app-shell slot=navigation (first-attempt src/main.js). After the reveal the navigation moved into a c2-side-nav inside the shell main (src/main.js, src/style.css)."
+    },
+    {
+      "tag": "c2-popconfirm",
+      "cause": "not-searched",
+      "searched": "For the destructive-confirm moment I searched custom-elements.json summaries for \"confirm\" and stopped at c2-confirm-dialog, which covered every case including the required refusal reason; I did not look for a lighter anchored confirmation for single-row actions.",
+      "evidence": "First attempt confirmed document removal, step deletion, refusal and session revoke all through c2-confirm-dialog (src/lib/ui.js ask(), src/views/permit-type-settings.js). After the reveal the required-document remove button uses c2-popconfirm (src/views/permit-type-settings.js, e2e/s04-required-documents.spec.js step 3)."
+    },
+    {
+      "tag": "c2-tooltip",
+      "cause": "found-rejected",
+      "searched": "Searched custom-elements.json for \"tooltip\" and read c2-tooltip and the c2-icon-button tooltip attribute; noted in my discovery note \"icon labels c2-icon-button + c2-tooltip\".",
+      "evidence": "I used the c2-icon-button tooltip attribute everywhere (src/views/routing.js zoom/fit/add/validate, src/main.js inbox and account, src/views/queue.js refresh). In node_modules/@c2n/components/dist/chunks/icon-button-*.js that attribute renders <c2-tooltip delay=\"800\"> in the shadow root, so the behaviour was there but the scanner sees no c2-tooltip tag in the source; truncated names used the title attribute instead. After the reveal c2-tooltip carries the full names of clamped permit types and the drawer title (src/views/permit-types.js, src/views/drawer.js, e2e/edge-cases.spec.js E10)."
+    }
+  ],
+  "repeatedPatterns": {
+    "phase": "final",
+    "files": 28,
+    "candidates": []
+  },
+  "workflowImprovements": [
+    "Before writing markup for a need, search custom-elements.json summaries for every word of the need and list all matches (for \"confirm\" that would have surfaced c2-popconfirm next to c2-confirm-dialog), then pick, instead of stopping at the first fit.",
+    "When two components look like alternatives (c2-app-shell navigation vs c2-side-nav), read both sources and try composing them before rejecting one.",
+    "Keep e2e helpers out of spec files from the start (importing a spec registers its tests twice); create helper modules on day one.",
+    "Make drag and touch tests scroll the target region into view before measuring bounding boxes; the first-attempt S4 failure was an off-screen row after a layout change.",
+    "Write perf `until` conditions against attributes the component actually changes (probe the shadow DOM first) instead of placeholder attributes.",
+    "Keep runtime state (database clusters, uploads) outside the trial folder from the start, or have trial tools skip gitignored paths such as .data: the source digest otherwise changes with every database write and perf can never match the final check."
+  ],
   "metrics": {
-    "firstCodeSize": null,
-    "finalCodeSize": null,
+    "firstCodeSize": {
+      "appLines": 3651,
+      "uiLines": 2806,
+      "backendLines": 845,
+      "testLines": 2522,
+      "files": 53,
+      "uiShare": 0.77
+    },
+    "finalCodeSize": {
+      "appLines": 3671,
+      "uiLines": 2823,
+      "backendLines": 848,
+      "testLines": 2564,
+      "files": 53,
+      "uiShare": 0.77
+    },
     "inputTokens": null,
     "outputTokens": null,
     "elapsedSeconds": null,
-    "bundleJsGzipBytes": null,
-    "bundleCssGzipBytes": null,
-    "interactionP95Ms": null,
-    "initialLoadP95Ms": null
+    "bundleJsGzipBytes": 2397935,
+    "bundleCssGzipBytes": 31559,
+    "interactionP95Ms": 335.5,
+    "initialLoadP95Ms": 1550,
+    "performance": {
+      "at": "2026-12-13T01:25:05.803Z",
+      "sourceSha256": "bf3e7cb85f45fcd8b38ea8440856b201e86dc7e964723ad31429d745f270861e",
+      "exitCode": 1,
+      "durationMs": 902721,
+      "log": "evidence/perf-2.txt",
+      "samplesFile": null,
+      "datasetRecords": 5000,
+      "results": [
+        {
+          "id": "P1",
+          "kind": "load",
+          "type": "load",
+          "budget": {
+            "lcpP95Ms": 2500,
+            "clsMax": 0.1,
+            "usableP95Ms": 3000
+          },
+          "measured": {
+            "lcpP95Ms": 904,
+            "clsMax": 0,
+            "tbtP95Ms": 905,
+            "usableP95Ms": 1550
+          },
+          "samples": 5,
+          "mobile": {
+            "lcpP95Ms": 1144,
+            "clsMax": 0,
+            "tbtP95Ms": 1041,
+            "usableP95Ms": 1822
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P2",
+          "kind": "filter",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 300
+          },
+          "measured": {
+            "completeP50Ms": 289.2,
+            "completeP95Ms": 335.5,
+            "inpP95Ms": 88,
+            "blockingP95Ms": 74,
+            "maxFrameP95Ms": 183.3,
+            "droppedPct": 14.3,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 42,
+            "layoutP95Ms": 27.3,
+            "styleP95Ms": 23
+          },
+          "samples": 20,
+          "mobile": {
+            "completeP50Ms": 259.8,
+            "completeP95Ms": 297.8,
+            "inpP95Ms": 80,
+            "blockingP95Ms": 38,
+            "maxFrameP95Ms": 150.1,
+            "droppedPct": 19,
+            "shiftAfterDoneMax": 0.002,
+            "forcedLayoutP95Ms": 32.6,
+            "layoutP95Ms": 27.2,
+            "styleP95Ms": 18.9
+          },
+          "pass": false,
+          "problems": [
+            "completeP95Ms 335.5 > 300"
+          ]
+        },
+        {
+          "id": "P3",
+          "kind": "open",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 150
+          },
+          "measured": {
+            "completeP50Ms": 303.3,
+            "completeP95Ms": 326.6,
+            "inpP95Ms": 224,
+            "blockingP95Ms": 125,
+            "maxFrameP95Ms": 200,
+            "droppedPct": 100,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 91.4,
+            "layoutP95Ms": 16.8,
+            "styleP95Ms": 117.9
+          },
+          "samples": 20,
+          "mobile": null,
+          "pass": false,
+          "problems": [
+            "inpP95Ms 224 > 200",
+            "forcedLayoutP95Ms 91.4 > 50",
+            "completeP95Ms 326.6 > 150"
+          ]
+        },
+        {
+          "id": "P4",
+          "kind": "input",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 50
+          },
+          "measured": {
+            "completeP50Ms": 19.8,
+            "completeP95Ms": 28.5,
+            "inpP95Ms": 32,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 33.3,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 2.3,
+            "styleP95Ms": 18
+          },
+          "samples": 20,
+          "mobile": {
+            "completeP50Ms": 19.2,
+            "completeP95Ms": 22.9,
+            "inpP95Ms": 32,
+            "blockingP95Ms": 0,
+            "maxFrameP95Ms": 16.8,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 2,
+            "styleP95Ms": 15.6
+          },
+          "pass": true,
+          "problems": []
+        },
+        {
+          "id": "P5",
+          "kind": "drag",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 50
+          },
+          "measured": {
+            "completeP50Ms": 104.8,
+            "completeP95Ms": 194.2,
+            "inpP95Ms": 0,
+            "blockingP95Ms": 42,
+            "maxFrameP95Ms": 116.6,
+            "droppedPct": 50,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 37.6,
+            "layoutP95Ms": 4.6,
+            "styleP95Ms": 102.1
+          },
+          "samples": 20,
+          "mobile": null,
+          "pass": false,
+          "problems": [
+            "completeP95Ms 194.2 > 50"
+          ]
+        },
+        {
+          "id": "P6",
+          "kind": "navigate",
+          "type": "during-load",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 150,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 1000,
+            "probeDelayP95Ms": 100
+          },
+          "measured": {
+            "completeP50Ms": 1114.2,
+            "completeP95Ms": 1283.9,
+            "inpP95Ms": 72,
+            "blockingP95Ms": 476,
+            "maxFrameP95Ms": 416.6,
+            "droppedPct": 30.4,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 163.7,
+            "layoutP95Ms": 107.8,
+            "styleP95Ms": 118.8,
+            "probeDelayP95Ms": 268.3,
+            "probeDelayMaxMs": 421.6
+          },
+          "samples": 10,
+          "mobile": {
+            "completeP50Ms": 1010.7,
+            "completeP95Ms": 1292.2,
+            "inpP95Ms": 72,
+            "blockingP95Ms": 578,
+            "maxFrameP95Ms": 350,
+            "droppedPct": 36,
+            "shiftAfterDoneMax": 0.001,
+            "forcedLayoutP95Ms": 144.4,
+            "layoutP95Ms": 88.1,
+            "styleP95Ms": 108.6,
+            "probeDelayP95Ms": 363.1,
+            "probeDelayMaxMs": 416.3
+          },
+          "pass": false,
+          "problems": [
+            "maxFrameP95Ms 416.6 > 150",
+            "forcedLayoutP95Ms 163.7 > 50",
+            "completeP95Ms 1283.9 > 1000",
+            "probeDelayP95Ms 268.3 > 100"
+          ]
+        },
+        {
+          "id": "P7",
+          "kind": "refresh",
+          "type": "during-load",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 100,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 1500,
+            "probeDelayP95Ms": 50
+          },
+          "measured": {
+            "completeP50Ms": 215.6,
+            "completeP95Ms": 321.3,
+            "inpP95Ms": 120,
+            "blockingP95Ms": 20,
+            "maxFrameP95Ms": 83.4,
+            "droppedPct": 21.4,
+            "shiftAfterDoneMax": 0.011,
+            "forcedLayoutP95Ms": 12.6,
+            "layoutP95Ms": 23.9,
+            "styleP95Ms": 57.5,
+            "probeDelayP95Ms": 113.1,
+            "probeDelayMaxMs": 117.3
+          },
+          "samples": 10,
+          "mobile": {
+            "completeP50Ms": 211.8,
+            "completeP95Ms": 262,
+            "inpP95Ms": 80,
+            "blockingP95Ms": 10,
+            "maxFrameP95Ms": 50.1,
+            "droppedPct": 14.3,
+            "shiftAfterDoneMax": 0.014,
+            "forcedLayoutP95Ms": 11.1,
+            "layoutP95Ms": 21.8,
+            "styleP95Ms": 46.6,
+            "probeDelayP95Ms": 89.4,
+            "probeDelayMaxMs": 116.8
+          },
+          "pass": false,
+          "problems": [
+            "probeDelayP95Ms 113.1 > 50"
+          ]
+        },
+        {
+          "id": "P8",
+          "kind": "animation",
+          "type": "animation",
+          "budget": {
+            "frameP95Ms": 20,
+            "maxFrameP95Ms": 50,
+            "droppedPct": 5,
+            "layoutAnimations": 0
+          },
+          "measured": {
+            "frameP95Ms": 283.4,
+            "maxFrameP95Ms": 283.4,
+            "droppedPct": 25,
+            "layoutAnimations": 0,
+            "layoutAnimated": [],
+            "paintAnimated": [
+              "color"
+            ],
+            "animated": [
+              "color"
+            ],
+            "layoutsPerFrameP95": 1.3
+          },
+          "samples": 5,
+          "mobile": null,
+          "pass": false,
+          "problems": [
+            "frameP95Ms 283.4 > 20",
+            "maxFrameP95Ms 283.4 > 50",
+            "droppedPct 25 > 5"
+          ]
+        }
+      ],
+      "environment": {
+        "cpuThrottle": 4,
+        "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      "allPassed": false,
+      "interactionP95Ms": 335.5,
+      "loadingInputDelayP95Ms": 268.3,
+      "worstFrameP95Ms": 416.6,
+      "initialLoadP95Ms": 1550
+    },
+    "performanceHistory": [
+      {
+        "at": "2026-12-13T00:45:47.314Z",
+        "sourceSha256": "9d4077cb67aac9b3f196105f1eb8c37d855ea5c1dfda66449d8ae678ce164c30",
+        "exitCode": 1,
+        "durationMs": 1043442,
+        "log": "evidence/perf.txt",
+        "samplesFile": null,
+        "datasetRecords": 5000,
+        "results": [
+          {
+            "id": "P1",
+            "kind": "load",
+            "type": "load",
+            "budget": {
+              "lcpP95Ms": 2500,
+              "clsMax": 0.1,
+              "usableP95Ms": 3000
+            },
+            "measured": {
+              "lcpP95Ms": 952,
+              "clsMax": 0,
+              "tbtP95Ms": 48335,
+              "usableP95Ms": 1513
+            },
+            "samples": 5,
+            "mobile": {
+              "lcpP95Ms": 1088,
+              "clsMax": 0,
+              "tbtP95Ms": 57243,
+              "usableP95Ms": 1712
+            },
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P2",
+            "kind": "filter",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P3",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P4",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 19.9,
+              "completeP95Ms": 25.8,
+              "inpP95Ms": 48,
+              "blockingP95Ms": 0,
+              "maxFrameP95Ms": 16.8,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 2.4,
+              "styleP95Ms": 15.1
+            },
+            "samples": 20,
+            "mobile": null,
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P5",
+            "kind": "drag",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P6",
+            "kind": "navigate",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 150,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1000,
+              "probeDelayP95Ms": 100
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": {
+              "completeP50Ms": 771.7,
+              "completeP95Ms": 873.2,
+              "inpP95Ms": 80,
+              "blockingP95Ms": 239,
+              "maxFrameP95Ms": 333.3,
+              "droppedPct": 28.6,
+              "shiftAfterDoneMax": 0.001,
+              "forcedLayoutP95Ms": 145.5,
+              "layoutP95Ms": 94.5,
+              "styleP95Ms": 103.4,
+              "probeDelayP95Ms": 229.9,
+              "probeDelayMaxMs": 291.3
+            },
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P7",
+            "kind": "refresh",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 100,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1500,
+              "probeDelayP95Ms": 50
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": {
+              "completeP50Ms": 223.7,
+              "completeP95Ms": 305.8,
+              "inpP95Ms": 72,
+              "blockingP95Ms": 5,
+              "maxFrameP95Ms": 66.7,
+              "droppedPct": 16.7,
+              "shiftAfterDoneMax": 0.042,
+              "forcedLayoutP95Ms": 5.9,
+              "layoutP95Ms": 33.6,
+              "styleP95Ms": 49.1,
+              "probeDelayP95Ms": 88.9,
+              "probeDelayMaxMs": 89.9
+            },
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          },
+          {
+            "id": "P8",
+            "kind": "animation",
+            "type": "animation",
+            "budget": {
+              "frameP95Ms": 20,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 5,
+              "layoutAnimations": 0
+            },
+            "measured": null,
+            "samples": 0,
+            "mobile": null,
+            "pass": false,
+            "problems": [
+              "not measured on the desktop project"
+            ]
+          }
+        ],
+        "environment": {
+          "cpuThrottle": 4,
+          "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "allPassed": false,
+        "interactionP95Ms": 25.8,
+        "loadingInputDelayP95Ms": null,
+        "worstFrameP95Ms": 16.8,
+        "initialLoadP95Ms": 1513
+      }
+    ]
   },
-  "measurementNotes": []
+  "measurementNotes": [
+    "Perf measured on desktop 1366x768 and 375x740 with 4x CPU throttling after npm run seed:perf on a fresh database; mobile P3, P5 and P8 did not produce measurements (cell click, drag start and drawer helper did not fit the 375px layout).",
+    "The bundle total counts every lazy chunk, including CodeMirror language packs loaded by c2-page-editor on the handbook screen only.",
+    "validate reports that performance ran on different source than the final check. trial sourceDigest hashes every file under the app except a skip list, and the local PostgreSQL cluster in .data/pg (gitignored, 1,383 of 1,450 hashed files) changes with every database write, so the digest moves between check and perf even though no source file changed. Moving the cluster out of the app folder was not done without the user's approval."
+  ]
 }

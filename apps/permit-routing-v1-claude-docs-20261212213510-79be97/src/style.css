@@ -9,6 +9,11 @@ body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Seg
 .brand-mark { font-size: 1.25rem; color: var(--c2-color-primary, #2563eb); }
 .header-actions { display: flex; align-items: center; gap: 4px; }
 .inbox-panel { width: min(420px, calc(100vw - 16px)); max-height: min(560px, 80vh); overflow: auto; background: var(--c2-color-surface, #fff); border-radius: 12px; box-shadow: 0 8px 32px rgb(0 0 0 / 0.18); }
+/* the shell's own navigation region stays empty: c2-side-nav inside main carries the desktop navigation */
+c2-app-shell { --c2-app-shell__navigation--width: 0px; --c2-app-shell__navigation__rail--width: 0px; --c2-app-shell__main--padding: 0px; }
+c2-app-shell::part(navigation) { display: none; }
+c2-side-nav.frame-nav { --c2-side-nav__open--width: 232px; --c2-side-nav--padding-top: 0px; --c2-side-nav--padding-right: 0px; --c2-side-nav--padding-left: 0px; --c2-side-nav--background-color: transparent; min-height: calc(100dvh - var(--c2-app-shell--sticky-offset, 64px)); }
+@media (min-width: 600px) { c2-side-nav.frame-nav::part(drawer) { position: sticky; top: var(--c2-app-shell--sticky-offset, 64px); align-self: flex-start; height: calc(100dvh - var(--c2-app-shell--sticky-offset, 64px)); } }
 .side-nav { display: flex; flex-direction: column; gap: 2px; padding: 8px; }
 .side-nav svg { display: block; }
 .nav-role { margin: 12px 8px; font-size: 0.75rem; color: var(--c2-color-on-surface-variant, #5f6368); }
@@ -17,7 +22,6 @@ body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Seg
   .outlet { padding: 12px 12px 96px; }
   .bottom-nav { display: block; }
   .brand-name { display: none; }
-  c2-app-shell::part(navigation) { display: none; }
 }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 8px; }
 .toolbar > * { min-width: 0; }
@@ -37,7 +41,7 @@ c2-button.danger { --c2-button__container--background-color: var(--c2-color-erro
 .group-label { display: inline-flex; gap: 8px; align-items: center; min-width: 0; max-width: 100%; }
 .group-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 46ch; font-weight: 600; }
 .queue-wrap { position: relative; }
-.queue-table { height: calc(100vh - 290px); min-height: 360px; display: block; }
+.queue-table { height: calc(100vh - 290px); min-height: 360px; }
 .filter { width: 220px; max-width: 100%; }
 @media (max-width: 599px) { .filter { width: 100%; } .queue-table { height: calc(100vh - 380px); } }
 .app-drawer { --c2-sheet--size: min(560px, 100vw); }
@@ -49,7 +53,7 @@ c2-button.danger { --c2-button__container--background-color: var(--c2-color-erro
 .assignee { margin-top: 16px; }
 .drawer-actions c2-button { max-width: 100%; }
 .reference { font-weight: 600; }
-.title-trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: calc(100cqi - 48px); margin: 0; font-size: 1.5rem; }
+.title-trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: calc(100cqi - 48px); margin: 0; font-size: 1.5rem; line-height: 1.4; min-height: 1.4em; }
 .notices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
 .problems { margin: 4px 0 0; padding-left: 20px; }
 .designer { height: calc(100vh - 250px); min-height: 480px; display: block; border: 1px solid var(--c2-color-outline-variant, #e0e0e0); border-radius: 12px; overflow: hidden; }
@@ -109,7 +113,12 @@ c2-button.danger { --c2-button__container--background-color: var(--c2-color-erro
 @media (max-width: 720px) { .handbook-split { height: auto; } }
 .intake-form form { display: flex; flex-direction: column; gap: 16px; }
 .stat-card c2-stat { height: 100%; }
-.drawer-footer { display: flex; flex-direction: column; gap: 8px; }
+.drawer-footer { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0; box-sizing: border-box; }
+.drawer-footer c2-toast-region { width: 100%; max-width: 100%; min-width: 0; }
 .chart-kbd { border-radius: 8px; outline-offset: 4px; }
 .chart-kbd:focus-visible { outline: 2px solid var(--c2-color-primary, #0265dc); }
 .week-readout { min-height: 2.6em; margin: 8px 0 0; }
+.toolbar-line { min-height: 32px; }
+/* The drawer title takes two lines on phones (reference · applicant); reserving them keeps the body still when it loads. */
+.drawer-title { line-height: 1.45; }
+@media (max-width: 600px) { .drawer-title { min-height: 2.9em; } }

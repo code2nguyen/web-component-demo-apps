@@ -122,6 +122,13 @@ export async function buildApp({ logger = true } = {}) {
   app.get('/api/csrf', async (req, reply) => ({ token: reply.generateCsrf() }))
 
   const meRow = async id => (await q('select id, name, email, image, role, locale, notify from "user" where id = $1', [id])).rows[0]
+  // Active sessions, newest first (better-auth's list-sessions returns the oldest 100 in insertion order).
+  app.get('/api/me/sessions', async req => {
+    const { rows } = await q(`select id, token, "userAgent", "ipAddress", "createdAt", "updatedAt" from session
+      where "userId" = $1 and "expiresAt" > now() order by (id = $2) desc, "updatedAt" desc limit 50`, [req.user.id, req.session.id])
+    const { rows: [{ total }] } = await q('select count(*)::int total from session where "userId" = $1 and "expiresAt" > now()', [req.user.id])
+    return { sessions: rows, total, currentId: req.session.id }
+  })
   app.get('/api/me', async req => ({ user: await meRow(req.user.id), session: { expiresAt: req.session.expiresAt, id: req.session.id } }))
   const notifySchema = { type: 'object', additionalProperties: false, properties: Object.fromEntries(['publication', 'assignment'].map(k => [k, { type: 'object', additionalProperties: false, required: ['email', 'inbox'], properties: { email: { type: 'boolean' }, inbox: { type: 'boolean' } } }])) }
   app.patch('/api/me/preferences', { schema: { body: { type: 'object', additionalProperties: false, properties: { locale: { type: 'string', enum: ['en', 'fr', 'vi', 'ja'] }, notify: notifySchema } } } }, async req => {
@@ -465,7 +472,8 @@ export async function buildApp({ logger = true } = {}) {
   // ---------- notifications ----------
   app.get('/api/notifications', async req => {
     const { rows } = await q('select id, kind, title, body, href, created_at, read_at from notifications where user_id = $1 order by created_at desc, id desc limit 100', [req.user.id])
-    return { items: rows, unread: rows.filter(r => !r.read_at).length }
+    const { rows: [{ unread }] } = await q('select count(*)::int unread from notifications where user_id = $1 and read_at is null', [req.user.id])
+    return { items: rows, unread }
   })
   app.post('/api/notifications/read', { schema: { body: { type: 'object', required: ['ids', 'read'], properties: { ids: { type: 'array', items: { type: 'integer' } }, read: { type: 'boolean' } } } } }, async req => {
     await q('update notifications set read_at = case when $3 then coalesce(read_at, now()) else null end where user_id = $1 and id = any($2::int[])', [req.user.id, req.body.ids, req.body.read])
@@ -477,6 +485,9 @@ export async function buildApp({ logger = true } = {}) {
   if (existsSync(dist)) {
     await app.register(fastifyStatic, { root: dist, maxAge: '1h', immutable: true, index: false })
     const indexHtml = () => readFileSync(path.join(dist, 'index.html'), 'utf8')
+    // index: false keeps the static plugin from answering directories (it answers "/" with 403), so the
+    // root address serves the app shell explicitly; the router then sends it to /queue or /sign-in.
+    app.get('/', (req, reply) => reply.type('text/html').header('cache-control', 'no-cache').send(indexHtml()))
     app.setNotFoundHandler((req, reply) => {
       if (req.method === 'GET' && !req.url.startsWith('/api/')) return reply.type('text/html').header('cache-control', 'no-cache').send(indexHtml())
       reply.status(404).send({ error: 'Not found', message: 'This address does not exist.' })

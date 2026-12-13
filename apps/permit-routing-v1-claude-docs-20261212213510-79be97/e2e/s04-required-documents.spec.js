@@ -37,6 +37,9 @@ test('S4 designer maintains the ordered list of required documents by mouse, key
   await expect.poll(() => order(designer)).toEqual(['Site plan', 'Proof of ownership', 'Floor plans', 'Elevation drawings', 'Structural calculations'])
 
   // 2. drag it to the top by mouse (by its rank badge, outside the rename and remove controls)
+  // keep the whole list on screen so both the grabbed row and the drop target are under the pointer
+  const centerList = p => p.getByTestId('doc-list').evaluate(el => el.scrollIntoView({ block: 'center' }))
+  await centerList(page)
   const rank = items(page).last().locator('[part="rank"]')
   const top = items(page).first()
   const rb = await rank.boundingBox()
@@ -57,9 +60,16 @@ test('S4 designer maintains the ordered list of required documents by mouse, key
   await expect.poll(() => order(designer)).toEqual(['Structural calculations', 'Site plan', 'Floor plans', 'Elevation drawings', 'Proof of ownership'])
 
   // 3. remove one item after confirming; reload
+  // c2-popconfirm anchored to the row's remove button: Cancel first, then Remove
   await page.getByRole('button', { name: 'Remove Floor plans' }).click()
-  await expect(page.getByText('Remove this document?')).toBeVisible()
-  await page.getByRole('button', { name: 'Remove', exact: true }).click()
+  const pop = page.locator('c2-popconfirm[open]')
+  await expect(pop.getByRole('alertdialog')).toBeVisible()
+  await expect(pop).toContainText('Remove this document?')
+  await pop.getByRole('button', { name: 'Keep' }).click()
+  await expect(page.locator('c2-popconfirm[open]')).toHaveCount(0)
+  await expect(page.getByTestId('doc-row')).toHaveCount(5)
+  await page.getByRole('button', { name: 'Remove Floor plans' }).click()
+  await page.locator('c2-popconfirm[open]').getByRole('button', { name: 'Remove', exact: true }).click()
   await expect(page.getByTestId('doc-row')).toHaveCount(4)
   await page.reload()
   await expect(page.getByTestId('doc-row')).toHaveCount(4)
@@ -71,6 +81,7 @@ test('S4 designer maintains the ordered list of required documents by mouse, key
   const mpage = await mctx.newPage()
   await signIn(mpage, 'designer', `/permit-types/${type.id}/settings`)
   await expect(mpage.getByTestId('doc-row')).toHaveCount(4)
+  await mpage.getByTestId('doc-list').evaluate(el => el.scrollIntoView({ block: 'center' }))
   await touchDrag(mpage, items(mpage).nth(3), items(mpage).nth(1))
   await expect.poll(() => order(designer), { timeout: 10000 }).toEqual(['Structural calculations', 'Proof of ownership', 'Site plan', 'Elevation drawings'])
   await mctx.close()

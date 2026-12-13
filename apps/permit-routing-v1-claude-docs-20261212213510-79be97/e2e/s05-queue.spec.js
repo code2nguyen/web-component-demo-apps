@@ -25,8 +25,12 @@ test('S5 reviewer works the grouped queue: groups, search, filters, sorting, emp
   // 2. groups with counts and overdue numbers that match the rows; collapse and expand
   await expect(groupBands(page).first()).toBeVisible()
   expect(await groupCounts(page)).toEqual(expectedCounts(all))
-  const firstGroup = await groupBands(page).first().getAttribute('data-step')
-  const toggle = table(page).locator('[part~="group-toggle"], [aria-expanded]').first()
+  // the windowed table recycles its band elements, so take the band painted at the top
+  const firstGroup = await page.evaluate(() => {
+    const labels = [...document.querySelector('[data-testid="queue-table"]').shadowRoot.querySelectorAll('[data-testid="group-label"]')]
+    return labels.filter(l => l.getClientRects().length).sort((a, b) => a.getBoundingClientRect().y - b.getBoundingClientRect().y)[0].dataset.step
+  })
+  const toggle = table(page).locator('[part~="group-row"]').filter({ has: page.locator(`[data-testid="group-label"][data-step="${firstGroup}"]`) }).locator('[part~="group-toggle"]').first()
   await toggle.click()
   await expect(page).toHaveURL(new RegExp(`closed=${encodeURIComponent(firstGroup).replace(/%20/g, '(\\+|%20)')}`))
   await toggle.click()

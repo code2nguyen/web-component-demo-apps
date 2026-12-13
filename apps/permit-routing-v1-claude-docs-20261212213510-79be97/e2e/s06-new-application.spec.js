@@ -60,7 +60,7 @@ test('S6 reviewer registers a paper application with structured address, date pa
   await page.getByTestId('register').click()
   await expect(page).toHaveURL(/\/queue\?open=\d+/)
   expect(posts.count).toBe(1)
-  await expect(page.locator('c2-toast-region')).toContainText('registered in the first step')
+  await expect(page.locator('c2-toast-region:not([inline])')).toContainText('registered in the first step')
   const id = Number(new URL(page.url()).searchParams.get('open'))
   const created = (await designer.get(`/api/applications/${id}`)).body
   expect(created.applicant_name).toBe('Nguyễn Thị Hương')

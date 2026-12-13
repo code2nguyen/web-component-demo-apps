@@ -13,7 +13,7 @@ import '@c2n/components/json-form/json-field'
 import '@c2n/components/save-bar'
 import '@c2n/components/scroll-area'
 import '@c2n/components/separator'
-import { html, nothing } from 'lit'
+import { html, nothing } from 'lit-html'
 import { api } from '../lib/api.js'
 import { headings } from '../lib/markdown.js'
 

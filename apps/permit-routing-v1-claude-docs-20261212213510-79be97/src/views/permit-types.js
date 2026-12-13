@@ -8,9 +8,10 @@ import '@c2n/components/button'
 import '@c2n/components/skeleton'
 import '@c2n/components/status-panel'
 import '@c2n/components/truncate'
+import '@c2n/components/tooltip'
 import '@c2n/components/confirm-dialog'
 import '@c2n/components/text-field'
-import { html, render, nothing } from 'lit'
+import { html, render, nothing } from 'lit-html'
 import { api, newKey } from '../lib/api.js'
 import { session } from '../lib/session.js'
 import { navigate } from '../lib/router.js'
@@ -54,7 +55,7 @@ export default function permitTypesView(root, params, { pattern }) {
         const published = handbook ? r.handbook_version : r.published_version
         const changed = handbook ? r.handbook_draft_changed : r.routing_draft_changed
         return html`<div role="listitem"><c2-list-item href=${href} data-testid="type-row" data-id=${r.id}>
-          <c2-truncate title=${r.name}><span dir="auto">${r.name}</span></c2-truncate>
+          <c2-truncate style="--c2-truncate__content--line-clamp: 1"><span dir="auto">${r.name}</span><c2-tooltip placement="top-start">${r.name}</c2-tooltip></c2-truncate>
           <span slot="description" class="row wrap">
             <span class="muted">${r.code}</span>
             ${handbook ? nothing : html`<span class="muted">${r.steps} step${r.steps === 1 ? '' : 's'}</span>`}
