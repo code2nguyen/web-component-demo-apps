@@ -176,7 +176,7 @@ There is one Playwright workflow test per scenario and per edge case, run on des
 | R10 | S10 | pass | pass |
 | R11 | S11, E5 | pass | pass |
 
-Evidence: [evidence/first-e2e.txt](evidence/first-e2e.txt), [evidence/first-e2e.json](evidence/first-e2e.json), [evidence/final-e2e.txt](evidence/final-e2e.txt), [evidence/final-e2e.json](evidence/final-e2e.json).
+Evidence: [evidence/first-e2e.txt](evidence/first-e2e.txt), [evidence/first-e2e.json](evidence/first-e2e.json), [evidence/final-3-e2e.txt](evidence/final-3-e2e.txt), [evidence/final-3-e2e.json](evidence/final-3-e2e.json).
 
 First-attempt check: 40 of 48 tests passed. The failures were:
 
@@ -233,20 +233,20 @@ Setup:
 
 - **Dataset:** `npm run seed:perf`, 5,000 applications (3,000 in one step, 2,000 in one district), a 40-step routing and a 3,000-word handbook.
 - **Environment:** Playwright Chromium (Playwright 1.63), 4x CPU throttling, Intel Xeon @ 2.10GHz, desktop 1366×768 plus 375×740.
-- **Evidence:** [evidence/perf-2.jsonl](evidence/perf-2.jsonl), [evidence/perf-2.txt](evidence/perf-2.txt).
+- **Evidence:** [evidence/perf-3.jsonl](evidence/perf-3.jsonl), [evidence/perf-3.txt](evidence/perf-3.txt).
 
 Result: 2 of 8 budgets met on desktop (P1, P4).
 
 | ID | Budget (p95) | Desktop measured | 375px | Result |
 | --- | --- | --- | --- | --- |
-| P1 load queue | LCP ≤ 2500, CLS ≤ 0.1, usable ≤ 3000 | LCP 904, CLS 0, usable 1550 (TBT 905) | LCP 1144, usable 1822 | pass |
-| P2 overdue + district | complete ≤ 300, INP ≤ 200, frame ≤ 200, forced ≤ 50 | complete 335 (p50 289), INP 88, frame 183, forced 42, shift 0 | complete 298, frame 150 | **miss** (complete) |
-| P3 open drawer | complete ≤ 150, INP ≤ 200, forced ≤ 50 | complete 327 (p50 303), INP 224, frame 200, forced 91, style 118 | test timed out (cell click at 375) | **miss** |
-| P4 type in handbook | complete ≤ 50 | complete 28.5, INP 32, frame 33, forced 0 | complete 23 | pass |
-| P5 drag a step | complete ≤ 50, frame ≤ 200, forced ≤ 50 | complete 194 (p50 105), frame 117, forced 38, style 102 | drag not detected at 375 | **miss** (complete) |
-| P6 queue → insights → queue | complete ≤ 1000, frame ≤ 150, forced ≤ 50, probe ≤ 100 | complete 1284, frame 417, forced 164, probe 268 | complete 1292, probe 363 | **miss** |
-| P7 refresh while typing | complete ≤ 1500, frame ≤ 100, probe ≤ 50 | complete 321, frame 83, shift 0.011, probe 113 | probe 89 | **miss** (probe delay) |
-| P8 drawer slide | frame ≤ 20, dropped ≤ 5%, no layout animation | frame 283, dropped 25%, layout animations 0 (only `color` on c2-tab) | timed out | **miss** |
+| P1 load queue | LCP ≤ 2500, CLS ≤ 0.1, usable ≤ 3000 | LCP 900, CLS 0, usable 1647 (TBT 954) | LCP 1008, usable 1615 | pass |
+| P2 overdue + district | complete ≤ 300, INP ≤ 200, frame ≤ 200, forced ≤ 50 | complete 318 (p50 272), INP 88, frame 167, forced 43, shift 0 | complete 255, frame 133 | **miss** (complete) |
+| P3 open drawer | complete ≤ 150, INP ≤ 200, frame ≤ 200, forced ≤ 50 | complete 366 (p50 301), INP 248, frame 217, forced 95, style 128 | not measured (cell click at 375) | **miss** |
+| P4 type in handbook | complete ≤ 50 | complete 23.6, INP 48, frame 17, forced 0 | complete 26.6 | pass |
+| P5 drag a step | complete ≤ 50, frame ≤ 200, forced ≤ 50 | complete 214 (p50 112), frame 117, forced 80, style 117 | not measured (drag start at 375) | **miss** |
+| P6 queue → insights → queue | complete ≤ 1000, frame ≤ 150, forced ≤ 50, probe ≤ 100 | complete 1119, frame 367, forced 146, probe 289 | complete 1061, probe 265 | **miss** |
+| P7 refresh while typing | complete ≤ 1500, frame ≤ 100, probe ≤ 50 | complete 301, frame 100, shift 0.011, probe 97.6 | probe 67 | **miss** (probe delay) |
+| P8 drawer slide | frame ≤ 20, max ≤ 50, dropped ≤ 5%, no layout animation | frame 167, max 233, dropped 31%, layout animations 0 (only `color` on c2-tab) | not measured | **miss** |
 
 Techniques used:
 
@@ -265,7 +265,7 @@ Causes of the misses:
 
 Mobile P3, P5 and P8 did not measure: the cell click, the drag start and the drawer open helper did not fit the 375px layout of the perf tests.
 
-Source digest: `trial.mjs validate` reports that perf ran on different source than the final check. Its digest hashes the gitignored PostgreSQL cluster in `.data/pg` (1,383 of the 1,450 hashed files), which changes with every database write between the two runs; no app file changed. Moving the cluster out of the app folder needs the user's approval and was not done.
+Source digest: an earlier perf run did not match the final check because the trial digest also hashed the gitignored PostgreSQL cluster in `.data/pg`, which changes on every database write. The tool now excludes local service data from the digest (tools/review.mjs, commit 031e3c5). The final check ([evidence/final-3-e2e.json](evidence/final-3-e2e.json), 48/48) and this perf run were rerun on identical source.
 
 Bundle: JS 2,397,935 bytes gzip in total across all lazy chunks. Most of it is CodeMirror language packs pulled in by c2-page-editor's code blocks and loaded only on the handbook screen. CSS is 31,559 bytes gzip. c2n version 1.0.36.
 
@@ -340,7 +340,7 @@ The Product Owner acceptance review was not run in this developer session; the b
    - Verification: an Undo raised while the sheet is open can be clicked.
    - Evidence: `src/lib/ui.js`, `src/views/drawer.js`, S7.
 3. **P2 c2-flow drag cost on large graphs.**
-   - P5 (40 steps, 4x throttling): completeP95 194 ms against a 50 ms budget, about 102 ms of style recalculation per move.
+   - P5 (40 steps, 4x throttling): completeP95 214 ms against a 50 ms budget, about 117 ms of style recalculation per move.
    - Suggested fix: move only the dragged node and its edges per animation frame.
    - Verification: P5 at or below budget.
 4. **P2 c2-icon-button `commandfor`/`command` passthrough.**
@@ -356,7 +356,7 @@ The Product Owner acceptance review was not run in this developer session; the b
 7. **P2 c2-group-table / c2-table windowing depends on the host display.**
    - Reproduction: overriding the host with `display: block` and a fixed height leaves the inner viewport unbounded. All 5,000 rows render (queue paint about 11 s instead of 0.5 s) while `isVirtualized` still reports true.
    - Suggested fix: warn in the docs, or bound the viewport whatever the host display.
-   - Evidence: `src/style.css`, evidence/perf-2.jsonl P1.
+   - Evidence: `src/style.css`, evidence/perf-3.jsonl P1.
 
 ## Proposed new c2n components
 

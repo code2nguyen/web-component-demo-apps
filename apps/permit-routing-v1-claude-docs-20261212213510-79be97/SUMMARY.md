@@ -18,17 +18,17 @@ A city building department receives permit applications on paper and online and 
 
 | ID | First attempt | Final | PO acceptance | Evidence |
 | --- | --- | --- | --- | --- |
-| R1 | pass | pass | pending | evidence/final-e2e.json |
-| R2 | pass | pass | pending | evidence/final-e2e.json |
-| R3 | pass | pass | pending | evidence/final-e2e.json |
-| R4 | fail | pass | pending | evidence/final-e2e.json |
-| R5 | pass | pass | pending | evidence/final-e2e.json |
-| R6 | pass | pass | pending | evidence/final-e2e.json |
-| R7 | pass | pass | pending | evidence/final-e2e.json |
-| R8 | pass | pass | pending | evidence/final-e2e.json |
-| R9 | pass | pass | pending | evidence/final-e2e.json |
-| R10 | pass | pass | pending | evidence/final-e2e.json |
-| R11 | pass | pass | pending | evidence/final-e2e.json |
+| R1 | pass | pass | pending | evidence/final-3-e2e.json |
+| R2 | pass | pass | pending | evidence/final-3-e2e.json |
+| R3 | pass | pass | pending | evidence/final-3-e2e.json |
+| R4 | fail | pass | pending | evidence/final-3-e2e.json |
+| R5 | pass | pass | pending | evidence/final-3-e2e.json |
+| R6 | pass | pass | pending | evidence/final-3-e2e.json |
+| R7 | pass | pass | pending | evidence/final-3-e2e.json |
+| R8 | pass | pass | pending | evidence/final-3-e2e.json |
+| R9 | pass | pass | pending | evidence/final-3-e2e.json |
+| R10 | pass | pass | pending | evidence/final-3-e2e.json |
+| R11 | pass | pass | pending | evidence/final-3-e2e.json |
 
 ## Performance
 
@@ -39,20 +39,20 @@ A city building department receives permit applications on paper and online and 
 
 | ID | Kind | Result | Measured (p95) | Budget |
 | --- | --- | --- | --- | --- |
-| P1 | load | pass | lcpP95Ms 904, clsMax 0, tbtP95Ms 905, usableP95Ms 1550 | lcpP95Ms ≤ 2500, clsMax ≤ 0.1, usableP95Ms ≤ 3000 |
-| P2 | filter | fail | completeP50Ms 289.2, completeP95Ms 335.5, inpP95Ms 88, blockingP95Ms 74, maxFrameP95Ms 183.3, droppedPct 14.3, shiftAfterDoneMax 0, forcedLayoutP95Ms 42, layoutP95Ms 27.3, styleP95Ms 23 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 300 |
-| P3 | open | fail | completeP50Ms 303.3, completeP95Ms 326.6, inpP95Ms 224, blockingP95Ms 125, maxFrameP95Ms 200, droppedPct 100, shiftAfterDoneMax 0, forcedLayoutP95Ms 91.4, layoutP95Ms 16.8, styleP95Ms 117.9 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 150 |
-| P4 | input | pass | completeP50Ms 19.8, completeP95Ms 28.5, inpP95Ms 32, blockingP95Ms 0, maxFrameP95Ms 33.3, droppedPct 0, shiftAfterDoneMax 0, forcedLayoutP95Ms 0, layoutP95Ms 2.3, styleP95Ms 18 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 50 |
-| P5 | drag | fail | completeP50Ms 104.8, completeP95Ms 194.2, inpP95Ms 0, blockingP95Ms 42, maxFrameP95Ms 116.6, droppedPct 50, shiftAfterDoneMax 0, forcedLayoutP95Ms 37.6, layoutP95Ms 4.6, styleP95Ms 102.1 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 50 |
-| P6 | navigate | fail | completeP50Ms 1114.2, completeP95Ms 1283.9, inpP95Ms 72, blockingP95Ms 476, maxFrameP95Ms 416.6, droppedPct 30.4, shiftAfterDoneMax 0, forcedLayoutP95Ms 163.7, layoutP95Ms 107.8, styleP95Ms 118.8, probeDelayP95Ms 268.3, probeDelayMaxMs 421.6 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 150, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1000, probeDelayP95Ms ≤ 100 |
-| P7 | refresh | fail | completeP50Ms 215.6, completeP95Ms 321.3, inpP95Ms 120, blockingP95Ms 20, maxFrameP95Ms 83.4, droppedPct 21.4, shiftAfterDoneMax 0.011, forcedLayoutP95Ms 12.6, layoutP95Ms 23.9, styleP95Ms 57.5, probeDelayP95Ms 113.1, probeDelayMaxMs 117.3 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 100, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1500, probeDelayP95Ms ≤ 50 |
-| P8 | animation | fail | frameP95Ms 283.4, maxFrameP95Ms 283.4, droppedPct 25, layoutAnimations 0, paintAnimated color, animated color, layoutsPerFrameP95 1.3 | frameP95Ms ≤ 20, maxFrameP95Ms ≤ 50, droppedPct ≤ 5, layoutAnimations ≤ 0 |
+| P1 | load | pass | lcpP95Ms 900, clsMax 0, tbtP95Ms 954, usableP95Ms 1647 | lcpP95Ms ≤ 2500, clsMax ≤ 0.1, usableP95Ms ≤ 3000 |
+| P2 | filter | fail | completeP50Ms 272, completeP95Ms 317.6, inpP95Ms 88, blockingP95Ms 65, maxFrameP95Ms 166.7, droppedPct 30, shiftAfterDoneMax 0, forcedLayoutP95Ms 42.8, layoutP95Ms 26.1, styleP95Ms 24.1 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 300 |
+| P3 | open | fail | completeP50Ms 300.8, completeP95Ms 366.1, inpP95Ms 248, blockingP95Ms 178, maxFrameP95Ms 216.7, droppedPct 80, shiftAfterDoneMax 0, forcedLayoutP95Ms 94.9, layoutP95Ms 15.4, styleP95Ms 128 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 150 |
+| P4 | input | pass | completeP50Ms 20.1, completeP95Ms 23.6, inpP95Ms 48, blockingP95Ms 0, maxFrameP95Ms 16.8, droppedPct 0, shiftAfterDoneMax 0, forcedLayoutP95Ms 0, layoutP95Ms 2.1, styleP95Ms 16.2 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 50 |
+| P5 | drag | fail | completeP50Ms 112.3, completeP95Ms 214.1, inpP95Ms 0, blockingP95Ms 38, maxFrameP95Ms 116.7, droppedPct 50, shiftAfterDoneMax 0, forcedLayoutP95Ms 80, layoutP95Ms 5, styleP95Ms 116.6 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 50 |
+| P6 | navigate | fail | completeP50Ms 980, completeP95Ms 1118.8, inpP95Ms 56, blockingP95Ms 396, maxFrameP95Ms 366.7, droppedPct 33.3, shiftAfterDoneMax 0, forcedLayoutP95Ms 145.9, layoutP95Ms 82.5, styleP95Ms 112.1, probeDelayP95Ms 289.1, probeDelayMaxMs 492.6 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 150, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1000, probeDelayP95Ms ≤ 100 |
+| P7 | refresh | fail | completeP50Ms 272.9, completeP95Ms 300.6, inpP95Ms 144, blockingP95Ms 20, maxFrameP95Ms 100, droppedPct 14.3, shiftAfterDoneMax 0.011, forcedLayoutP95Ms 14, layoutP95Ms 22.2, styleP95Ms 55, probeDelayP95Ms 97.6, probeDelayMaxMs 118.7 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 100, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1500, probeDelayP95Ms ≤ 50 |
+| P8 | animation | fail | frameP95Ms 166.6, maxFrameP95Ms 233.3, droppedPct 31, layoutAnimations 0, paintAnimated color, animated color, layoutsPerFrameP95 0.7 | frameP95Ms ≤ 20, maxFrameP95Ms ≤ 50, droppedPct ≤ 5, layoutAnimations ≤ 0 |
 
 ## c2n recommendations
 
 - **P1:** c2-area-chart: add a keyboard cursor over points (arrow keys, Home/End, Enter fires a point-activate event) and announce the focused point. Today it only has pointer hover and a hidden table. (src/views/insights.js (chart-kbd wrapper), e2e/s08-insights.spec.js)
 - **P1:** c2-sheet (modal) makes a page-level c2-toast-region inert, so the Undo action of a toast raised from inside the sheet cannot be clicked. Either show toasts in the top layer above the modal, or document the inline toast region pattern for sheets and dialogs. (src/lib/ui.js toastRegion(), src/views/drawer.js (inline c2-toast-region), e2e/s07-drawer.spec.js)
-- **P2:** c2-flow: dragging a step of a 40-step routing re-renders every node and edge on each pointer move (about 102 ms of style recalculation per move under 4x throttling, completeP95 194 ms against a 50 ms budget). Move only the dragged node and its edges, batched per animation frame. (evidence/perf-2.jsonl (P5), perf/permit-routing.perf.js)
+- **P2:** c2-flow: dragging a step of a 40-step routing re-renders every node and edge on each pointer move (about 117 ms of style recalculation per move under 4x throttling, completeP95 214 ms against a 50 ms budget). Move only the dragged node and its edges, batched per animation frame. (evidence/perf-3.jsonl (P5), perf/permit-routing.perf.js)
 
 ## Proposed c2n components
 
