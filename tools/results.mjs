@@ -16,11 +16,15 @@ const cell = value => String(value ?? '—').replaceAll('|', '\\|').replaceAll('
 
 const frameworks = new Map()
 const rows = []
+const discoveryOnly = []
 for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) {
   if (!entry.isDirectory()) continue
   let ai
   try { ai = JSON.parse(await readFile(join(apps, entry.name, 'ai.json'), 'utf8')) } catch { continue }
   if (filter && ai.caseId !== filter) continue
+  // A discovery-only trial was stopped after the reveal: it counts in the
+  // discovery table and nowhere else.
+  if (ai.status === 'discovery-only') { discoveryOnly.push(ai); continue }
   if (!['completed', 'blocked', 'rejected'].includes(ai.status)) continue
   rows.push(ai)
 }
@@ -96,7 +100,7 @@ if (catalog) {
 }
 // Discovery: expected components found before the reveal. Comparing docs with assisted
 // trials of the same case shows what the c2n skill and MCP add; miss causes show where they fail.
-const discovered = rows.filter(ai => ai.discovery?.expected)
+const discovered = [...rows, ...discoveryOnly].filter(ai => ai.discovery?.expected).sort((a, b) => a.trialId.localeCompare(b.trialId))
 if (discovered.length) {
   console.log('\nc2n component discovery before the reveal (first attempt):')
   console.log('| Trial | Case | Mode | Found | Centerpiece | Feature | Focus | Surface | Experience | Misses: not searched / not found / rejected / misused |')

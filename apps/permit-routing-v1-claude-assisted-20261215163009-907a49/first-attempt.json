@@ -1,0 +1,342 @@
+{
+  "trialId": "permit-routing-v1-claude-assisted-20261215163009-907a49",
+  "at": "2026-12-15T17:35:04.225Z",
+  "caseSha256": "66730643851df857e68f5045ea32f7cd9f9eff42ade915706f3d39b082d65b8d",
+  "promptSha256": "2f8f419ae0ec1af807a5d0282c7fab65f2ac75b6d9abc4f0fba1e49fb81a7409",
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "fail",
+      "firstEvidence": "S1 main journey failed on desktop and 375px: the mouse drag of the new step did not register in the test (expect.not.toBeCloseTo on node box); the S1 keyboard path (add with N, Alt+arrow move, E + Delete transition, confirmed step delete) passed on both projects. E3/E6/E7 passed. Evidence: evidence/first-e2e.txt"
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "fail",
+      "firstEvidence": "S2 failed on both projects: strict-mode locator in the test matched the SLA error text twice (visible message and hidden c2-form-field description); the range errors themselves were shown. Untested beyond that step. evidence/first-e2e.txt"
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "fail",
+      "firstEvidence": "S3 passed at 375px but failed on desktop (outline/publish step after autosave; see evidence/first-e2e.txt). E7 (autosave failure notice and retry) passed."
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "fail",
+      "firstEvidence": "S4 failed on both projects at its first step: test locator getByPlaceholder matched both c2-text-field host and inner input (strict mode). Reorder/remove not exercised. evidence/first-e2e.txt"
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "fail",
+      "firstEvidence": "S5 failed on both projects (element not found during the filter/error part of the journey); E1, E2, E4, E8, E9 queue edge cases passed. evidence/first-e2e.txt"
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "fail",
+      "firstEvidence": "S6 failed on both projects: error summary link or leave-guard step not found by the test. E5 (double submit -> one write) passed. evidence/first-e2e.txt"
+    },
+    {
+      "id": "R7",
+      "firstAttempt": "fail",
+      "firstEvidence": "S7 timed out on both projects (90 s) waiting for a routing action/refusal dialog element. evidence/first-e2e.txt"
+    },
+    {
+      "id": "R8",
+      "firstAttempt": "fail",
+      "firstEvidence": "S8 failed on both projects: getByText(\"Open applications\") matched two elements (strict mode). evidence/first-e2e.txt"
+    },
+    {
+      "id": "R9",
+      "firstAttempt": "fail",
+      "firstEvidence": "S9 timed out on both projects on the locale c2-select option; E10 (no horizontal overflow at 375px on the routing) passed. evidence/first-e2e.txt"
+    },
+    {
+      "id": "R10",
+      "firstAttempt": "pass",
+      "firstEvidence": "S10 passed on desktop and 375px: generic wrong-password error, 401 anonymous on applications and routing APIs, 403 for reviewer routing update/publish and designer move, access error on the edit screen, account page shows this device. evidence/first-e2e.txt"
+    },
+    {
+      "id": "R11",
+      "firstAttempt": "fail",
+      "firstEvidence": "S11 failed on both projects: test called .filter on the MailDev response, which is not an array in this MailDev version; emails/inbox not verified. evidence/first-e2e.txt"
+    }
+  ],
+  "checks": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 1375,
+      "log": "evidence/first-build.txt",
+      "error": null
+    },
+    "test": {
+      "command": "npm test",
+      "exitCode": 0,
+      "durationMs": 834,
+      "log": "evidence/first-test.txt",
+      "error": null
+    },
+    "e2e": {
+      "command": "npm run test:e2e",
+      "exitCode": 1,
+      "durationMs": 628537,
+      "log": "evidence/first-e2e.txt",
+      "error": null,
+      "report": "evidence/first-e2e.json",
+      "totalTests": 52,
+      "scenarios": {
+        "S1": {
+          "tests": 4,
+          "passed": false
+        },
+        "S2": {
+          "tests": 2,
+          "passed": false
+        },
+        "S3": {
+          "tests": 2,
+          "passed": false
+        },
+        "S4": {
+          "tests": 2,
+          "passed": false
+        },
+        "S5": {
+          "tests": 2,
+          "passed": false
+        },
+        "S6": {
+          "tests": 2,
+          "passed": false
+        },
+        "S7": {
+          "tests": 2,
+          "passed": false
+        },
+        "S8": {
+          "tests": 2,
+          "passed": false
+        },
+        "S9": {
+          "tests": 2,
+          "passed": false
+        },
+        "S10": {
+          "tests": 2,
+          "passed": true
+        },
+        "S11": {
+          "tests": 2,
+          "passed": false
+        },
+        "E1": {
+          "tests": 2,
+          "passed": true
+        },
+        "E2": {
+          "tests": 2,
+          "passed": true
+        },
+        "E3": {
+          "tests": 2,
+          "passed": true
+        },
+        "E4": {
+          "tests": 2,
+          "passed": true
+        },
+        "E5": {
+          "tests": 2,
+          "passed": true
+        },
+        "E6": {
+          "tests": 2,
+          "passed": true
+        },
+        "E7": {
+          "tests": 2,
+          "passed": true
+        },
+        "E8": {
+          "tests": 2,
+          "passed": true
+        },
+        "E9": {
+          "tests": 2,
+          "passed": true
+        },
+        "E10": {
+          "tests": 2,
+          "passed": true
+        }
+      }
+    },
+    "sourceSha256": "28304d77de673725a55f1e27399f1aacde7230eb9115e11a446913ef57136e7e",
+    "at": "2026-12-15T17:34:37.071Z"
+  },
+  "sourceSha256": {
+    ".claude/settings.json": "ae31e3c6408e207a43cd6852b2588978d822f8b9301b71d2a83e2878f4b9551e",
+    ".claude/skills/c2n-components/.c2n-skill": "dfcf66e3fd9b3ca5c761d774e5f4c64c0b556b5c081fc8ebe7bde9698ae6db96",
+    ".claude/skills/c2n-components/SKILL.md": "4d4d8119f4ef4b46868009ec6194d03e75b509123e2dfdcae82b976a70ee59ce",
+    ".claude/skills/c2n-components/agents/openai.yaml": "c319db910e60ac530f1d8dcac8c4cebadcb21a683a37964529dfef2a249007fd",
+    ".claude/skills/c2n-components/references/admin-panel.md": "56f76b66c724bdcd22321abd43f32601a415e8e14cd1d529ad385e6229e2b112",
+    ".claude/skills/c2n-components/references/component-catalog.md": "1091525c4071474a1aa6b19f3f7bfaa0420a01d3a1a92c92e9c9a5ebf6ea9865",
+    ".claude/skills/c2n-components/references/dashboard.md": "7d82ec9140fdc49466450f2daccdb2921a235561861fead332a25c3f8f5728c0",
+    ".claude/skills/c2n-components/references/data-tables.md": "adb70ad0a4f6975a84f7771496667785d3e49eadafbd677a8ce5e420cebf4df3",
+    ".claude/skills/c2n-components/references/forms.md": "54d13f8151eedce17ff154cbbbca326c3c3e7d684b5c4e535bd9e6973a952331",
+    ".claude/skills/c2n-components/references/frameworks.md": "0638d410c8c44c14c3f9b22318a9ce1594a825697736fbb286001238e93e4e70",
+    ".claude/skills/c2n-components/references/reporting.md": "708376deee38c315c585306327a24fed91a8e2ddb236354fe9b6c89d1a343a25",
+    ".claude/skills/c2n-components/references/theming.md": "79ac368a2f19c7d6b1615bf14f32ae20904b1ea1f099ae7af4d1bb3ff4b28094",
+    ".claude/skills/c2n-components/references/variant-components.md": "9daea845b223e75e592729b2ae30c9ba1765eff912924b886379a7e6ee2358b3",
+    ".claude/skills/c2n-components/references/workflow.md": "ecb90bb01cb8045e057455990486abe5d02b1f75bb31dcc09266b3e7ea58675d",
+    ".claude/skills/c2n-upgrade/.c2n-skill": "0a9f36646e53122cd04a4d69e39080dd92c0ce2fbe6d1c744fdca68ae93994bf",
+    ".claude/skills/c2n-upgrade/SKILL.md": "32fb4262829e993f8d59ba5e57be33d5ca0e5f75fe7257135eae1fe978a824dc",
+    ".claude/skills/c2n-upgrade/agents/openai.yaml": "a3c40ff7770d1eeccaa67473198401795805dd46696798057576782db9aac663",
+    ".env.example": "70e84996da4723ab912b50f052a16e7ff6177c6b73115efe382d54050c05cb8b",
+    ".gitignore": "17b8eb455c6ea2c112a630f808d80293d3fc6367c7e9ad58137bd5fd79ede4f2",
+    ".mcp.json": "93225cc21c2a499b96556146cc48666d338e69f41b607952a8a2883544879f9f",
+    "CLAUDE.md": "6689aea34c7d8f29c55723237dd48da3b6c47d688c95d61ad3e498d5dea631d4",
+    "PROMPT.md": "2f8f419ae0ec1af807a5d0282c7fab65f2ac75b6d9abc4f0fba1e49fb81a7409",
+    "README.md": "99cab4f42f82e9d1a7d6a103d09d359e328e6c5c45f093aa645891f09ea91471",
+    "api/migrations/1734278400000_auth.sql": "016ed6b4c99a7d60f7833b812bf598c2902910b9f456b0889b6d546757c13dba",
+    "api/migrations/1734278400100_domain.sql": "58380dc1a4d38b1341a128f1acc06a90043a46b0bc37f06061cddd15e57ad767",
+    "api/package.json": "0ea7f7963d8d62409985ddd5a3dca7bc30deaabe6e682e48f45aba1e31c367ef",
+    "api/scripts/dev.mjs": "6d19a81b5201c6592cd5d4b3fd2eacb9c9ea28e24a4d5aef1db341691ac74946",
+    "api/scripts/seed.mjs": "7d07b15099361756906635560a3622390267b086e8e9100b4a2cb6f58b53c275",
+    "api/scripts/serve.mjs": "b97bd7409c5cde53d34af9827391fde4d52af58c119ed5afa6f8c5b5376c369d",
+    "api/scripts/services.mjs": "0c3189e0fe2a73d99ca7afbede2eac4dc0b350c83e3e3fe56e2cc4e9b1dd3bda",
+    "api/scripts/stop.mjs": "c249cc18fa76bf7c6b69ff6a4e7a3bb6ac333f6ed91637d1c39f27fe74c127c8",
+    "api/src/auth.js": "9b5d25e50759bc60e7431f9b87dd2409d976236b1632905fed10370f4abc61c6",
+    "api/src/db.js": "9b456c01148a11b89f0db666115b1774be07160900ea93c323b948a6e98899a3",
+    "api/src/env.js": "593c94d5b3b4a69569201045e8875e7ca0ed9c81bcb9f65a47d7c56b9d13f0a1",
+    "api/src/graph.js": "e0d6562111b9250cd66aae3ac6783d12040d3fe7e4ddec873dfde237cff9ef32",
+    "api/src/mail.js": "860b99d7437052eb2646ebc2983ed4ba4886d753fae05d8a09c43a27bd346871",
+    "api/src/routes.js": "028f636d04027241abb04342afce564e07ce6fa87ba2a61f0669726ef14be7eb",
+    "api/src/server.js": "00965fab144f5731d3e4ab86d2ead4159ac6121b966d17e1c9a7c7e8a6e36c39",
+    "benchmark.config.json": "40009da8491be5a01927e40743a5d6c77ac7a4cea7e7824d67b3f361c4443fa7",
+    "case.json": "66730643851df857e68f5045ea32f7cd9f9eff42ade915706f3d39b082d65b8d",
+    "discovery-log/mcp-calls.md": "7029fd5d3f0fb6e6da14408dd5af26a9eb5f0b89b8a5c783a1a605897840e560",
+    "e2e/chaos.js": "a9fe159246b57b39d89c46ba964f4c159ea99e3768f9fbd0475f05c47ace1e63",
+    "e2e/edge-cases.spec.js": "876d67a52d687cc525eb100636a27e7f26a7d76b0b1b4db62a76409af2302957",
+    "e2e/helpers.js": "ffca549a9515984d7807799dc6e7b77efc03796d7941b432f5adae90cd6ca88e",
+    "e2e/s01-routing.spec.js": "f775c4d239e3320864a85964e7b159d9f441b6936909e0cc807b57078f57b6bf",
+    "e2e/scenarios.spec.js": "5f6993f6ee5f1c8e5b96b14fdecc6aebd78465501fe08fbf52b745226a1f1a8a",
+    "e2e/smoke.spec.js": "e0fa443fd5e6b78e68079837effad271a94dd72bd3dc7cbb3340243a0cb0a91c",
+    "package-lock.json": "9fbc002a60796b29f08d5a5a4d66e451fedb0d6838d6a63e89e702f2396725ac",
+    "package.json": "525fd738b928c759af59b72a8e78451d912c736c5649170363f12dbcccc2c69e",
+    "perf/example.perf.js": "e611bca21986a0826baf56360d0da5fb6332a907c61cb1aa88a38d88ede60dbc",
+    "perf/helpers.js": "8ee70b349e9275180703d93afbfc36aa8800bd9ebed155c10f4d6455f578b8ff",
+    "playwright.config.js": "2496a09b1bd987bcefbf160162b3ec37a4c9e08426e76636e7e684ee1b7d80f2",
+    "playwright.perf.config.js": "3f2a93a561c4e266b395c9c43d480826d3eaed24169069386584b1e8119ef7c4",
+    "web/.gitignore": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+    "web/index.html": "45f31ea6fd9618a3fb7dca603cf7ef5cb0a96b8e1ef8c68d0add2baf4b23b086",
+    "web/package.json": "df91ef9ed41e3c193c86eaec8dee26aaae4e6c3c3b58d5c236dec0d26933a148",
+    "web/src/lib/api.js": "3a057a2f093e28c330a55a569c06599812de2304b073de329691d84e20316a70",
+    "web/src/lib/app.js": "7f2aa77a76c75f9c993c4496c7baa65243429bbb384a911d34d14f7e23a18329",
+    "web/src/lib/markdown.js": "0509ccd4fb47142d95a410d6c3b1c65b1f52325aede6ef05bd86926ed9513d6d",
+    "web/src/lib/moves.js": "f9e1a55877f81c56cce4798ca119d1feeb1f6534c1fbe5fadf9d5650b69bd783",
+    "web/src/lib/ref.js": "ba53a856938c040959621def652a429000c5b4cb30161fc4b0799489d8dcce84",
+    "web/src/main.js": "b7fab7e1767bb1aed1bff3d01ef9d9578c6a0da3c1c82422513fcb130fd6707b",
+    "web/src/pages/account.js": "4bea21e7ae6d4cd33e8da279c8baad11ea3daa834ce86678ba7cde46d123584e",
+    "web/src/pages/drawer.js": "efd267d4e90818ab1e2ec5034d20d1ad816525ee7922cd2823e2e3102d4bda4a",
+    "web/src/pages/handbook.js": "204ded3f072f22f460796ebc7e1e6677b6f949447e6a695f55d76aee9dca6d4a",
+    "web/src/pages/insights.js": "3d53f7cdbf6ff62b55ce80e63cf7ca7a308f5e924caea3d6e27bc4c716e81879",
+    "web/src/pages/new-application.js": "50fe917c3b3872e646db129bec7076d45ee6453bf340403865800f9cfac7b65f",
+    "web/src/pages/permit-type.js": "37f1226083b71ca737411cadf6555e6d0d0167f4c1ebd9561a2738c6212a96ba",
+    "web/src/pages/permit-types.js": "9156283874a0aa5ee84bdf7f05cdae85e31ea4ef428e670fea460fc2927723e3",
+    "web/src/pages/queue.js": "878256b52bb1e1c036c6fcbb01c750a06d42f1226081395734dd276ebabe29db",
+    "web/src/pages/routing.js": "d36477b21187dc2f59a64e8eb2f1c683b7e47be3a2b9e1b8515efd272f87c52a",
+    "web/src/pages/settings.js": "2113a6209e37154ef786f0f14125bc48dcb79df514ca1cbf391a1c3bc68739ff",
+    "web/src/pages/sign-in.js": "5bd790bd50cd012c3aa2d09822ab82027759197ddeadc53382aeccf1f123fbe7",
+    "web/src/pages/step-inspector.js": "c8ff69bdeabbf62aae33ca755bd396774c7ef650916e36e4ec88cf966ae13d86",
+    "web/src/style.css": "93eed35f7e6bb7f8e666290c2053d88717611e29d33373d3d4bbe85b7c12e130",
+    "web/vite.config.js": "2efa8f2d13a101519d00893ae4ea2bc90c340fca708705315b47c70b095295a9"
+  },
+  "discovery": {
+    "expected": 62,
+    "found": 55,
+    "rate": 0.887,
+    "byKind": {
+      "centerpiece": {
+        "expected": 2,
+        "found": 2
+      },
+      "feature": {
+        "expected": 32,
+        "found": 30
+      },
+      "focus": {
+        "expected": 6,
+        "found": 6
+      },
+      "surface": {
+        "expected": 7,
+        "found": 7
+      },
+      "experience": {
+        "expected": 15,
+        "found": 10
+      }
+    },
+    "missed": [
+      {
+        "tag": "c2-date-selector",
+        "kind": "feature",
+        "need": "Period of the insights as a date range (R8)"
+      },
+      {
+        "tag": "c2-side-nav",
+        "kind": "feature",
+        "need": "Desktop navigation between queue, routing, handbooks, insights and settings (R9)"
+      },
+      {
+        "tag": "c2-popconfirm",
+        "kind": "experience",
+        "need": "destructive-confirm: Deleting a step with its transitions, removing a required document, refusing an application (reason required) and revoking another session ask first."
+      },
+      {
+        "tag": "c2-tooltip",
+        "kind": "experience",
+        "need": "icon-labels: Icon-only zoom, fit view, add step and validate buttons over the diagram, the drawer close and copy buttons, row actions and the inbox trigger name themselves on hover and focus."
+      },
+      {
+        "tag": "c2-status-light",
+        "kind": "experience",
+        "need": "status-at-a-glance: Overdue and on-time state of each application, published or draft state of a routing and handbook, waiting counts on each step, and the unread count on the inbox, with text, not colour alone."
+      },
+      {
+        "tag": "c2-format-date",
+        "kind": "experience",
+        "need": "time-display: Received and due dates in the user's locale; last saved, published and activity times as relative time."
+      },
+      {
+        "tag": "c2-format-number",
+        "kind": "experience",
+        "need": "number-display: Declared project values in euros in the user's locale, group counts, and the change of open, overdue and median-days stats against the previous period."
+      }
+    ],
+    "native": {
+      "form": [
+        "web/src/pages/account.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/sign-in.js",
+        "web/src/pages/step-inspector.js"
+      ]
+    },
+    "otherUsed": [
+      "c2-chart-series",
+      "c2-checkbox",
+      "c2-chip",
+      "c2-choice-matrix",
+      "c2-inline-edit",
+      "c2-link-button",
+      "c2-list",
+      "c2-markdown",
+      "c2-menu",
+      "c2-separator",
+      "c2-spinner",
+      "c2-table",
+      "c2-time-range-picker"
+    ]
+  }
+}

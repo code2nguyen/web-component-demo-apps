@@ -1,0 +1,61 @@
+$ npm test
+exit: 0
+
+
+> c2n-trial-permit-routing-v1-claude-assisted-20261215163009-907a49@0.1.0 test
+> playwright test --list
+
+Listing tests:
+  [desktop] › edge-cases.spec.js:8:1 › E1 typing over in-flight searches shows only the final result
+  [desktop] › edge-cases.spec.js:23:1 › E2 filter churn ends in the URL and survives reload
+  [desktop] › edge-cases.spec.js:33:1 › E3 switching to a routing while the queue loads
+  [desktop] › edge-cases.spec.js:43:1 › E4 background refresh keeps the typed search text
+  [desktop] › edge-cases.spec.js:51:1 › E5 double submit records one application
+  [desktop] › edge-cases.spec.js:60:1 › E6 slow network shows placeholders
+  [desktop] › edge-cases.spec.js:68:1 › E7 a failed draft save keeps the edits and says so
+  [desktop] › edge-cases.spec.js:80:1 › E8 back and forward restore the drawer from the URL
+  [desktop] › edge-cases.spec.js:91:1 › E9 search with no match shows an empty state with a way out
+  [desktop] › edge-cases.spec.js:97:1 › E10 long values do not overflow at 375px
+  [desktop] › s01-routing.spec.js:24:1 › S1 designer draws, validates and publishes a routing; reviewer reads it
+  [desktop] › s01-routing.spec.js:117:1 › S1 keyboard path: add, move, connect, delete a transition and a step
+  [desktop] › scenarios.spec.js:6:1 › S2 step inspector: team type-ahead, target range, generated settings, unsaved guard
+  [desktop] › scenarios.spec.js:41:1 › S3 handbook: empty state, shortcuts, autosave, outline, publish, reviewer read-only
+  [desktop] › scenarios.spec.js:75:1 › S4 required documents: add, reorder by keyboard, remove with confirmation
+  [desktop] › scenarios.spec.js:96:1 › S5 queue: groups, accent-insensitive search, chips, empty and error states
+  [desktop] › scenarios.spec.js:114:1 › S6 new application: error summary, date parts, value, registration in the first step
+  [desktop] › scenarios.spec.js:128:1 › S7 drawer: details, copy, checklist, route with undo, refusal needs a reason
+  [desktop] › scenarios.spec.js:145:1 › S8 insights: stats with change, area chart, accessible table, week opens the queue
+  [desktop] › scenarios.spec.js:156:1 › S9 settings: locale and notifications with save bar, persisted
+  [desktop] › scenarios.spec.js:168:1 › S10 auth: wrong password, 401 anonymous, 403 wrong role, sessions
+  [desktop] › scenarios.spec.js:192:1 › S11 notifications: publication and assignment emails and inbox
+  [desktop] › scenarios.spec.js:205:1 › accessibility of the queue has no serious violations
+  [desktop] › smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations
+  [desktop] › smoke.spec.js:18:1 › a c2n control is reachable by keyboard
+  [desktop] › smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it
+  [mobile-375] › edge-cases.spec.js:8:1 › E1 typing over in-flight searches shows only the final result
+  [mobile-375] › edge-cases.spec.js:23:1 › E2 filter churn ends in the URL and survives reload
+  [mobile-375] › edge-cases.spec.js:33:1 › E3 switching to a routing while the queue loads
+  [mobile-375] › edge-cases.spec.js:43:1 › E4 background refresh keeps the typed search text
+  [mobile-375] › edge-cases.spec.js:51:1 › E5 double submit records one application
+  [mobile-375] › edge-cases.spec.js:60:1 › E6 slow network shows placeholders
+  [mobile-375] › edge-cases.spec.js:68:1 › E7 a failed draft save keeps the edits and says so
+  [mobile-375] › edge-cases.spec.js:80:1 › E8 back and forward restore the drawer from the URL
+  [mobile-375] › edge-cases.spec.js:91:1 › E9 search with no match shows an empty state with a way out
+  [mobile-375] › edge-cases.spec.js:97:1 › E10 long values do not overflow at 375px
+  [mobile-375] › s01-routing.spec.js:24:1 › S1 designer draws, validates and publishes a routing; reviewer reads it
+  [mobile-375] › s01-routing.spec.js:117:1 › S1 keyboard path: add, move, connect, delete a transition and a step
+  [mobile-375] › scenarios.spec.js:6:1 › S2 step inspector: team type-ahead, target range, generated settings, unsaved guard
+  [mobile-375] › scenarios.spec.js:41:1 › S3 handbook: empty state, shortcuts, autosave, outline, publish, reviewer read-only
+  [mobile-375] › scenarios.spec.js:75:1 › S4 required documents: add, reorder by keyboard, remove with confirmation
+  [mobile-375] › scenarios.spec.js:96:1 › S5 queue: groups, accent-insensitive search, chips, empty and error states
+  [mobile-375] › scenarios.spec.js:114:1 › S6 new application: error summary, date parts, value, registration in the first step
+  [mobile-375] › scenarios.spec.js:128:1 › S7 drawer: details, copy, checklist, route with undo, refusal needs a reason
+  [mobile-375] › scenarios.spec.js:145:1 › S8 insights: stats with change, area chart, accessible table, week opens the queue
+  [mobile-375] › scenarios.spec.js:156:1 › S9 settings: locale and notifications with save bar, persisted
+  [mobile-375] › scenarios.spec.js:168:1 › S10 auth: wrong password, 401 anonymous, 403 wrong role, sessions
+  [mobile-375] › scenarios.spec.js:192:1 › S11 notifications: publication and assignment emails and inbox
+  [mobile-375] › scenarios.spec.js:205:1 › accessibility of the queue has no serious violations
+  [mobile-375] › smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations
+  [mobile-375] › smoke.spec.js:18:1 › a c2n control is reachable by keyboard
+  [mobile-375] › smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it
+Total: 52 tests in 4 files

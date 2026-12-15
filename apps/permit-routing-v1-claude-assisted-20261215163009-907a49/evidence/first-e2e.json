@@ -1,0 +1,2531 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/playwright.config.js",
+    "rootDir": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/evidence/first-e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run serve:e2e",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true,
+      "timeout": 180000
+    }
+  },
+  "suites": [
+    {
+      "title": "edge-cases.spec.js",
+      "file": "edge-cases.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E1 typing over in-flight searches shows only the final result",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3887,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:13.568Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-3f2d14f44168836bcd32",
+          "file": "edge-cases.spec.js",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "E2 filter churn ends in the URL and survives reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3651,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:17.555Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-54cacd15d0d883b20713",
+          "file": "edge-cases.spec.js",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "E3 switching to a routing while the queue loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1816,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:21.217Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-5f5163b6d3b9a227665b",
+          "file": "edge-cases.spec.js",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "E4 background refresh keeps the typed search text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2880,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:23.042Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-6864644af206b1701621",
+          "file": "edge-cases.spec.js",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "E5 double submit records one application",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1592,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:25.931Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-05807236db44722a0f86",
+          "file": "edge-cases.spec.js",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "E6 slow network shows placeholders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7725,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:27.536Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-d300ce67a87f4cdc2c1a",
+          "file": "edge-cases.spec.js",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "E7 a failed draft save keeps the edits and says so",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1901,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:35.270Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-44753185d57df0e1d93d",
+          "file": "edge-cases.spec.js",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "E8 back and forward restore the drawer from the URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2773,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:37.179Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-735c3c3797823ea25d76",
+          "file": "edge-cases.spec.js",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "E9 search with no match shows an empty state with a way out",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 791,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:39.964Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-dba0a35ef96e3c228b9c",
+          "file": "edge-cases.spec.js",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "E10 long values do not overflow at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 719,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:40.768Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-1f57252d9530df49a1f6",
+          "file": "edge-cases.spec.js",
+          "line": 97,
+          "column": 1
+        },
+        {
+          "title": "E1 typing over in-flight searches shows only the final result",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3937,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:37.403Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-948fdac383df920ef16d",
+          "file": "edge-cases.spec.js",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "E2 filter churn ends in the URL and survives reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2847,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:41.437Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-fad4899e7955b3dfdefa",
+          "file": "edge-cases.spec.js",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "E3 switching to a routing while the queue loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1826,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:44.293Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-95c6c8fe2e4ad2f52db6",
+          "file": "edge-cases.spec.js",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "E4 background refresh keeps the typed search text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2495,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:46.133Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-9258cff747e5ba495d15",
+          "file": "edge-cases.spec.js",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "E5 double submit records one application",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:48.639Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-bf4d49bc6e79d6334a7b",
+          "file": "edge-cases.spec.js",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "E6 slow network shows placeholders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7566,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:50.258Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-c0860269156be4857867",
+          "file": "edge-cases.spec.js",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "E7 a failed draft save keeps the edits and says so",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1803,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:57.836Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-2c93c175e0399bd0468d",
+          "file": "edge-cases.spec.js",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "E8 back and forward restore the drawer from the URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:59.655Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-3f5dfe58ecb8521815c5",
+          "file": "edge-cases.spec.js",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "E9 search with no match shows an empty state with a way out",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 803,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:02.153Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-ace82ab9da347feb04e1",
+          "file": "edge-cases.spec.js",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "E10 long values do not overflow at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 811,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:02.968Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9913333e0f408cd3367-e0cbedec4008c84b01df",
+          "file": "edge-cases.spec.js",
+          "line": 97,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "s01-routing.spec.js",
+      "file": "s01-routing.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1 designer draws, validates and publishes a routing; reviewer reads it",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4969,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: not \u001b[32m458.16668701171875\u001b[39m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: not \u001b[32m458.16668701171875\u001b[39m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js:72:44",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js",
+                      "column": 44,
+                      "line": 72
+                    },
+                    "snippet": "  70 |   await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 40, { steps: 10 })\n  71 |   await page.mouse.up()\n> 72 |   expect((await node.boundingBox()).y).not.toBeCloseTo(box.y, 0)\n     |                                            ^\n  73 |\n  74 |   // 5. Validate while the step has no path to a decision; publishing is refused and names the step.\n  75 |   await page.getByRole('button', { name: 'Validate routing', exact: true }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js",
+                        "column": 44,
+                        "line": 72
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: not \u001b[32m458.16668701171875\u001b[39m\n\n\n  70 |   await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 40, { steps: 10 })\n  71 |   await page.mouse.up()\n> 72 |   expect((await node.boundingBox()).y).not.toBeCloseTo(box.y, 0)\n     |                                            ^\n  73 |\n  74 |   // 5. Validate while the step has no path to a decision; publishing is refused and names the step.\n  75 |   await page.getByRole('button', { name: 'Validate routing', exact: true }).click()\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js:72:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:41.504Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/s01-routing-S1-designer-dr-7acc7-a-routing-reviewer-reads-it-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/s01-routing-S1-designer-dr-7acc7-a-routing-reviewer-reads-it-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js",
+                    "column": 44,
+                    "line": 72
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cafbcb03fe1a9c04409f-0ae3b0f0e757ee8f23fa",
+          "file": "s01-routing.spec.js",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "S1 keyboard path: add, move, connect, delete a transition and a step",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5932,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:46.968Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cafbcb03fe1a9c04409f-395c6051bffa7a2962b3",
+          "file": "s01-routing.spec.js",
+          "line": 117,
+          "column": 1
+        },
+        {
+          "title": "S1 designer draws, validates and publishes a routing; reviewer reads it",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4744,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: not \u001b[32m246.32000732421875\u001b[39m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: not \u001b[32m246.32000732421875\u001b[39m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js:72:44",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js",
+                      "column": 44,
+                      "line": 72
+                    },
+                    "snippet": "  70 |   await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 40, { steps: 10 })\n  71 |   await page.mouse.up()\n> 72 |   expect((await node.boundingBox()).y).not.toBeCloseTo(box.y, 0)\n     |                                            ^\n  73 |\n  74 |   // 5. Validate while the step has no path to a decision; publishing is refused and names the step.\n  75 |   await page.getByRole('button', { name: 'Validate routing', exact: true }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js",
+                        "column": 44,
+                        "line": 72
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: not \u001b[32m246.32000732421875\u001b[39m\n\n\n  70 |   await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 40, { steps: 10 })\n  71 |   await page.mouse.up()\n> 72 |   expect((await node.boundingBox()).y).not.toBeCloseTo(box.y, 0)\n     |                                            ^\n  73 |\n  74 |   // 5. Validate while the step has no path to a decision; publishing is refused and names the step.\n  75 |   await page.getByRole('button', { name: 'Validate routing', exact: true }).click()\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js:72:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:03.793Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/s01-routing-S1-designer-dr-7acc7-a-routing-reviewer-reads-it-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/s01-routing-S1-designer-dr-7acc7-a-routing-reviewer-reads-it-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js",
+                    "column": 44,
+                    "line": 72
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cafbcb03fe1a9c04409f-72bed55221f1a11e6a90",
+          "file": "s01-routing.spec.js",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "S1 keyboard path: add, move, connect, delete a transition and a step",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5817,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:09.024Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cafbcb03fe1a9c04409f-5551afde1b8c338b9f02",
+          "file": "s01-routing.spec.js",
+          "line": 117,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "scenarios.spec.js",
+      "file": "scenarios.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2 step inspector: team type-ahead, target range, generated settings, unsaved guard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1105,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('app-step-inspector').getByText('The target cannot be below 0 days.')\nExpected: visible\nError: strict mode violation: locator('app-step-inspector').getByText('The target cannot be below 0 days.') resolved to 2 elements:\n    1) <span>…</span> aka getByText('The target cannot be below 0 days.', { exact: true })\n    2) <span hidden=\"\" id=\"c2-field-description\">…</span> aka getByText('Error: The target cannot be')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('app-step-inspector').getByText('The target cannot be below 0 days.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('app-step-inspector').getByText('The target cannot be below 0 days.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('app-step-inspector').getByText('The target cannot be below 0 days.')\nExpected: visible\nError: strict mode violation: locator('app-step-inspector').getByText('The target cannot be below 0 days.') resolved to 2 elements:\n    1) <span>…</span> aka getByText('The target cannot be below 0 days.', { exact: true })\n    2) <span hidden=\"\" id=\"c2-field-description\">…</span> aka getByText('Error: The target cannot be')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('app-step-inspector').getByText('The target cannot be below 0 days.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('app-step-inspector').getByText('The target cannot be below 0 days.')\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:20:75",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 75,
+                      "line": 20
+                    },
+                    "snippet": "  18 |   const sla = inspector.locator('c2-number-input input').first()\n  19 |   await sla.fill('-1')\n> 20 |   await expect(inspector.getByText('The target cannot be below 0 days.')).toBeVisible()\n     |                                                                           ^\n  21 |   await sla.fill('400')\n  22 |   await expect(inspector.getByText('The target cannot be above 365 days.')).toBeVisible()\n  23 |   await inspector.getByRole('button', { name: 'How the service-level target counts days' }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 75,
+                        "line": 20
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('app-step-inspector').getByText('The target cannot be below 0 days.')\nExpected: visible\nError: strict mode violation: locator('app-step-inspector').getByText('The target cannot be below 0 days.') resolved to 2 elements:\n    1) <span>…</span> aka getByText('The target cannot be below 0 days.', { exact: true })\n    2) <span hidden=\"\" id=\"c2-field-description\">…</span> aka getByText('Error: The target cannot be')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('app-step-inspector').getByText('The target cannot be below 0 days.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('app-step-inspector').getByText('The target cannot be below 0 days.')\u001b[22m\n\n\n  18 |   const sla = inspector.locator('c2-number-input input').first()\n  19 |   await sla.fill('-1')\n> 20 |   await expect(inspector.getByText('The target cannot be below 0 days.')).toBeVisible()\n     |                                                                           ^\n  21 |   await sla.fill('400')\n  22 |   await expect(inspector.getByText('The target cannot be above 365 days.')).toBeVisible()\n  23 |   await inspector.getByRole('button', { name: 'How the service-level target counts days' }).click()\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:20:75"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:53.131Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S2-step-inspecto-42fea-ated-settings-unsaved-guard-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S2-step-inspecto-42fea-ated-settings-unsaved-guard-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 75,
+                    "line": 20
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-f1b0a0ba8323e1a980eb",
+          "file": "scenarios.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "S3 handbook: empty state, shortcuts, autosave, outline, publish, reviewer read-only",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16033,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Saved/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/Saved/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Saved/)\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Saved/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/Saved/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Saved/)\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:58:41",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 41,
+                      "line": 58
+                    },
+                    "snippet": "  56 |   await page.keyboard.press('Enter')\n  57 |   await page.keyboard.type('> a quote')\n> 58 |   await expect(page.getByText(/Saved/)).toBeVisible({ timeout: 15000 })\n     |                                         ^\n  59 |   await expect.poll(async () => (await call(page, 'GET', '/api/permit-types/5/handbook')).json.draft).toContain('# Zoning review')\n  60 |   const saved = (await call(page, 'GET', '/api/permit-types/5/handbook')).json.draft\n  61 |   await page.reload()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 41,
+                        "line": 58
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Saved/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/Saved/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Saved/)\u001b[22m\n\n\n  56 |   await page.keyboard.press('Enter')\n  57 |   await page.keyboard.type('> a quote')\n> 58 |   await expect(page.getByText(/Saved/)).toBeVisible({ timeout: 15000 })\n     |                                         ^\n  59 |   await expect.poll(async () => (await call(page, 'GET', '/api/permit-types/5/handbook')).json.draft).toContain('# Zoning review')\n  60 |   const saved = (await call(page, 'GET', '/api/permit-types/5/handbook')).json.draft\n  61 |   await page.reload()\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:58:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:24:54.885Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S3-handbook-empt-addb6--publish-reviewer-read-only-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S3-handbook-empt-addb6--publish-reviewer-read-only-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 41,
+                    "line": 58
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-d9eea252d711c3a3af1e",
+          "file": "scenarios.spec.js",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "S4 required documents: add, reorder by keyboard, remove with confirmation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1293,
+                  "error": {
+                    "message": "Error: locator.fill: Error: strict mode violation: getByPlaceholder('e.g. Structural calculations') resolved to 2 elements:\n    1) <c2-text-field maxlength=\"200\" placeholder=\"e.g. Structural calculations\"></c2-text-field> aka locator('c2-form-field').filter({ hasText: 'New document' }).locator('c2-text-field')\n    2) <input type=\"text\" class=\"input\" maxlength=\"200\" aria-label=\"New document\" placeholder=\"e.g. Structural calculations\"/> aka getByRole('textbox', { name: 'New document' })\n\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('e.g. Structural calculations')\u001b[22m\n",
+                    "stack": "Error: locator.fill: Error: strict mode violation: getByPlaceholder('e.g. Structural calculations') resolved to 2 elements:\n    1) <c2-text-field maxlength=\"200\" placeholder=\"e.g. Structural calculations\"></c2-text-field> aka locator('c2-form-field').filter({ hasText: 'New document' }).locator('c2-text-field')\n    2) <input type=\"text\" class=\"input\" maxlength=\"200\" aria-label=\"New document\" placeholder=\"e.g. Structural calculations\"/> aka getByRole('textbox', { name: 'New document' })\n\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('e.g. Structural calculations')\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:79:63",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 63,
+                      "line": 79
+                    },
+                    "snippet": "  77 |   await page.goto('/permit-types/2/settings')\n  78 |   const label = `Structural calculations ${test.info().project.name}`\n> 79 |   await page.getByPlaceholder('e.g. Structural calculations').fill(label)\n     |                                                               ^\n  80 |   await page.getByRole('button', { name: 'Add document' }).click()\n  81 |   await expect(page.locator('c2-reorder-list').getByText(label)).toBeVisible()\n  82 |   const docs = async () => (await call(page, 'GET', '/api/permit-types/2')).json.required_docs.map(d => d.label)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 63,
+                        "line": 79
+                      },
+                      "message": "Error: locator.fill: Error: strict mode violation: getByPlaceholder('e.g. Structural calculations') resolved to 2 elements:\n    1) <c2-text-field maxlength=\"200\" placeholder=\"e.g. Structural calculations\"></c2-text-field> aka locator('c2-form-field').filter({ hasText: 'New document' }).locator('c2-text-field')\n    2) <input type=\"text\" class=\"input\" maxlength=\"200\" aria-label=\"New document\" placeholder=\"e.g. Structural calculations\"/> aka getByRole('textbox', { name: 'New document' })\n\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('e.g. Structural calculations')\u001b[22m\n\n\n  77 |   await page.goto('/permit-types/2/settings')\n  78 |   const label = `Structural calculations ${test.info().project.name}`\n> 79 |   await page.getByPlaceholder('e.g. Structural calculations').fill(label)\n     |                                                               ^\n  80 |   await page.getByRole('button', { name: 'Add document' }).click()\n  81 |   await expect(page.locator('c2-reorder-list').getByText(label)).toBeVisible()\n  82 |   const docs = async () => (await call(page, 'GET', '/api/permit-types/2')).json.required_docs.map(d => d.label)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:79:63"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:25:11.610Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S4-required-docu-826cd-rd-remove-with-confirmation-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S4-required-docu-826cd-rd-remove-with-confirmation-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 63,
+                    "line": 79
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-86ceafedf87116b865d7",
+          "file": "scenarios.spec.js",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "S5 queue: groups, accent-insensitive search, chips, empty and error states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13199,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /Remove filter/ }).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /Remove filter/ }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Remove filter/ }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /Remove filter/ }).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /Remove filter/ }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Remove filter/ }).first()\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:105:77",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 77,
+                      "line": 105
+                    },
+                    "snippet": "  103 |   await expect(table.getByText(/[ÉE]glise/i).first()).toBeVisible()\n  104 |   await page.getByRole('switch', { name: 'Overdue only' }).click()\n> 105 |   await expect(page.getByRole('button', { name: /Remove filter/ }).first()).toBeVisible()\n      |                                                                             ^\n  106 |   await page.getByRole('searchbox', { name: /Search reference/ }).fill('zzzz-no-match')\n  107 |   await expect(page.getByText('No applications match')).toBeVisible()\n  108 |   await page.route('**/api/applications?**', route => route.fulfill({ status: 500, contentType: 'application/json', body: '{\"error\":\"x\",\"message\":\"Injected failure\"}' }), { times: 1 })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 77,
+                        "line": 105
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /Remove filter/ }).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /Remove filter/ }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Remove filter/ }).first()\u001b[22m\n\n\n  103 |   await expect(table.getByText(/[ÉE]glise/i).first()).toBeVisible()\n  104 |   await page.getByRole('switch', { name: 'Overdue only' }).click()\n> 105 |   await expect(page.getByRole('button', { name: /Remove filter/ }).first()).toBeVisible()\n      |                                                                             ^\n  106 |   await page.getByRole('searchbox', { name: /Search reference/ }).fill('zzzz-no-match')\n  107 |   await expect(page.getByText('No applications match')).toBeVisible()\n  108 |   await page.route('**/api/applications?**', route => route.fulfill({ status: 500, contentType: 'application/json', body: '{\"error\":\"x\",\"message\":\"Injected failure\"}' }), { times: 1 })\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:105:77"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:25:13.648Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S5-queue-groups--320e8-hips-empty-and-error-states-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S5-queue-groups--320e8-hips-empty-and-error-states-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 77,
+                    "line": 105
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-3120bf39a215da187ded",
+          "file": "scenarios.spec.js",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "S6 new application: error summary, date parts, value, registration in the first step",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11852,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Leave without registering?')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Leave without registering?') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Leave without registering?')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Leave without registering?')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Leave without registering?') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Leave without registering?')\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:124:62",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 62,
+                      "line": 124
+                    },
+                    "snippet": "  122 |   // Leaving with unsaved changes asks first.\n  123 |   await page.locator('c2-list-item[href=\"/queue\"]').first().click({ force: true }).catch(() => {})\n> 124 |   await expect(page.getByText('Leave without registering?')).toBeVisible()\n      |                                                              ^\n  125 |   await page.getByRole('button', { name: 'Stay' }).click()\n  126 | })\n  127 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 62,
+                        "line": 124
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Leave without registering?')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Leave without registering?') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Leave without registering?')\u001b[22m\n\n\n  122 |   // Leaving with unsaved changes asks first.\n  123 |   await page.locator('c2-list-item[href=\"/queue\"]').first().click({ force: true }).catch(() => {})\n> 124 |   await expect(page.getByText('Leave without registering?')).toBeVisible()\n      |                                                              ^\n  125 |   await page.getByRole('button', { name: 'Stay' }).click()\n  126 | })\n  127 |\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:124:62"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:25:27.497Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S6-new-applicati-ae5f3-istration-in-the-first-step-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S6-new-applicati-ae5f3-istration-in-the-first-step-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 62,
+                    "line": 124
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-7b1b6953cbcb3dc63268",
+          "file": "scenarios.spec.js",
+          "line": 114,
+          "column": 1
+        },
+        {
+          "title": "S7 drawer: details, copy, checklist, route with undo, refusal needs a reason",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 91139,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 52,
+                        "line": 141
+                      },
+                      "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Undo' })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" part=\"action\" class=\"action\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-description-item empty-text=\"Not given\" label=\"Date on the paper form\">…</c2-description-item> from <c2-app-shell tablet-mode=\"side\" close-on-navigate=\"\" navigation-label=\"Main\">…</c2-app-shell> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-description-item empty-text=\"Not given\" label=\"Date on the paper form\">…</c2-description-item> from <c2-app-shell tablet-mode=\"side\" close-on-navigate=\"\" navigation-label=\"Main\">…</c2-app-shell> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n\n  139 |   await drawer.getByRole('button', { name: /approved → Public notice/ }).click()\n  140 |   await expect(page.getByText(/moved to Public notice/)).toBeVisible()\n> 141 |   await page.getByRole('button', { name: 'Undo' }).click()\n      |                                                    ^\n  142 |   await expect.poll(async () => (await call(page, 'GET', `/api/applications/${rows[0].id}`)).json.step_id).toBe('zoning')\n  143 | })\n  144 |\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:141:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:25:39.997Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S7-drawer-detail-5030d-undo-refusal-needs-a-reason-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S7-drawer-detail-5030d-undo-refusal-needs-a-reason-desktop/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-d20b727cb331bacfaeca",
+          "file": "scenarios.spec.js",
+          "line": 128,
+          "column": 1
+        },
+        {
+          "title": "S8 insights: stats with change, area chart, accessible table, week opens the queue",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1687,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Open applications')\nExpected: visible\nError: strict mode violation: getByText('Open applications') resolved to 2 elements:\n    1) <c2-toggletip label=\"How overdue is computed\">…</c2-toggletip> aka getByText('Open applications past the')\n    2) <slot name=\"label\">…</slot> aka getByText('Open applications', { exact: true })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Open applications') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Open applications')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Open applications')\nExpected: visible\nError: strict mode violation: getByText('Open applications') resolved to 2 elements:\n    1) <c2-toggletip label=\"How overdue is computed\">…</c2-toggletip> aka getByText('Open applications past the')\n    2) <slot name=\"label\">…</slot> aka getByText('Open applications', { exact: true })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Open applications') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Open applications')\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:148:53",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 53,
+                      "line": 148
+                    },
+                    "snippet": "  146 |   await signIn(page, 'reviewer')\n  147 |   await page.goto('/insights')\n> 148 |   await expect(page.getByText('Open applications')).toBeVisible()\n      |                                                     ^\n  149 |   await expect(page.locator('c2-area-chart')).toBeVisible()\n  150 |   const table = page.locator('c2-table.weeks-table')\n  151 |   await expect(table.getByRole('row').nth(1)).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 53,
+                        "line": 148
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Open applications')\nExpected: visible\nError: strict mode violation: getByText('Open applications') resolved to 2 elements:\n    1) <c2-toggletip label=\"How overdue is computed\">…</c2-toggletip> aka getByText('Open applications past the')\n    2) <slot name=\"label\">…</slot> aka getByText('Open applications', { exact: true })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Open applications') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Open applications')\u001b[22m\n\n\n  146 |   await signIn(page, 'reviewer')\n  147 |   await page.goto('/insights')\n> 148 |   await expect(page.getByText('Open applications')).toBeVisible()\n      |                                                     ^\n  149 |   await expect(page.locator('c2-area-chart')).toBeVisible()\n  150 |   const table = page.locator('c2-table.weeks-table')\n  151 |   await expect(table.getByRole('row').nth(1)).toBeVisible()\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:148:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:27:11.807Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S8-insights-stat-62561--table-week-opens-the-queue-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S8-insights-stat-62561--table-week-opens-the-queue-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 53,
+                    "line": 148
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-549a2ed63ec9196f7690",
+          "file": "scenarios.spec.js",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "title": "S9 settings: locale and notifications with save bar, persisted",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90118,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 58,
+                        "line": 159
+                      },
+                      "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: 'Language' })\u001b[22m\n\n\n  157 |   await signIn(page, 'reviewer2')\n  158 |   await page.goto('/settings')\n> 159 |   await page.getByRole('combobox', { name: 'Language' }).click()\n      |                                                          ^\n  160 |   await page.getByRole('option', { name: /Tiếng Việt/ }).click()\n  161 |   await expect(page.locator('c2-save-bar')).toHaveAttribute('open', '')\n  162 |   await page.getByRole('button', { name: 'Save settings' }).click()\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:159:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:27:14.100Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S9-settings-loca-9e9be-ons-with-save-bar-persisted-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S9-settings-loca-9e9be-ons-with-save-bar-persisted-desktop/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-e08d5a8fa83d29f9862e",
+          "file": "scenarios.spec.js",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "S10 auth: wrong password, 401 anonymous, 403 wrong role, sessions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4120,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:28:44.867Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-88d17176afe5f685eab5",
+          "file": "scenarios.spec.js",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "title": "S11 notifications: publication and assignment emails and inbox",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2426,
+                  "error": {
+                    "message": "TypeError: (intermediate value).filter is not a function",
+                    "stack": "TypeError: (intermediate value).filter is not a function\n    at expect.poll.timeout (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:56)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:3",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |   const again = (await call(page, 'GET', '/api/permit-types/1/routing')).json\n  198 |   expect((await call(page, 'POST', '/api/permit-types/1/routing/publish', { revision: again.draft.revision })).status).toBe(200)\n> 199 |   await expect.poll(async () => (await mails(request)).filter(m => /routing/i.test(m.subject)).length, { timeout: 15000 }).toBeGreaterThan(0)\n      |                                                        ^\n  200 |   await signIn(page, 'reviewer2')\n  201 |   await page.getByRole('button', { name: /Notifications, \\d+ unread/ }).click()\n  202 |   await expect(page.locator('c2-notification-center')).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "TypeError: (intermediate value).filter is not a function\n\n  197 |   const again = (await call(page, 'GET', '/api/permit-types/1/routing')).json\n  198 |   expect((await call(page, 'POST', '/api/permit-types/1/routing/publish', { revision: again.draft.revision })).status).toBe(200)\n> 199 |   await expect.poll(async () => (await mails(request)).filter(m => /routing/i.test(m.subject)).length, { timeout: 15000 }).toBeGreaterThan(0)\n      |                                                        ^\n  200 |   await signIn(page, 'reviewer2')\n  201 |   await page.getByRole('button', { name: /Notifications, \\d+ unread/ }).click()\n  202 |   await expect(page.locator('c2-notification-center')).toBeVisible()\n    at expect.poll.timeout (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:56)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:28:49.093Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S11-notification-c5c93-assignment-emails-and-inbox-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S11-notification-c5c93-assignment-emails-and-inbox-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-68e1fb9601be65cd4a24",
+          "file": "scenarios.spec.js",
+          "line": 192,
+          "column": 1
+        },
+        {
+          "title": "accessibility of the queue has no serious violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 43500,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:28:52.088Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-12bd72a85d350fa52006",
+          "file": "scenarios.spec.js",
+          "line": 205,
+          "column": 1
+        },
+        {
+          "title": "S2 step inspector: team type-ahead, target range, generated settings, unsaved guard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 981,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('app-step-inspector').getByText('The target cannot be below 0 days.')\nExpected: visible\nError: strict mode violation: locator('app-step-inspector').getByText('The target cannot be below 0 days.') resolved to 2 elements:\n    1) <span>…</span> aka getByText('The target cannot be below 0 days.', { exact: true })\n    2) <span hidden=\"\" id=\"c2-field-description\">…</span> aka getByText('Error: The target cannot be')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('app-step-inspector').getByText('The target cannot be below 0 days.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('app-step-inspector').getByText('The target cannot be below 0 days.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('app-step-inspector').getByText('The target cannot be below 0 days.')\nExpected: visible\nError: strict mode violation: locator('app-step-inspector').getByText('The target cannot be below 0 days.') resolved to 2 elements:\n    1) <span>…</span> aka getByText('The target cannot be below 0 days.', { exact: true })\n    2) <span hidden=\"\" id=\"c2-field-description\">…</span> aka getByText('Error: The target cannot be')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('app-step-inspector').getByText('The target cannot be below 0 days.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('app-step-inspector').getByText('The target cannot be below 0 days.')\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:20:75",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 75,
+                      "line": 20
+                    },
+                    "snippet": "  18 |   const sla = inspector.locator('c2-number-input input').first()\n  19 |   await sla.fill('-1')\n> 20 |   await expect(inspector.getByText('The target cannot be below 0 days.')).toBeVisible()\n     |                                                                           ^\n  21 |   await sla.fill('400')\n  22 |   await expect(inspector.getByText('The target cannot be above 365 days.')).toBeVisible()\n  23 |   await inspector.getByRole('button', { name: 'How the service-level target counts days' }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 75,
+                        "line": 20
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('app-step-inspector').getByText('The target cannot be below 0 days.')\nExpected: visible\nError: strict mode violation: locator('app-step-inspector').getByText('The target cannot be below 0 days.') resolved to 2 elements:\n    1) <span>…</span> aka getByText('The target cannot be below 0 days.', { exact: true })\n    2) <span hidden=\"\" id=\"c2-field-description\">…</span> aka getByText('Error: The target cannot be')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('app-step-inspector').getByText('The target cannot be below 0 days.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('app-step-inspector').getByText('The target cannot be below 0 days.')\u001b[22m\n\n\n  18 |   const sla = inspector.locator('c2-number-input input').first()\n  19 |   await sla.fill('-1')\n> 20 |   await expect(inspector.getByText('The target cannot be below 0 days.')).toBeVisible()\n     |                                                                           ^\n  21 |   await sla.fill('400')\n  22 |   await expect(inspector.getByText('The target cannot be above 365 days.')).toBeVisible()\n  23 |   await inspector.getByRole('button', { name: 'How the service-level target counts days' }).click()\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:20:75"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:15.054Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S2-step-inspecto-42fea-ated-settings-unsaved-guard-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S2-step-inspecto-42fea-ated-settings-unsaved-guard-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 75,
+                    "line": 20
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-473d01e6364b14835a9d",
+          "file": "scenarios.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "S3 handbook: empty state, shortcuts, autosave, outline, publish, reviewer read-only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4289,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:16.660Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-5c788d97b30f7b414df2",
+          "file": "scenarios.spec.js",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "S4 required documents: add, reorder by keyboard, remove with confirmation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 729,
+                  "error": {
+                    "message": "Error: locator.fill: Error: strict mode violation: getByPlaceholder('e.g. Structural calculations') resolved to 2 elements:\n    1) <c2-text-field maxlength=\"200\" placeholder=\"e.g. Structural calculations\"></c2-text-field> aka locator('c2-form-field').filter({ hasText: 'New document' }).locator('c2-text-field')\n    2) <input type=\"text\" class=\"input\" maxlength=\"200\" aria-label=\"New document\" placeholder=\"e.g. Structural calculations\"/> aka getByRole('textbox', { name: 'New document' })\n\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('e.g. Structural calculations')\u001b[22m\n",
+                    "stack": "Error: locator.fill: Error: strict mode violation: getByPlaceholder('e.g. Structural calculations') resolved to 2 elements:\n    1) <c2-text-field maxlength=\"200\" placeholder=\"e.g. Structural calculations\"></c2-text-field> aka locator('c2-form-field').filter({ hasText: 'New document' }).locator('c2-text-field')\n    2) <input type=\"text\" class=\"input\" maxlength=\"200\" aria-label=\"New document\" placeholder=\"e.g. Structural calculations\"/> aka getByRole('textbox', { name: 'New document' })\n\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('e.g. Structural calculations')\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:79:63",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 63,
+                      "line": 79
+                    },
+                    "snippet": "  77 |   await page.goto('/permit-types/2/settings')\n  78 |   const label = `Structural calculations ${test.info().project.name}`\n> 79 |   await page.getByPlaceholder('e.g. Structural calculations').fill(label)\n     |                                                               ^\n  80 |   await page.getByRole('button', { name: 'Add document' }).click()\n  81 |   await expect(page.locator('c2-reorder-list').getByText(label)).toBeVisible()\n  82 |   const docs = async () => (await call(page, 'GET', '/api/permit-types/2')).json.required_docs.map(d => d.label)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 63,
+                        "line": 79
+                      },
+                      "message": "Error: locator.fill: Error: strict mode violation: getByPlaceholder('e.g. Structural calculations') resolved to 2 elements:\n    1) <c2-text-field maxlength=\"200\" placeholder=\"e.g. Structural calculations\"></c2-text-field> aka locator('c2-form-field').filter({ hasText: 'New document' }).locator('c2-text-field')\n    2) <input type=\"text\" class=\"input\" maxlength=\"200\" aria-label=\"New document\" placeholder=\"e.g. Structural calculations\"/> aka getByRole('textbox', { name: 'New document' })\n\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('e.g. Structural calculations')\u001b[22m\n\n\n  77 |   await page.goto('/permit-types/2/settings')\n  78 |   const label = `Structural calculations ${test.info().project.name}`\n> 79 |   await page.getByPlaceholder('e.g. Structural calculations').fill(label)\n     |                                                               ^\n  80 |   await page.getByRole('button', { name: 'Add document' }).click()\n  81 |   await expect(page.locator('c2-reorder-list').getByText(label)).toBeVisible()\n  82 |   const docs = async () => (await call(page, 'GET', '/api/permit-types/2')).json.required_docs.map(d => d.label)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:79:63"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:21.037Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S4-required-docu-826cd-rd-remove-with-confirmation-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S4-required-docu-826cd-rd-remove-with-confirmation-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 63,
+                    "line": 79
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-4fd4ff6c8d4fee96d5e7",
+          "file": "scenarios.spec.js",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "S5 queue: groups, accent-insensitive search, chips, empty and error states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13308,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /Remove filter/ }).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /Remove filter/ }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Remove filter/ }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /Remove filter/ }).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /Remove filter/ }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Remove filter/ }).first()\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:105:77",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 77,
+                      "line": 105
+                    },
+                    "snippet": "  103 |   await expect(table.getByText(/[ÉE]glise/i).first()).toBeVisible()\n  104 |   await page.getByRole('switch', { name: 'Overdue only' }).click()\n> 105 |   await expect(page.getByRole('button', { name: /Remove filter/ }).first()).toBeVisible()\n      |                                                                             ^\n  106 |   await page.getByRole('searchbox', { name: /Search reference/ }).fill('zzzz-no-match')\n  107 |   await expect(page.getByText('No applications match')).toBeVisible()\n  108 |   await page.route('**/api/applications?**', route => route.fulfill({ status: 500, contentType: 'application/json', body: '{\"error\":\"x\",\"message\":\"Injected failure\"}' }), { times: 1 })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 77,
+                        "line": 105
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /Remove filter/ }).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /Remove filter/ }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Remove filter/ }).first()\u001b[22m\n\n\n  103 |   await expect(table.getByText(/[ÉE]glise/i).first()).toBeVisible()\n  104 |   await page.getByRole('switch', { name: 'Overdue only' }).click()\n> 105 |   await expect(page.getByRole('button', { name: /Remove filter/ }).first()).toBeVisible()\n      |                                                                             ^\n  106 |   await page.getByRole('searchbox', { name: /Search reference/ }).fill('zzzz-no-match')\n  107 |   await expect(page.getByText('No applications match')).toBeVisible()\n  108 |   await page.route('**/api/applications?**', route => route.fulfill({ status: 500, contentType: 'application/json', body: '{\"error\":\"x\",\"message\":\"Injected failure\"}' }), { times: 1 })\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:105:77"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:22.317Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S5-queue-groups--320e8-hips-empty-and-error-states-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S5-queue-groups--320e8-hips-empty-and-error-states-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 77,
+                    "line": 105
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-293e273b5eeff9857999",
+          "file": "scenarios.spec.js",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "S6 new application: error summary, date parts, value, registration in the first step",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10964,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Leave without registering?')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Leave without registering?') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Leave without registering?')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Leave without registering?')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Leave without registering?') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Leave without registering?')\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:124:62",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 62,
+                      "line": 124
+                    },
+                    "snippet": "  122 |   // Leaving with unsaved changes asks first.\n  123 |   await page.locator('c2-list-item[href=\"/queue\"]').first().click({ force: true }).catch(() => {})\n> 124 |   await expect(page.getByText('Leave without registering?')).toBeVisible()\n      |                                                              ^\n  125 |   await page.getByRole('button', { name: 'Stay' }).click()\n  126 | })\n  127 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 62,
+                        "line": 124
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Leave without registering?')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Leave without registering?') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Leave without registering?')\u001b[22m\n\n\n  122 |   // Leaving with unsaved changes asks first.\n  123 |   await page.locator('c2-list-item[href=\"/queue\"]').first().click({ force: true }).catch(() => {})\n> 124 |   await expect(page.getByText('Leave without registering?')).toBeVisible()\n      |                                                              ^\n  125 |   await page.getByRole('button', { name: 'Stay' }).click()\n  126 | })\n  127 |\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:124:62"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:36.276Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S6-new-applicati-ae5f3-istration-in-the-first-step-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S6-new-applicati-ae5f3-istration-in-the-first-step-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 62,
+                    "line": 124
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-e5534e9be94a7709359e",
+          "file": "scenarios.spec.js",
+          "line": 114,
+          "column": 1
+        },
+        {
+          "title": "S7 drawer: details, copy, checklist, route with undo, refusal needs a reason",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90978,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 52,
+                        "line": 141
+                      },
+                      "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Undo' })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" part=\"action\" class=\"action\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-description-item empty-text=\"Not given\" label=\"Date on the paper form\">…</c2-description-item> from <c2-app-shell tablet-mode=\"side\" close-on-navigate=\"\" navigation-label=\"Main\">…</c2-app-shell> subtree intercepts pointer events\u001b[22m\n\u001b[2m  8 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-description-item empty-text=\"Not given\" label=\"Date on the paper form\">…</c2-description-item> from <c2-app-shell tablet-mode=\"side\" close-on-navigate=\"\" navigation-label=\"Main\">…</c2-app-shell> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n\n  139 |   await drawer.getByRole('button', { name: /approved → Public notice/ }).click()\n  140 |   await expect(page.getByText(/moved to Public notice/)).toBeVisible()\n> 141 |   await page.getByRole('button', { name: 'Undo' }).click()\n      |                                                    ^\n  142 |   await expect.poll(async () => (await call(page, 'GET', `/api/applications/${rows[0].id}`)).json.step_id).toBe('zoning')\n  143 | })\n  144 |\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:141:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:30:47.878Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S7-drawer-detail-5030d-undo-refusal-needs-a-reason-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S7-drawer-detail-5030d-undo-refusal-needs-a-reason-mobile-375/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-e17890c0329c12eefc13",
+          "file": "scenarios.spec.js",
+          "line": 128,
+          "column": 1
+        },
+        {
+          "title": "S8 insights: stats with change, area chart, accessible table, week opens the queue",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1694,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Open applications')\nExpected: visible\nError: strict mode violation: getByText('Open applications') resolved to 2 elements:\n    1) <c2-toggletip label=\"How overdue is computed\">…</c2-toggletip> aka getByText('Open applications past the')\n    2) <slot name=\"label\">…</slot> aka getByText('Open applications', { exact: true })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Open applications') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Open applications')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Open applications')\nExpected: visible\nError: strict mode violation: getByText('Open applications') resolved to 2 elements:\n    1) <c2-toggletip label=\"How overdue is computed\">…</c2-toggletip> aka getByText('Open applications past the')\n    2) <slot name=\"label\">…</slot> aka getByText('Open applications', { exact: true })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Open applications') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Open applications')\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:148:53",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 53,
+                      "line": 148
+                    },
+                    "snippet": "  146 |   await signIn(page, 'reviewer')\n  147 |   await page.goto('/insights')\n> 148 |   await expect(page.getByText('Open applications')).toBeVisible()\n      |                                                     ^\n  149 |   await expect(page.locator('c2-area-chart')).toBeVisible()\n  150 |   const table = page.locator('c2-table.weeks-table')\n  151 |   await expect(table.getByRole('row').nth(1)).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 53,
+                        "line": 148
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Open applications')\nExpected: visible\nError: strict mode violation: getByText('Open applications') resolved to 2 elements:\n    1) <c2-toggletip label=\"How overdue is computed\">…</c2-toggletip> aka getByText('Open applications past the')\n    2) <slot name=\"label\">…</slot> aka getByText('Open applications', { exact: true })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Open applications') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Open applications')\u001b[22m\n\n\n  146 |   await signIn(page, 'reviewer')\n  147 |   await page.goto('/insights')\n> 148 |   await expect(page.getByText('Open applications')).toBeVisible()\n      |                                                     ^\n  149 |   await expect(page.locator('c2-area-chart')).toBeVisible()\n  150 |   const table = page.locator('c2-table.weeks-table')\n  151 |   await expect(table.getByRole('row').nth(1)).toBeVisible()\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:148:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:32:19.491Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S8-insights-stat-62561--table-week-opens-the-queue-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S8-insights-stat-62561--table-week-opens-the-queue-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 53,
+                    "line": 148
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-6025c45de003ed9f7f11",
+          "file": "scenarios.spec.js",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "title": "S9 settings: locale and notifications with save bar, persisted",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90082,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 58,
+                        "line": 159
+                      },
+                      "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: 'Language' })\u001b[22m\n\n\n  157 |   await signIn(page, 'reviewer2')\n  158 |   await page.goto('/settings')\n> 159 |   await page.getByRole('combobox', { name: 'Language' }).click()\n      |                                                          ^\n  160 |   await page.getByRole('option', { name: /Tiếng Việt/ }).click()\n  161 |   await expect(page.locator('c2-save-bar')).toHaveAttribute('open', '')\n  162 |   await page.getByRole('button', { name: 'Save settings' }).click()\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:159:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:32:21.806Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S9-settings-loca-9e9be-ons-with-save-bar-persisted-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S9-settings-loca-9e9be-ons-with-save-bar-persisted-mobile-375/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-8a01a844485f691315c0",
+          "file": "scenarios.spec.js",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "S10 auth: wrong password, 401 anonymous, 403 wrong role, sessions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3410,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:33:52.539Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-3cc7d7317cdd49230c47",
+          "file": "scenarios.spec.js",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "title": "S11 notifications: publication and assignment emails and inbox",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2031,
+                  "error": {
+                    "message": "TypeError: (intermediate value).filter is not a function",
+                    "stack": "TypeError: (intermediate value).filter is not a function\n    at expect.poll.timeout (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:56)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:3",
+                    "location": {
+                      "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                      "column": 56,
+                      "line": 199
+                    },
+                    "snippet": "  197 |   const again = (await call(page, 'GET', '/api/permit-types/1/routing')).json\n  198 |   expect((await call(page, 'POST', '/api/permit-types/1/routing/publish', { revision: again.draft.revision })).status).toBe(200)\n> 199 |   await expect.poll(async () => (await mails(request)).filter(m => /routing/i.test(m.subject)).length, { timeout: 15000 }).toBeGreaterThan(0)\n      |                                                        ^\n  200 |   await signIn(page, 'reviewer2')\n  201 |   await page.getByRole('button', { name: /Notifications, \\d+ unread/ }).click()\n  202 |   await expect(page.locator('c2-notification-center')).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                        "column": 56,
+                        "line": 199
+                      },
+                      "message": "TypeError: (intermediate value).filter is not a function\n\n  197 |   const again = (await call(page, 'GET', '/api/permit-types/1/routing')).json\n  198 |   expect((await call(page, 'POST', '/api/permit-types/1/routing/publish', { revision: again.draft.revision })).status).toBe(200)\n> 199 |   await expect.poll(async () => (await mails(request)).filter(m => /routing/i.test(m.subject)).length, { timeout: 15000 }).toBeGreaterThan(0)\n      |                                                        ^\n  200 |   await signIn(page, 'reviewer2')\n  201 |   await page.getByRole('button', { name: /Notifications, \\d+ unread/ }).click()\n  202 |   await expect(page.locator('c2-notification-center')).toBeVisible()\n    at expect.poll.timeout (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:56)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:33:56.050Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S11-notification-c5c93-assignment-emails-and-inbox-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/test-results/scenarios-S11-notification-c5c93-assignment-emails-and-inbox-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js",
+                    "column": 56,
+                    "line": 199
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-ca16b52170419e489cb3",
+          "file": "scenarios.spec.js",
+          "line": 192,
+          "column": 1
+        },
+        {
+          "title": "accessibility of the queue has no serious violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 37069,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:33:58.643Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "60c555b5c629d516ed34-21e4467444b3b9abc7d8",
+          "file": "scenarios.spec.js",
+          "line": 205,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.js",
+      "file": "smoke.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 706,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:35.717Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-01104440fda7b1c41a1e",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 217,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:36.434Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-79c3413ac81989de3c3a",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 220,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:29:36.662Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-ded8b26ed024309c7763",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 628,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:34:35.817Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-aba406f741f75952fc9a",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 205,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:34:36.457Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-68318f4ba6509bec11d3",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 194,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T17:34:36.670Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-cf7e680c2db0a625eadd",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T17:24:09.137Z",
+    "duration": 627863.8010000001,
+    "expected": 33,
+    "skipped": 0,
+    "unexpected": 19,
+    "flaky": 0
+  }
+}
