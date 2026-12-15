@@ -15,7 +15,8 @@ app-root { display: block; min-height: 100vh; }
 .outlet { display: block; padding: var(--app-gap); min-width: 0; outline: none; }
 .bottom-nav-wrap { display: none; }
 @media (max-width: 599px) {
-  .bottom-nav-wrap { display: block; position: sticky; bottom: 0; z-index: 5; }
+  .bottom-nav-wrap { display: block; }
+  .bottom-nav-wrap c2-bottom-nav { --c2-bottom-nav--position: fixed; z-index: 20; }
   .hide-phone { display: none; }
   .outlet { padding: 12px 8px 72px; }
 }
@@ -97,3 +98,15 @@ c2-skeleton.fill { display: block; width: 100%; height: 100%; }
 .editor-pane { position: relative; }
 .toc-anchor { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .handbook-editor { display: block; min-height: 100%; }
+c2-card h2[slot="header"], .page h2 { font-size: 1.125rem; margin: 0; }
+.page h3 { font-size: 1rem; margin: 0; }
+.profile { align-items: flex-start; gap: 24px; }
+.profile-avatar { --c2-avatar--size: 72px; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.inspector-head { justify-content: space-between; }
+.inspector-head h2 { flex: 1 1 auto; min-width: 0; }
+.add-doc { align-items: flex-end; }
+.add-doc c2-form-field { flex: 1 1 220px; }
+.doc-list-editor .doc-row { border: 1px solid var(--c2-theme--color-outline-variant, #e4e4e7); border-radius: 8px; background: var(--c2-theme--color-surface); }
+.doc-list-editor { --c2-reorder-list--container-gap: 6px; }
+.add-step { touch-action: none; }

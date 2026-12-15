@@ -125,7 +125,7 @@ class Insights extends AppElement {
       <c2-card class="chart-card">
         <h2 slot="header">Applications per week</h2>
         ${empty ? html`<c2-status-panel status="empty" heading="No applications in this period" description="No application was received or decided in these weeks. Choose a longer period or another permit type."></c2-status-panel>` : html`
-        <c2-area-chart class="chart" aria-label="Applications received and decided per week" .data=${rows} x-field="x" x-type="time" label-field="label" curve="linear" fill-opacity="0.25"
+        <c2-area-chart class="chart" aria-label="Applications received and decided per week" .data=${rows} x-field="x" x-type="time" curve="linear" fill-opacity="0.25"
           tooltip="axis" legend="bottom" locale=${locale()} ?loading=${!d} y-min="0" @point-click=${e => { const i = e.detail?.index ?? e.detail?.dataIndex; if (rows[i]) this.openWeek(rows[i]) }}>
           <c2-chart-series field="received" label="Received" .format=${v => fmtNumber(v)}></c2-chart-series>
           <c2-chart-series field="decided" label="Decided" .format=${v => fmtNumber(v)}></c2-chart-series>
