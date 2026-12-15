@@ -92,12 +92,15 @@ test('E2 rapid filter churn ends in one consistent state that survives a reload'
     url: Object.fromEntries([...new URL(page.url()).searchParams].filter(([k]) => k !== 'open').sort()),
     total: await page.getByTestId('row-total').textContent(),
     counts: await groupCounts(page),
-    rows: await rowRefs(page)
+    rows: await rowRefs(page),
+    // the sort in the URL is what the table applies: header state and row order
+    dueSort: await table(page).getByRole('columnheader', { name: /^Due/ }).getAttribute('aria-sort')
   })
   const before = await snapshot()
   expect(before.url.type).toBeUndefined()
   expect(before.url.overdue).toBe('1')
   expect(before.url.sort).toBe('due_at:asc')
+  expect(before.dueSort).toBe('ascending')
   expect(before.counts).toEqual(expectedCounts(expected))
   await page.reload()
   await expect(page.getByTestId('row-total')).toHaveText(`${expected.length} applications`)
@@ -273,6 +276,7 @@ test('E6 on a slow network placeholders hold the space, controls answer and acti
   // queue: the table shows its loading placeholder at once; the overdue switch answers while loading
   await page.goBack()
   await expect(table(page)).toHaveAttribute('loading', '', { timeout: 1000 })
+  await expect(page.getByTestId('queue-skeleton')).toBeVisible({ timeout: 1000 })
   const t0 = Date.now()
   await page.getByTestId('overdue-filter').click()
   await expect(page.getByTestId('overdue-filter')).toHaveJSProperty('checked', true)

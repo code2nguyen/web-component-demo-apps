@@ -16,7 +16,11 @@ test('S5 reviewer works the grouped queue: groups, search, filters, sorting, emp
   const slow = await delayResponses(page, '**/api/applications?**', 1200)
   await page.goto('/queue')
   await expect(table(page)).toHaveAttribute('loading', '')
+  // placeholder step bands and rows shaped like the grouped queue, not a lone spinner
+  await expect(page.getByTestId('queue-skeleton')).toBeVisible()
+  await expect(page.getByTestId('queue-skeleton').locator('.queue-skeleton__band')).toHaveCount(3)
   await expect(bodyRows(page).first()).toBeVisible({ timeout: 10000 })
+  await expect(page.getByTestId('queue-skeleton')).toBeHidden()
   await page.unroute('**/api/applications?**')
   expect(slow.requests).toBeGreaterThan(0)
   const all = (await reviewer.get('/api/applications')).body.rows
@@ -84,9 +88,14 @@ test('S5 reviewer works the grouped queue: groups, search, filters, sorting, emp
   const byReceived = [...inGroup].sort((a, b) => new Date(a.received_at) - new Date(b.received_at))
   const shownRec = (await rowRefs(page)).slice(0, Math.min(5, byReceived.length))
   expect(shownRec.map(ref => inGroup.find(r => r.reference === ref)?.received_at)).toEqual(byReceived.slice(0, shownRec.length).map(r => r.received_at))
-  const longCell = table(page).locator('[title]').filter({ hasText: /./ }).first()
-  await expect(longCell).toHaveAttribute('title', /.+/)
-  if (!testInfo.project.name.includes('375')) await longCell.hover()
+  // clipped cells reveal their full value with a c2-tooltip (text from data-tooltip), not a native title
+  const longCell = table(page).locator('span.cell[data-tooltip]').filter({ hasText: /./ }).first()
+  await expect(longCell).toHaveAttribute('data-tooltip', /.+/)
+  await expect(longCell.locator('c2-tooltip')).toHaveCount(1)
+  if (!testInfo.project.name.includes('375')) {
+    await longCell.hover()
+    await expect(longCell.locator('c2-tooltip')).toHaveJSProperty('showing', true)
+  }
 
   // 5. empty result explains how to clear filters; a failed load offers a working retry
   await search.fill('zzqqxx-nothing')

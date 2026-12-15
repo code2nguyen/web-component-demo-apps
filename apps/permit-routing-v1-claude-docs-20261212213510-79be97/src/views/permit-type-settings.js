@@ -24,6 +24,10 @@ import { session } from '../lib/session.js'
 import { icons } from '../lib/icons.js'
 import { toast, toastError, errorPanel, guardUnsaved } from '../lib/ui.js'
 
+// With <form novalidate>, c2-form only re-checks every field's constraints (required, length) before
+// valid-submit when a validator is set, so each form passes one that adds no errors of its own.
+const checkFields = () => ({})
+
 export default function permitTypeSettings(root, params) {
   const s = { pt: null, docs: null, error: null, draft: null, saving: false, adding: false, busy: false }
   let destroyed = false
@@ -142,7 +146,7 @@ export default function permitTypeSettings(root, params) {
       <div class="settings-cards">
         <c2-card>
           <h2 slot="header">Details</h2>
-          ${!pt ? html`<c2-skeleton variant="text" lines="3"></c2-skeleton>` : html`<c2-form @valid-submit=${e => { e.detail.waitUntil?.(saveDetails()) }}>
+          ${!pt ? html`<c2-skeleton variant="text" lines="3"></c2-skeleton>` : html`<c2-form .validator=${checkFields} @valid-submit=${e => { e.detail.waitUntil?.(saveDetails()) }}>
             <form novalidate>
               <c2-form-field label="Name" counter>
                 <c2-text-field name="name" required maxlength="200" .value=${s.draft.name} @input=${e => { s.draft.name = e.target.value; draw() }}></c2-text-field>

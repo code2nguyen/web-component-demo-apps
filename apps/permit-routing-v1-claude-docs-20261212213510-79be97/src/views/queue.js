@@ -158,16 +158,26 @@ export default function queueView(root) {
   const groupBy = [{ field: 'step_label', sort: (a, b) => rank(a) - rank(b) || String(a).localeCompare(String(b)) }]
   const now = () => Date.now()
   const isOverdue = r => r.due_at && !r.decided_at && new Date(r.due_at).getTime() < now()
+  // The table re-sorts and regroups its 5,000 rows whenever sortModel or expandedGroups receive a new array,
+  // so both are memoised: each draw hands the table the same array until the URL or the rows change.
+  let sortMemo = { key: null, value: [] }
   const sortModel = () => {
     const s = params().sort
-    if (!s) return []
+    if (s === sortMemo.key) return sortMemo.value
     const [field, direction] = s.split(':')
-    return [{ field, direction: direction === 'desc' ? 'desc' : 'asc' }]
+    sortMemo = { key: s, value: s && field ? [{ field, direction: direction === 'desc' ? 'desc' : 'asc' }] : [] }
+    return sortMemo.value
   }
+  let expandedMemo = { closed: null, rows: null, value: [] }
   const expanded = () => {
+    const closedKey = params().closed.join('|')
+    if (expandedMemo.closed === closedKey && expandedMemo.rows === state.rows) return expandedMemo.value
     const closed = new Set(params().closed)
     const labels = [...new Set(state.rows.map(r => r.step_label))]
-    return labels.filter(l => !closed.has(l)).map(l => `step_label=${l}`)
+    const value = labels.filter(l => !closed.has(l)).map(l => `step_label=${l}`)
+    const same = value.length === expandedMemo.value.length && value.every((v, i) => v === expandedMemo.value[i])
+    expandedMemo = { closed: closedKey, rows: state.rows, value: same ? expandedMemo.value : value }
+    return expandedMemo.value
   }
   const onToggle = e => {
     const label = e.detail.group?.value ?? e.detail.key.replace(/^step_label=/, '')
@@ -181,13 +191,14 @@ export default function queueView(root) {
   const renderGroup = g => {
     const overdue = g.rows.filter(isOverdue).length
     return html`<span class="group-label" style="display:inline-flex;gap:8px;align-items:center;min-width:0;max-width:100%" data-testid="group-label" data-step=${g.value}>
-      <span class="group-name" style=${`${ELLIPSIS};font-weight:600;max-width:min(60ch, 60vw)`} title=${g.value}>${g.value}</span>
+      <span class="group-name" style=${`${ELLIPSIS};font-weight:600;max-width:min(60ch, 60vw)`} data-tooltip=${g.value}>${g.value}<c2-tooltip placement="top-start"></c2-tooltip></span>
       <c2-badge tone="neutral" data-testid="group-count" aria-label=${`${g.rows.length} applications`}>${g.rows.length}</c2-badge>
       ${overdue ? html`<c2-badge tone="danger" data-testid="group-overdue">${overdue} overdue</c2-badge>` : html`<span class="muted" style="color:#5f6368" data-testid="group-overdue">0 overdue</span>`}
     </span>`
   }
-  const cellText = ({ value }) => value ? html`<span class="cell" style=${ELLIPSIS} title=${value} dir="auto">${value}</span>` : html`<span class="muted" style="color:#5f6368">—</span>`
-  const cellRef = ({ value }) => html`<span class="cell mono" style=${`${ELLIPSIS};font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace;font-size:0.85em`} title=${value}>${value}</span>`
+  // The full value of a clipped cell is shown by a c2-tooltip; its text comes from data-tooltip so the cell's own text stays the value alone.
+  const cellText = ({ value }) => value ? html`<span class="cell" style=${ELLIPSIS} data-tooltip=${value} dir="auto">${value}<c2-tooltip placement="top-start" data-testid="cell-tooltip"></c2-tooltip></span>` : html`<span class="muted" style="color:#5f6368">—</span>`
+  const cellRef = ({ value }) => html`<span class="cell mono" style=${`${ELLIPSIS};font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace;font-size:0.85em`}>${value}</span>`
   const cellDate = ({ value }) => value ? html`<c2-format-date date=${value} date-style="medium"></c2-format-date>` : html`<span class="muted" style="color:#5f6368">—</span>`
   const cellDue = ({ row }) => {
     if (row.decided_at) return html`<c2-status-light tone="neutral">Decided</c2-status-light>`
@@ -256,7 +267,7 @@ export default function queueView(root) {
     </c2-chip-group>` : nothing}
     <div class="queue-wrap">
       <c2-group-table class="queue-table" group-display="band" aria-label="Application queue" row-key="id" selection="multiple" checkbox-selection
-        .groupBy=${groupBy} .rows=${state.rows} .value=${state.selected} .sort=${sortModel()} .expandedGroups=${expanded()} .renderGroup=${renderGroup}
+        .groupBy=${groupBy} .rows=${state.rows} .value=${state.selected} .sortModel=${sortModel()} .expandedGroups=${expanded()} .renderGroup=${renderGroup}
         ?loading=${state.loading} error=${state.error ? state.error.message : ''} row-height="44"
         @group-toggle=${onToggle}
         @sort-change=${e => { const s = e.detail.sort?.[0] ?? e.detail.model?.[0]; setQuery({ sort: s ? `${s.field}:${s.direction}` : null }) }}
@@ -270,13 +281,19 @@ export default function queueView(root) {
         <c2-table-column field="permit_type" header="Permit type" width="1.6fr" min-width="120" .renderCell=${cellText}></c2-table-column>
         <c2-table-column field="district" header="District" width="1fr" min-width="100" .renderCell=${cellText}></c2-table-column>
         <c2-table-column field="received_at" header="Received" width="130px" sortable .renderCell=${cellDate}></c2-table-column>
-        <c2-table-column field="due_at" header="Due" width="190px" sortable .renderCell=${cellDue}></c2-table-column>
+        <c2-table-column field="due_at" header="Due" width="236px" sortable .renderCell=${cellDue}></c2-table-column>
         <c2-table-column field="project_value_cents" header="Declared value" width="150px" align="end" .renderCell=${cellValue}></c2-table-column>
         <c2-table-column field="assignee" header="Assignee" width="1fr" min-width="100" .renderCell=${cellText}></c2-table-column>
         <c2-status-panel slot="empty" status="neutral" heading=${filtered ? 'No application matches' : 'The queue is empty'} heading-level="2"
           description=${filtered ? 'No application matches the search and filters. Clear them to see the whole queue.' : 'Registered applications appear here, grouped by routing step.'} data-testid="queue-empty">
           ${filtered ? html`<c2-button slot="actions" @click=${clearAll}>Clear search and filters</c2-button>` : nothing}
         </c2-status-panel>
+        <div slot="loading" class="queue-skeleton" aria-busy="true" data-testid="queue-skeleton">
+          ${[5, 3, 4].map((n, g) => html`<div class="queue-skeleton__group">
+            <c2-skeleton variant="text" class="queue-skeleton__band" label=${g === 0 ? 'Loading the queue' : ''}></c2-skeleton>
+            ${Array.from({ length: n }, () => html`<div class="queue-skeleton__row"><c2-skeleton variant="text"></c2-skeleton><c2-skeleton variant="text"></c2-skeleton><c2-skeleton variant="text"></c2-skeleton><c2-skeleton variant="text"></c2-skeleton></div>`)}
+          </div>`)}
+        </div>
         <c2-status-panel slot="error" status="error" heading="The queue could not be loaded" description=${state.error?.message ?? ''} heading-level="2" data-testid="queue-error">
           <c2-button slot="actions" @click=${() => load()}>Retry</c2-button>
         </c2-status-panel>

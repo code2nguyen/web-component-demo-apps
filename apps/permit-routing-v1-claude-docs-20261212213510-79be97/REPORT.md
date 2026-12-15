@@ -41,7 +41,7 @@ The UI/backend split is 77% UI (2,823 UI lines and 848 backend lines of 3,671), 
 | Insights | c2-area-chart + c2-chart-series, c2-date-selector, c2-stat + c2-delta, c2-card, c2-toggletip | Keyboard cursor wrapper over the chart (c2n gap) |
 | Settings / account | c2-form, c2-select, c2-choice-matrix + c2-switch, c2-save-bar; c2-avatar, c2-password-field, c2-relative-time, c2-confirm-dialog | |
 
-Loading uses c2-skeleton sized like the content, plus c2-navigation-progress between screens. Empty and error states use c2-status-panel with a retry or a way back. Action feedback uses c2-toast.
+Loading uses c2-skeleton sized like the content, plus c2-navigation-progress between screens. Since round 1 the queue uses c2-skeleton step bands and rows in the c2-group-table `loading` slot; before, it showed the table's default spinner. Empty and error states use c2-status-panel with a retry or a way back. Action feedback uses c2-toast.
 
 c2n gaps met in complex UI:
 
@@ -91,7 +91,7 @@ Misses (ai.json `discoveryReview`):
 
 - **c2-side-nav (found-rejected).** It read as a second layout shell next to c2-app-shell, so I used c2-list-item rows in the shell's navigation slot. It now sits inside the shell's main area, and the shell's own navigation column is collapsed.
 - **c2-popconfirm (not-searched).** For "confirm" I stopped at c2-confirm-dialog. Removing a required document now uses an anchored c2-popconfirm (Keep/Remove), covered in S4.
-- **c2-tooltip (found-rejected).** I relied on the c2-icon-button `tooltip` attribute, which renders a c2-tooltip in its shadow root. Clamped permit type names and the drawer title now carry an explicit c2-tooltip (E10 hovers it).
+- **c2-tooltip (found-rejected).** I relied on the c2-icon-button `tooltip` attribute, which renders a c2-tooltip in its shadow root. Clamped permit type names and the drawer title now carry an explicit c2-tooltip (E10 hovers it). After round 1, the queue text cells and step names also carry a c2-tooltip instead of a `title` attribute (S5, R1-6).
 
 ## Libraries and custom code
 
@@ -157,26 +157,26 @@ No c2n gap was met on the auth screens.
 
 ## Test strategy and evidence
 
-There is one Playwright workflow test per scenario and per edge case, run on desktop and at 375px (48 tests including the starter smoke tests). There are no unit tests. Commands:
+There is one Playwright workflow test per scenario and per edge case, plus six tests for the Product Owner round 1 corrections (`e2e/r1-corrections.spec.js`), run on desktop and at 375px (60 tests including the starter smoke tests; R1-6 is desktop-only and skipped at 375px). There are no unit tests. Commands:
 
 - `node tools/trial.mjs check <id> --phase first|final`, which runs `npm run build`, `npm test` and `npm run test:e2e`
 - `npm run test:perf` through `trial.mjs perf`
 
 | Req | Scenarios / edge cases | First attempt | Final |
 | --- | --- | --- | --- |
-| R1 | S1, E3, E5–E8, E10 | pass | pass |
+| R1 | S1, E3, E5–E8, E10, R1-4 | pass | pass |
 | R2 | S2, E9 | pass | pass |
 | R3 | S3, E6, E7 | pass | pass |
 | R4 | S4 | **fail**: touch reorder at 375px, the dragged row was below the fold | pass |
-| R5 | S5, E1–E4, E6, E8, E9 | pass | pass |
+| R5 | S5, E1–E4, E6, E8, E9, R1-1, R1-2, R1-6 | pass | pass |
 | R6 | S6, E5, E9 | pass | pass |
 | R7 | S7, E4–E8, E10 | pass | pass |
 | R8 | S8 | pass | pass |
 | R9 | S9, S1, E10 | pass | pass |
-| R10 | S10 | pass | pass |
-| R11 | S11, E5 | pass | pass |
+| R10 | S10, R1-3 | pass | pass |
+| R11 | S11, E5, R1-5 | pass | pass |
 
-Evidence: [evidence/first-e2e.txt](evidence/first-e2e.txt), [evidence/first-e2e.json](evidence/first-e2e.json), [evidence/final-3-e2e.txt](evidence/final-3-e2e.txt), [evidence/final-3-e2e.json](evidence/final-3-e2e.json).
+Evidence: [evidence/first-e2e.txt](evidence/first-e2e.txt), [evidence/first-e2e.json](evidence/first-e2e.json), [evidence/final-3-e2e.txt](evidence/final-3-e2e.txt), [evidence/final-3-e2e.json](evidence/final-3-e2e.json) (before the Product Owner review), [evidence/final-4-e2e.txt](evidence/final-4-e2e.txt), [evidence/final-4-e2e.json](evidence/final-4-e2e.json) (after correction cycle 1: 59 passed, 1 skipped).
 
 First-attempt check: 40 of 48 tests passed. The failures were:
 
@@ -192,7 +192,7 @@ Fixes:
 
 Accessibility:
 
-- axe on the start page.
+- axe on the start page, and (since round 1) on the queue, insights, settings, routing, handbook, account and new-application screens at both widths (R1-4).
 - Keyboard reachability.
 - Overflow audits (`e2e/chaos.js`) at 375px in E10 and the smoke tests.
 
@@ -233,20 +233,27 @@ Setup:
 
 - **Dataset:** `npm run seed:perf`, 5,000 applications (3,000 in one step, 2,000 in one district), a 40-step routing and a 3,000-word handbook.
 - **Environment:** Playwright Chromium (Playwright 1.63), 4x CPU throttling, Intel Xeon @ 2.10GHz, desktop 1366×768 plus 375×740.
-- **Evidence:** [evidence/perf-3.jsonl](evidence/perf-3.jsonl), [evidence/perf-3.txt](evidence/perf-3.txt).
+- **Evidence:** [evidence/perf-4.jsonl](evidence/perf-4.jsonl), [evidence/perf-4.txt](evidence/perf-4.txt). This run follows the correction cycle 1 final check ([evidence/final-4-e2e.json](evidence/final-4-e2e.json)) on the same source digest (`15c33500…`). The previous run is in [evidence/perf-3.txt](evidence/perf-3.txt).
 
-Result: 2 of 8 budgets met on desktop (P1, P4).
+Result: 2 of 8 budgets met on desktop (P1, P4), as before round 1.
 
-| ID | Budget (p95) | Desktop measured | 375px | Result |
-| --- | --- | --- | --- | --- |
-| P1 load queue | LCP ≤ 2500, CLS ≤ 0.1, usable ≤ 3000 | LCP 900, CLS 0, usable 1647 (TBT 954) | LCP 1008, usable 1615 | pass |
-| P2 overdue + district | complete ≤ 300, INP ≤ 200, frame ≤ 200, forced ≤ 50 | complete 318 (p50 272), INP 88, frame 167, forced 43, shift 0 | complete 255, frame 133 | **miss** (complete) |
-| P3 open drawer | complete ≤ 150, INP ≤ 200, frame ≤ 200, forced ≤ 50 | complete 366 (p50 301), INP 248, frame 217, forced 95, style 128 | not measured (cell click at 375) | **miss** |
-| P4 type in handbook | complete ≤ 50 | complete 23.6, INP 48, frame 17, forced 0 | complete 26.6 | pass |
-| P5 drag a step | complete ≤ 50, frame ≤ 200, forced ≤ 50 | complete 214 (p50 112), frame 117, forced 80, style 117 | not measured (drag start at 375) | **miss** |
-| P6 queue → insights → queue | complete ≤ 1000, frame ≤ 150, forced ≤ 50, probe ≤ 100 | complete 1119, frame 367, forced 146, probe 289 | complete 1061, probe 265 | **miss** |
-| P7 refresh while typing | complete ≤ 1500, frame ≤ 100, probe ≤ 50 | complete 301, frame 100, shift 0.011, probe 97.6 | probe 67 | **miss** (probe delay) |
-| P8 drawer slide | frame ≤ 20, max ≤ 50, dropped ≤ 5%, no layout animation | frame 167, max 233, dropped 31%, layout animations 0 (only `color` on c2-tab) | not measured | **miss** |
+| ID | Budget (p95) | Desktop measured (perf-4) | Desktop before (perf-3) | 375px | Result |
+| --- | --- | --- | --- | --- | --- |
+| P1 load queue | LCP ≤ 2500, CLS ≤ 0.1, usable ≤ 3000 | LCP 1124, CLS 0, usable 1969 | LCP 900, usable 1647 | LCP 1024, usable 1805 | pass |
+| P2 overdue + district | complete ≤ 300, INP ≤ 200, frame ≤ 200, forced ≤ 50 | complete 388 (p50 332), INP 104, frame 200, forced 43 | complete 318 | complete 296, frame 150 | **miss** (complete) |
+| P3 open drawer | complete ≤ 150, INP ≤ 200, frame ≤ 200, forced ≤ 50 | complete 336 (p50 293), INP 248, frame 217, forced 83, style 161 | complete 366, INP 248, forced 95 | not measured | **miss** |
+| P4 type in handbook | complete ≤ 50 | complete 32.1, INP 40, frame 17 | complete 23.6 | complete 34.2 | pass |
+| P5 drag a step | complete ≤ 50, frame ≤ 200, forced ≤ 50 | complete 237 (p50 129), frame 133, forced 79 | complete 214, forced 80 | not measured | **miss** |
+| P6 queue → insights → queue | complete ≤ 1000, frame ≤ 150, forced ≤ 50, probe ≤ 100 | complete 1381, frame 467, forced 213, probe 373 | complete 1119, frame 367, probe 289 | complete 1383, probe 396 | **miss** (worse) |
+| P7 refresh while typing | complete ≤ 1500, frame ≤ 100, probe ≤ 50 | complete 248, frame 100, probe 75.9 | complete 301, probe 97.6 | complete 325, probe 117 | **miss** (probe delay, improved) |
+| P8 drawer slide | frame ≤ 20, max ≤ 50, dropped ≤ 5%, no layout animation | frame 167, max 250, dropped 19%, layout animations 0 | frame 167, max 233, dropped 31% | not measured | **miss** |
+
+Round 1 performance work:
+
+- **Memoised table inputs.** `sortModel` and `expandedGroups` were new arrays on every queue draw, so c2-group-table re-sorted and regrouped all 5,000 rows each time (a row click, a toggle, a background refresh). They are now memoised. In the targeted perf runs, P7 dropped from complete 554 ms and probe 233 ms to about 250 ms and 76 ms.
+- **Drawer.** It builds its tabbed body after the 280 ms slide, fetches the handbook after the slide, and renders the handbook and activity tabs on their first visit. P3 improved slightly (366 to 336 ms) and P8 dropped fewer frames (31% to 19%).
+- **What remains is mostly in c2-sheet.** A CPU profile shows `showModal()` at about 75 ms per opening at 4x throttling. That is the cost of inerting a page of about 3,000 elements, and c2-sheet has no non-modal mode (proposal 13).
+- **P6 got worse (1119 to 1381 ms).** The likely cause is the queue re-mount, which now also mounts a c2-tooltip in each visible text cell (about 90) and the skeleton slot. P2 also varies between runs: 318 before, 388 here, 333 in a targeted run of the same build. I did not take this further in this cycle.
 
 Techniques used:
 
@@ -258,14 +265,14 @@ Techniques used:
 
 Causes of the misses:
 
-- **P2 and P7.** Regrouping 5,000 rows on the client in c2-group-table, whose grouping does not apply to a `dataSource`.
-- **P3 and P8.** The drawer renders c2-tabs, c2-description-list, c2-timeline and several c2-autocomplete instances while c2-sheet slides in, about 118 ms of style recalculation in one frame.
+- **P2 and P7.** Regrouping 5,000 rows on the client in c2-group-table, whose grouping does not apply to a `dataSource`. Since round 1 this happens only when the rows or the URL change.
+- **P3 and P8.** Opening the modal c2-sheet (`showModal()` inerts the whole page) is the largest single task. The heavy drawer body is now deferred until after the slide.
 - **P5.** c2-flow re-renders every node and edge on each pointer move.
 - **P6.** Re-mounting the 5,000-row queue and the c2-area-chart on navigation.
 
 Mobile P3, P5 and P8 did not measure: the cell click, the drag start and the drawer open helper did not fit the 375px layout of the perf tests.
 
-Source digest: an earlier perf run did not match the final check because the trial digest also hashed the gitignored PostgreSQL cluster in `.data/pg`, which changes on every database write. The tool now excludes local service data from the digest (tools/review.mjs, commit 031e3c5). The final check ([evidence/final-3-e2e.json](evidence/final-3-e2e.json), 48/48) and this perf run were rerun on identical source.
+Source digest: an earlier perf run did not match the final check because the trial digest also hashed the gitignored PostgreSQL cluster in `.data/pg`, which changes on every database write. The tool now excludes local service data from the digest (tools/review.mjs, commit 031e3c5). The final check ([evidence/final-4-e2e.json](evidence/final-4-e2e.json), 59 passed and 1 skipped) and this perf run (perf-4) use the same source digest.
 
 Bundle: JS 2,397,935 bytes gzip in total across all lazy chunks. Most of it is CodeMirror language packs pulled in by c2-page-editor's code blocks and loaded only on the handbook screen. CSS is 31,559 bytes gzip. c2n version 1.0.36.
 
@@ -324,7 +331,25 @@ Excluded by docs mode. Docs condition: no MCP was available. Searching custom-el
 
 ## Product Owner review
 
-The Product Owner acceptance review was not run in this developer session; the brief excludes review-start, review and finish. No review.json exists yet, and `trial.mjs validate` reports only that missing review.
+**Round 1: rejected** ([review.json](review.json), `review/`). This counts as correction cycle 1. Failed criteria: S5, E2, E6, R5, R1/R3/R7 (via E6), experience moments, UI patterns, UX heuristics, keyboard, accessibility, data variance, edge cases and performance. The findings and the fixes:
+
+| Finding | Cause | Fix | Test |
+| --- | --- | --- | --- |
+| The queue shows only a spinner while it loads (S5, E6, loading moment) | c2-group-table's default `loading` slot is a c2-spinner | The `loading` slot holds c2-skeleton step bands and rows shaped like the grouped queue, with `aria-busy` | S5, E6, R1-1 |
+| After rapid filter and sort changes and a reload, the URL keeps `sort=due_at:asc` but the table shows `aria-sort="none"` and unsorted rows (E2) | The binding was `.sort=${…}`; the property is `sortModel` (only the attribute is `sort`), so the URL sort was never applied | `.sortModel=${…}`, memoised | E2 (now also checks aria-sort), R1-2 (reload and a shared `desc` link) |
+| Enter in the sign-in email or password field does not submit | The inputs are in the fields' shadow roots, so native implicit submission never reaches the form. A second defect was found while fixing it: with `<form novalidate>` and no `validator`, c2-form skipped the field checks and an empty password was sent to the server | A keydown handler calls `c2-form.submit()`; every c2-form passes a validator that adds no errors, so the required checks run | R1-3 (desktop and 375px) |
+| axe serious: account button name lacks its visible initials | `aria-label="Account menu for …"` | `"RR, account menu for …"` | R1-4 |
+| axe serious: insights period trigger name differs from its visible dates | `"Period: … to …"` | The name starts with the visible dates | R1-4 |
+| axe serious: brand link has no name at 375px | The text is hidden below 600px | `aria-label="Permit routing studio"` | R1-4 |
+| axe serious: current side-nav item contrast on desktop | Default current colour on the selected tint | `--c2-list-item__current--color: #1e3a9a` | R1-4 |
+| axe serious inside c2-select, c2-phone-input, c2-address-field | The internal button is named by the field label, not its visible value | Not fixable from the app: recorded as a c2n gap with a reproduction | R1-4 (filtered as c2n-internal) |
+| (found in round 1 testing) axe on /account: nested interactive session rows, avatar trigger name | Revoke button inside a c2-list-item, which is itself a button; c2-avatar's own trigger name | Session rows are plain rows now; the avatar trigger is recorded as a c2n gap | R1-4, S10 |
+| Inbox messages truncated with no way to read them | c2-notification-center clamps the body to one line | `c2-notification-center::part(body)` wraps | R1-5 |
+| Queue Due column clips dates ("11/19/2") at 1280px | 190px was too narrow for "Overdue N d" plus the date | 236px | R1-6 (1280px, overflow audit) |
+| Queue cells use a plain `title` attribute | — | Text cells and group names carry a c2-tooltip with its text from `data-tooltip` | S5, R1-6 |
+| Performance misses | See [Performance and bundle](#performance-and-bundle) | Memoised table inputs; drawer body after the slide | perf run |
+
+The round 2 review has not run yet; the developer brief excludes review-start and review.
 
 ## Proposed c2n improvements
 
@@ -357,6 +382,25 @@ The Product Owner acceptance review was not run in this developer session; the b
    - Reproduction: overriding the host with `display: block` and a fixed height leaves the inner viewport unbounded. All 5,000 rows render (queue paint about 11 s instead of 0.5 s) while `isVirtualized` still reports true.
    - Suggested fix: warn in the docs, or bound the viewport whatever the host display.
    - Evidence: `src/style.css`, evidence/perf-3.jsonl P1.
+8. **P1 Enter in c2-text-field / c2-password-field does not submit the form.**
+   - Reproduction: a c2-form with a c2-text-field and a submit c2-button; type and press Enter. Neither valid-submit nor invalid-submit fires.
+   - Suggested fix: implicit submission through the form-associated control (`form.requestSubmit()` on Enter).
+   - Verification: R1-3 passes without the sign-in keydown handler.
+   - Evidence: `src/views/sign-in.js`.
+9. **P1 label-in-name inside c2-select, c2-phone-input and c2-address-field.**
+   - Reproduction: `<c2-form-field label="Permit type"><c2-select placeholder="Choose a permit type">…</c2-select></c2-form-field>`, then run axe. Result: label-content-name-mismatch on `c2-select > #button`. The same happens on `c2-phone-input > .country` and on the country select of c2-address-field.
+   - Suggested fix: name the button by label plus value (`aria-labelledby`) instead of `aria-label`.
+   - Verification: R1-4 passes without its c2n-internal filter.
+10. **P2 c2-avatar editable trigger name.** It is named "Change profile picture…" but shows initials, which is a label-content-name-mismatch.
+11. **P2 c2-form with `<form novalidate>` skips field checks unless a `validator` is set.**
+    - Reproduction: a required c2-password-field left empty, then submit. `valid-submit` fires.
+    - Suggested fix: always run the field checks, or document the requirement.
+    - Evidence: `checkFields` in `src/views/sign-in.js`, `account.js`, `permit-type-settings.js`.
+12. **P2 c2-notification-center long bodies.** They are cut to one line with no tooltip or expand control. Suggested fix: a line-clamp variable or an expand toggle. The app unclamps them through `::part(body)` (R1-5).
+13. **P2 non-modal c2-sheet.**
+    - Cost: `showModal()` inerts the whole page, about 75 ms of style work per opening at 4x throttling on a page of about 3,000 elements. This is most of what is left of P3 and P8.
+    - Suggested fix: offer a non-modal side sheet for detail panels.
+14. **P3 `sort` vs `sortModel`.** On c2-table and c2-group-table, a `.sort` property binding is silently ignored. Suggested fix: alias it or warn in dev builds.
 
 ## Proposed new c2n components
 

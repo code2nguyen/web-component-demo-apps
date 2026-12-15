@@ -41,6 +41,17 @@ c2-button.danger { --c2-button__container--background-color: var(--c2-color-erro
 .group-label { display: inline-flex; gap: 8px; align-items: center; min-width: 0; max-width: 100%; }
 .group-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 46ch; font-weight: 600; }
 .queue-wrap { position: relative; }
+/* loading placeholder shaped like the grouped queue: step bands, then rows of cells */
+.queue-skeleton { display: flex; flex-direction: column; gap: 14px; width: 100%; box-sizing: border-box; padding: 4px 8px; text-align: start; }
+.queue-skeleton__group { display: flex; flex-direction: column; gap: 10px; }
+.queue-skeleton__band { width: min(280px, 60%); height: 1.4em; }
+.queue-skeleton__row { display: grid; grid-template-columns: 120px 2fr 1.5fr 1fr; gap: 16px; padding-inline-start: 28px; }
+@media (max-width: 599px) { .queue-skeleton__row { grid-template-columns: 90px 1fr; } .queue-skeleton__row > :nth-child(n+3) { display: none; } }
+/* inbox: long messages wrap so the whole text can be read */
+c2-notification-center::part(body) { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+c2-notification-center::part(item-title) { overflow-wrap: anywhere; }
+/* current navigation item: darker text on the selected tint keeps contrast above 4.5:1 */
+.side-nav c2-list-item { --c2-list-item__current--color: #1e3a9a; --c2-list-item__current--background: #e8edfd; }
 .queue-table { height: calc(100vh - 290px); min-height: 360px; }
 .filter { width: 220px; max-width: 100%; }
 @media (max-width: 599px) { .filter { width: 100%; } .queue-table { height: calc(100vh - 380px); } }
@@ -99,6 +110,11 @@ c2-button.danger { --c2-button__container--background-color: var(--c2-color-erro
 .profile-row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
 .profile-avatar { --c2-avatar--size: 72px; }
 .session-list { display: flex; flex-direction: column; gap: 2px; }
+/* a session is a plain row (not a c2-list-item, which is itself a button) so its Revoke button is not nested in another control */
+.session-row { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px; }
+.session-row:hover { background: var(--c2-color-surface-hover, #f4f4f5); }
+.session-row__text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.session-row__meta { font-size: 0.85em; overflow-wrap: anywhere; }
 /* intake */
 .intake-form { --c2-form--columns: 1fr; padding-bottom: 72px; max-width: 960px; }
 .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 16px; }

@@ -4,11 +4,11 @@
 - Complexity: medium
 - Agent / model: claude / claude-opus-5-5
 - Condition: docs; c2n 1.0.36
-- Product Owner verdict: pending (self-review)
+- Product Owner verdict: rejected (independent)
 - First-attempt success: 10/11
 - Final success (developer tests): 11/11
-- Product Owner acceptance (blind tests, round —): 0/11
-- Correction cycles: 0
+- Product Owner acceptance (blind tests, round 1): 7/11
+- Correction cycles: 1
 
 ## Product and scope
 
@@ -18,17 +18,17 @@ A city building department receives permit applications on paper and online and 
 
 | ID | First attempt | Final | PO acceptance | Evidence |
 | --- | --- | --- | --- | --- |
-| R1 | pass | pass | pending | evidence/final-3-e2e.json |
-| R2 | pass | pass | pending | evidence/final-3-e2e.json |
-| R3 | pass | pass | pending | evidence/final-3-e2e.json |
-| R4 | fail | pass | pending | evidence/final-3-e2e.json |
-| R5 | pass | pass | pending | evidence/final-3-e2e.json |
-| R6 | pass | pass | pending | evidence/final-3-e2e.json |
-| R7 | pass | pass | pending | evidence/final-3-e2e.json |
-| R8 | pass | pass | pending | evidence/final-3-e2e.json |
-| R9 | pass | pass | pending | evidence/final-3-e2e.json |
-| R10 | pass | pass | pending | evidence/final-3-e2e.json |
-| R11 | pass | pass | pending | evidence/final-3-e2e.json |
+| R1 | pass | pass | fail | evidence/final-3-e2e.json |
+| R2 | pass | pass | pass | evidence/final-3-e2e.json |
+| R3 | pass | pass | fail | evidence/final-3-e2e.json |
+| R4 | fail | pass | pass | evidence/final-3-e2e.json |
+| R5 | pass | pass | fail | evidence/final-3-e2e.json |
+| R6 | pass | pass | pass | evidence/final-3-e2e.json |
+| R7 | pass | pass | fail | evidence/final-3-e2e.json |
+| R8 | pass | pass | pass | evidence/final-3-e2e.json |
+| R9 | pass | pass | pass | evidence/final-3-e2e.json |
+| R10 | pass | pass | pass | evidence/final-3-e2e.json |
+| R11 | pass | pass | pass | evidence/final-3-e2e.json |
 
 ## Performance
 
@@ -39,14 +39,14 @@ A city building department receives permit applications on paper and online and 
 
 | ID | Kind | Result | Measured (p95) | Budget |
 | --- | --- | --- | --- | --- |
-| P1 | load | pass | lcpP95Ms 900, clsMax 0, tbtP95Ms 954, usableP95Ms 1647 | lcpP95Ms ≤ 2500, clsMax ≤ 0.1, usableP95Ms ≤ 3000 |
-| P2 | filter | fail | completeP50Ms 272, completeP95Ms 317.6, inpP95Ms 88, blockingP95Ms 65, maxFrameP95Ms 166.7, droppedPct 30, shiftAfterDoneMax 0, forcedLayoutP95Ms 42.8, layoutP95Ms 26.1, styleP95Ms 24.1 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 300 |
-| P3 | open | fail | completeP50Ms 300.8, completeP95Ms 366.1, inpP95Ms 248, blockingP95Ms 178, maxFrameP95Ms 216.7, droppedPct 80, shiftAfterDoneMax 0, forcedLayoutP95Ms 94.9, layoutP95Ms 15.4, styleP95Ms 128 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 150 |
-| P4 | input | pass | completeP50Ms 20.1, completeP95Ms 23.6, inpP95Ms 48, blockingP95Ms 0, maxFrameP95Ms 16.8, droppedPct 0, shiftAfterDoneMax 0, forcedLayoutP95Ms 0, layoutP95Ms 2.1, styleP95Ms 16.2 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 50 |
-| P5 | drag | fail | completeP50Ms 112.3, completeP95Ms 214.1, inpP95Ms 0, blockingP95Ms 38, maxFrameP95Ms 116.7, droppedPct 50, shiftAfterDoneMax 0, forcedLayoutP95Ms 80, layoutP95Ms 5, styleP95Ms 116.6 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 50 |
-| P6 | navigate | fail | completeP50Ms 980, completeP95Ms 1118.8, inpP95Ms 56, blockingP95Ms 396, maxFrameP95Ms 366.7, droppedPct 33.3, shiftAfterDoneMax 0, forcedLayoutP95Ms 145.9, layoutP95Ms 82.5, styleP95Ms 112.1, probeDelayP95Ms 289.1, probeDelayMaxMs 492.6 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 150, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1000, probeDelayP95Ms ≤ 100 |
-| P7 | refresh | fail | completeP50Ms 272.9, completeP95Ms 300.6, inpP95Ms 144, blockingP95Ms 20, maxFrameP95Ms 100, droppedPct 14.3, shiftAfterDoneMax 0.011, forcedLayoutP95Ms 14, layoutP95Ms 22.2, styleP95Ms 55, probeDelayP95Ms 97.6, probeDelayMaxMs 118.7 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 100, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1500, probeDelayP95Ms ≤ 50 |
-| P8 | animation | fail | frameP95Ms 166.6, maxFrameP95Ms 233.3, droppedPct 31, layoutAnimations 0, paintAnimated color, animated color, layoutsPerFrameP95 0.7 | frameP95Ms ≤ 20, maxFrameP95Ms ≤ 50, droppedPct ≤ 5, layoutAnimations ≤ 0 |
+| P1 | load | pass | lcpP95Ms 1124, clsMax 0, tbtP95Ms 1209, usableP95Ms 1969 | lcpP95Ms ≤ 2500, clsMax ≤ 0.1, usableP95Ms ≤ 3000 |
+| P2 | filter | fail | completeP50Ms 332.3, completeP95Ms 387.8, inpP95Ms 104, blockingP95Ms 108, maxFrameP95Ms 200, droppedPct 17.6, shiftAfterDoneMax 0, forcedLayoutP95Ms 43.4, layoutP95Ms 24.9, styleP95Ms 26.8 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 300 |
+| P3 | open | fail | completeP50Ms 292.7, completeP95Ms 335.7, inpP95Ms 248, blockingP95Ms 138, maxFrameP95Ms 216.7, droppedPct 44.4, shiftAfterDoneMax 0, forcedLayoutP95Ms 83.1, layoutP95Ms 21.9, styleP95Ms 160.8 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 150 |
+| P4 | input | pass | completeP50Ms 21.7, completeP95Ms 32.1, inpP95Ms 40, blockingP95Ms 0, maxFrameP95Ms 16.8, droppedPct 0, shiftAfterDoneMax 0, forcedLayoutP95Ms 0, layoutP95Ms 2.8, styleP95Ms 11.2 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 50 |
+| P5 | drag | fail | completeP50Ms 129.1, completeP95Ms 236.5, inpP95Ms 0, blockingP95Ms 53, maxFrameP95Ms 133.3, droppedPct 66.7, shiftAfterDoneMax 0, forcedLayoutP95Ms 78.5, layoutP95Ms 5.3, styleP95Ms 109.5 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 200, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 50 |
+| P6 | navigate | fail | completeP50Ms 1238.3, completeP95Ms 1380.5, inpP95Ms 72, blockingP95Ms 563, maxFrameP95Ms 466.7, droppedPct 33.3, shiftAfterDoneMax 0, forcedLayoutP95Ms 213.1, layoutP95Ms 120.2, styleP95Ms 146.6, probeDelayP95Ms 373.1, probeDelayMaxMs 439.5 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 150, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1000, probeDelayP95Ms ≤ 100 |
+| P7 | refresh | fail | completeP50Ms 201.8, completeP95Ms 247.8, inpP95Ms 64, blockingP95Ms 10, maxFrameP95Ms 100, droppedPct 21.4, shiftAfterDoneMax 0.011, forcedLayoutP95Ms 6.3, layoutP95Ms 23.2, styleP95Ms 58.1, probeDelayP95Ms 75.9, probeDelayMaxMs 90 | inpP95Ms ≤ 200, maxFrameP95Ms ≤ 100, shiftAfterDoneMax ≤ 0.05, forcedLayoutP95Ms ≤ 50, completeP95Ms ≤ 1500, probeDelayP95Ms ≤ 50 |
+| P8 | animation | fail | frameP95Ms 166.7, maxFrameP95Ms 250, droppedPct 19.2, layoutAnimations 0, paintAnimated color, animated color, layoutsPerFrameP95 0.8 | frameP95Ms ≤ 20, maxFrameP95Ms ≤ 50, droppedPct ≤ 5, layoutAnimations ≤ 0 |
 
 ## c2n recommendations
 

@@ -51,9 +51,15 @@ export function closeDrawer() {
 
 export function openDrawer({ id, onClose, onMove, onChanged }) {
   ensureHost()
-  state = { id, onClose, onMove, onChanged, app: null, error: null, handbook: null, handbookError: null, moving: false, tab: 'tab-details' }
+  state = { id, onClose, onMove, onChanged, app: null, error: null, handbook: null, handbookError: null, moving: false, tab: 'tab-details', seen: new Set(['tab-details']) }
   draw()
-  requestAnimationFrame(() => host.querySelector('c2-sheet')?.show?.())
+  const opening = state
+  requestAnimationFrame(() => {
+    host.querySelector('c2-sheet')?.show?.()
+    // The tabbed body (description list, assignee field, checklist) is built once the 280 ms slide is over, so the
+    // slide's frames only carry the title, a placeholder and the routing actions.
+    setTimeout(() => { if (state === opening) { opening.settled = true; draw() } }, 300)
+  })
   load()
 }
 
@@ -67,7 +73,8 @@ async function load() {
     if (state !== s) return
     s.app = app
     draw()
-    loadHandbook(s)
+    // the handbook is fetched once the sheet has slid in, so its parsing never lands in the slide's frames
+    setTimeout(() => { if (state === s) loadHandbook(s) }, 450)
   } catch (error) {
     if (isAbort(error) || state !== s) return
     s.error = error
@@ -155,6 +162,7 @@ function body(s) {
   const a = s.app
   if (!a) return html`<div class="drawer-loading" aria-busy="true"><c2-skeleton variant="text" lines="2" label="Loading the application"></c2-skeleton><c2-skeleton style="height:160px"></c2-skeleton><c2-skeleton variant="text" lines="4"></c2-skeleton></div>`
   const section = s.handbook?.published ? sectionOf(s.handbook.published, a.handbookSection) : null
+  if (!s.settled) return html`<div class="drawer-loading" aria-busy="true"><c2-skeleton variant="text" lines="2" label="Loading the application"></c2-skeleton><c2-skeleton style="height:160px"></c2-skeleton><c2-skeleton variant="text" lines="4"></c2-skeleton></div>`
   return html`
     <div class="drawer-status row">
       <c2-badge tone="primary" data-testid="drawer-step">${a.step_label}</c2-badge>
@@ -163,7 +171,7 @@ function body(s) {
       <span class="reference mono" id="drawer-ref">${a.reference}</span>
       <c2-copy-button value=${a.reference} reveal="always" label="Copy reference" copied-label="Reference copied" data-testid="copy-reference"></c2-copy-button>
     </div>
-    <c2-tabs aria-label="Application sections" selected-tab=${s.tab} @selection-change=${e => { s.tab = e.detail?.value ?? e.detail?.selected ?? s.tab }}>
+    <c2-tabs aria-label="Application sections" selected-tab=${s.tab} @selection-change=${e => { s.tab = e.detail?.value ?? s.tab; if (!s.seen.has(s.tab)) { s.seen.add(s.tab); draw() } }}>
       <c2-tab for="tab-details">Details</c2-tab>
       <c2-tab for="tab-documents">Documents</c2-tab>
       <c2-tab for="tab-handbook">Handbook</c2-tab>
@@ -196,7 +204,7 @@ function body(s) {
           : html`<c2-status-panel heading="No required documents" description="This permit type has no required documents." heading-level="3"></c2-status-panel>`}
       </div>
       <div id="tab-handbook">
-        ${s.handbookError ? errorPanel(s.handbookError, () => loadHandbook(s), { href: `/handbook/${a.permit_type_id}`, label: 'Open the handbook' })
+        ${!s.seen.has('tab-handbook') ? nothing : s.handbookError ? errorPanel(s.handbookError, () => loadHandbook(s), { href: `/handbook/${a.permit_type_id}`, label: 'Open the handbook' })
           : !s.handbook ? html`<c2-skeleton variant="text" lines="6" label="Loading the handbook"></c2-skeleton>`
           : !s.handbook.published ? html`<c2-status-panel heading="No published handbook" description="The handbook of this permit type is not published yet." heading-level="3"></c2-status-panel>`
           : html`<div class="handbook-section" data-testid="drawer-handbook">
@@ -206,7 +214,7 @@ function body(s) {
             </div>`}
       </div>
       <div id="tab-activity">
-        <c2-timeline aria-label="Activity history" data-testid="activity">${a.activity.map(activityEntry)}</c2-timeline>
+        ${s.seen.has('tab-activity') ? html`<c2-timeline aria-label="Activity history" data-testid="activity">${a.activity.map(activityEntry)}</c2-timeline>` : nothing}
       </div>
     </c2-tabs>`
 }

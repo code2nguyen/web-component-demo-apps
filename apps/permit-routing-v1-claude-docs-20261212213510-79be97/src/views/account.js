@@ -8,7 +8,6 @@ import '@c2n/components/form-field'
 import '@c2n/components/text-field'
 import '@c2n/components/password-field'
 import '@c2n/components/button'
-import '@c2n/components/list-item'
 import '@c2n/components/relative-time'
 import '@c2n/components/badge'
 import '@c2n/components/skeleton'
@@ -17,6 +16,10 @@ import { html, render, nothing } from 'lit-html'
 import { api } from '../lib/api.js'
 import { session } from '../lib/session.js'
 import { toast, toastError, ask } from '../lib/ui.js'
+
+// With <form novalidate>, c2-form only re-checks every field's constraints (required, length) before
+// valid-submit when a validator is set, so each form passes one that adds no errors of its own.
+const checkFields = () => ({})
 
 const device = ua => {
   const s = String(ua ?? '')
@@ -89,12 +92,12 @@ export default function accountView(root) {
     if (s.sessionsError) return html`<c2-banner variant="error" heading="Sessions could not be loaded" message=${s.sessionsError.message}><c2-button slot="actions" @click=${loadSessions}>Retry</c2-button></c2-banner>`
     if (!s.sessions) return html`<c2-skeleton variant="text" lines="3" label="Loading sessions"></c2-skeleton>`
     return html`<div role="list" aria-label="Active sessions" class="session-list">
-      ${s.sessions.map(x => html`<div role="listitem"><c2-list-item data-testid="session-row">
-        ${device(x.userAgent)}
-        <span slot="description">Last active <c2-relative-time .date=${x.updatedAt}></c2-relative-time>${x.ipAddress ? ` · ${x.ipAddress}` : ''} · signed in <c2-relative-time .date=${x.createdAt}></c2-relative-time></span>
-        <span slot="suffix-icon">${x.id === s.currentId ? html`<c2-badge tone="info">This device</c2-badge>`
-          : html`<c2-button class="danger" @click=${() => revoke(x)} data-testid="revoke-session">Revoke</c2-button>`}</span>
-      </c2-list-item></div>`)}
+      ${s.sessions.map(x => html`<div role="listitem" class="session-row" data-testid="session-row">
+        <div class="session-row__text"><span class="session-row__device">${device(x.userAgent)}</span>
+        <span class="session-row__meta muted">Last active <c2-relative-time .date=${x.updatedAt}></c2-relative-time>${x.ipAddress ? ` · ${x.ipAddress}` : ''} · signed in <c2-relative-time .date=${x.createdAt}></c2-relative-time></span></div>
+        ${x.id === s.currentId ? html`<c2-badge tone="info">This device</c2-badge>`
+          : html`<c2-button class="danger" @click=${() => revoke(x)} data-testid="revoke-session">Revoke</c2-button>`}
+      </div>`)}
     </div>
     ${s.total > s.sessions.length ? html`<p class="muted small" data-testid="sessions-more">Showing the ${s.sessions.length} most recently active of ${s.total} sessions.</p>` : nothing}`
   }
@@ -112,7 +115,7 @@ export default function accountView(root) {
           <div class="profile-row">
             <c2-avatar class="profile-avatar" editable name=${u.name} src=${u.image || nothing} auto-color initial-count="2" accept="image/png,image/jpeg,image/webp"
               alt=${`Profile picture of ${u.name}`} @avatar-change=${onAvatar} @avatar-remove=${onAvatarRemove} data-testid="avatar"></c2-avatar>
-            <c2-form class="grow" @valid-submit=${e => e.detail.waitUntil?.(saveProfile({ name: String(e.detail.values.name).trim() }, 'Name').catch(err => { toastError(err, 'The name was not saved'); throw {} }))}>
+            <c2-form .validator=${checkFields} class="grow" @valid-submit=${e => e.detail.waitUntil?.(saveProfile({ name: String(e.detail.values.name).trim() }, 'Name').catch(err => { toastError(err, 'The name was not saved'); throw {} }))}>
               <form novalidate>
                 <c2-form-field label="Name" counter>
                   <c2-text-field name="name" required maxlength="200" .value=${u.name}></c2-text-field>
@@ -124,7 +127,7 @@ export default function accountView(root) {
         </c2-card>
         <c2-card>
           <h2 slot="header">Password</h2>
-          <c2-form @valid-submit=${changePassword} data-testid="password-form">
+          <c2-form .validator=${checkFields} @valid-submit=${changePassword} data-testid="password-form">
             <form novalidate>
               <c2-form-field label="Current password">
                 <c2-password-field name="currentPassword" autocomplete="current-password" required></c2-password-field>

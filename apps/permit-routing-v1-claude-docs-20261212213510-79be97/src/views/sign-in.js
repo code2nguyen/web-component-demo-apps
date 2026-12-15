@@ -10,6 +10,10 @@ import { api, resetCsrf } from '../lib/api.js'
 import { navigate, query } from '../lib/router.js'
 import { session } from '../lib/session.js'
 
+// With <form novalidate>, c2-form only re-checks every field's constraints (required, length) before
+// valid-submit when a validator is set, so each form passes one that adds no errors of its own.
+const checkFields = () => ({})
+
 export default function signIn(root) {
   let error = ''
   const next = () => {
@@ -31,13 +35,21 @@ export default function signIn(root) {
       }
     })())
   }
+  // The inputs live inside the fields' shadow roots, so the browser's implicit submission (Enter in a text
+  // input) never reaches the light-DOM <form>. Enter in either field submits through c2-form instead.
+  const onKeydown = e => {
+    if (e.key !== 'Enter' || e.isComposing || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return
+    if (!e.target.closest?.('c2-text-field, c2-password-field') || e.composedPath()[0]?.localName !== 'input') return
+    e.preventDefault()
+    e.currentTarget.closest('c2-form')?.submit()
+  }
   const draw = () => render(html`
     <main class="signin">
       <c2-card class="signin-card">
         <div slot="header"><span class="brand-mark" aria-hidden="true">▚</span> <h1 class="signin-title">Sign in to Permit routing studio</h1></div>
         ${error ? html`<c2-banner variant="error" heading="Sign-in failed" message=${error} data-testid="signin-error" tabindex="-1"></c2-banner>` : nothing}
-        <c2-form error-summary="auto" @valid-submit=${submit}>
-          <form novalidate>
+        <c2-form .validator=${checkFields} error-summary="auto" @valid-submit=${submit}>
+          <form novalidate @keydown=${onKeydown}>
             <c2-form-field label="Email">
               <c2-text-field name="email" type="email" autocomplete="username" required></c2-text-field>
             </c2-form-field>

@@ -145,7 +145,7 @@ export default function insightsView(root) {
         <p slot="description" class="muted">Applications received and decided per week, with the change against the previous period of the same length.</p>
       </c2-page-header>
       <div class="toolbar">
-        <c2-button id="period-trigger" class="secondary" commandfor="period-overlay" command="toggle-popover" aria-haspopup="dialog" data-testid="period-trigger" aria-label=${`Period: ${fmtDate(`${p.from}T00:00:00`)} to ${fmtDate(`${p.to}T00:00:00`)}. Change the period`}>
+        <c2-button id="period-trigger" class="secondary" commandfor="period-overlay" command="toggle-popover" aria-haspopup="dialog" data-testid="period-trigger" aria-label=${`${fmtDate(`${p.from}T00:00:00`)} – ${fmtDate(`${p.to}T00:00:00`)}, change the period`}>
           ${fmtDate(`${p.from}T00:00:00`)} – ${fmtDate(`${p.to}T00:00:00`)}
         </c2-button>
         <c2-overlay id="period-overlay" anchor="period-trigger" placement="bottom-start">

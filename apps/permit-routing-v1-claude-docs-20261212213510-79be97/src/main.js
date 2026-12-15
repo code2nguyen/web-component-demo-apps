@@ -96,6 +96,9 @@ async function signOut() {
   navigate('/sign-in', { force: true, replace: true })
 }
 
+// The avatar shows these initials, so the button's accessible name starts with them (label in name).
+const initials = name => String(name ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => [...w][0].toUpperCase()).join('')
+
 function shell() {
   const user = session.user
   const current = section()
@@ -109,7 +112,7 @@ function shell() {
     ${expiring !== null ? html`<c2-banner slot="banner" variant="warning" heading="Your session is about to expire" message=${`You will be signed out in about ${expiring} minute${expiring === 1 ? '' : 's'} of inactivity.`} data-testid="session-banner">
         <c2-button slot="actions" @click=${() => session.refresh()}>Stay signed in</c2-button></c2-banner>` : nothing}
     <c2-header slot="header" sticky>
-      <a slot="brand" class="brand" href="/queue"><span class="brand-mark" aria-hidden="true">▚</span><span class="brand-name">Permit routing studio</span></a>
+      <a slot="brand" class="brand" href="/queue" aria-label="Permit routing studio"><span class="brand-mark" aria-hidden="true">▚</span><span class="brand-name">Permit routing studio</span></a>
       <div slot="actions" class="header-actions">
         <c2-indicator count=${unread} accessible-label=${`${unread} unread notifications`} ?invisible=${!unread}>
           <c2-icon-button id="inbox-trigger" aria-label=${`${t('inbox')}, ${unread} unread`} tooltip=${t('inbox')} @click=${toggleInbox} data-testid="inbox-trigger">${icons.bell}</c2-icon-button>
@@ -122,7 +125,7 @@ function shell() {
           </div>
         </c2-overlay>
         <c2-menu placement="bottom-end" @menu-select=${e => { const v = e.detail.value ?? e.detail.item?.value; if (v === 'signout') signOut(); else if (v) navigate(v) }}>
-          <c2-icon-button slot="trigger" aria-label=${`Account menu for ${user.name}`} tooltip="Account" data-testid="account-menu">
+          <c2-icon-button slot="trigger" aria-label=${`${initials(user.name)}, account menu for ${user.name}`} tooltip="Account" data-testid="account-menu">
             <c2-avatar name=${user.name} src=${user.image || nothing} auto-color initial-count="2"></c2-avatar>
           </c2-icon-button>
           <c2-menu-item value="/account">${t('account')}</c2-menu-item>
