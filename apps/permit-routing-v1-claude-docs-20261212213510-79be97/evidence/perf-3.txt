@@ -1,0 +1,222 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-permit-routing-v1-claude-docs-20261212213510-79be97@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 16 tests using 1 worker
+
+P1 {"type":"load","id":"P1","samples":5,"lcpP95Ms":900,"clsMax":0,"tbtP95Ms":954,"usableP95Ms":1647,"project":"desktop","viewport":{"width":1366,"height":768},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:34:28.542Z"}
+  ✓   1 [desktop] › perf/permit-routing.perf.js:25:1 › P1 cold load of the queue (11.7s)
+P2 {"type":"interaction","id":"P2","samples":20,"completeP50Ms":272,"completeP95Ms":317.6,"maxMs":318.6,"inpP95Ms":88,"blockingP95Ms":65,"maxFrameP95Ms":166.7,"droppedPct":30,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":42.8,"layoutP95Ms":26.1,"styleP95Ms":24.1,"layoutCountP95":8,"project":"desktop","viewport":{"width":1366,"height":768},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:35:01.187Z"}
+  ✓   2 [desktop] › perf/permit-routing.perf.js:32:1 › P2 overdue filter with a district on 5,000 applications (32.6s)
+P3 {"type":"interaction","id":"P3","samples":20,"completeP50Ms":300.8,"completeP95Ms":366.1,"maxMs":397.2,"inpP95Ms":248,"blockingP95Ms":178,"maxFrameP95Ms":216.7,"droppedPct":80,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":94.9,"layoutP95Ms":15.4,"styleP95Ms":128,"layoutCountP95":12,"project":"desktop","viewport":{"width":1366,"height":768},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:35:45.096Z"}
+  ✓   3 [desktop] › perf/permit-routing.perf.js:45:1 › P3 open an application in the drawer (43.9s)
+P4 {"type":"interaction","id":"P4","samples":20,"completeP50Ms":20.1,"completeP95Ms":23.6,"maxMs":25.6,"inpP95Ms":48,"blockingP95Ms":0,"maxFrameP95Ms":16.8,"droppedPct":0,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":0,"layoutP95Ms":2.1,"styleP95Ms":16.2,"layoutCountP95":1,"project":"desktop","viewport":{"width":1366,"height":768},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:35:54.998Z"}
+  ✓   4 [desktop] › perf/permit-routing.perf.js:62:1 › P4 type in the 3,000-word handbook (9.9s)
+P5 {"type":"interaction","id":"P5","samples":20,"completeP50Ms":112.3,"completeP95Ms":214.1,"maxMs":215.8,"inpP95Ms":0,"blockingP95Ms":38,"maxFrameP95Ms":116.7,"droppedPct":50,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":80,"layoutP95Ms":5,"styleP95Ms":116.6,"layoutCountP95":10,"project":"desktop","viewport":{"width":1366,"height":768},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:36:15.951Z"}
+  ✓   5 [desktop] › perf/permit-routing.perf.js:81:1 › P5 drag a step of the 40-step routing (21.0s)
+P6 {"type":"during-load","id":"P6","samples":10,"completeP50Ms":980,"completeP95Ms":1118.8,"maxMs":1118.8,"inpP95Ms":56,"blockingP95Ms":396,"maxFrameP95Ms":366.7,"droppedPct":33.3,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":145.9,"layoutP95Ms":82.5,"styleP95Ms":112.1,"layoutCountP95":38,"probeSamples":521,"probeDelayP95Ms":289.1,"probeDelayMaxMs":492.6,"project":"desktop","viewport":{"width":1366,"height":768},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:36:41.959Z"}
+  ✓   6 [desktop] › perf/permit-routing.perf.js:108:1 › P6 queue to insights and back (25.9s)
+P7 {"type":"during-load","id":"P7","samples":10,"completeP50Ms":272.9,"completeP95Ms":300.6,"maxMs":300.6,"inpP95Ms":144,"blockingP95Ms":20,"maxFrameP95Ms":100,"droppedPct":14.3,"shiftAfterDoneMax":0.011,"forcedLayoutP95Ms":14,"layoutP95Ms":22.2,"styleP95Ms":55,"layoutCountP95":12,"probeSamples":46,"probeDelayP95Ms":97.6,"probeDelayMaxMs":118.7,"project":"desktop","viewport":{"width":1366,"height":768},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:37:02.824Z"}
+  ✓   7 [desktop] › perf/permit-routing.perf.js:125:1 › P7 background refresh of 5,000 applications while typing (20.9s)
+P8 {"type":"animation","id":"P8","samples":5,"frameP95Ms":166.6,"maxFrameP95Ms":233.3,"droppedPct":31,"animated":["color"],"layoutAnimated":[],"layoutAnimations":0,"paintAnimated":["color"],"targets":["c2-tab"],"layoutsPerFrameP95":0.7,"detected":true,"project":"desktop","viewport":{"width":1366,"height":768},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:37:12.522Z"}
+  ✓   8 [desktop] › perf/permit-routing.perf.js:152:1 › P8 drawer slide animation (9.7s)
+P1 {"type":"load","id":"P1","samples":5,"lcpP95Ms":1008,"clsMax":0,"tbtP95Ms":882,"usableP95Ms":1615,"project":"mobile-375","viewport":{"width":375,"height":740},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:37:24.668Z"}
+  ✓   9 [mobile-375] › perf/permit-routing.perf.js:25:1 › P1 cold load of the queue (11.6s)
+P2 {"type":"interaction","id":"P2","samples":20,"completeP50Ms":232.8,"completeP95Ms":254.9,"maxMs":257.1,"inpP95Ms":72,"blockingP95Ms":24,"maxFrameP95Ms":133.3,"droppedPct":30,"shiftAfterDoneMax":0.001,"forcedLayoutP95Ms":29.8,"layoutP95Ms":18.8,"styleP95Ms":18.7,"layoutCountP95":8,"project":"mobile-375","viewport":{"width":375,"height":740},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:37:55.983Z"}
+  ✓  10 [mobile-375] › perf/permit-routing.perf.js:32:1 › P2 overdue filter with a district on 5,000 applications (31.3s)
+  ✘  11 [mobile-375] › perf/permit-routing.perf.js:45:1 › P3 open an application in the drawer (5.0m)
+P4 {"type":"interaction","id":"P4","samples":20,"completeP50Ms":21,"completeP95Ms":26.6,"maxMs":32.6,"inpP95Ms":32,"blockingP95Ms":0,"maxFrameP95Ms":16.8,"droppedPct":0,"shiftAfterDoneMax":0,"forcedLayoutP95Ms":0,"layoutP95Ms":1.9,"styleP95Ms":14.2,"layoutCountP95":1,"project":"mobile-375","viewport":{"width":375,"height":740},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:43:07.124Z"}
+  ✓  12 [mobile-375] › perf/permit-routing.perf.js:62:1 › P4 type in the 3,000-word handbook (9.8s)
+  ✘  13 [mobile-375] › perf/permit-routing.perf.js:81:1 › P5 drag a step of the 40-step routing (19.1s)
+P6 {"type":"during-load","id":"P6","samples":10,"completeP50Ms":981.7,"completeP95Ms":1061.2,"maxMs":1061.2,"inpP95Ms":72,"blockingP95Ms":311,"maxFrameP95Ms":350,"droppedPct":18.6,"shiftAfterDoneMax":0.001,"forcedLayoutP95Ms":141.6,"layoutP95Ms":93.5,"styleP95Ms":105.6,"layoutCountP95":39,"probeSamples":482,"probeDelayP95Ms":265,"probeDelayMaxMs":376.6,"project":"mobile-375","viewport":{"width":375,"height":740},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:43:52.395Z"}
+  ✓  14 [mobile-375] › perf/permit-routing.perf.js:108:1 › P6 queue to insights and back (25.6s)
+P7 {"type":"during-load","id":"P7","samples":10,"completeP50Ms":215.5,"completeP95Ms":255.5,"maxMs":255.5,"inpP95Ms":80,"blockingP95Ms":15,"maxFrameP95Ms":66.6,"droppedPct":15.4,"shiftAfterDoneMax":0.014,"forcedLayoutP95Ms":4.8,"layoutP95Ms":21.5,"styleP95Ms":44.9,"layoutCountP95":12,"probeSamples":38,"probeDelayP95Ms":67.3,"probeDelayMaxMs":68.5,"project":"mobile-375","viewport":{"width":375,"height":740},"cpuThrottle":4,"cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","at":"2026-12-13T01:44:11.867Z"}
+  ✓  15 [mobile-375] › perf/permit-routing.perf.js:125:1 › P7 background refresh of 5,000 applications while typing (19.5s)
+  ✘  16 [mobile-375] › perf/permit-routing.perf.js:152:1 › P8 drawer slide animation (5.0m)
+
+
+  1) [mobile-375] › perf/permit-routing.perf.js:45:1 › P3 open an application in the drawer ────────
+
+    Test timeout of 300000ms exceeded.
+
+    Error: locator.click: Test timeout of 300000ms exceeded.
+    Call log:
+      - waiting for getByTestId('queue-table').locator('[part~="row"]').nth(3).locator('[part~="cell"]').nth(2)
+        - locator resolved to <div tabindex="-1" role="gridcell" aria-colindex="3" part="cell cell-applicant_name" class=" cell cell--align-start ">…</div>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-action-bar count="1" data-testid="action-bar">…</c2-action-bar> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div tabindex="-1" role="gridcell" aria-colindex="2" part="cell cell-reference" class=" cell cell--align-start cell--pinned cell--pinned-edge-start ">…</div> intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="cell-content">…</span> from <div role="row" aria-rowindex="1" part="header-row" class="row row--header">…</div> subtree intercepts pointer events
+      136 × retrying click action
+            - waiting 500ms
+            - waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <c2-action-bar count="1" data-testid="action-bar">…</c2-action-bar> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+            - waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <div tabindex="-1" role="gridcell" aria-colindex="2" part="cell cell-reference" class=" cell cell--align-start cell--pinned cell--pinned-edge-start ">…</div> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+            - waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <span class="cell-content">…</span> from <div role="row" aria-rowindex="1" part="header-row" class="row row--header">…</div> subtree intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+            - waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <span class="cell-content">…</span> from <div role="row" aria-rowindex="1" part="header-row" class="row row--header">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <c2-action-bar count="1" data-testid="action-bar">…</c2-action-bar> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      54 |       await page.waitForTimeout(300)
+      55 |     },
+    > 56 |     action: i => rows.nth(2 + (i % 6)).locator('[part~="cell"]').nth(2).click(),
+         |                                                                         ^
+      57 |     until: { selector: '[data-testid="route-action"]', visible: true }
+      58 |   })
+      59 |   console.log('P3', JSON.stringify(r))
+        at action (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/permit-routing.perf.js:56:73)
+        at sampleRuns (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/helpers.js:180:11)
+        at measureInteraction (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/helpers.js:210:16)
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/permit-routing.perf.js:51:13
+
+    Error Context: test-results/perf/permit-routing.perf.js-P3-open-an-application-in-the-drawer-mobile-375/error-context.md
+
+  2) [mobile-375] › perf/permit-routing.perf.js:81:1 › P5 drag a step of the 40-step routing ───────
+
+    Error: page.evaluate: Error: condition not met: {"selector":"[data-node-id]","attribute":"style","changed":true}
+        at check (<anonymous>:135:54)
+        at check (<anonymous>:135:54)
+        at sampleRuns (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/helpers.js:181:31)
+        at measureInteraction (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/helpers.js:210:16)
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/permit-routing.perf.js:89:13
+
+    Error Context: test-results/perf/permit-routing.perf.js-P5-drag-a-step-of-the-40-step-routing-mobile-375/error-context.md
+
+  3) [mobile-375] › perf/permit-routing.perf.js:152:1 › P8 drawer slide animation ──────────────────
+
+    Test timeout of 300000ms exceeded.
+
+    Error: locator.click: Test timeout of 300000ms exceeded.
+    Call log:
+      - waiting for getByTestId('queue-table').locator('[part~="row"]').nth(3).locator('[part~="cell"]').nth(2)
+        - locator resolved to <div tabindex="-1" role="gridcell" aria-colindex="3" part="cell cell-applicant_name" class=" cell cell--align-start ">…</div>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-action-bar count="1" data-testid="action-bar">…</c2-action-bar> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div tabindex="-1" role="gridcell" aria-colindex="2" part="cell cell-reference" class=" cell cell--align-start cell--pinned cell--pinned-edge-start ">…</div> intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="cell-content">…</span> from <div role="row" aria-rowindex="1" part="header-row" class="row row--header">…</div> subtree intercepts pointer events
+      137 × retrying click action
+            - waiting 500ms
+            - waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <c2-action-bar count="1" data-testid="action-bar">…</c2-action-bar> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+            - waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <div tabindex="-1" role="gridcell" aria-colindex="2" part="cell cell-reference" class=" cell cell--align-start cell--pinned cell--pinned-edge-start ">…</div> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+            - waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <span class="cell-content">…</span> from <div role="row" aria-rowindex="1" part="header-row" class="row row--header">…</div> subtree intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+            - waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <span class="cell-content">…</span> from <div role="row" aria-rowindex="1" part="header-row" class="row row--header">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <c2-action-bar count="1" data-testid="action-bar">…</c2-action-bar> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+
+
+      161 |       await page.waitForTimeout(400)
+      162 |     },
+    > 163 |     action: i => rows.nth(1 + (i % 4)).locator('[part~="cell"]').nth(2).click(),
+          |                                                                         ^
+      164 |     durationMs: 800
+      165 |   })
+      166 |   console.log('P8', JSON.stringify(r))
+        at action (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/permit-routing.perf.js:163:73)
+        at measureAnimation (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/helpers.js:239:11)
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/perf/permit-routing.perf.js:158:13
+
+    Error Context: test-results/perf/permit-routing.perf.js-P8-drawer-slide-animation-mobile-375/error-context.md
+
+  3 failed
+    [mobile-375] › perf/permit-routing.perf.js:45:1 › P3 open an application in the drawer ─────────
+    [mobile-375] › perf/permit-routing.perf.js:81:1 › P5 drag a step of the 40-step routing ────────
+    [mobile-375] › perf/permit-routing.perf.js:152:1 › P8 drawer slide animation ───────────────────
+  13 passed (14.9m)

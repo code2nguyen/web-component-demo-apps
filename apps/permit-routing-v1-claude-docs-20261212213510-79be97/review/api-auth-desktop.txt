@@ -1,0 +1,18 @@
+anonymous GET /api/applications -> 401
+anonymous GET /api/permit-types/1 -> 401
+anonymous GET /api/applications/1 -> 401
+anonymous PUT /api/permit-types/1/draft -> 401
+anonymous POST /api/applications/move -> 401
+anonymous GET /api/insights -> 401
+anonymous GET /api/notifications -> 401
+reviewer PUT /api/permit-types/1/draft -> 403
+reviewer POST /api/permit-types/1/publish -> 403
+reviewer PUT /api/permit-types/1/handbook -> 403
+reviewer PUT documents/order -> 403
+designer POST /api/applications/move -> 403
+designer POST /api/applications -> 403
+designer PATCH assignee -> 403
+revoked context GET /api/me -> 401
+sign-in with new password -> 200
+sign-in with old password -> 401 {"message":"Invalid email or password","code":"INVALID_EMAIL_OR_PASSWORD"}
+restore password -> ok

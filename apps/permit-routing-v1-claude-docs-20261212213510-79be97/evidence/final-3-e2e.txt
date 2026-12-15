@@ -1,0 +1,60 @@
+$ npm run test:e2e
+exit: 0
+
+
+> c2n-trial-permit-routing-v1-claude-docs-20261212213510-79be97@0.1.0 test:e2e
+> playwright test
+
+
+Running 48 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/edge-cases.spec.js:28:1 › E1 typing over in-flight searches shows only the results of the final text (4.5s)
+  ✓   2 [desktop] › e2e/edge-cases.spec.js:63:1 › E2 rapid filter churn ends in one consistent state that survives a reload (3.1s)
+  ✓   3 [desktop] › e2e/edge-cases.spec.js:112:1 › E3 switching to a routing while the queue loads never shows queue data there (3.8s)
+  ✓   4 [desktop] › e2e/edge-cases.spec.js:143:1 › E4 a background refresh keeps selection, typed text, focus, collapsed groups and scroll (2.4s)
+  ✓   5 [desktop] › e2e/edge-cases.spec.js:181:1 › E5 double submits record one application, one move and one version with one email each (5.0s)
+  ✓   6 [desktop] › e2e/edge-cases.spec.js:245:1 › E6 on a slow network placeholders hold the space, controls answer and actions wait for data (18.1s)
+  ✓   7 [desktop] › e2e/edge-cases.spec.js:306:1 › E7 failed saves keep the edits with a clear notice, the failed bulk move rolls back, retries apply once (4.3s)
+  ✓   8 [desktop] › e2e/edge-cases.spec.js:373:1 › E8 back and forward restore filters, open groups, the drawer and the routing from the URL (2.2s)
+  ✓   9 [desktop] › e2e/edge-cases.spec.js:419:1 › E9 empty results, a single match, SLA bounds 0 and 365 and an application at the limits (6.3s)
+  ✓  10 [desktop] › e2e/edge-cases.spec.js:493:1 › E10 long names at 375px truncate with the full text reachable; diagram, drawer and combobox survive resizes (3.1s)
+  ✓  11 [desktop] › e2e/s01-routing-designer.spec.js:23:1 › S1 designer draws, validates and publishes a routing; reviewer reads it (21.2s)
+  ✓  12 [desktop] › e2e/s02-step-inspector.spec.js:5:1 › S2 inspector edits a public-notice step with team type-ahead, SLA bounds, schema settings and unsaved guard (5.4s)
+  ✓  13 [desktop] › e2e/s03-handbook.spec.js:7:1 › S3 designer writes the handbook with shortcuts, slash menu and toolbar; reviewer reads the published section (6.2s)
+  ✓  14 [desktop] › e2e/s04-required-documents.spec.js:24:1 › S4 designer maintains the ordered list of required documents by mouse, keyboard and touch (4.3s)
+  ✓  15 [desktop] › e2e/s05-queue.spec.js:8:1 › S5 reviewer works the grouped queue: groups, search, filters, sorting, empty, error and background refresh (10.3s)
+  ✓  16 [desktop] › e2e/s06-new-application.spec.js:6:1 › S6 reviewer registers a paper application with structured address, date parts and euro amount (3.5s)
+  ✓  17 [desktop] › e2e/s07-drawer.spec.js:20:1 › S7 reviewer works an application in the drawer: checklist, assignment, routing with undo, refusal reason, bulk move and rollback (15.5s)
+  ✓  18 [desktop] › e2e/s08-insights.spec.js:23:1 › S8 reviewer reads insights over a year boundary, filters by permit type, moves between weeks and opens the queue (4.3s)
+  ✓  19 [desktop] › e2e/s09-mobile-settings.spec.js:9:1 › S9 at 375px the reviewer navigates everywhere, works the core screens and switches language and email settings (9.3s)
+  ✓  20 [desktop] › e2e/s10-auth.spec.js:7:1 › S10 sign-in, session, sign-out, anonymous and wrong-role API calls, session revocation and password change (4.7s)
+  ✓  21 [desktop] › e2e/s11-notifications.spec.js:9:1 › S11 publications and assignments reach reviewers by email (MailDev) and in the inbox, following their settings (3.1s)
+  ✓  22 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (558ms)
+  ✓  23 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (149ms)
+  ✓  24 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (159ms)
+  ✓  25 [mobile-375] › e2e/edge-cases.spec.js:28:1 › E1 typing over in-flight searches shows only the results of the final text (4.7s)
+  ✓  26 [mobile-375] › e2e/edge-cases.spec.js:63:1 › E2 rapid filter churn ends in one consistent state that survives a reload (3.2s)
+  ✓  27 [mobile-375] › e2e/edge-cases.spec.js:112:1 › E3 switching to a routing while the queue loads never shows queue data there (4.2s)
+  ✓  28 [mobile-375] › e2e/edge-cases.spec.js:143:1 › E4 a background refresh keeps selection, typed text, focus, collapsed groups and scroll (2.6s)
+  ✓  29 [mobile-375] › e2e/edge-cases.spec.js:181:1 › E5 double submits record one application, one move and one version with one email each (5.1s)
+  ✓  30 [mobile-375] › e2e/edge-cases.spec.js:245:1 › E6 on a slow network placeholders hold the space, controls answer and actions wait for data (18.4s)
+  ✓  31 [mobile-375] › e2e/edge-cases.spec.js:306:1 › E7 failed saves keep the edits with a clear notice, the failed bulk move rolls back, retries apply once (4.5s)
+  ✓  32 [mobile-375] › e2e/edge-cases.spec.js:373:1 › E8 back and forward restore filters, open groups, the drawer and the routing from the URL (2.3s)
+  ✓  33 [mobile-375] › e2e/edge-cases.spec.js:419:1 › E9 empty results, a single match, SLA bounds 0 and 365 and an application at the limits (6.5s)
+  ✓  34 [mobile-375] › e2e/edge-cases.spec.js:493:1 › E10 long names at 375px truncate with the full text reachable; diagram, drawer and combobox survive resizes (3.2s)
+  ✓  35 [mobile-375] › e2e/s01-routing-designer.spec.js:23:1 › S1 designer draws, validates and publishes a routing; reviewer reads it (19.8s)
+  ✓  36 [mobile-375] › e2e/s02-step-inspector.spec.js:5:1 › S2 inspector edits a public-notice step with team type-ahead, SLA bounds, schema settings and unsaved guard (5.8s)
+  ✓  37 [mobile-375] › e2e/s03-handbook.spec.js:7:1 › S3 designer writes the handbook with shortcuts, slash menu and toolbar; reviewer reads the published section (7.5s)
+  ✓  38 [mobile-375] › e2e/s04-required-documents.spec.js:24:1 › S4 designer maintains the ordered list of required documents by mouse, keyboard and touch (4.6s)
+  ✓  39 [mobile-375] › e2e/s05-queue.spec.js:8:1 › S5 reviewer works the grouped queue: groups, search, filters, sorting, empty, error and background refresh (12.9s)
+  ✓  40 [mobile-375] › e2e/s06-new-application.spec.js:6:1 › S6 reviewer registers a paper application with structured address, date parts and euro amount (3.7s)
+  ✓  41 [mobile-375] › e2e/s07-drawer.spec.js:20:1 › S7 reviewer works an application in the drawer: checklist, assignment, routing with undo, refusal reason, bulk move and rollback (6.1s)
+  ✓  42 [mobile-375] › e2e/s08-insights.spec.js:23:1 › S8 reviewer reads insights over a year boundary, filters by permit type, moves between weeks and opens the queue (4.7s)
+  ✓  43 [mobile-375] › e2e/s09-mobile-settings.spec.js:9:1 › S9 at 375px the reviewer navigates everywhere, works the core screens and switches language and email settings (9.8s)
+  ✓  44 [mobile-375] › e2e/s10-auth.spec.js:7:1 › S10 sign-in, session, sign-out, anonymous and wrong-role API calls, session revocation and password change (4.6s)
+  ✓  45 [mobile-375] › e2e/s11-notifications.spec.js:9:1 › S11 publications and assignments reach reviewers by email (MailDev) and in the inbox, following their settings (3.2s)
+  ✓  46 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (589ms)
+  ✓  47 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (171ms)
+  ✓  48 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (171ms)
+
+  48 passed (4.7m)

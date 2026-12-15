@@ -1,0 +1,1394 @@
+{
+  "schemaVersion": 1,
+  "id": "permit-routing-v1",
+  "complexity": "medium",
+  "origin": {
+    "request": "Create a medium c2n benchmark application.",
+    "specificationMethod": "Independent Product Owner case for controlled comparisons",
+    "stackRequest": null,
+    "stackPins": {},
+    "componentFocus": [
+      "c2-address-field",
+      "c2-json-field",
+      "c2-date-fields",
+      "c2-group-table",
+      "c2-reorder-list",
+      "c2-area-chart"
+    ],
+    "centerpieceFocus": [
+      "flow",
+      "page-editor"
+    ]
+  },
+  "title": "Permit routing studio",
+  "domain": "municipal building permits (city planning department)",
+  "problem": "A city building department receives permit applications on paper and online and must route each one through the right review steps (intake, zoning, fire safety, public notice, decision). Process designers draw and publish the routing of every permit type as a diagram of steps and transitions and write the long-form review handbook that tells reviewers what to check at each step; reviewers register applications, work a queue grouped by step, and move each application along the transitions the published routing allows, reading the handbook section for the step beside it.",
+  "architecture": {
+    "rationale": "A vanilla Vite frontend (rotation) talks to a small Fastify JSON API, because a plain frontend has no server of its own; the API owns validation, sessions and role rules and stays thin (about 20% of the effort). PostgreSQL holds the shared multi-user state: routing graphs and their published versions and step settings as JSONB, handbook documents as Markdown with versions, applications and their activity, and accent-insensitive search (unaccent plus trigram indexes) over 5,000 applications. Environment constraint: container images cannot be pulled in this environment (Docker Hub is rate-limited and mirrors are blocked), so no supporting service may need a container and there is no docker-compose.yml. Every service runs with runsWith \"process\": PostgreSQL 16 is installed locally (/usr/lib/postgresql/16/bin: initdb, pg_ctl, postgres) and is initialised into a project-local data directory and started by npm run dev; email goes to MailDev installed from npm (the maildev package, SMTP on a local port and its HTTP API for tests), also started by npm run dev. The realApp baseline item about Docker Compose is therefore met by the one-command npm run dev that starts these processes, documented in the README."
+  },
+  "stack": {
+    "frontend": {
+      "choice": "vanilla",
+      "source": "rotation",
+      "rationale": "Assigned by the plan's frontend rotation: Vite with plain modules and the c2n custom elements, which keeps framework integration out of the way so the trial isolates c2n usage."
+    },
+    "backend": {
+      "choice": "fastify",
+      "source": "ai",
+      "rationale": "A vanilla frontend has no server, so a separate small API is needed; Fastify brings JSON-schema request validation, @fastify/helmet security headers, @fastify/rate-limit for sign-in and serves the built frontend, keeping the backend thin."
+    },
+    "database": {
+      "choice": "postgresql",
+      "source": "ai",
+      "rationale": "Designers and reviewers share routing versions, handbooks and applications concurrently; PostgreSQL gives transactions for publishing and routing, JSONB for flow graphs and step settings, and unaccent/trigram indexes for accent-insensitive search on 5,000 applications. Runs as a local PostgreSQL 16 process."
+    },
+    "auth": {
+      "choice": "better-auth",
+      "source": "ai",
+      "rationale": "Email and password with modern hashing, database sessions in PostgreSQL that the account page can list and revoke, and a role field for designer and reviewer, without hand-written session code."
+    }
+  },
+  "services": [
+    {
+      "kind": "email",
+      "purpose": "Email reviewers when a routing version or handbook is published and when an application is assigned to them, honouring each user's notification settings.",
+      "local": "maildev",
+      "runsWith": "process",
+      "rationale": "MailDev from npm runs as a Node process (SMTP plus an HTTP API that acceptance tests read) because container images such as Mailpit cannot be pulled in this environment.",
+      "requirementIds": [
+        "R11"
+      ]
+    }
+  ],
+  "auth": {
+    "methods": [
+      "email-password"
+    ],
+    "session": "httpOnly SameSite=Lax cookie with a database session, 8 hour idle expiry; sign-out and revocation from the account page invalidate the session on the server",
+    "seedAccounts": [
+      {
+        "role": "designer",
+        "login": "designer@example.test"
+      },
+      {
+        "role": "reviewer",
+        "login": "reviewer@example.test"
+      },
+      {
+        "role": "reviewer",
+        "login": "reviewer2@example.test"
+      }
+    ],
+    "notes": "There is no self-registration; staff accounts are seeded. Designers edit and publish routing, step settings, document checklists and handbooks and can read the queue; reviewers register and route applications and read only the published routing and handbook."
+  },
+  "realApp": {
+    "rule": "Build a real application: complex UI on a thin but real backend. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "baseline": [
+      "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "Configuration from environment variables, with every variable and its local default in .env.example",
+      "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "A health endpoint reporting database and service connectivity",
+      "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "Server-side input validation, security headers and rate limiting on sign-in",
+      "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
+    ],
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "effort": "Spend about 80% of the effort on a complex, polished UI and user experience and about 20% on the backend. Keep the backend thin: framework server routes or a small API, an ORM, an auth library and the libraries in the policy below; add no server feature the requirements do not need."
+  },
+  "users": {
+    "roles": [
+      "designer",
+      "reviewer"
+    ],
+    "expectedUsers": 60,
+    "concurrentUsers": 12
+  },
+  "data": {
+    "seedRecords": 300,
+    "growthRecordsPerMonth": 400,
+    "traits": [
+      {
+        "trait": "long-text",
+        "where": "permit type names up to 90 characters, step names of 80-150 characters including one unbroken 45-character word, review team names up to 120 characters, applicant names and project descriptions up to 200 characters; shown in flow nodes and edge labels, queue group headers and cells, the team combobox, filter chips, the drawer title, breadcrumbs, handbook outline and toasts"
+      },
+      {
+        "trait": "unicode",
+        "where": "applicants, streets and cities in Vietnamese, French, German and Japanese with emoji (\"Nguyễn Thị Hương\", \"12 Rue de l'Église\", \"Hauptstraße 5\", \"東京都港区 🏗️\"); handbook headings in Japanese; queue search for \"eglise\" or \"nguyen\" finds the accented records"
+      },
+      {
+        "trait": "rtl",
+        "where": "some applicant names and project descriptions in Arabic or Hebrew mixed with Latin text and numbers, in the queue cells, drawer and notification inbox"
+      },
+      {
+        "trait": "missing-optional",
+        "where": "applications without phone, email, unit, declared project value or assignee; steps without a team, service-level target or handbook section; a permit type with no handbook yet and no required documents; users without an avatar"
+      },
+      {
+        "trait": "markup-like",
+        "where": "project descriptions and step names containing <script>alert(1)</script>, <b>bold</b>, &amp;, quotes, backslashes and line breaks, and handbook paragraphs that mention literal HTML tags; shown as literal text in the queue, drawer, flow nodes, emails, toasts and the handbook"
+      },
+      {
+        "trait": "extreme-numbers",
+        "where": "declared project values of 0, 0.01 and 4,800,000,000.00 EUR; service-level targets of 0 and 365 days; days overdue in the hundreds; one step holding 3,000 applications in seed:perf; weekly counts from 0 to 400 in the insights chart and stats"
+      },
+      {
+        "trait": "large-option-lists",
+        "where": "620 review teams (many sharing long prefixes such as \"Zoning Review – North District – Residential 1/2/3\") in the step team combobox, 350 districts in the intake form and queue filter, and 40 permit types"
+      },
+      {
+        "trait": "near-duplicates",
+        "where": "applicants and streets that differ only by accents, case or a trailing number (\"Rue de l'Eglise\", \"rue de l'Église\", \"Rue de l'Église 2\"), and steps named \"Zoning review\" and \"Zoning Review 2\" in the same routing"
+      },
+      {
+        "trait": "date-edges",
+        "where": "applications received at midnight on month and year boundaries, on DST change days, several with the same timestamp, paper forms dated decades ago and due dates on 29 February 2028; week buckets in the insights chart across the year boundary and the queue's due-date sort must place them correctly"
+      },
+      {
+        "trait": "skewed-distribution",
+        "where": "one step holds 60% of open applications while several steps are empty, one district owns 2,000 of the seed:perf records, and most permit types have only a handful of applications"
+      }
+    ]
+  },
+  "constraints": [
+    "Use @c2n/components for visible UI controls",
+    "Support keyboard operation and touch on every screen, including the routing diagram and the handbook editor",
+    "Store data on the server across reloads and restarts; routing layout and handbook content come back from the server, not from browser storage",
+    "Every supporting service runs as a local process (no containers): PostgreSQL 16 from /usr/lib/postgresql/16/bin and MailDev from npm"
+  ],
+  "ui": {
+    "screens": [
+      {
+        "id": "sign-in",
+        "purpose": "Email and password sign-in with a password reveal, clear errors and redirect back"
+      },
+      {
+        "id": "routing-designer",
+        "purpose": "The routing of one permit type drawn as a diagram of review steps joined by labelled transitions: the designer adds, connects, moves, renames and deletes steps on a pannable, zoomable canvas by mouse, touch and keyboard, validates and publishes versions; reviewers see the published diagram read-only with each step's waiting and overdue counts",
+        "centerpiece": "flow"
+      },
+      {
+        "id": "step-inspector",
+        "purpose": "Side panel of the routing designer for the selected step: name, responsible team, service-level target, linked handbook section and the step-kind settings form generated from that kind's settings schema"
+      },
+      {
+        "id": "handbook",
+        "purpose": "The long-form review handbook of a permit type written like a document, with headings, lists, to-dos, quotes, tables and code blocks typed as Markdown shortcuts or from a slash menu, an outline of its headings, autosave and publish; reviewers read the published version",
+        "centerpiece": "page-editor"
+      },
+      {
+        "id": "permit-type-settings",
+        "purpose": "Permit type details and the ordered list of documents an applicant must provide, reordered by drag, touch and keyboard"
+      },
+      {
+        "id": "queue",
+        "purpose": "Applications grouped by current step in collapsible groups with counts, search, filters, sorting, bulk routing, background refresh and loading, empty and error states"
+      },
+      {
+        "id": "application-detail",
+        "purpose": "Side drawer over the queue: application fields, document checklist, the handbook section for its step, routing actions allowed by the published routing, assignment and activity history"
+      },
+      {
+        "id": "new-application",
+        "purpose": "Intake form for a paper application with a structured postal address, a day-month-year paper form date, a declared project value in euros and unsaved-changes protection"
+      },
+      {
+        "id": "insights",
+        "purpose": "Weekly applications received and decided as filled area charts over a chosen period, with open, overdue and median-days stats and their change, linked to the queue"
+      },
+      {
+        "id": "settings",
+        "purpose": "Locale and notification preferences that apply immediately and persist"
+      },
+      {
+        "id": "account",
+        "purpose": "Profile with avatar, password change and active sessions with a confirmed revoke"
+      },
+      {
+        "id": "notifications",
+        "purpose": "Inbox of publications and assignments with an unread count, opened from the top bar"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "data-grid",
+        "requirementIds": [
+          "R5"
+        ],
+        "notes": "Grouped queue with sorting, selection and windowing"
+      },
+      {
+        "pattern": "complex-form",
+        "requirementIds": [
+          "R2",
+          "R6"
+        ]
+      },
+      {
+        "pattern": "dialog-drawer",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "pattern": "master-detail",
+        "requirementIds": [
+          "R1",
+          "R2",
+          "R7"
+        ]
+      },
+      {
+        "pattern": "optimistic-undo",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "pattern": "bulk-actions",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "pattern": "loading-empty-error-states",
+        "requirementIds": [
+          "R1",
+          "R5",
+          "R8"
+        ]
+      },
+      {
+        "pattern": "responsive-navigation",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "pattern": "drag-and-drop",
+        "requirementIds": [
+          "R1",
+          "R4"
+        ]
+      },
+      {
+        "pattern": "rich-text",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "autosave-drafts",
+        "requirementIds": [
+          "R1",
+          "R3"
+        ]
+      },
+      {
+        "pattern": "combobox-typeahead",
+        "requirementIds": [
+          "R2",
+          "R5"
+        ]
+      },
+      {
+        "pattern": "dashboard-charts",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "pattern": "date-range-picker",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "pattern": "toasts-notifications",
+        "requirementIds": [
+          "R7",
+          "R11"
+        ]
+      },
+      {
+        "pattern": "i18n-formatting",
+        "requirementIds": [
+          "R6",
+          "R8",
+          "R9"
+        ]
+      },
+      {
+        "pattern": "settings-preferences",
+        "requirementIds": [
+          "R9"
+        ]
+      }
+    ],
+    "components": [
+      {
+        "tag": "c2-flow",
+        "use": "Editable routing diagram of review steps and labelled transitions: add, connect, rename, move and delete by mouse, touch and keyboard; read-only with per-step counts for reviewers",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-page-editor",
+        "use": "Long-form handbook editor with Markdown shortcuts, slash menu, lists, to-dos, quotes, tables and code blocks",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-table-of-contents",
+        "use": "Outline of the handbook headings that follows scrolling and jumps to a section",
+        "requirementIds": [
+          "R3",
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-json-form",
+        "use": "Step settings form generated from the settings schema of the step's kind, with validation from the schema",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-json-field",
+        "use": "Places chosen schema fields of the step settings form in the inspector's own two-column layout while fields added to the schema later still render below them",
+        "requirementIds": [
+          "R2"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-autocomplete",
+        "use": "Type-ahead pickers over 620 review teams and 350 districts",
+        "requirementIds": [
+          "R2",
+          "R5",
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-number-input",
+        "use": "Service-level target in days, 0 to 365",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-reorder-list",
+        "use": "Ordered list of required documents per permit type, reordered by drag, touch and keyboard with announced moves",
+        "requirementIds": [
+          "R4"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-group-table",
+        "use": "Application queue grouped by current step in collapsible groups with counts and overdue totals, sorting within groups, selection and windowing",
+        "requirementIds": [
+          "R5",
+          "R7"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-search-field",
+        "use": "Accent- and case-insensitive server search over reference, applicant and address, clearable",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-chip-group",
+        "use": "Active filter chips removable one by one",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-address-field",
+        "use": "Structured property address whose parts, order, labels and postal-code check follow the chosen country",
+        "requirementIds": [
+          "R6"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-date-fields",
+        "use": "Date written on the paper form typed as separate day, month and year fields with a message naming the wrong part",
+        "requirementIds": [
+          "R6"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-money-input",
+        "use": "Declared project value in euros with two decimals",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-phone-input",
+        "use": "Optional applicant phone with country code",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-form",
+        "use": "Intake and settings forms with submit, validation and error summary",
+        "requirementIds": [
+          "R6",
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-form-field",
+        "use": "Label, hint and inline error around each field",
+        "requirementIds": [
+          "R2",
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-text-field",
+        "use": "Applicant name, email and step name",
+        "requirementIds": [
+          "R2",
+          "R6",
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-textarea",
+        "use": "Project description and refusal reason",
+        "requirementIds": [
+          "R6",
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-select",
+        "use": "Permit type and locale choice",
+        "requirementIds": [
+          "R6",
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-fieldset",
+        "use": "Groups of the intake form: applicant, property, project",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-sheet",
+        "use": "Application detail drawer that keeps the queue in view",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-tabs",
+        "use": "Drawer sections: details, documents, handbook, activity",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-description-list",
+        "use": "Application fields in the drawer",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-action-bar",
+        "use": "Selected count and bulk routing along a shared transition",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-timeline",
+        "use": "Activity history of an application with author, time and before and after values",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-area-chart",
+        "use": "Weekly applications received and decided as filled areas over time; a week links to the queue",
+        "requirementIds": [
+          "R8"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-date-selector",
+        "use": "Period of the insights as a date range",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-stat",
+        "use": "Open, overdue and median days to decision",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-split-panel",
+        "use": "Resizable canvas and inspector in the designer; editor and outline in the handbook",
+        "requirementIds": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-app-shell",
+        "use": "Application frame that adapts down to 375px",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-header",
+        "use": "Top bar with notification inbox and account menu",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-side-nav",
+        "use": "Desktop navigation between queue, routing, handbooks, insights and settings",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-bottom-nav",
+        "use": "Navigation at 375px",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-page-header",
+        "use": "Screen title with its primary action",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-breadcrumb",
+        "use": "Location back from a permit type's routing or handbook",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-switch",
+        "use": "Email and in-app notification choices per event",
+        "requirementIds": [
+          "R9",
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-password-field",
+        "use": "Password with reveal on sign-in and password change",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-button",
+        "use": "Primary and secondary actions",
+        "requirementIds": [
+          "R1",
+          "R6",
+          "R7",
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-notification-center",
+        "use": "Inbox of publications and assignments with unread state",
+        "requirementIds": [
+          "R11"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "moment": "loading",
+        "where": "Queue rows and groups, the routing diagram, the handbook, the drawer and the insights cards while they load or page in; the top of the frame while a screen changes.",
+        "components": [
+          "c2-skeleton",
+          "c2-navigation-progress"
+        ],
+        "requirementIds": [
+          "R1",
+          "R3",
+          "R5",
+          "R7",
+          "R8"
+        ]
+      },
+      {
+        "moment": "empty-state",
+        "where": "A queue search or filter with no match, a permit type with no steps yet (offer to add the intake step), a handbook not yet written, an insights period without applications, an empty notification inbox.",
+        "components": [
+          "c2-status-panel"
+        ],
+        "requirementIds": [
+          "R1",
+          "R3",
+          "R5",
+          "R8"
+        ]
+      },
+      {
+        "moment": "error-recovery",
+        "where": "The queue, diagram, handbook or drawer fails to load, a reviewer opens the designer's edit screen, or an application is missing: what happened and a retry or a way back.",
+        "components": [
+          "c2-status-panel",
+          "c2-banner"
+        ],
+        "requirementIds": [
+          "R1",
+          "R5",
+          "R10"
+        ]
+      },
+      {
+        "moment": "action-feedback",
+        "where": "Routing one or several applications confirms the move with undo for five seconds and reports a rollback; registering an application, publishing a routing or handbook and saving settings confirm the result.",
+        "components": [
+          "c2-toast"
+        ],
+        "requirementIds": [
+          "R1",
+          "R3",
+          "R6",
+          "R7"
+        ]
+      },
+      {
+        "moment": "page-notice",
+        "where": "Publishing blocked by routing problems (list of unreachable steps and steps with no path to a decision), a draft with unpublished changes, the intake form's error summary, autosave failing while offline, and a session about to expire.",
+        "components": [
+          "c2-banner"
+        ],
+        "requirementIds": [
+          "R1",
+          "R3",
+          "R6",
+          "R10"
+        ]
+      },
+      {
+        "moment": "destructive-confirm",
+        "where": "Deleting a step with its transitions, removing a required document, refusing an application (reason required) and revoking another session ask first.",
+        "components": [
+          "c2-confirm-dialog",
+          "c2-popconfirm"
+        ],
+        "requirementIds": [
+          "R1",
+          "R4",
+          "R7",
+          "R10"
+        ]
+      },
+      {
+        "moment": "unsaved-changes",
+        "where": "The intake form, the step settings in the inspector and the settings page show save and discard while edited and warn before leaving.",
+        "components": [
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R2",
+          "R6",
+          "R9"
+        ]
+      },
+      {
+        "moment": "icon-labels",
+        "where": "Icon-only zoom, fit view, add step and validate buttons over the diagram, the drawer close and copy buttons, row actions and the inbox trigger name themselves on hover and focus.",
+        "components": [
+          "c2-icon-button",
+          "c2-tooltip"
+        ],
+        "requirementIds": [
+          "R1",
+          "R7",
+          "R9"
+        ]
+      },
+      {
+        "moment": "contextual-help",
+        "where": "How the service-level target counts days, what each step-kind setting does, and how median days to decision is computed.",
+        "components": [
+          "c2-toggletip"
+        ],
+        "requirementIds": [
+          "R2",
+          "R8"
+        ]
+      },
+      {
+        "moment": "truncated-text",
+        "where": "Step, team, applicant and permit type names up to 200 characters in diagram nodes, group headers, queue cells, chips and the drawer title keep their full value reachable.",
+        "components": [
+          "c2-truncate",
+          "c2-tooltip"
+        ],
+        "requirementIds": [
+          "R1",
+          "R5",
+          "R7"
+        ]
+      },
+      {
+        "moment": "status-at-a-glance",
+        "where": "Overdue and on-time state of each application, published or draft state of a routing and handbook, waiting counts on each step, and the unread count on the inbox, with text, not colour alone.",
+        "components": [
+          "c2-badge",
+          "c2-status-light",
+          "c2-indicator"
+        ],
+        "requirementIds": [
+          "R1",
+          "R5",
+          "R11"
+        ]
+      },
+      {
+        "moment": "time-display",
+        "where": "Received and due dates in the user's locale; last saved, published and activity times as relative time.",
+        "components": [
+          "c2-format-date",
+          "c2-relative-time"
+        ],
+        "requirementIds": [
+          "R3",
+          "R5",
+          "R7"
+        ]
+      },
+      {
+        "moment": "number-display",
+        "where": "Declared project values in euros in the user's locale, group counts, and the change of open, overdue and median-days stats against the previous period.",
+        "components": [
+          "c2-format-number",
+          "c2-delta"
+        ],
+        "requirementIds": [
+          "R7",
+          "R8"
+        ]
+      },
+      {
+        "moment": "copy-value",
+        "where": "The application reference in the drawer and the link to a published routing version can be copied in one action.",
+        "components": [
+          "c2-copy-button"
+        ],
+        "requirementIds": [
+          "R1",
+          "R7"
+        ]
+      }
+    ],
+    "surfaces": [
+      {
+        "surface": "app-frame",
+        "where": "Every signed-in screen: shell with top bar, side navigation on desktop and bottom navigation at 375px, page titles with primary actions and breadcrumbs back from a permit type's routing, handbook and settings.",
+        "components": [
+          "c2-app-shell",
+          "c2-header",
+          "c2-side-nav",
+          "c2-bottom-nav",
+          "c2-page-header",
+          "c2-breadcrumb",
+          "c2-navigation-progress"
+        ],
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "surface": "page-layout",
+        "where": "Resizable canvas and inspector in the routing designer, editor and outline in the handbook, the application drawer with sections, the intake form in grouped sections and the insights in cards.",
+        "components": [
+          "c2-split-panel",
+          "c2-sheet",
+          "c2-tabs",
+          "c2-fieldset",
+          "c2-card"
+        ],
+        "requirementIds": [
+          "R1",
+          "R2",
+          "R3",
+          "R6",
+          "R7",
+          "R8"
+        ]
+      },
+      {
+        "surface": "settings",
+        "where": "The settings screen: locale, and which events reach the user by email and in the inbox, saved with a save bar.",
+        "components": [
+          "c2-form",
+          "c2-form-field",
+          "c2-select",
+          "c2-switch",
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R9",
+          "R11"
+        ]
+      },
+      {
+        "surface": "account-security",
+        "where": "The account screen: profile with avatar, password change with reveal, and active sessions with last-seen time and a confirmed revoke.",
+        "components": [
+          "c2-password-field",
+          "c2-avatar",
+          "c2-relative-time",
+          "c2-confirm-dialog"
+        ],
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "surface": "activity-audit",
+        "where": "The activity history in the application drawer: who registered, assigned or routed it and when, with the step and assignee before and after each change.",
+        "components": [
+          "c2-timeline",
+          "c2-relative-time",
+          "c2-avatar"
+        ],
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "surface": "notifications",
+        "where": "The inbox in the top bar with an unread count; each entry opens its routing version or application.",
+        "components": [
+          "c2-notification-center",
+          "c2-indicator",
+          "c2-switch"
+        ],
+        "requirementIds": [
+          "R11"
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "workflow",
+        "editor"
+      ],
+      "text": "A designer edits the routing of a permit type as a diagram of review steps (nodes) joined by transitions (arrows) on a pannable, zoomable canvas: add a step, connect two steps with a transition and label it (for example \"approved\", \"needs changes\"), rename, drag to reposition, and delete steps and transitions, with the same operations available by keyboard (focus a step, move it with arrow keys, start a connection and pick its target, delete) and by touch. Draft changes, including step positions, save to the server automatically with a visible saving status; reloading or opening the routing on another device shows the same steps, transitions and layout. Validate flags steps unreachable from intake and steps with no path to a decision on the canvas and in a notice, and blocks publishing until fixed; Publish creates a new numbered version. Reviewers see the published routing read-only, each step showing how many applications wait there and how many are overdue."
+    },
+    {
+      "id": "R2",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "editor",
+        "validation"
+      ],
+      "text": "Selecting a step opens an inspector beside the diagram to edit its name, its responsible review team (chosen by type-ahead among 620 teams), its service-level target in days (0-365) and the handbook section reviewers read at that step. Each step kind (intake, review, inspection, public notice, decision) has its own settings defined as a JSON Schema stored on the server (for example notice days and publication channel for public notice, inspection type and required certification for inspection); the inspector generates the settings form from the kind's schema with validation from it, places the key fields in its own two-column layout, and still renders below them any field the schema gains later without code changes. Unsaved inspector edits show save and discard and warn before selecting another step."
+    },
+    {
+      "id": "R3",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "editor",
+        "persistence"
+      ],
+      "text": "Each permit type has a long-form review handbook that designers write like a document: headings, paragraphs, bulleted and numbered lists, to-do items, quotes, dividers, links, simple tables and code blocks, created by typing Markdown shortcuts (\"# \", \"- \", \"[] \", \"> \") or from a slash menu, with a formatting toolbar on selected text and a format bar on touch screens. An outline of the headings follows scrolling and jumps to a section. Edits autosave with a visible saving and last-saved status; the draft is restored exactly after a reload; Publish makes the draft the version reviewers read. Reviewers open the published handbook read-only, including beside an application at the section linked to its current step."
+    },
+    {
+      "id": "R4",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "editor"
+      ],
+      "text": "Designers maintain, per permit type, the ordered list of documents an applicant must provide (site plan, proof of ownership…): add, rename and remove items (removal asks first) and reorder them by dragging, by touch and by keyboard with each move announced to screen readers. The order persists on the server and is the order reviewers see in each application's document checklist."
+    },
+    {
+      "id": "R5",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "data-views"
+      ],
+      "text": "Reviewers work an application queue shown as a table grouped by current routing step, each group collapsible with its count and its number of overdue applications. A search box over reference, applicant and address runs on the server, accent- and case-insensitive; filters by permit type, district (350, by type-ahead) and overdue show as removable chips; rows sort within their groups by received or due date; thousands of rows scroll smoothly. The queue shows placeholders while loading, an explanation when nothing matches, and an error with retry. It refreshes in the background every 30 seconds and on demand without blocking typing, collapsing groups, losing the selection or making rows jump; filters, sort and open groups live in the URL."
+    },
+    {
+      "id": "R6",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "validation",
+        "workflow"
+      ],
+      "text": "A reviewer registers a paper application in a grouped form: permit type, applicant name, optional email and phone with country code, the property address as a structured postal address whose parts, order and postal-code rule follow the chosen country (defaulting to the city's country) plus the district by type-ahead, the date written on the paper form typed as separate day, month and year fields (never in the future; a message names the wrong part, for example an impossible month), the declared project value in euros (0.00 to 10,000,000,000.00) and a description. Errors show inline and in a summary that links to each field; unsaved changes show save and discard and leaving asks first. The new application enters the first step of the permit type's published routing."
+    },
+    {
+      "id": "R7",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "workflow"
+      ],
+      "text": "Opening an application shows a detail drawer that slides in over the queue with its fields, its document checklist (ticks persist), the handbook section for its current step, a copyable reference, its assignee (changeable by type-ahead among reviewers) and its activity history with author, time and the step and assignee before and after each change. Routing actions are exactly the transitions leaving the current step in the published routing. A move applies at once, a toast offers undo for five seconds, and a server failure rolls it back with an error. Following a transition into a refusal requires a reason in a confirmation dialog. Reviewers can select several applications in the same step and move them along one shared transition in bulk, with the same undo and rollback."
+    },
+    {
+      "id": "R8",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "data-views"
+      ],
+      "text": "An insights screen charts applications received and decided per week over a chosen date range (default the last 12 weeks) as filled area series, filterable by permit type, with stats for open, overdue and median days to decision and their change against the previous period of equal length. Hovering or keyboard focus on a week shows its values; selecting a week opens the queue filtered to applications received that week; an accessible table presents the same numbers. Weeks with no applications show zero, and weeks spanning a year boundary are not split."
+    },
+    {
+      "id": "R9",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "responsive",
+        "persistence"
+      ],
+      "text": "Every screen, the routing diagram and handbook editor included, works at a 375px width with adaptive navigation (side navigation on desktop, bottom navigation on phones), page titles and breadcrumbs. Each user chooses their locale (English, French, Vietnamese, Japanese) and which events they receive by email and in the inbox on a settings page that shows save and discard while edited; dates and amounts reformat immediately and the choice persists across reloads and devices."
+    },
+    {
+      "id": "R10",
+      "priority": "must",
+      "focus": "backend",
+      "areas": [
+        "authentication",
+        "authorization"
+      ],
+      "text": "Staff sign in with email and password, stay signed in across reloads until sign-out, expiry or revocation, and every page and API except sign-in requires a session (anonymous API calls get 401). An account page lets users change their password and see and revoke their other sessions. Only designers may change routing, step settings, document lists and handbooks or publish them; only reviewers may register, assign and route applications; the server enforces both with 403, and the UI hides or disables what the role cannot do."
+    },
+    {
+      "id": "R11",
+      "priority": "must",
+      "focus": "backend",
+      "areas": [
+        "notifications"
+      ],
+      "text": "Publishing a routing version or a handbook emails every reviewer the permit type, version number and a link, and assigning an application emails the new assignee its reference, applicant and current step; the same events appear in an in-app inbox with an unread count. Each user's notification settings decide which emails and inbox entries they receive."
+    }
+  ],
+  "testScenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1",
+        "R9"
+      ],
+      "steps": [
+        "Sign in as the designer and open the routing of a permit type that has no steps yet; check the empty state and its offer to add the intake step.",
+        "Open the seeded \"Building permit – single-family house\" routing; hover and focus each icon-only canvas button (zoom, fit, add step, validate) and read its name.",
+        "Add a step by mouse, rename it \"Fire safety review\", connect \"Zoning review\" to it with a transition labelled \"approved\" and connect it to \"Decision\"; drag it to a new position.",
+        "With the keyboard only, add another step, move it with arrow keys, connect it from an existing step, then delete a transition and confirm deleting a step with its transitions.",
+        "Run Validate while one step is unreachable: the problem shows on the canvas and in a notice and Publish is refused; fix it, publish and copy the published version link.",
+        "Reload and open the same routing in a second browser context at 375px; drag a step by touch.",
+        "Sign in as a reviewer and open the published routing."
+      ],
+      "expected": "Every edit appears immediately with a visible saving status and survives reload with identical steps, labels and positions in both contexts; the keyboard and touch paths work; validation names the unreachable step and blocks publishing until fixed; publishing shows a toast and a new version number; the reviewer sees the published version read-only with waiting and overdue counts per step and no editing affordance."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "As the designer select a public-notice step: the inspector shows name, team, service-level target, handbook section and the generated settings fields for that kind (notice days, publication channel).",
+        "Type \"north resid\" in the team field and choose a team with a long name using arrow keys and Enter.",
+        "Enter -1 and then 400 as the target, open the help next to the target, then enter 0 and 365.",
+        "Change a setting, then select another step without saving and choose to stay; save.",
+        "Add a new property to the public-notice settings schema through the API or seed and reload the inspector."
+      ],
+      "expected": "The team list filters among 620 teams and keeps long names readable; out-of-range targets and invalid settings are refused with field messages and 0 and 365 are accepted; selecting another step with unsaved edits warns first; after saving and reload the values persist; the new schema property appears in the form below the hand-placed fields without any code change."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R3"
+      ],
+      "steps": [
+        "As the designer open the handbook of a permit type with no handbook yet and check the empty state.",
+        "Type \"# Zoning review\", a paragraph, \"- \" for a bulleted list of three items, \"[] \" for two to-do items and \"> \" for a quote; insert a table and a divider from the slash menu; select a word and make it bold from the toolbar.",
+        "Watch the saving status, reload, and compare the document block by block.",
+        "Use the outline to jump to a heading; publish.",
+        "Sign in as a reviewer, open the published handbook read-only, then open an application in the zoning step and its handbook tab.",
+        "At 375px as the designer, edit a list item with the format bar."
+      ],
+      "expected": "Each shortcut becomes the right block; the saving and last-saved status is visible; after reload every block, list, table and formatting is identical; the outline lists the headings and jumps to them; the reviewer cannot edit and sees the published version, and the application's handbook tab opens at the section linked to its step."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R4"
+      ],
+      "steps": [
+        "As the designer open a permit type's required documents and add \"Structural calculations\".",
+        "Drag it to the top by mouse, move another item down two places with the keyboard, and listen for the announcements.",
+        "Remove one item after confirming; reload.",
+        "At 375px reorder an item by touch.",
+        "As a reviewer open an application of that permit type and its document checklist."
+      ],
+      "expected": "Items reorder smoothly with each keyboard move announced; removal asks first; the new order survives reload and is the order of the application's checklist."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in as a reviewer with 300 seeded applications and open the queue.",
+        "Collapse and expand a step group; check each group's count and overdue number.",
+        "Search \"eglise\", then filter by a district chosen by type-ahead and overdue only; remove one chip.",
+        "Sort a group by due date, then by received date; hover a truncated applicant name.",
+        "Filter to an empty result, then make the API fail once and retry.",
+        "Select two rows and type in the search box while a background refresh brings in an application routed by another reviewer."
+      ],
+      "expected": "Placeholders show while loading; every visible row matches the search and filters including accented matches; counts and overdue numbers match the rows; sorting is correct within groups; full names are reachable; the empty state explains how to clear filters; the error offers a working retry; during the refresh typing stays responsive, groups stay as the user left them, the selection is kept and the moved application changes group without other rows jumping."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "As a reviewer open the new-application form and submit it empty; follow a link in the error summary.",
+        "Choose a permit type, enter an applicant name, switch the address country to Japan and back and fill the address, choose a district by type-ahead.",
+        "Type the paper form date as 31 / 13 / 2025, then a date in the future, then 29 / 02 / 2024.",
+        "Enter the project value 0.01, then 4800000000, then nonnumeric text; leave email and phone empty and submit.",
+        "Start another application, type a name and try to leave the page."
+      ],
+      "expected": "The summary links focus each invalid field; the address shows the parts and postal-code check of the chosen country; the date fields name the wrong part (month) and refuse the future date; the valid application is created with its values formatted in the queue and drawer and placed in the first step of the published routing; empty optional fields show placeholders, never \"undefined\"; leaving with unsaved changes asks first."
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R7"
+      ],
+      "steps": [
+        "As a reviewer open an application from the queue; check the details, document checklist, handbook section, activity history, and copy the reference.",
+        "Tick two documents; assign the application to reviewer2 by type-ahead.",
+        "Route it along an allowed transition; press undo in the toast; route it again and let the toast expire.",
+        "Choose the refusal transition on another application without a reason, then with a reason.",
+        "Select three applications in the same step and move them in bulk; then make the bulk endpoint fail and move two others.",
+        "Close the drawer, reload and reopen the first application."
+      ],
+      "expected": "The drawer slides in with focus inside and the queue still visible on desktop; only the transitions of the published routing are offered; moves show at once, undo restores the previous step on screen and server, expired moves persist; refusal is blocked until a reason is given; the failed bulk move rolls back with an error; closing returns focus to the row; after reload ticks, assignee, steps and a new activity entry with before and after values are present."
+    },
+    {
+      "id": "S8",
+      "requirementIds": [
+        "R8"
+      ],
+      "steps": [
+        "Open insights as a reviewer; read the stats and their change.",
+        "Choose a 26-week range spanning a year boundary and filter to one permit type.",
+        "Hover a week, then move between weeks with the keyboard; open the accessible table.",
+        "Select a week to open the queue; choose a range with no applications."
+      ],
+      "expected": "Chart, stats and table agree with the seeded data and show zero for empty weeks; the year-boundary week is one bucket; values are locale-formatted and changes show direction; the selected week opens the queue filtered to applications received that week; the empty range shows an explanation."
+    },
+    {
+      "id": "S9",
+      "requirementIds": [
+        "R9"
+      ],
+      "steps": [
+        "At 375px navigate between queue, routing, handbook, insights, settings and account with the bottom navigation and breadcrumbs.",
+        "Repeat the core steps of S1, S3, S5 and S7 at 375px.",
+        "On settings, switch the locale to Vietnamese and turn off emails for publications; try to leave before saving, then save.",
+        "Reload and sign in on another browser context."
+      ],
+      "expected": "Nothing scrolls horizontally and every action is reachable at 375px; leaving with unsaved settings warns; after saving dates and amounts reformat immediately and stay so after reload and on the other context."
+    },
+    {
+      "id": "S10",
+      "requirementIds": [
+        "R10"
+      ],
+      "steps": [
+        "Open the app signed out; sign in with a wrong password, then as the reviewer, revealing the password before submitting.",
+        "Reload, then sign out and press Back.",
+        "Call the applications and routing APIs without a session.",
+        "As the reviewer, call the routing update and publish endpoints and open the designer's edit screen; as the designer, call the route-application endpoint.",
+        "Sign in from a second context, open the account page in the first, revoke the other session after confirming, and change the password."
+      ],
+      "expected": "The wrong password shows an error that does not say which field was wrong; the session survives reload; after sign-out Back returns to sign-in; anonymous calls get 401; wrong-role calls get 403 and change nothing, and the UI shows an access error with a way back; the revoked context is signed out on its next request; the new password works."
+    },
+    {
+      "id": "S11",
+      "requirementIds": [
+        "R11"
+      ],
+      "steps": [
+        "Clear the local MailDev mailbox through its API.",
+        "As the designer publish a routing version and a handbook.",
+        "As a reviewer assign an application to reviewer2.",
+        "Read the mailbox through the MailDev API.",
+        "Sign in as reviewer2, open the inbox, check the unread count, and open an entry.",
+        "Turn off publication emails for reviewer2 in settings and publish again."
+      ],
+      "expected": "Each reviewer received one email per publication with permit type, version and link, and reviewer2 one assignment email with reference, applicant and step, all captured locally; the inbox count matches the new events, opening an entry marks it read and opens its routing or application; after the setting change reviewer2 gets no publication email but still the inbox entry if enabled."
+    }
+  ],
+  "performance": {
+    "datasetRecords": 5000,
+    "interactions": [
+      {
+        "id": "P1",
+        "kind": "load",
+        "description": "Cold load of the queue as a reviewer until the first groups with their counts and the first rows are visible",
+        "scenarioIds": [
+          "S5"
+        ]
+      },
+      {
+        "id": "P2",
+        "kind": "filter",
+        "description": "Choose the overdue filter and a district until the groups, counts and rows reflect both filters",
+        "scenarioIds": [
+          "S5"
+        ]
+      },
+      {
+        "id": "P3",
+        "kind": "open",
+        "description": "Open an application from the queue until the drawer shows its details and routing actions",
+        "scenarioIds": [
+          "S7"
+        ]
+      },
+      {
+        "id": "P4",
+        "kind": "input",
+        "description": "Type a character in the handbook editor of a 3,000-word handbook until it is painted",
+        "scenarioIds": [
+          "S3"
+        ]
+      },
+      {
+        "id": "P5",
+        "kind": "drag",
+        "description": "Drag a step of a 40-step routing across the canvas until it and its transitions follow the pointer",
+        "scenarioIds": [
+          "S1"
+        ]
+      },
+      {
+        "id": "P6",
+        "kind": "navigate",
+        "description": "Move from the queue to insights until the chart and stats show data, then back until the queue rows are visible",
+        "scenarioIds": [
+          "S8"
+        ]
+      },
+      {
+        "id": "P7",
+        "kind": "refresh",
+        "description": "Trigger the queue refresh (button or 30-second timer) on 5,000 applications while typing in the search box, until an application routed in another session shows in its new group",
+        "scenarioIds": [
+          "S5"
+        ]
+      },
+      {
+        "id": "P8",
+        "kind": "animation",
+        "description": "Open and close the application drawer and watch its slide transition",
+        "scenarioIds": [
+          "S7"
+        ]
+      }
+    ]
+  },
+  "acceptance": {
+    "testKinds": [
+      "workflow",
+      "integration",
+      "accessibility",
+      "performance",
+      "build"
+    ],
+    "notes": "Exercise every requirement with the messy seeded data; prove authentication and authorization through direct API calls as well as the UI; read MailDev's HTTP API to prove emails; use both centerpieces fully (create, connect or format, move, keyboard, touch, 375px, reload from the server); judge each UI pattern on desktop and at 375px."
+  },
+  "edgeCases": [
+    {
+      "id": "E1",
+      "kind": "stale-response",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in as a reviewer and open the queue",
+        "Make search responses arrive in reverse order",
+        "Type \"église\" one character at a time without pausing, then delete two characters and type \"se\""
+      ],
+      "expected": "The queue ends showing only matches for the final text with matching group counts, older results never flash in, and no console error appears."
+    },
+    {
+      "id": "E2",
+      "kind": "filter-churn",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Quickly set a permit type, a district, overdue only, sort a group by due date, collapse two groups, then clear the permit type",
+        "Reload the page"
+      ],
+      "expected": "Rows, counts, open groups and the URL match the final combination before and after the reload."
+    },
+    {
+      "id": "E3",
+      "kind": "switch-during-load",
+      "requirementIds": [
+        "R1",
+        "R5"
+      ],
+      "steps": [
+        "Hold queue responses pending",
+        "Open a routing before the queue data arrives, then release the queue responses",
+        "Return to the queue"
+      ],
+      "expected": "The routing screen never shows queue data or errors, and the queue shows correct current data when reopened."
+    },
+    {
+      "id": "E4",
+      "kind": "edit-while-refresh",
+      "requirementIds": [
+        "R5",
+        "R7"
+      ],
+      "steps": [
+        "As a reviewer select three rows, collapse a group and start typing in the search box",
+        "Trigger the background refresh with an application moved by another session"
+      ],
+      "expected": "Selection, typed text, focus, collapsed groups and scroll position survive; the moved application updates in place or changes group without other rows jumping."
+    },
+    {
+      "id": "E5",
+      "kind": "rapid-repeat",
+      "requirementIds": [
+        "R1",
+        "R6",
+        "R7"
+      ],
+      "steps": [
+        "Double-click Register on a valid new application",
+        "Press Enter twice on a routing action in the drawer",
+        "Double-click Publish on a valid routing"
+      ],
+      "expected": "Exactly one application, one move and one new version are recorded (one write request each) and only one email is sent per publication."
+    },
+    {
+      "id": "E6",
+      "kind": "slow-network",
+      "requirementIds": [
+        "R1",
+        "R3",
+        "R5",
+        "R7"
+      ],
+      "steps": [
+        "Delay every API response by 2.5 seconds",
+        "Open the queue, change a filter, open a drawer, then open a routing and a handbook"
+      ],
+      "expected": "Placeholders the size of the content show at once, controls stay responsive, actions that need data are disabled with progress, and nothing jumps when data arrives."
+    },
+    {
+      "id": "E7",
+      "kind": "server-error",
+      "requirementIds": [
+        "R1",
+        "R3",
+        "R7"
+      ],
+      "steps": [
+        "Fail the next routing draft save and the next handbook autosave with 500",
+        "Fail the next bulk move with a timeout",
+        "Retry each"
+      ],
+      "expected": "A clear notice says the draft is not saved while the edits stay on screen; the bulk move rolls back with an error; each retry succeeds and nothing is applied twice."
+    },
+    {
+      "id": "E8",
+      "kind": "back-forward",
+      "requirementIds": [
+        "R1",
+        "R5",
+        "R7"
+      ],
+      "steps": [
+        "Filter the queue, open an application drawer, open its routing, then press Back, Back, Forward and reload"
+      ],
+      "expected": "Each step restores the matching filters, open groups, open drawer or routing from the URL, and focus lands on a sensible element."
+    },
+    {
+      "id": "E9",
+      "kind": "empty-and-boundary",
+      "requirementIds": [
+        "R2",
+        "R5",
+        "R6"
+      ],
+      "steps": [
+        "Search for text that matches nothing, then text that matches exactly one application",
+        "Set a step's target to 0 and to 365",
+        "Register an application with a 2,000-character description, the project value 10,000,000,000.00 and a paper form dated today"
+      ],
+      "expected": "A helpful empty state with a way to clear filters, a correct single result in its group, and the boundary values accepted and displayed without overflow."
+    },
+    {
+      "id": "E10",
+      "kind": "resize-overflow",
+      "requirementIds": [
+        "R1",
+        "R7",
+        "R9"
+      ],
+      "steps": [
+        "At 375px open the routing with the longest step names and the application with the longest applicant, address and description",
+        "Open the team combobox in the inspector",
+        "Resize to desktop and back while the drawer is open"
+      ],
+      "expected": "Long values truncate or wrap with the full text reachable, nothing overflows the viewport, and the diagram, drawer and combobox stay positioned and usable."
+    }
+  ]
+}

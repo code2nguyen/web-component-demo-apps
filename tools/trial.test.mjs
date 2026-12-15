@@ -9,6 +9,16 @@ import { sourceDigest } from './review.mjs'
 
 const source = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
+// A simple case's component minimums: 15 components, 8 families, 3 advanced.
+const fixtureComponents = ['c2-app-shell', 'c2-header', 'c2-page-header', 'c2-side-nav', 'c2-bottom-nav', 'c2-form', 'c2-text-field', 'c2-password-field', 'c2-button', 'c2-toast', 'c2-skeleton', 'c2-badge', 'c2-money-input', 'c2-tag-input', 'c2-date-fields', 'c2-kanban']
+const fixtureFocus = ['c2-money-input', 'c2-tag-input', 'c2-date-fields']
+
+// The simple level's experience moments, each served by one c2n component.
+const fixtureExperience = { loading: 'c2-skeleton', 'empty-state': 'c2-status-panel', 'error-recovery': 'c2-status-panel', 'action-feedback': 'c2-toast', 'destructive-confirm': 'c2-confirm-dialog', 'icon-labels': 'c2-icon-button', 'time-display': 'c2-relative-time' }
+// The simple level's standard surfaces.
+const fixtureSurfaces = { 'app-frame': ['c2-app-shell', 'c2-header', 'c2-side-nav', 'c2-bottom-nav', 'c2-page-header'], 'page-layout': ['c2-card', 'c2-fieldset', 'c2-tabs', 'c2-separator'], settings: ['c2-form', 'c2-switch', 'c2-select', 'c2-save-bar'] }
+const fixtureUsed = [...new Set([...fixtureComponents, ...Object.values(fixtureExperience), ...Object.values(fixtureSurfaces).flat()])].sort()
+
 async function fillReview(app, overrides = {}) {
   const review = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
   await mkdir(join(app, 'review'), { recursive: true })
@@ -41,11 +51,12 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await cp(join(source, 'tools', 'perf.mjs'), join(root, 'tools', 'perf.mjs'))
     await cp(join(source, 'tools', 'realism.mjs'), join(root, 'tools', 'realism.mjs'))
     await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
+    await cp(join(source, 'tools', 'components.mjs'), join(root, 'tools', 'components.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
     const spec = {
-      schemaVersion: 1, id: 'fixture', complexity: 'simple', origin: { request: 'Create a simple test app.' },
+      schemaVersion: 1, id: 'fixture', complexity: 'simple', origin: { request: 'Create a simple test app.', componentFocus: fixtureFocus, centerpieceFocus: ['kanban'] },
       title: 'Fixture app', domain: 'testing', problem: 'Test the trial runner.',
       architecture: { rationale: 'A single static page needs no server.' },
       stack: { frontend: { choice: 'vanilla', source: 'ai', rationale: 'Plain page.' }, backend: { choice: 'node-http', source: 'ai', rationale: 'Tiny API.' }, database: { choice: 'sqlite', source: 'ai', rationale: 'One file.' }, auth: { choice: 'custom-session', source: 'ai', rationale: 'Cookie session.' } },
@@ -57,7 +68,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
       constraints: ['Use @c2n/components'],
       requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', focus: 'backend', areas: ['authentication'] }, { id: 'R2', text: 'Fill a validated form.', priority: 'must', focus: 'ui' }, { id: 'R3', text: 'See loading and empty states.', priority: 'must', focus: 'ui' }, { id: 'R4', text: 'Navigate at 375px.', priority: 'must', focus: 'ui' }],
       testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3', 'R4'], steps: ['Open the page.'], expected: 'The page is visible.' }],
-      ui: { screens: [{ id: 'home', purpose: 'Form and list' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })) },
+      ui: { screens: [{ id: 'home', purpose: 'Form and a board of items', centerpiece: 'kanban' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })), components: fixtureComponents.map(tag => ({ tag, use: 'Part of the fixture page.', requirementIds: ['R2'], ...(fixtureFocus.includes(tag) ? { source: 'rotation' } : {}) })), experience: Object.entries(fixtureExperience).map(([moment, tag]) => ({ moment, where: 'The fixture list.', components: [tag] })), surfaces: Object.entries(fixtureSurfaces).map(([surface, components]) => ({ surface, where: 'The fixture page.', components, requirementIds: ['R4'] })) },
       acceptance: { testKinds: ['workflow', 'integration', 'accessibility', 'build'] }
     }
     await writeFile(join(root, 'cases', 'fixture.json'), `${JSON.stringify(spec)}\n`)
@@ -70,6 +81,14 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     assert.match(prompt, /Original request: Create a simple test app/)
     assert.match(prompt, /Open the page/)
     const aiPath = join(app, 'ai.json')
+    // The first-attempt prompt states needs without tag names, so discovery is measured.
+    const needs = prompt.slice(prompt.indexOf('## c2n components: find the right one for each need'))
+    assert.ok(needs.length > 100)
+    assert.doesNotMatch(needs.slice(0, needs.indexOf('\n## ', 5)), /c2-[a-z]/)
+    assert.match(prompt, /\*\*home\*\* is built around a c2n workspace component for work moved through stages/)
+    assert.match(prompt, /\*\*icon-labels\*\* — .*Here: The fixture list\./)
+    await mkdir(join(app, 'src'), { recursive: true })
+    await writeFile(join(app, 'src', 'page.js'), `export const page = \`${fixtureUsed.map(tag => `<${tag}></${tag}>`).join('\n')}\`\n`)
     const pkgPath = join(app, 'package.json')
     const pkg = JSON.parse(await readFile(pkgPath, 'utf8'))
     assert.equal(pkg.scripts.test, undefined)
@@ -83,7 +102,17 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     ai.checks.first = { build: { exitCode: 1 }, test: { exitCode: 0 }, e2e: { exitCode: 1 } }
     for (const r of ai.requirements) { r.firstAttempt = 'fail'; r.firstEvidence = 'evidence/first-build.txt' }
     await writeFile(aiPath, `${JSON.stringify(ai, null, 2)}\n`)
+    assert.match(run('reveal', id).stderr, /checkpoint before revealing/)
     assert.equal(run('checkpoint', id).status, 0)
+    const discovery = JSON.parse(await readFile(join(app, 'first-attempt.json'), 'utf8')).discovery
+    assert.deepEqual([discovery.found, discovery.expected, discovery.missed], [fixtureUsed.length, fixtureUsed.length, []])
+    assert.equal(discovery.byKind.centerpiece.found, 1)
+    assert.match(run('validate', id).stderr, /never revealed; run trial\.mjs reveal/)
+    assert.equal(run('reveal', id).status, 0)
+    const revealed = await readFile(join(app, 'COMPONENTS.md'), 'utf8')
+    assert.match(revealed, /Discovery before the reveal: 27 of 27/)
+    assert.match(revealed, /\*\*home\*\* is built around `c2-kanban`/)
+    assert.match(revealed, /\*\*icon-labels\*\* — .*Use `c2-icon-button`/)
     assert.notEqual(run('checkpoint', id).status, 0)
     await writeFile(join(app, 'REPORT.md'), '# Report\n\nThis contains a substantive test fixture report with observations and evidence for the final review.\n')
     await writeFile(join(app, 'README.md'), '# Fixture app\n\nThis test fixture describes the app, its frozen specification, how to install dependencies, and how to run tests and build it.\n')
@@ -92,6 +121,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     after.checks.final = { build: { exitCode: 0 }, test: { exitCode: 0 }, e2e: { exitCode: 0, scenarios: {} }, sourceSha256: await sourceDigest(app) }
     after.improvementProposals = [{ priority: 'P2', summary: 'Improve one documented API', evidence: 'REPORT.md#proposal' }]
     after.workflowImprovements = ['Check package exports before writing markup.']
+    after.componentUsage = { phase: 'final', used: fixtureUsed }
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
     let checked = run('validate', id).stderr
     assert.match(checked, /Missing review\.json/)
@@ -134,6 +164,9 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await writeFile(join(app, '.env.example'), 'DATABASE_URL=file:./dev.db\n')
     assert.match(run('review', id).stderr, /source changed since the last final check/)
     after.checks.final.sourceSha256 = await sourceDigest(app)
+    await mkdir(join(app, '.data', 'pg'), { recursive: true })
+    await writeFile(join(app, '.data', 'pg', 'base'), String(Date.now()))
+    assert.equal(await sourceDigest(app), after.checks.final.sourceSha256, 'local service data is not source')
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
     assert.equal(run('review', id).status, 0)
     assert.equal(JSON.parse(await readFile(aiPath, 'utf8')).reviewer.verdict, 'accepted')
@@ -167,6 +200,14 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await writeFile(join(app, 'case.json'), `${JSON.stringify(changed)}\n`)
     assert.match(run('validate', id).stderr, /Frozen case changed/)
     await writeFile(join(app, 'case.json'), `${JSON.stringify(spec)}\n`)
+    assert.match(run('finish', id, '--rejected').stderr, /--rejected applies only to a trial whose last Product Owner round was rejected/)
+    const accepted = await readFile(aiPath, 'utf8')
+    const rejectedAi = JSON.parse(accepted)
+    rejectedAi.reviewer = { ...rejectedAi.reviewer, verdict: 'rejected', round: 1 }
+    await writeFile(aiPath, JSON.stringify(rejectedAi))
+    assert.match(run('finish', id, '--rejected').stderr, /needs at least one correction round/)
+    assert.match(run('finish', id).stderr, /Product Owner rejected the app/)
+    await writeFile(aiPath, accepted)
     assert.equal(run('finish', id).status, 0)
     assert.equal(JSON.parse(await readFile(aiPath, 'utf8')).status, 'completed')
     const assisted = run('start', '--case', 'fixture', '--mode', 'assisted', '--agent', 'codex', '--model', 'test-model')
@@ -201,6 +242,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await cp(join(source, 'tools', 'perf.mjs'), join(root, 'tools', 'perf.mjs'))
     await cp(join(source, 'tools', 'realism.mjs'), join(root, 'tools', 'realism.mjs'))
     await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
+    await cp(join(source, 'tools', 'components.mjs'), join(root, 'tools', 'components.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -253,7 +295,7 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -320,7 +362,7 @@ test('every case is a real app with server-side data and authentication', async 
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -382,7 +424,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -401,7 +443,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
     const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
     assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10'])
-    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'component-selection', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'component-selection', 'component-coverage', 'centerpieces', 'experience-moments', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
     assert.equal(opened.baseline.length, 9)
     assert.match(run('review-start', id).stderr, /review\.json is open/)
     assert.match(run('review', id).stderr, /Run check --phase final/)
@@ -471,7 +513,7 @@ test('performance budgets are declared, measured on the reviewed source and enfo
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -572,7 +614,7 @@ test('cases declare messy data and edge cases, and every edge case gets a workfl
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -656,4 +698,153 @@ test('repeated c2n compositions are detected and back new component proposals', 
     assert.match(errors, /needs at least two occurrences/)
     assert.match(errors, /src\/missing.js does not exist/)
   } finally { await rm(app, { recursive: true, force: true }) }
+})
+
+test('cases are specified around the c2n catalog, rotate in untested components and apps must use them', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'c2n-trial-test-'))
+  try {
+    await mkdir(join(root, 'tools'))
+    await mkdir(join(root, 'cases'))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
+    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
+    const config = JSON.parse(await readFile(join(root, 'benchmark.config.json'), 'utf8'))
+    const base = JSON.parse(await readFile(join(source, 'cases', 'expense-v1.json'), 'utf8'))
+    const attempt = async (change, pattern) => {
+      const spec = structuredClone(base)
+      spec.id = 'components'
+      change(spec)
+      await writeFile(join(root, 'cases', 'components.json'), JSON.stringify(spec))
+      const result = run('validate-case', 'components')
+      if (pattern) assert.match(result.stderr, pattern)
+      else assert.equal(result.status, 0, result.stderr)
+    }
+    await attempt(() => {})
+    await attempt(spec => { delete spec.ui.components }, /Case needs ui\.components/)
+    await attempt(spec => { spec.ui.components[0].tag = 'c2-not-a-component' }, /not in the c2n catalog/)
+    await attempt(spec => { spec.ui.components[0].tag = 'c2-menu-item' }, /c2-menu-item is part of c2-menu/)
+    await attempt(spec => { spec.ui.components = spec.ui.components.slice(0, 5) }, /A medium case declares \d+ (distinct|advanced) c2n components|A medium case declares \d+ advanced components; the level needs at least 10/)
+    await attempt(spec => {
+      spec.ui.components = spec.ui.components.filter(c => !['c2-table', 'c2-facet-list', 'c2-view-options'].includes(c.tag))
+      spec.ui.surfaces.find(e => e.surface === 'activity-audit').components = ['c2-timeline', 'c2-relative-time', 'c2-avatar']
+    }, /required families: data-grids/)
+    // Feedback and polish components are required through experience moments.
+    await attempt(spec => { delete spec.ui.experience }, /Case needs ui\.experience/)
+    await attempt(spec => { spec.ui.experience = spec.ui.experience.filter(e => e.moment !== 'icon-labels') }, /needs ui\.experience moments: icon-labels/)
+    await attempt(spec => { spec.ui.experience.find(e => e.moment === 'empty-state').components = ['c2-button'] }, /empty-state needs one of c2-status-panel/)
+    await attempt(spec => { spec.ui.experience.push({ moment: 'sparkle', where: 'Everywhere.', components: ['c2-celebration'] }) }, /moment sparkle is unknown/)
+    // Standard surfaces: frame, layout, settings, audit… with their required components.
+    await attempt(spec => { delete spec.ui.surfaces }, /Case needs ui\.surfaces/)
+    await attempt(spec => { spec.ui.surfaces = spec.ui.surfaces.filter(e => e.surface !== 'activity-audit') }, /needs ui\.surfaces: activity-audit/)
+    await attempt(spec => { spec.ui.surfaces.find(e => e.surface === 'app-frame').components = ['c2-header', 'c2-side-nav', 'c2-page-header', 'c2-breadcrumb'] }, /app-frame must include c2-app-shell/)
+    await attempt(spec => { spec.ui.surfaces.find(e => e.surface === 'app-frame').components = ['c2-app-shell', 'c2-header', 'c2-page-header', 'c2-breadcrumb'] }, /app-frame needs one of c2-side-nav/)
+    await attempt(spec => { spec.ui.surfaces.find(e => e.surface === 'page-layout').components = ['c2-card'] }, /page-layout needs at least 4/)
+    // Need texts must not name tags, or the first attempt no longer measures discovery.
+    await attempt(spec => { spec.requirements[0].text += ' Use c2-money-input.' }, /requirement R1 names a c2n tag/)
+    await attempt(spec => { spec.ui.surfaces[0].where = 'A c2-app-shell frame.' }, /ui\.surfaces app-frame where names a c2n tag/)
+    // Focus components: the plan's full list, each declared with source "rotation".
+    const focusWith = (spec, from, to) => { spec.origin.componentFocus = spec.origin.componentFocus.map(tag => tag === from ? to : tag) }
+    await attempt(spec => { delete spec.origin.componentFocus }, /origin\.componentFocus must list the 6 focus/)
+    await attempt(spec => focusWith(spec, 'c2-money-input', 'c2-gantt'), /Focus component c2-gantt is not one the plan rotates in/)
+    await attempt(spec => focusWith(spec, 'c2-money-input', 'c2-tree'), /rotated in c2-tree; declare it/)
+    await attempt(spec => { focusWith(spec, 'c2-money-input', 'c2-tree'); spec.ui.components.push({ tag: 'c2-tree', use: 'Category tree.', requirementIds: ['R2'], source: 'rotation' }) })
+    await attempt(spec => { spec.origin.componentFocusSwaps = [{ from: 'c2-money-input', to: 'c2-pie-chart', rationale: 'No amounts.' }] }, /same family/)
+    await attempt(spec => {
+      spec.origin.componentFocusSwaps = [{ from: 'c2-money-input', to: 'c2-phone-input', rationale: 'Reviewers call employees about unclear amounts.' }]
+      spec.ui.components.push({ tag: 'c2-phone-input', use: 'Contact number.', requirementIds: ['R1'], source: 'rotation' })
+    })
+    // Centerpieces: screens built around workspace components the plan rotates in.
+    await attempt(spec => { delete spec.ui.screens.find(screen => screen.id === 'dashboard').centerpiece }, /needs 2 screen\(s\) built around a centerpiece component/)
+    await attempt(spec => { spec.ui.screens[0].centerpiece = 'teleporter' }, /centerpiece teleporter is unknown/)
+    await attempt(spec => { spec.origin.centerpieceFocus = ['flow', 'dashboard'] }, /rotated in centerpiece flow; build a screen around it/)
+    await attempt(spec => { spec.requirements.find(r => r.id === 'R3').priority = 'should' }, /c2-comment-thread must serve at least one must requirement/)
+    await attempt(spec => {
+      spec.origin.centerpieceSwaps = [{ from: 'comment-thread', to: 'chat', rationale: 'Reviewers and employees talk in real time.' }]
+      spec.ui.screens.find(screen => screen.id === 'expense-detail').centerpiece = 'chat'
+    }, /built around chat; declare c2-chat-message-list/)
+    await attempt(spec => {
+      spec.origin.centerpieceSwaps = [{ from: 'comment-thread', to: 'chat', rationale: 'Reviewers and employees talk in real time.' }]
+      spec.ui.screens.find(screen => screen.id === 'expense-detail').centerpiece = 'chat'
+      for (const tag of ['c2-chat-message-list', 'c2-chat-input']) spec.ui.components.push({ tag, use: 'Review chat.', requirementIds: ['R3'] })
+    })
+    // Cases frozen before the rule stay valid for paired reruns.
+    config.components.exemptCases.push('components')
+    await writeFile(join(root, 'benchmark.config.json'), JSON.stringify(config))
+    await attempt(spec => { delete spec.ui.components })
+
+    // The plan rotates in the least-tested advanced components, never the excluded ones.
+    const planned = JSON.parse(run('plan', '--complexity', 'complex').stdout).components
+    assert.equal(planned.focus.length, 10)
+    assert.equal(planned.libraryCoverage.catalogSize, Object.values(config.components.families).reduce((n, f) => n + f.tags.length, 0))
+    for (const tag of planned.focus) assert.ok(!config.components.focusExclude.includes(tag))
+    const eligible = Object.values(config.components.families).filter(f => f.tier === 'advanced' && f.tags.some(tag => !config.components.focusExclude.includes(tag))).length
+    assert.equal(new Set(planned.focus.map(tag => Object.entries(config.components.families).find(([, f]) => f.tags.includes(tag))[0])).size, Math.min(10, eligible), 'one focus component per family before repeating a family')
+    const usedApp = join(root, 'apps', 'earlier')
+    await mkdir(join(usedApp, 'src'), { recursive: true })
+    await writeFile(join(usedApp, 'case.json'), JSON.stringify({ ui: { components: [{ tag: planned.focus[0] }] } }))
+    const next = JSON.parse(run('plan', '--complexity', 'complex').stdout).components
+    assert.ok(!next.focus.includes(planned.focus[0]), 'a component an earlier trial declared rotates out')
+    assert.equal(next.libraryCoverage.testedInEarlierTrials, 1)
+    // Centerpieces rotate one per kind, and a used one gives way to the next of its kind.
+    assert.deepEqual(planned.centerpieces.focus, ['flow', 'page-editor', 'week-planner'])
+    for (const tag of planned.focus) assert.ok(!Object.values(config.components.centerpieces.items).some(item => item.tags.includes(tag)), 'centerpieces are not focus components')
+    await writeFile(join(usedApp, 'case.json'), JSON.stringify({ ui: { components: [{ tag: planned.focus[0] }, { tag: 'c2-flow' }] } }))
+    assert.deepEqual(JSON.parse(run('plan', '--complexity', 'complex').stdout).components.centerpieces.focus, ['page-editor', 'week-planner', 'chat'])
+
+    // Usage comes from the UI source; parts credit their parent; declared components must be used.
+    const { componentErrors, declaredComponents, scanComponents } = await import('./components.mjs')
+    const spec = structuredClone(base)
+    const app = await mkdtemp(join(tmpdir(), 'c2n-components-'))
+    const real = JSON.parse(await readFile(join(source, 'benchmark.config.json'), 'utf8'))
+    await mkdir(join(app, 'src'))
+    const tags = declaredComponents(spec).map(c => c.tag)
+    assert.ok(tags.includes('c2-save-bar') && tags.includes('c2-copy-button'), 'experience components count as declared')
+    await writeFile(join(app, 'src', 'App.jsx'), `export default () => <>${tags.filter(t => !['c2-command', 'c2-pivot-table'].includes(t)).map(t => `<${t} />`).join('')}<c2-command-item /></>\n`)
+    await writeFile(join(app, 'src', 'menu.js'), "document.createElement('c2-tree-item')\n")
+    const usage = await scanComponents(app, real)
+    assert.ok(usage.used.includes('c2-command') && usage.used.includes('c2-tree'), 'parts credit their parent, createElement counts')
+    assert.equal(usage.catalogSize, 268)
+    spec.ui.components.push({ tag: 'c2-pivot-table', use: 'Breakdown.', requirementIds: ['R4'] })
+    let result = await componentErrors(app, spec, { componentFallbacks: [] }, real)
+    assert.deepEqual(result.errors, ['Declared component c2-pivot-table (R4) is not used in the UI source; build it or record a componentFallbacks entry'])
+    await writeFile(join(app, 'src', 'Drawer.jsx'), '<c2-copy-button />\n')
+    const withoutSaveBar = (await readFile(join(app, 'src', 'App.jsx'), 'utf8')).replace('<c2-save-bar />', '')
+    await writeFile(join(app, 'src', 'App.jsx'), withoutSaveBar)
+    result = await componentErrors(app, spec, { componentFallbacks: [] }, real)
+    assert.ok(result.errors.includes('Declared component c2-save-bar (experience unsaved-changes) is not used in the UI source; build it or record a componentFallbacks entry'))
+    await writeFile(join(app, 'src', 'App.jsx'), `${withoutSaveBar}<c2-save-bar />\n`)
+    await writeFile(join(app, 'REPORT.md'), 'Pivot table cannot pin a totals row.\n')
+    result = await componentErrors(app, spec, { componentFallbacks: [{ tag: 'c2-pivot-table', reason: 'No pinned totals row.', alternative: 'c2-group-table with a summary row', evidence: 'REPORT.md' }] }, real)
+    assert.deepEqual(result.errors, [])
+    await writeFile(join(app, 'src', 'App.jsx'), '<c2-button />\n')
+    await rm(join(app, 'src', 'menu.js'))
+    await rm(join(app, 'src', 'Drawer.jsx'))
+    // Native elements with a c2n equivalent need a reason; hidden inputs and semantic sections do not.
+    await writeFile(join(app, 'src', 'Shell.jsx'), '<main><header><nav><a href="/">Home</a></nav></header><section><input type="hidden" name="csrf" /><ul><li>x</li></ul></section></main>\n')
+    result = await componentErrors(app, spec, { componentFallbacks: [] }, real)
+    assert.deepEqual(result.usage.native, { header: ['src/Shell.jsx'], nav: ['src/Shell.jsx'] })
+    assert.ok(result.errors.some(e => /<nav> is used in src\/Shell\.jsx where c2n offers c2-side-nav/.test(e)))
+    result = await componentErrors(app, spec, { componentFallbacks: [], nativeElements: [{ element: 'header', reason: 'Print layout.', files: ['src/Shell.jsx'] }, { element: 'nav', reason: 'Footer links.', files: [] }] }, real)
+    assert.ok(!result.errors.some(e => /<header>/.test(e)))
+    assert.ok(result.errors.includes('nativeElements nav does not list src/Shell.jsx'))
+    await rm(join(app, 'src', 'Shell.jsx'))
+    // Discovery: what the first attempt found unaided, by kind, and a reviewed cause for each miss.
+    const { discoveryOf, discoveryReviewErrors } = await import('./components.mjs')
+    const found = discoveryOf(spec, real, { used: ['c2-button', 'c2-table', 'c2-dashboard', 'c2-tooltip', 'c2-calendar-x'], native: { header: ['src/a.jsx'] } })
+    assert.equal(found.found, 4)
+    assert.equal(found.expected, declaredComponents(spec).length)
+    assert.deepEqual(found.byKind.centerpiece, { expected: 2, found: 1 })
+    assert.equal(found.byKind.experience.found, 1)
+    assert.deepEqual(found.missed.find(m => m.tag === 'c2-comment-thread'), { tag: 'c2-comment-thread', kind: 'centerpiece', need: found.missed.find(m => m.tag === 'c2-comment-thread').need })
+    assert.match(found.missed.find(m => m.tag === 'c2-save-bar').need, /^settings: /)
+    assert.match(found.missed.find(m => m.tag === 'c2-copy-button').need, /^copy-value: /)
+    assert.deepEqual(found.native, { header: ['src/a.jsx'] })
+    const reviewed = { discovery: { missed: [{ tag: 'c2-sheet', kind: 'surface' }, { tag: 'c2-tooltip', kind: 'experience' }] }, discoveryReview: [{ tag: 'c2-sheet', cause: 'not-found', searched: 'README for drawer', evidence: 'REPORT.md' }, { tag: 'c2-tooltip', cause: 'guessed' }] }
+    assert.deepEqual(discoveryReviewErrors(reviewed), ['discoveryReview c2-tooltip cause must be one of not-searched, not-found, found-rejected, found-misused', 'discoveryReview c2-tooltip needs searched (what was looked up, where, with which tool) and evidence'])
+    assert.match(discoveryReviewErrors({ discovery: { missed: [{ tag: 'c2-flow', kind: 'centerpiece' }] } })[0], /Discovery missed c2-flow \(centerpiece\)/)
+    result = await componentErrors(app, spec, { componentFallbacks: [] }, real)
+    assert.ok(result.errors.some(e => /The app uses 1 distinct c2n components; the level needs at least 30/.test(e)))
+    await rm(app, { recursive: true, force: true })
+  } finally { await rm(root, { recursive: true, force: true }) }
 })

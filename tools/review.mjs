@@ -12,8 +12,9 @@ const exists = path => stat(path).then(() => true, () => false)
 const results = ['pass', 'fail', 'blocked']
 
 // Directories and files that are not app source: dependencies, build output,
-// developer evidence, trial records and the Product Owner's own review files.
-const skipDirs = new Set(['node_modules', 'dist', 'build', '.next', '.svelte-kit', '.nuxt', '.output', '.angular', '.venv', 'venv', '__pycache__', '.pytest_cache', 'evidence', 'coverage', 'test-results', 'playwright-report', '.git', 'acceptance', 'review'])
+// developer evidence, trial records, local service data (a PostgreSQL cluster
+// in .data changes on every write) and the Product Owner's own review files.
+const skipDirs = new Set(['.data', 'node_modules', 'dist', 'build', '.next', '.svelte-kit', '.nuxt', '.output', '.angular', '.venv', 'venv', '__pycache__', '.pytest_cache', 'evidence', 'coverage', 'test-results', 'playwright-report', '.git', 'acceptance', 'review'])
 const skipFiles = new Set(['ai.json', 'first-attempt.json', 'review.json', 'SUMMARY.md', 'REPORT.md', '.DS_Store'])
 const skipFile = name => skipFiles.has(name) || (name.startsWith('.env') && name !== '.env.example') || /\.(db|sqlite|sqlite3|log)(-journal|-wal|-shm)?$/.test(name)
 
@@ -44,6 +45,9 @@ function requiredChecks(spec, config, version = 2) {
   const applies = when => when === 'services' ? (spec.services ?? []).length > 0
     : when === 'performance' ? Boolean(spec.performance?.interactions?.length)
     : when === 'realism' ? Boolean(spec.data?.traits?.length || spec.edgeCases?.length)
+    : when === 'components' ? Boolean(spec.ui?.components?.length)
+    : when === 'experience' ? Boolean(spec.ui?.experience?.length)
+    : when === 'centerpieces' ? Boolean(spec.ui?.screens?.some(screen => screen.centerpiece))
     : areas.has(when)
   const checks = (config.review?.checks ?? []).filter(check => !check.when || applies(check.when))
   // New reviews of older trials also audit selection. Preserve already stamped v1 reviews.

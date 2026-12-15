@@ -1,0 +1,140 @@
+// S10: authentication, authorization, sessions. Written from case.json.
+import { expect, test, request as pwRequest } from '@playwright/test'
+import { snap } from './helpers.js'
+import { signIn, apiJson, apiWrite, note, deepText, LOGIN, PASSWORD, softAxe } from './app.js'
+import { writeFile, mkdir } from 'node:fs/promises'
+
+test.describe('S10 auth', () => {
+  test('S10 sign-in, 401/403 through the API, session revocation and password change', async ({ page, browser }, testInfo) => {
+    test.setTimeout(150000)
+    const transcript = []
+    const log = (what, status) => transcript.push(`${what} -> ${status}`)
+
+    // 1. Signed out; wrong password; then the reviewer with the password revealed.
+    await page.goto('/queue')
+    await expect(page).toHaveURL(/sign-in/)
+    await softAxe(page, testInfo, 'sign-in')
+    await page.locator('c2-text-field[name="email"] input').fill(LOGIN.reviewer)
+    const pw = page.locator('c2-password-field[name="password"] input')
+    await pw.fill('wrong-password-1')
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    const errText = async () => ((await deepText(page, 'main')) ?? '')
+    await expect.poll(errText).toMatch(/incorrect|invalid|wrong|not match|not correct/i)
+    const msg = await errText()
+    await note(testInfo, { step: 'wrong password message', msg: msg.slice(0, 300) })
+    expect(msg).not.toMatch(/password is (wrong|incorrect)|no account|unknown email|email.*not found/i)
+    await snap(page, testInfo, 'S10', '01-wrong-password')
+    await pw.fill(PASSWORD.reviewer)
+    const reveal = page.locator('c2-password-field[name="password"]').getByRole('button', { name: /show|reveal/i })
+    await reveal.click()
+    await expect(pw).toHaveAttribute('type', 'text')
+    await snap(page, testInfo, 'S10', '02-revealed')
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    await expect(page).toHaveURL(/\/queue/)
+
+    // 2. Reload keeps the session; sign out then Back returns to sign-in.
+    await page.reload()
+    await expect(page).toHaveURL(/\/queue/)
+    await page.locator('c2-side-nav c2-list-item[href="/insights"], c2-bottom-nav-item[value="insights"]').filter({ visible: true }).first().click()
+    await expect(page).toHaveURL(/\/insights/)
+    await page.getByTestId('account-menu').click()
+    await page.locator('c2-menu-item[value="signout"]').click()
+    await expect(page).toHaveURL(/sign-in/)
+    await page.goBack()
+    await page.waitForTimeout(800)
+    await note(testInfo, { step: 'url after back', url: page.url() })
+    await expect(page).toHaveURL(/sign-in/)
+    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible()
+    await snap(page, testInfo, 'S10', '03-back-after-signout')
+
+    // 3. Anonymous API calls.
+    const anon = await pwRequest.newContext({ baseURL: testInfo.project.use.baseURL })
+    for (const [m, path, data] of [['GET', '/api/applications'], ['GET', '/api/permit-types/1'], ['GET', '/api/applications/1'], ['PUT', '/api/permit-types/1/draft', { graph: { nodes: [], edges: [] } }], ['POST', '/api/applications/move', { ids: [1], transition: 'x', key: 'anon-12345' }], ['GET', '/api/insights'], ['GET', '/api/notifications']]) {
+      const r = await anon.fetch(path, { method: m, data })
+      log(`anonymous ${m} ${path}`, r.status())
+      expect([401, 403], `${m} ${path}`).toContain(r.status())
+      if (m === 'GET') expect(r.status()).toBe(401)
+    }
+    await anon.dispose()
+
+    // 4. Wrong roles.
+    await signIn(page, 'reviewer')
+    const before = await apiJson(page, '/api/permit-types/1')
+    let r = await apiWrite(page, 'PUT', '/api/permit-types/1/draft', { graph: { nodes: [], edges: [] } })
+    log('reviewer PUT /api/permit-types/1/draft', r.status()); expect(r.status()).toBe(403)
+    r = await apiWrite(page, 'POST', '/api/permit-types/1/publish', { key: `x-${Date.now()}` })
+    log('reviewer POST /api/permit-types/1/publish', r.status()); expect(r.status()).toBe(403)
+    r = await apiWrite(page, 'PUT', '/api/permit-types/1/handbook', { content: 'hacked' })
+    log('reviewer PUT /api/permit-types/1/handbook', r.status()); expect(r.status()).toBe(403)
+    r = await apiWrite(page, 'PUT', '/api/permit-types/1/documents/order', { ids: [] })
+    log('reviewer PUT documents/order', r.status()); expect(r.status()).toBe(403)
+    const after = await apiJson(page, '/api/permit-types/1')
+    expect(JSON.stringify(after.graph)).toBe(JSON.stringify(before.graph))
+    expect(after.publishedVersion).toBe(before.publishedVersion)
+    await page.goto('/routing/1/edit')
+    const err = page.getByTestId('error-panel')
+    await expect(err).toBeVisible()
+    await expect(err).toContainText(/access|designers/i)
+    await expect(err.locator('c2-link-button')).toBeVisible()
+    await snap(page, testInfo, 'S10', '04-reviewer-access-error')
+    const dctx = await browser.newContext({ baseURL: testInfo.project.use.baseURL })
+    const dp = await dctx.newPage()
+    await signIn(dp, 'designer')
+    const app = (await apiJson(dp, '/api/applications')).rows[0]
+    r = await apiWrite(dp, 'POST', '/api/applications/move', { ids: [app.id], transition: 'complete', key: `d-${Date.now()}` })
+    log('designer POST /api/applications/move', r.status()); expect(r.status()).toBe(403)
+    r = await apiWrite(dp, 'POST', '/api/applications', { key: `d-${Date.now()}`, permitTypeId: 1, applicantName: 'x', address: { line1: 'x', city: 'y', country: 'FR' }, districtId: 1, paperDate: '2024-01-01' })
+    log('designer POST /api/applications', r.status()); expect(r.status()).toBe(403)
+    r = await apiWrite(dp, 'PATCH', `/api/applications/${app.id}/assignee`, { assigneeId: null })
+    log('designer PATCH assignee', r.status()); expect(r.status()).toBe(403)
+    expect((await apiJson(dp, `/api/applications/${app.id}`)).step_label).toBe(app.step_label)
+    await dctx.close()
+
+    // 5. Second context, revoke it from the account page after confirming, change the password.
+    // Uses reviewer2 for the password change so other journeys keep the documented passwords; restored afterwards.
+    const user = 'reviewer2'
+    await page.context().clearCookies()
+    await signIn(page, user)
+    const other = await browser.newContext({ baseURL: testInfo.project.use.baseURL })
+    const op = await other.newPage()
+    await signIn(op, user)
+    expect((await op.request.get('/api/me')).status()).toBe(200)
+    await page.goto('/account')
+    const revoke = page.getByTestId('revoke-session').first()
+    await expect(revoke).toBeVisible()
+    const sessionsBefore = await page.getByTestId('session-row').count()
+    await revoke.click()
+    await expect(page.getByRole('button', { name: 'Revoke', exact: true }).last()).toBeVisible()
+    await snap(page, testInfo, 'S10', '05-revoke-confirm')
+    await page.getByRole('button', { name: 'Revoke', exact: true }).last().click()
+    await expect.poll(() => page.getByTestId('session-row').count()).toBeLessThan(sessionsBefore)
+    // The most recent other session is the second context; it must be signed out on its next request.
+    const st = (await op.request.get('/api/me')).status()
+    log('revoked context GET /api/me', st)
+    expect(st).toBe(401)
+    await other.close()
+    const newPw = `New!Pass${Date.now()}`
+    const pf = page.getByTestId('password-form')
+    await pf.locator('c2-password-field[name="currentPassword"] input').fill(PASSWORD[user])
+    await pf.locator('c2-password-field[name="newPassword"] input').fill(newPw)
+    await pf.locator('c2-password-field[name="confirmPassword"] input').fill(newPw)
+    await page.getByTestId('change-password').click()
+    await expect(page.getByText(/Password changed/i).first()).toBeVisible()
+    const check = await pwRequest.newContext({ baseURL: testInfo.project.use.baseURL })
+    const ok = await check.post('/api/auth/sign-in/email', { data: { email: LOGIN[user], password: newPw } })
+    log('sign-in with new password', ok.status()); expect(ok.ok()).toBe(true)
+    const fresh = await pwRequest.newContext({ baseURL: testInfo.project.use.baseURL })
+    const old = await fresh.post('/api/auth/sign-in/email', { data: { email: LOGIN[user], password: PASSWORD[user] } })
+    log('sign-in with old password', `${old.status()} ${(await old.text()).slice(0, 160)}`); expect(old.ok()).toBe(false)
+    // Restore the documented password through the same account form.
+    await pf.locator('c2-password-field[name="currentPassword"] input').fill(newPw)
+    await pf.locator('c2-password-field[name="newPassword"] input').fill(PASSWORD[user])
+    await pf.locator('c2-password-field[name="confirmPassword"] input').fill(PASSWORD[user])
+    await page.getByTestId('change-password').click()
+    await expect.poll(async () => (await (await pwRequest.newContext({ baseURL: testInfo.project.use.baseURL })).post('/api/auth/sign-in/email', { data: { email: LOGIN[user], password: PASSWORD[user] } })).status()).toBe(200)
+    log('restore password', 'ok')
+    await check.dispose()
+    await mkdir('../review', { recursive: true })
+    await writeFile(`../review/api-auth-${testInfo.project.name}.txt`, transcript.join('\n') + '\n')
+  })
+})

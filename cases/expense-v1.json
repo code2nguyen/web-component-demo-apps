@@ -4,7 +4,19 @@
   "complexity": "medium",
   "origin": {
     "request": "Create a medium c2n benchmark application.",
-    "specificationMethod": "Product Owner case for controlled comparisons"
+    "specificationMethod": "Product Owner case for controlled comparisons",
+    "componentFocus": [
+      "c2-money-input",
+      "c2-facet-list",
+      "c2-view-options",
+      "c2-relative-time",
+      "c2-bar-list",
+      "c2-month-picker"
+    ],
+    "centerpieceFocus": [
+      "dashboard",
+      "comment-thread"
+    ]
   },
   "title": "Team expense tracker",
   "domain": "small business finance operations",
@@ -153,7 +165,8 @@
       },
       {
         "id": "expense-detail",
-        "purpose": "Drawer with details, review actions and history"
+        "purpose": "Drawer with details, review actions and history; a threaded review discussion with mentions and resolution",
+        "centerpiece": "comment-thread"
       },
       {
         "id": "new-expense",
@@ -161,11 +174,20 @@
       },
       {
         "id": "dashboard",
-        "purpose": "Monthly spend charts linked to the grid"
+        "purpose": "Monthly spend charts linked to the grid; reviewers rearrange and resize the chart cards, and the layout persists per user",
+        "centerpiece": "dashboard"
       },
       {
         "id": "command-palette",
         "purpose": "Global search and actions overlay"
+      },
+      {
+        "id": "settings",
+        "purpose": "Locale, currency and notification preferences that apply immediately"
+      },
+      {
+        "id": "account",
+        "purpose": "Profile, password change and active sessions"
       }
     ],
     "patterns": [
@@ -267,6 +289,570 @@
           "R12"
         ]
       }
+    ],
+    "components": [
+      {
+        "tag": "c2-form",
+        "use": "Expense form with submit, validation and error summary",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-form-field",
+        "use": "Label, hint and inline error around each expense field",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-money-input",
+        "use": "Currency-aware amount that rejects zero, negative and nonnumeric values",
+        "requirementIds": [
+          "R1"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-select",
+        "use": "Currency choice",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-date-input",
+        "use": "Expense date with keyboard entry and locale format",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-autocomplete",
+        "use": "Category combobox with type-ahead",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-textarea",
+        "use": "Note",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-banner",
+        "use": "Error summary linking to invalid fields and the grid's recoverable error state",
+        "requirementIds": [
+          "R1",
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-table",
+        "use": "Expense grid with sorting, selection and column visibility",
+        "requirementIds": [
+          "R2",
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-search-field",
+        "use": "Accent- and case-insensitive search over merchant and note",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-facet-list",
+        "use": "Category and status filters with counts",
+        "requirementIds": [
+          "R2"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-chip-group",
+        "use": "Active filter chips that can be removed one by one",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-view-options",
+        "use": "Column visibility and density of the grid",
+        "requirementIds": [
+          "R2"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-pagination",
+        "use": "Paging through filtered expenses",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-skeleton",
+        "use": "Grid and dashboard placeholders while data loads",
+        "requirementIds": [
+          "R2",
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-status-panel",
+        "use": "Empty and error states with a recovery action",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-badge",
+        "use": "Expense status in the grid and drawer",
+        "requirementIds": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-sheet",
+        "use": "Detail drawer that keeps the grid in view",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-description-list",
+        "use": "Expense fields in the drawer",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-relative-time",
+        "use": "When the expense was submitted and decided",
+        "requirementIds": [
+          "R3"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-modal",
+        "use": "Reject dialog that requires a reason",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-stat",
+        "use": "Total for the active filters",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-format-number",
+        "use": "Locale and currency formatting of amounts and totals",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-bar-list",
+        "use": "Per-category totals ranked by amount",
+        "requirementIds": [
+          "R4"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-app-shell",
+        "use": "Application frame that adapts down to 375px",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-header",
+        "use": "Top bar with account menu and palette trigger",
+        "requirementIds": [
+          "R5",
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-side-nav",
+        "use": "Desktop navigation between expenses and dashboard",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-bottom-nav",
+        "use": "Navigation at 375px",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-page-header",
+        "use": "Screen title with its primary action",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-text-field",
+        "use": "Email on the sign-in screen",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-password-field",
+        "use": "Password with reveal on the sign-in screen",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-button",
+        "use": "Primary and secondary actions",
+        "requirementIds": [
+          "R1",
+          "R3",
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-action-bar",
+        "use": "Selected count and bulk approve",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-toast",
+        "use": "Undo for five seconds and rollback errors",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-command",
+        "use": "Ctrl/Cmd+K palette over expenses and actions",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-shortcut-sheet",
+        "use": "Documented shortcuts N and /",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-kbd",
+        "use": "Shortcut hints in menus and the palette",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-dashboard",
+        "use": "Dashboard layout of charts and totals",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-bar-chart",
+        "use": "Monthly spend by category; a bar filters the grid",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-month-picker",
+        "use": "Month range of the dashboard",
+        "requirementIds": [
+          "R11"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-working-indicator",
+        "use": "Draft saving status",
+        "requirementIds": [
+          "R12"
+        ]
+      },
+      {
+        "tag": "c2-popconfirm",
+        "use": "Confirm discarding a draft",
+        "requirementIds": [
+          "R12"
+        ]
+      },
+      {
+        "tag": "c2-comment-thread",
+        "use": "Threaded review discussion with mentions and resolution in the drawer",
+        "requirementIds": [
+          "R3"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "moment": "loading",
+        "where": "Grid rows, dashboard cards and the detail drawer while they load or page in; the top bar while a route changes.",
+        "components": [
+          "c2-skeleton",
+          "c2-navigation-progress"
+        ],
+        "requirementIds": [
+          "R2",
+          "R3",
+          "R11"
+        ]
+      },
+      {
+        "moment": "empty-state",
+        "where": "No expenses yet for a new employee, a search or filter with no match, a dashboard month without spend.",
+        "components": [
+          "c2-status-panel"
+        ],
+        "requirementIds": [
+          "R2",
+          "R11"
+        ]
+      },
+      {
+        "moment": "error-recovery",
+        "where": "The grid, drawer or dashboard fails to load, or an employee opens another person's expense: what happened and a retry or a way back.",
+        "components": [
+          "c2-status-panel",
+          "c2-banner"
+        ],
+        "requirementIds": [
+          "R2",
+          "R7"
+        ]
+      },
+      {
+        "moment": "action-feedback",
+        "where": "Submitting, approving, rejecting and bulk approval confirm the result; bulk approval offers undo for five seconds and reports a rollback.",
+        "components": [
+          "c2-toast"
+        ],
+        "requirementIds": [
+          "R3",
+          "R9"
+        ]
+      },
+      {
+        "moment": "page-notice",
+        "where": "The form's error summary, a draft restored after reload, and a session about to expire.",
+        "components": [
+          "c2-banner"
+        ],
+        "requirementIds": [
+          "R1",
+          "R12",
+          "R6"
+        ]
+      },
+      {
+        "moment": "destructive-confirm",
+        "where": "Rejecting an expense requires a reason; discarding a draft asks first.",
+        "components": [
+          "c2-confirm-dialog",
+          "c2-popconfirm"
+        ],
+        "requirementIds": [
+          "R3",
+          "R12"
+        ]
+      },
+      {
+        "moment": "unsaved-changes",
+        "where": "Editing a new or restored expense shows Save and Discard and warns before leaving the page.",
+        "components": [
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R1",
+          "R12"
+        ]
+      },
+      {
+        "moment": "icon-labels",
+        "where": "Icon-only row actions, column settings, filter clear and the palette trigger name themselves on hover and focus.",
+        "components": [
+          "c2-icon-button",
+          "c2-tooltip"
+        ],
+        "requirementIds": [
+          "R2",
+          "R10"
+        ]
+      },
+      {
+        "moment": "contextual-help",
+        "where": "Why an amount is invalid for the currency, and how the per-category totals are computed.",
+        "components": [
+          "c2-toggletip"
+        ],
+        "requirementIds": [
+          "R1",
+          "R4"
+        ]
+      },
+      {
+        "moment": "truncated-text",
+        "where": "Merchants and notes up to 200 characters in grid cells and drawer header keep their full value reachable.",
+        "components": [
+          "c2-truncate",
+          "c2-tooltip"
+        ],
+        "requirementIds": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "moment": "status-at-a-glance",
+        "where": "Expense status in the grid and drawer, and the count of pending expenses on the reviewer's navigation.",
+        "components": [
+          "c2-badge",
+          "c2-indicator"
+        ],
+        "requirementIds": [
+          "R2",
+          "R7"
+        ]
+      },
+      {
+        "moment": "time-display",
+        "where": "Expense dates in the user's locale; submitted and decided times as relative time.",
+        "components": [
+          "c2-format-date",
+          "c2-relative-time"
+        ],
+        "requirementIds": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "moment": "number-display",
+        "where": "Amounts and totals in the expense currency and locale; month-over-month change on the dashboard.",
+        "components": [
+          "c2-format-number",
+          "c2-delta"
+        ],
+        "requirementIds": [
+          "R4",
+          "R11"
+        ]
+      },
+      {
+        "moment": "copy-value",
+        "where": "The expense reference in the drawer can be copied for an email to the reviewer.",
+        "components": [
+          "c2-copy-button"
+        ],
+        "requirementIds": [
+          "R3"
+        ]
+      }
+    ],
+    "surfaces": [
+      {
+        "surface": "app-frame",
+        "where": "Every signed-in screen: shell with top bar, side navigation on desktop, bottom navigation at 375px, page titles and breadcrumbs back from the detail views.",
+        "components": [
+          "c2-app-shell",
+          "c2-header",
+          "c2-side-nav",
+          "c2-bottom-nav",
+          "c2-page-header",
+          "c2-breadcrumb"
+        ],
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "surface": "page-layout",
+        "where": "The expense form groups fields in sections, the detail opens in a side sheet, the dashboard arranges cards, settings and account group content in cards.",
+        "components": [
+          "c2-fieldset",
+          "c2-sheet",
+          "c2-dashboard",
+          "c2-card"
+        ],
+        "requirementIds": [
+          "R1",
+          "R3",
+          "R11"
+        ]
+      },
+      {
+        "surface": "settings",
+        "where": "The settings screen: locale, default currency and which emails to receive, saved with a save bar.",
+        "components": [
+          "c2-form",
+          "c2-form-field",
+          "c2-select",
+          "c2-switch",
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R4",
+          "R8"
+        ]
+      },
+      {
+        "surface": "account-security",
+        "where": "The account screen: profile with avatar, password change, and active sessions with last-seen time and a confirmed revoke.",
+        "components": [
+          "c2-password-field",
+          "c2-avatar",
+          "c2-relative-time",
+          "c2-confirm-dialog"
+        ],
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "surface": "activity-audit",
+        "where": "The activity history in the expense drawer, with each change's author, time and before/after values.",
+        "components": [
+          "c2-timeline",
+          "c2-relative-time",
+          "c2-diff-viewer"
+        ],
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "surface": "notifications",
+        "where": "The notification inbox in the top bar with an unread count; each entry links to its expense.",
+        "components": [
+          "c2-notification-center",
+          "c2-indicator"
+        ],
+        "requirementIds": [
+          "R8"
+        ]
+      }
     ]
   },
   "requirements": [
@@ -290,7 +876,7 @@
     },
     {
       "id": "R3",
-      "text": "A reviewer opens an expense in a detail drawer that slides in smoothly and keeps the grid context, approves it, or rejects it through a dialog that requires a reason; the new status appears immediately.",
+      "text": "A reviewer opens an expense in a detail drawer that slides in smoothly and keeps the grid context, approves it, or rejects it through a dialog that requires a reason; the new status appears immediately. The drawer holds a review discussion: employee and reviewer exchange threaded comments with mentions, and a reviewer resolves the thread when deciding; comments persist with the expense. The drawer also shows the expense's activity history: who changed what and when, with the values before and after each edit.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -299,7 +885,7 @@
     },
     {
       "id": "R4",
-      "text": "Show the total and per-category totals for the active filters, formatted for the user's locale and currency.",
+      "text": "Show the total and per-category totals for the active filters, formatted for the user's locale and currency. Each user chooses their locale and default currency in settings, which apply immediately and persist.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -318,7 +904,7 @@
     },
     {
       "id": "R6",
-      "text": "Users sign in with email and password, stay signed in across reloads until sign-out or expiry, and every page and API except sign-in requires a session.",
+      "text": "Users sign in with email and password, stay signed in across reloads until sign-out or expiry, and every page and API except sign-in requires a session. An account page lets users change their password and see and revoke their other active sessions.",
       "priority": "must",
       "focus": "backend",
       "areas": [
@@ -336,7 +922,7 @@
     },
     {
       "id": "R8",
-      "text": "Submitting an expense emails every reviewer, and an approval or rejection emails the employee who submitted it, with the amount, category and new status.",
+      "text": "Submitting an expense emails every reviewer, and an approval or rejection emails the employee who submitted it, with the amount, category and new status. The same events appear in an in-app notification inbox with an unread count.",
       "priority": "must",
       "focus": "backend",
       "areas": [
@@ -363,7 +949,7 @@
     },
     {
       "id": "R11",
-      "text": "A dashboard charts monthly spend by category; selecting a bar filters the grid to that month and category, and an accessible table presents the same data.",
+      "text": "A dashboard charts monthly spend by category; selecting a bar filters the grid to that month and category, and an accessible table presents the same data. Reviewers rearrange and resize the dashboard cards by mouse, touch or keyboard, and the layout is saved per user.",
       "priority": "must",
       "focus": "ui",
       "areas": [
@@ -415,8 +1001,10 @@
       ],
       "steps": [
         "As the reviewer, open a pending expense from the grid.",
+        "Before deciding, the reviewer asks a question in the drawer's comment thread mentioning the employee; the employee replies after signing in; the reviewer resolves the thread, and after a reload the resolved thread is still attached to the expense.",
         "Approve it; open another and choose reject without a reason, then with a reason.",
-        "Close the drawer."
+        "Close the drawer.",
+        "Open the activity history in the drawer and check the latest change names its author, time and the value before and after."
       ],
       "expected": "The drawer slides in smoothly, shows the details with focus inside and the grid still visible on desktop; approval updates the status at once; rejection is blocked until a reason is given; closing returns focus to the row; statuses remain after reload."
     },
@@ -427,7 +1015,8 @@
       ],
       "steps": [
         "Observe the totals for the seeded data.",
-        "Apply a category filter and compare totals with the visible records."
+        "Apply a category filter and compare totals with the visible records.",
+        "In settings, switch the locale and default currency and save; the totals reformat immediately and keep the new format after a reload."
       ],
       "expected": "Totals equal the sum of records in the active filter, with locale currency formatting and multi-currency handling explained."
     },
@@ -451,7 +1040,8 @@
         "Open the app while signed out.",
         "Sign in with a wrong password, then with the seeded employee account.",
         "Reload the page, then sign out and press Back.",
-        "Call the expenses API without a session cookie."
+        "Call the expenses API without a session cookie.",
+        "Sign in from a second browser context, open the account page in the first, revoke the other session after confirming, and check the second context is signed out on its next request."
       ],
       "expected": "The wrong password shows an error without revealing which field was wrong; the correct one opens the app and survives reload; after sign-out the app returns to sign-in; the anonymous API call returns 401."
     },
@@ -477,7 +1067,8 @@
         "Clear the local mailbox.",
         "Sign in as an employee and submit an expense of 42.50 EUR.",
         "Sign in as the reviewer and approve it.",
-        "Read the local mailbox through its API."
+        "Read the local mailbox through its API.",
+        "Open the notification inbox; the unread count matches the new events, and opening an entry marks it read and opens its expense."
       ],
       "expected": "The reviewer received one submission email and the employee received one approval email, each naming the amount, category and status; no message left the machine."
     },

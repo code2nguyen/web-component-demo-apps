@@ -19,7 +19,7 @@
         "accessibility",
         "build"
       ],
-      "guidance": "One or two roles and one rich workflow behind sign-in; 4-7 requirements, mostly UI; at least five UI patterns; a thin API and database.",
+      "guidance": "One or two roles and one rich workflow behind sign-in; 4-7 requirements, mostly UI; at least five UI patterns; a thin API and database. Build it from at least 15 distinct c2n components across 7 families, including 3 advanced ones. One screen is built around a centerpiece component (an editor, planner, board or chat) rotated in by the plan.",
       "requiredAreas": [
         "authentication"
       ],
@@ -30,7 +30,34 @@
         "loading-empty-error-states",
         "responsive-navigation"
       ],
-      "performance": null
+      "performance": null,
+      "components": {
+        "minDistinct": 15,
+        "minFamilies": 7,
+        "minAdvanced": 3,
+        "requiredFamilies": [
+          "layout",
+          "navigation",
+          "form-basics",
+          "feedback"
+        ],
+        "focusComponents": 3,
+        "requiredMoments": [
+          "loading",
+          "empty-state",
+          "error-recovery",
+          "action-feedback",
+          "destructive-confirm",
+          "icon-labels",
+          "time-display"
+        ],
+        "centerpieces": 1,
+        "requiredSurfaces": [
+          "app-frame",
+          "page-layout",
+          "settings"
+        ]
+      }
     },
     "medium": {
       "requirements": [
@@ -47,7 +74,7 @@
         "performance",
         "build"
       ],
-      "guidance": "Two or more roles with a role-dependent workflow; 8-12 requirements, at least 75% UI-focused (data grid, forms, dialogs, dashboards, bulk actions, optimistic updates, keyboard flows); backend limited to auth, authorization, validation and persistence through libraries; supporting services only when they serve the UX; hundreds of records; keyboard and 375px journeys.",
+      "guidance": "Two or more roles with a role-dependent workflow; 8-12 requirements, at least 75% UI-focused (data grid, forms, dialogs, dashboards, bulk actions, optimistic updates, keyboard flows); backend limited to auth, authorization, validation and persistence through libraries; supporting services only when they serve the UX; hundreds of records; keyboard and 375px journeys. Build it from at least 30 distinct c2n components across 10 families, including 10 advanced ones and the 6 focus components the plan rotates in. Two screens are built around centerpiece components rotated in by the plan.",
       "requiredAreas": [
         "authentication",
         "authorization"
@@ -74,6 +101,48 @@
           "refresh",
           "animation"
         ]
+      },
+      "components": {
+        "minDistinct": 30,
+        "minFamilies": 10,
+        "minAdvanced": 10,
+        "requiredFamilies": [
+          "layout",
+          "navigation",
+          "actions",
+          "form-basics",
+          "specialized-inputs",
+          "data-display",
+          "data-grids",
+          "overlays",
+          "feedback"
+        ],
+        "focusComponents": 6,
+        "requiredMoments": [
+          "loading",
+          "empty-state",
+          "error-recovery",
+          "action-feedback",
+          "destructive-confirm",
+          "icon-labels",
+          "time-display",
+          "page-notice",
+          "unsaved-changes",
+          "contextual-help",
+          "truncated-text",
+          "status-at-a-glance",
+          "number-display",
+          "copy-value"
+        ],
+        "centerpieces": 2,
+        "requiredSurfaces": [
+          "app-frame",
+          "page-layout",
+          "settings",
+          "account-security",
+          "activity-audit",
+          "notifications"
+        ]
       }
     },
     "complex": {
@@ -91,7 +160,7 @@
         "build",
         "performance"
       ],
-      "guidance": "Three or more roles with a permission matrix; 12-18 requirements, at least 75% UI-focused, across several screens including account lifecycle; at least 100,000 records with virtualized grids and lists that stay smooth; real-time or collaborative UI; at least one supporting service; explicit p95 interaction targets measured with a repeatable workload.",
+      "guidance": "Three or more roles with a permission matrix; 12-18 requirements, at least 75% UI-focused, across several screens including account lifecycle; at least 100,000 records with virtualized grids and lists that stay smooth; real-time or collaborative UI; at least one supporting service; explicit p95 interaction targets measured with a repeatable workload. Build it from at least 50 distinct c2n components across 13 families, including 22 advanced ones (grids, boards and planners, charts, date-time, structured and specialized inputs) and the 10 focus components the plan rotates in; standard fields, buttons and a plain table are not enough. Three screens are built around centerpiece components (flow, page editor, planner, scheduler, gantt, kanban, chat, spreadsheet…) rotated in by the plan; the product is chosen to need them.",
       "requiredAreas": [
         "authentication",
         "authorization",
@@ -126,6 +195,60 @@
           "animation",
           "scroll",
           "bulk"
+        ]
+      },
+      "components": {
+        "minDistinct": 50,
+        "minFamilies": 13,
+        "minAdvanced": 22,
+        "requiredFamilies": [
+          "layout",
+          "navigation",
+          "actions",
+          "form-basics",
+          "specialized-inputs",
+          "structured-inputs",
+          "date-time",
+          "data-display",
+          "data-grids",
+          "boards-planning",
+          "charts",
+          "overlays",
+          "feedback"
+        ],
+        "focusComponents": 10,
+        "requiredMoments": [
+          "loading",
+          "empty-state",
+          "error-recovery",
+          "action-feedback",
+          "destructive-confirm",
+          "icon-labels",
+          "time-display",
+          "page-notice",
+          "unsaved-changes",
+          "contextual-help",
+          "truncated-text",
+          "status-at-a-glance",
+          "number-display",
+          "copy-value",
+          "long-task",
+          "shortcut-hints",
+          "onboarding",
+          "live-activity"
+        ],
+        "centerpieces": 3,
+        "requiredSurfaces": [
+          "app-frame",
+          "page-layout",
+          "settings",
+          "account-security",
+          "activity-audit",
+          "notifications",
+          "admin-config",
+          "integrations",
+          "help",
+          "import-export"
         ]
       }
     }
@@ -764,6 +887,21 @@
         "text": "Suitable specialized c2n controls are used and exercised. The reviewer verifies and documents exceptions against the pinned component catalog."
       },
       {
+        "id": "component-coverage",
+        "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md. Each ui.surfaces entry exists as described and uses its declared components; the application frame and page layouts are c2n layout and navigation components, not hand-written header, nav, aside or div grids, and each ai.json nativeElements justification reproduces",
+        "when": "components"
+      },
+      {
+        "id": "centerpieces",
+        "text": "Each centerpiece screen is built around its component and its signature interactions work end to end with the keyboard, touch and at 375px: create, edit, move or connect, undo where offered, and the result persists after reload through the backend. A centerpiece reduced to a read-only or decorative widget fails. Record each with the journey and screenshots in review/centerpieces.md",
+        "when": "centerpieces"
+      },
+      {
+        "id": "experience-moments",
+        "text": "Every moment in case ui.experience is reproduced in the running app, at desktop and 375px, with the chaos helpers where it needs a slow, empty or failing response (loading, empty and failed views, a destructive action, unsaved edits, an icon-only control, truncated text…), and shows its declared c2n component with the expected behaviour; auditHints finds no unnamed icon-only control. Record one row per moment with a screenshot in review/experience-moments.md",
+        "when": "experience"
+      },
+      {
         "id": "ui-patterns",
         "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence"
       },
@@ -1177,6 +1315,1294 @@
       "settings-preferences": "User preferences that persist and apply immediately"
     },
     "screensNote": "List the main screens with their purpose; each pattern names the requirements that use it."
+  },
+  "components": {
+    "rule": "The benchmark measures c2n, so a case is specified around the library, not only around generic UI patterns. The Product Owner reads this catalog before writing requirements, declares in case ui.components every c2n component the product is built from (with the requirements that exercise it), and gives each focus component the plan rotates in a real role. Layout and navigation are built with c2n layout components (app shell, header, side or bottom navigation, page header, split panels, dashboards), not hand-written containers. The runner scans the UI source for the declared components and the rubric minimums; a declared component that cannot meet its requirement is kept as a documented fallback, which is a benchmark finding.",
+    "exemptCases": [
+      "repair-desk-v1",
+      "seedbank-v1",
+      "folio-v1"
+    ],
+    "exemptNote": "Cases frozen before component coverage was required; reruns stay comparable with their earlier trials.",
+    "focusExclude": [
+      "c2-table",
+      "c2-date-input",
+      "c2-autocomplete",
+      "c2-upload",
+      "c2-virtual-list",
+      "c2-chart-series",
+      "c2-bar-chart",
+      "c2-line-chart",
+      "c2-pie-chart",
+      "c2-google-map",
+      "c2-google-street-view"
+    ],
+    "focusExcludeNote": "Never rotated in: agents already pick these unprompted, or (Google Maps) they need an internet service and an API key, which a local trial cannot use.",
+    "families": {
+      "layout": {
+        "tier": "core",
+        "label": "Page structure and containers",
+        "tags": [
+          "c2-app-shell",
+          "c2-header",
+          "c2-page-header",
+          "c2-split-panel",
+          "c2-master-detail",
+          "c2-card",
+          "c2-dashboard",
+          "c2-dash-card",
+          "c2-scroll-area",
+          "c2-sticky",
+          "c2-separator",
+          "c2-masonry",
+          "c2-accordion",
+          "c2-details",
+          "c2-fieldset",
+          "c2-floating-panel",
+          "c2-status-panel",
+          "c2-device-frame"
+        ]
+      },
+      "navigation": {
+        "tier": "core",
+        "label": "Moving between views and sections",
+        "tags": [
+          "c2-side-nav",
+          "c2-bottom-nav",
+          "c2-breadcrumb",
+          "c2-tabs",
+          "c2-tab-nav",
+          "c2-navigation-menu",
+          "c2-menubar",
+          "c2-pagination",
+          "c2-steps",
+          "c2-table-of-contents",
+          "c2-index-bar",
+          "c2-skip-link",
+          "c2-navigation-progress",
+          "c2-scroll-progress",
+          "c2-overflow-list"
+        ]
+      },
+      "actions": {
+        "tier": "core",
+        "label": "Buttons, menus and bulk-action bars",
+        "tags": [
+          "c2-button",
+          "c2-icon-button",
+          "c2-button-group",
+          "c2-split-button",
+          "c2-link-button",
+          "c2-copy-button",
+          "c2-float-button",
+          "c2-menu",
+          "c2-context-menu",
+          "c2-action-bar",
+          "c2-save-bar",
+          "c2-selection-toolbar",
+          "c2-swipe-action",
+          "c2-share-sheet",
+          "c2-shortcut",
+          "c2-kbd",
+          "c2-shortcut-sheet"
+        ]
+      },
+      "form-basics": {
+        "tier": "core",
+        "label": "Standard form controls",
+        "tags": [
+          "c2-form",
+          "c2-form-field",
+          "c2-form-list",
+          "c2-label",
+          "c2-text-field",
+          "c2-textarea",
+          "c2-checkbox",
+          "c2-checkbox-group",
+          "c2-radio-group",
+          "c2-switch",
+          "c2-select",
+          "c2-native-select",
+          "c2-number-input",
+          "c2-slider",
+          "c2-search-field",
+          "c2-password-field"
+        ]
+      },
+      "specialized-inputs": {
+        "tier": "advanced",
+        "label": "Task-specific inputs",
+        "tags": [
+          "c2-address-field",
+          "c2-phone-input",
+          "c2-money-input",
+          "c2-mask-input",
+          "c2-otp-input",
+          "c2-secret-field",
+          "c2-totp-code",
+          "c2-card-input",
+          "c2-payment-card",
+          "c2-promo-code-field",
+          "c2-unit-input",
+          "c2-duration-input",
+          "c2-quantity-picker",
+          "c2-keypad",
+          "c2-tag-input",
+          "c2-autocomplete",
+          "c2-cascader",
+          "c2-tree-select",
+          "c2-color-select",
+          "c2-color-area",
+          "c2-color-slider",
+          "c2-angle-slider",
+          "c2-rate",
+          "c2-wheel-picker",
+          "c2-inline-edit",
+          "c2-signature-pad",
+          "c2-fx-converter"
+        ]
+      },
+      "structured-inputs": {
+        "tier": "advanced",
+        "label": "Inputs that edit structured data",
+        "tags": [
+          "c2-json-form",
+          "c2-json-field",
+          "c2-key-value-editor",
+          "c2-tier-editor",
+          "c2-query-input",
+          "c2-filter-builder",
+          "c2-choice-matrix",
+          "c2-input-matrix",
+          "c2-scorecard",
+          "c2-questionnaire",
+          "c2-record-merge",
+          "c2-change-review",
+          "c2-import-mapper"
+        ]
+      },
+      "date-time": {
+        "tier": "advanced",
+        "label": "Date, time and recurrence pickers",
+        "tags": [
+          "c2-date-input",
+          "c2-date-fields",
+          "c2-date-selector",
+          "c2-date-strip",
+          "c2-date-time-picker",
+          "c2-month-picker",
+          "c2-time-input",
+          "c2-time-range-picker",
+          "c2-time-slot-picker",
+          "c2-quick-time-menu",
+          "c2-recurrence-editor",
+          "c2-relative-time",
+          "c2-countdown"
+        ]
+      },
+      "data-display": {
+        "tier": "core",
+        "label": "Values, records and status",
+        "tags": [
+          "c2-list",
+          "c2-description-list",
+          "c2-badge",
+          "c2-chip",
+          "c2-chip-group",
+          "c2-avatar",
+          "c2-avatar-group",
+          "c2-stat",
+          "c2-delta",
+          "c2-status-light",
+          "c2-indicator",
+          "c2-meter",
+          "c2-range-indicator",
+          "c2-progress",
+          "c2-format-date",
+          "c2-format-number",
+          "c2-highlight",
+          "c2-truncate",
+          "c2-image",
+          "c2-qr-code",
+          "c2-barcode"
+        ]
+      },
+      "data-grids": {
+        "tier": "advanced",
+        "label": "Large or structured data views",
+        "tags": [
+          "c2-table",
+          "c2-group-table",
+          "c2-tree-table",
+          "c2-pivot-table",
+          "c2-aging-table",
+          "c2-allocation-grid",
+          "c2-flowsheet",
+          "c2-spreadsheet",
+          "c2-virtual-list",
+          "c2-tree",
+          "c2-schema-tree",
+          "c2-json-viewer",
+          "c2-facet-list",
+          "c2-view-options",
+          "c2-file-browser",
+          "c2-log-viewer",
+          "c2-diff-viewer"
+        ]
+      },
+      "boards-planning": {
+        "tier": "advanced",
+        "label": "Boards, schedules and diagrams",
+        "tags": [
+          "c2-kanban",
+          "c2-matrix-board",
+          "c2-reorder-list",
+          "c2-todo-list",
+          "c2-document-checklist",
+          "c2-gantt",
+          "c2-scheduler",
+          "c2-week-planner",
+          "c2-month-planner",
+          "c2-timeline",
+          "c2-state-timeline",
+          "c2-trace-waterfall",
+          "c2-org-chart",
+          "c2-mind-map",
+          "c2-flow"
+        ]
+      },
+      "charts": {
+        "tier": "advanced",
+        "label": "Charts and visual analytics",
+        "tags": [
+          "c2-chart-series",
+          "c2-area-chart",
+          "c2-bar-chart",
+          "c2-boxplot-chart",
+          "c2-bubble-chart",
+          "c2-bullet-chart",
+          "c2-butterfly-chart",
+          "c2-candlestick-chart",
+          "c2-chord-chart",
+          "c2-depth-chart",
+          "c2-gauge-chart",
+          "c2-heatmap-chart",
+          "c2-histogram-chart",
+          "c2-line-chart",
+          "c2-map-chart",
+          "c2-overlap-chart",
+          "c2-pie-chart",
+          "c2-pyramid-chart",
+          "c2-radar-chart",
+          "c2-radial-bar-chart",
+          "c2-sankey-chart",
+          "c2-scatter-chart",
+          "c2-sparkline",
+          "c2-sunburst-chart",
+          "c2-treemap-chart",
+          "c2-waterfall-chart",
+          "c2-bar-list",
+          "c2-comparison-bar",
+          "c2-distribution-bar",
+          "c2-order-book"
+        ]
+      },
+      "overlays": {
+        "tier": "core",
+        "label": "Dialogs, sheets, popovers and palettes",
+        "tags": [
+          "c2-modal",
+          "c2-confirm-dialog",
+          "c2-popconfirm",
+          "c2-sheet",
+          "c2-overlay",
+          "c2-backdrop",
+          "c2-hover-card",
+          "c2-tooltip",
+          "c2-toggletip",
+          "c2-command"
+        ]
+      },
+      "feedback": {
+        "tier": "core",
+        "label": "Loading, notifications and guidance",
+        "tags": [
+          "c2-toast",
+          "c2-banner",
+          "c2-spinner",
+          "c2-skeleton",
+          "c2-loading-overlay",
+          "c2-working-indicator",
+          "c2-notification-center",
+          "c2-tour",
+          "c2-beacon",
+          "c2-celebration"
+        ]
+      },
+      "media-files": {
+        "tier": "advanced",
+        "label": "Uploads, files, images, audio and video",
+        "tags": [
+          "c2-upload",
+          "c2-image-uploader",
+          "c2-attachment",
+          "c2-file-preview",
+          "c2-camera-capture",
+          "c2-barcode-scanner",
+          "c2-image-cropper",
+          "c2-image-annotator",
+          "c2-image-compare",
+          "c2-pan-zoom",
+          "c2-carousel",
+          "c2-audio-player",
+          "c2-audio-visualizer",
+          "c2-video-player",
+          "c2-video-grid"
+        ]
+      },
+      "content-editors": {
+        "tier": "advanced",
+        "label": "Rich text, code and documents",
+        "tags": [
+          "c2-rich-text-editor",
+          "c2-page-editor",
+          "c2-notepad",
+          "c2-markdown",
+          "c2-code-editor",
+          "c2-code-viewer",
+          "c2-math",
+          "c2-mermaid",
+          "c2-text-annotator",
+          "c2-find-bar",
+          "c2-terminal"
+        ]
+      },
+      "conversation": {
+        "tier": "advanced",
+        "label": "Chat, comments and AI output",
+        "tags": [
+          "c2-chat-input",
+          "c2-chat-message-list",
+          "c2-comment-thread",
+          "c2-reaction-bar",
+          "c2-citation",
+          "c2-citation-list",
+          "c2-streaming-text",
+          "c2-transcript",
+          "c2-emoji-picker"
+        ]
+      },
+      "maps": {
+        "tier": "advanced",
+        "label": "Maps",
+        "tags": [
+          "c2-google-map",
+          "c2-google-street-view"
+        ]
+      },
+      "presentation": {
+        "tier": "core",
+        "label": "Theming, icons, motion and accessibility helpers",
+        "tags": [
+          "c2-theme-select",
+          "c2-mat-icon",
+          "c2-visually-hidden",
+          "c2-in-view",
+          "c2-marker",
+          "c2-marquee",
+          "c2-text-effect",
+          "c2-beam",
+          "c2-border-beam"
+        ]
+      }
+    },
+    "parts": {
+      "c2-app-shell-toggle": "c2-app-shell",
+      "c2-attachment-group": "c2-attachment",
+      "c2-bottom-nav-item": "c2-bottom-nav",
+      "c2-chart-legend": "c2-chart-series",
+      "c2-chart-tooltip": "c2-chart-series",
+      "c2-chat-message": "c2-chat-message-list",
+      "c2-chip-part": "c2-chip",
+      "c2-command-group": "c2-command",
+      "c2-command-item": "c2-command",
+      "c2-command-separator": "c2-command",
+      "c2-description-group": "c2-description-list",
+      "c2-description-item": "c2-description-list",
+      "c2-description-value": "c2-description-list",
+      "c2-float-button-action": "c2-float-button",
+      "c2-gantt-task": "c2-gantt",
+      "c2-google-map-marker": "c2-google-map",
+      "c2-google-map-route": "c2-google-map",
+      "c2-kanban-column": "c2-kanban",
+      "c2-list-group": "c2-list",
+      "c2-list-item": "c2-list",
+      "c2-map-layer": "c2-map-chart",
+      "c2-masonry-item": "c2-masonry",
+      "c2-menu-item": "c2-menu",
+      "c2-menu-row": "c2-menu",
+      "c2-menubar-menu": "c2-menubar",
+      "c2-navigation-menu-item": "c2-navigation-menu",
+      "c2-navigation-menu-link": "c2-navigation-menu",
+      "c2-quantity": "c2-quantity-picker",
+      "c2-radio": "c2-radio-group",
+      "c2-step": "c2-steps",
+      "c2-tab": "c2-tabs",
+      "c2-table-column": "c2-table",
+      "c2-text-field-clear": "c2-text-field",
+      "c2-timeline-item": "c2-timeline",
+      "c2-toast-region": "c2-toast",
+      "c2-tour-step": "c2-tour",
+      "c2-tree-item": "c2-tree",
+      "c2-video-tile": "c2-video-grid",
+      "c2-view-field": "c2-view-options",
+      "c2-view-toggle": "c2-view-options"
+    },
+    "patternCandidates": {
+      "data-grid": [
+        "c2-table",
+        "c2-group-table",
+        "c2-tree-table",
+        "c2-pivot-table",
+        "c2-view-options",
+        "c2-facet-list",
+        "c2-filter-builder",
+        "c2-query-input"
+      ],
+      "virtualized-list": [
+        "c2-virtual-list",
+        "c2-table",
+        "c2-log-viewer",
+        "c2-index-bar"
+      ],
+      "inline-editing": [
+        "c2-inline-edit",
+        "c2-table",
+        "c2-spreadsheet",
+        "c2-key-value-editor"
+      ],
+      "complex-form": [
+        "c2-form",
+        "c2-form-field",
+        "c2-fieldset",
+        "c2-form-list",
+        "c2-json-form",
+        "c2-address-field",
+        "c2-phone-input",
+        "c2-money-input",
+        "c2-mask-input",
+        "c2-save-bar"
+      ],
+      "multi-step-wizard": [
+        "c2-steps",
+        "c2-questionnaire",
+        "c2-document-checklist"
+      ],
+      "autosave-drafts": [
+        "c2-save-bar",
+        "c2-working-indicator",
+        "c2-relative-time"
+      ],
+      "combobox-typeahead": [
+        "c2-autocomplete",
+        "c2-tag-input",
+        "c2-cascader",
+        "c2-tree-select"
+      ],
+      "date-range-picker": [
+        "c2-date-selector",
+        "c2-date-time-picker",
+        "c2-time-range-picker",
+        "c2-month-picker",
+        "c2-quick-time-menu",
+        "c2-recurrence-editor"
+      ],
+      "file-upload": [
+        "c2-upload",
+        "c2-image-uploader",
+        "c2-attachment",
+        "c2-file-preview",
+        "c2-image-cropper",
+        "c2-document-checklist"
+      ],
+      "drag-and-drop": [
+        "c2-kanban",
+        "c2-reorder-list",
+        "c2-matrix-board",
+        "c2-dashboard",
+        "c2-gantt",
+        "c2-scheduler"
+      ],
+      "dialog-drawer": [
+        "c2-modal",
+        "c2-sheet",
+        "c2-confirm-dialog",
+        "c2-popconfirm",
+        "c2-floating-panel"
+      ],
+      "master-detail": [
+        "c2-master-detail",
+        "c2-split-panel",
+        "c2-description-list"
+      ],
+      "tree-hierarchy": [
+        "c2-tree",
+        "c2-tree-table",
+        "c2-tree-select",
+        "c2-org-chart",
+        "c2-schema-tree",
+        "c2-file-browser"
+      ],
+      "dashboard-charts": [
+        "c2-dashboard",
+        "c2-dash-card",
+        "c2-stat",
+        "c2-delta",
+        "c2-line-chart",
+        "c2-bar-chart",
+        "c2-area-chart",
+        "c2-pie-chart",
+        "c2-heatmap-chart",
+        "c2-sparkline",
+        "c2-bar-list",
+        "c2-gauge-chart"
+      ],
+      "calendar-timeline": [
+        "c2-scheduler",
+        "c2-week-planner",
+        "c2-month-planner",
+        "c2-gantt",
+        "c2-timeline",
+        "c2-date-strip",
+        "c2-time-slot-picker"
+      ],
+      "bulk-actions": [
+        "c2-action-bar",
+        "c2-selection-toolbar",
+        "c2-confirm-dialog"
+      ],
+      "optimistic-undo": [
+        "c2-toast",
+        "c2-banner"
+      ],
+      "toasts-notifications": [
+        "c2-toast",
+        "c2-notification-center",
+        "c2-indicator",
+        "c2-banner"
+      ],
+      "command-palette": [
+        "c2-command",
+        "c2-kbd",
+        "c2-shortcut"
+      ],
+      "keyboard-shortcuts": [
+        "c2-shortcut",
+        "c2-shortcut-sheet",
+        "c2-kbd"
+      ],
+      "loading-empty-error-states": [
+        "c2-skeleton",
+        "c2-status-panel",
+        "c2-loading-overlay",
+        "c2-spinner",
+        "c2-banner"
+      ],
+      "responsive-navigation": [
+        "c2-app-shell",
+        "c2-header",
+        "c2-side-nav",
+        "c2-bottom-nav",
+        "c2-navigation-menu",
+        "c2-breadcrumb",
+        "c2-overflow-list"
+      ],
+      "theming-dark-mode": [
+        "c2-theme-select"
+      ],
+      "i18n-formatting": [
+        "c2-format-number",
+        "c2-format-date",
+        "c2-relative-time",
+        "c2-money-input",
+        "c2-phone-input"
+      ],
+      "real-time-updates": [
+        "c2-indicator",
+        "c2-notification-center",
+        "c2-status-light",
+        "c2-state-timeline"
+      ],
+      "rich-text": [
+        "c2-rich-text-editor",
+        "c2-page-editor",
+        "c2-markdown",
+        "c2-code-editor"
+      ],
+      "onboarding-guidance": [
+        "c2-tour",
+        "c2-beacon",
+        "c2-toggletip",
+        "c2-hover-card"
+      ],
+      "settings-preferences": [
+        "c2-switch",
+        "c2-choice-matrix",
+        "c2-theme-select",
+        "c2-save-bar"
+      ]
+    },
+    "centerpieces": {
+      "rule": "A centerpiece is a workspace component that a whole screen is built around and that the product is designed to need: a flow editor, a page editor, a planner, a chat. Agents never choose them because generic requirements can be met with forms and tables, so the plan rotates in the least-tested centerpieces and the Product Owner chooses the product and domain to fit them. Each centerpiece is the main job of a screen (ui.screens centerpiece), serves at least one must requirement with a scenario that uses its signature interactions (editing, dragging, connecting, typing, keyboard), and persists its state through the backend.",
+      "items": {
+        "flow": {
+          "kind": "boards",
+          "label": "Pipeline, workflow or dependency graph edited as nodes and edges",
+          "tags": [
+            "c2-flow"
+          ]
+        },
+        "kanban": {
+          "kind": "boards",
+          "label": "Work moved through stages by drag and keyboard",
+          "tags": [
+            "c2-kanban"
+          ]
+        },
+        "matrix-board": {
+          "kind": "boards",
+          "label": "Cards placed in a grid of two dimensions: priority matrix, seating, floor plan",
+          "tags": [
+            "c2-matrix-board"
+          ]
+        },
+        "mind-map": {
+          "kind": "boards",
+          "label": "Ideas or structures branched from a centre",
+          "tags": [
+            "c2-mind-map"
+          ]
+        },
+        "org-chart": {
+          "kind": "boards",
+          "label": "A hierarchy of people, teams or entities",
+          "tags": [
+            "c2-org-chart"
+          ]
+        },
+        "page-editor": {
+          "kind": "editors",
+          "label": "Long-form documents written with headings, lists and blocks",
+          "tags": [
+            "c2-page-editor"
+          ]
+        },
+        "rich-text-editor": {
+          "kind": "editors",
+          "label": "Formatted text: messages, descriptions, templates",
+          "tags": [
+            "c2-rich-text-editor"
+          ]
+        },
+        "code-editor": {
+          "kind": "editors",
+          "label": "Code, queries, templates or configuration edited with syntax support",
+          "tags": [
+            "c2-code-editor"
+          ]
+        },
+        "notepad": {
+          "kind": "editors",
+          "label": "Personal notes with a paper feel",
+          "tags": [
+            "c2-notepad"
+          ]
+        },
+        "week-planner": {
+          "kind": "planning",
+          "label": "A week of time blocks: shifts, sessions, bookings",
+          "tags": [
+            "c2-week-planner"
+          ]
+        },
+        "scheduler": {
+          "kind": "planning",
+          "label": "Resources and time slots: rooms, staff, equipment",
+          "tags": [
+            "c2-scheduler"
+          ]
+        },
+        "gantt": {
+          "kind": "planning",
+          "label": "Tasks on a timeline with durations and dependencies",
+          "tags": [
+            "c2-gantt"
+          ]
+        },
+        "month-planner": {
+          "kind": "planning",
+          "label": "A month of events or allocations",
+          "tags": [
+            "c2-month-planner"
+          ]
+        },
+        "chat": {
+          "kind": "conversation",
+          "label": "Conversation between people or with an assistant",
+          "tags": [
+            "c2-chat-message-list",
+            "c2-chat-input"
+          ]
+        },
+        "comment-thread": {
+          "kind": "conversation",
+          "label": "Threaded discussion on a record with mentions and resolution",
+          "tags": [
+            "c2-comment-thread"
+          ]
+        },
+        "transcript": {
+          "kind": "conversation",
+          "label": "Timed speech or captions linked to playback",
+          "tags": [
+            "c2-transcript"
+          ]
+        },
+        "spreadsheet": {
+          "kind": "data",
+          "label": "Cells with formulas, ranges and bulk editing",
+          "tags": [
+            "c2-spreadsheet"
+          ]
+        },
+        "pivot-table": {
+          "kind": "data",
+          "label": "Grouped and aggregated analysis the user rearranges",
+          "tags": [
+            "c2-pivot-table"
+          ]
+        },
+        "allocation-grid": {
+          "kind": "data",
+          "label": "Amounts allocated per row and period: capacity, budgets, staffing",
+          "tags": [
+            "c2-allocation-grid"
+          ]
+        },
+        "tree-table": {
+          "kind": "data",
+          "label": "Hierarchical records with columns: accounts, bills of materials, folders",
+          "tags": [
+            "c2-tree-table"
+          ]
+        },
+        "flowsheet": {
+          "kind": "data",
+          "label": "Measures over reading times: vitals, sensor or quality readings",
+          "tags": [
+            "c2-flowsheet"
+          ]
+        },
+        "dashboard": {
+          "kind": "data",
+          "label": "A user-arranged grid of cards and charts",
+          "tags": [
+            "c2-dashboard"
+          ]
+        },
+        "questionnaire": {
+          "kind": "forms",
+          "label": "Multi-step surveys, intakes or assessments",
+          "tags": [
+            "c2-questionnaire"
+          ]
+        },
+        "filter-builder": {
+          "kind": "forms",
+          "label": "Saved segments or rules built from nested conditions",
+          "tags": [
+            "c2-filter-builder"
+          ]
+        },
+        "json-form": {
+          "kind": "forms",
+          "label": "Forms generated from a schema the admin configures",
+          "tags": [
+            "c2-json-form"
+          ]
+        },
+        "import-mapper": {
+          "kind": "forms",
+          "label": "Uploaded columns mapped to fields before import",
+          "tags": [
+            "c2-import-mapper"
+          ]
+        },
+        "record-merge": {
+          "kind": "forms",
+          "label": "Duplicate records merged field by field",
+          "tags": [
+            "c2-record-merge"
+          ]
+        },
+        "image-annotator": {
+          "kind": "media",
+          "label": "Regions marked and labelled on images",
+          "tags": [
+            "c2-image-annotator"
+          ]
+        },
+        "text-annotator": {
+          "kind": "media",
+          "label": "Spans of text tagged and commented",
+          "tags": [
+            "c2-text-annotator"
+          ]
+        },
+        "file-browser": {
+          "kind": "media",
+          "label": "Folders and files navigated, moved and previewed",
+          "tags": [
+            "c2-file-browser"
+          ]
+        },
+        "log-viewer": {
+          "kind": "devtools",
+          "label": "Streams of log lines searched, filtered and followed",
+          "tags": [
+            "c2-log-viewer"
+          ]
+        },
+        "terminal": {
+          "kind": "devtools",
+          "label": "Command output and interactive console sessions",
+          "tags": [
+            "c2-terminal"
+          ]
+        },
+        "trace-waterfall": {
+          "kind": "devtools",
+          "label": "Timed spans of a process or request",
+          "tags": [
+            "c2-trace-waterfall"
+          ]
+        },
+        "change-review": {
+          "kind": "devtools",
+          "label": "Proposed edits accepted or rejected hunk by hunk",
+          "tags": [
+            "c2-change-review"
+          ]
+        },
+        "diff-viewer": {
+          "kind": "devtools",
+          "label": "Two versions compared side by side or inline",
+          "tags": [
+            "c2-diff-viewer"
+          ]
+        }
+      }
+    },
+    "surfaces": {
+      "rule": "Most real products have the same supporting screens: an application frame, settings, account security, activity history, notifications, admin configuration, integrations, help and import. Generic cases leave them out, so c2n's layout, navigation, JSON, audit and security components are never used. Each level requires a set of these surfaces; the case declares ui.surfaces with where each lives and the c2n components it is built from (at least the surface's minimum, including its required components).",
+      "items": {
+        "app-frame": {
+          "when": "The frame of every signed-in screen: application shell, top bar, primary navigation that adapts down to 375px, page titles and location",
+          "components": [
+            "c2-app-shell",
+            "c2-header",
+            "c2-side-nav",
+            "c2-bottom-nav",
+            "c2-navigation-menu",
+            "c2-menubar",
+            "c2-tab-nav",
+            "c2-page-header",
+            "c2-breadcrumb",
+            "c2-skip-link",
+            "c2-navigation-progress",
+            "c2-theme-select"
+          ],
+          "min": 4,
+          "required": [
+            "c2-app-shell",
+            "c2-page-header"
+          ],
+          "requiredAny": [
+            [
+              "c2-side-nav",
+              "c2-bottom-nav",
+              "c2-navigation-menu",
+              "c2-menubar",
+              "c2-tab-nav"
+            ]
+          ]
+        },
+        "page-layout": {
+          "when": "How screens arrange content: resizable panes, list and detail, cards, collapsible sections, grouped fields, sticky bars and scroll regions",
+          "components": [
+            "c2-split-panel",
+            "c2-master-detail",
+            "c2-card",
+            "c2-accordion",
+            "c2-details",
+            "c2-fieldset",
+            "c2-separator",
+            "c2-scroll-area",
+            "c2-sticky",
+            "c2-masonry",
+            "c2-floating-panel",
+            "c2-dashboard",
+            "c2-sheet",
+            "c2-tabs"
+          ],
+          "min": 4,
+          "required": [],
+          "requiredAny": []
+        },
+        "settings": {
+          "when": "Preferences and notification choices that persist and apply immediately",
+          "components": [
+            "c2-form",
+            "c2-form-field",
+            "c2-switch",
+            "c2-choice-matrix",
+            "c2-theme-select",
+            "c2-radio-group",
+            "c2-select",
+            "c2-save-bar",
+            "c2-tabs",
+            "c2-fieldset"
+          ],
+          "min": 4,
+          "required": [],
+          "requiredAny": []
+        },
+        "account-security": {
+          "when": "Profile, password, two-factor sign-in, active sessions and personal tokens",
+          "components": [
+            "c2-password-field",
+            "c2-otp-input",
+            "c2-totp-code",
+            "c2-secret-field",
+            "c2-avatar",
+            "c2-image-cropper",
+            "c2-image-uploader",
+            "c2-copy-button",
+            "c2-confirm-dialog",
+            "c2-qr-code",
+            "c2-relative-time"
+          ],
+          "min": 3,
+          "required": [],
+          "requiredAny": []
+        },
+        "activity-audit": {
+          "when": "Who changed what and when, with the record before and after",
+          "components": [
+            "c2-timeline",
+            "c2-json-viewer",
+            "c2-diff-viewer",
+            "c2-relative-time",
+            "c2-log-viewer",
+            "c2-avatar",
+            "c2-state-timeline"
+          ],
+          "min": 3,
+          "required": [
+            "c2-timeline"
+          ],
+          "requiredAny": []
+        },
+        "notifications": {
+          "when": "An inbox of what happened, unread counts and delivery preferences",
+          "components": [
+            "c2-notification-center",
+            "c2-indicator",
+            "c2-toast",
+            "c2-switch",
+            "c2-relative-time"
+          ],
+          "min": 2,
+          "required": [
+            "c2-notification-center"
+          ],
+          "requiredAny": []
+        },
+        "admin-config": {
+          "when": "Admins configure the product without code: custom fields and forms defined as a schema, rules, tiers, labels and options",
+          "components": [
+            "c2-json-form",
+            "c2-json-field",
+            "c2-schema-tree",
+            "c2-key-value-editor",
+            "c2-filter-builder",
+            "c2-tier-editor",
+            "c2-query-input",
+            "c2-choice-matrix",
+            "c2-code-editor",
+            "c2-reorder-list"
+          ],
+          "min": 3,
+          "required": [
+            "c2-json-form"
+          ],
+          "requiredAny": []
+        },
+        "integrations": {
+          "when": "Webhooks, API keys and exports for developers: endpoints, secrets, payloads and delivery logs",
+          "components": [
+            "c2-json-viewer",
+            "c2-secret-field",
+            "c2-copy-button",
+            "c2-code-viewer",
+            "c2-key-value-editor",
+            "c2-log-viewer",
+            "c2-json-field",
+            "c2-status-light"
+          ],
+          "min": 3,
+          "required": [
+            "c2-json-viewer",
+            "c2-secret-field"
+          ],
+          "requiredAny": []
+        },
+        "help": {
+          "when": "Help in place: shortcuts, guided tours, hotspots and documentation pages",
+          "components": [
+            "c2-shortcut-sheet",
+            "c2-tour",
+            "c2-beacon",
+            "c2-table-of-contents",
+            "c2-markdown",
+            "c2-toggletip",
+            "c2-kbd"
+          ],
+          "min": 2,
+          "required": [],
+          "requiredAny": []
+        },
+        "import-export": {
+          "when": "Bringing data in and out: upload, column mapping, validation and progress",
+          "components": [
+            "c2-upload",
+            "c2-import-mapper",
+            "c2-document-checklist",
+            "c2-progress",
+            "c2-working-indicator",
+            "c2-file-preview"
+          ],
+          "min": 2,
+          "required": [],
+          "requiredAny": []
+        }
+      }
+    },
+    "nativeSubstitutes": {
+      "rule": "Native elements with a c2n equivalent in UI source (a hand-written header, nav, aside, dialog, table, select, button…) bypass the library the benchmark measures. Each element used needs an ai.json nativeElements entry { element, reason, files } explaining what the c2n equivalent could not do; validate fails otherwise. Semantic sectioning elements without a c2n equivalent (main, section, article, footer, ul, ol, label, a) are not counted.",
+      "elements": {
+        "header": [
+          "c2-header",
+          "c2-page-header"
+        ],
+        "nav": [
+          "c2-side-nav",
+          "c2-bottom-nav",
+          "c2-navigation-menu",
+          "c2-tab-nav",
+          "c2-breadcrumb"
+        ],
+        "aside": [
+          "c2-split-panel",
+          "c2-sheet",
+          "c2-side-nav"
+        ],
+        "dialog": [
+          "c2-modal",
+          "c2-sheet",
+          "c2-confirm-dialog"
+        ],
+        "details": [
+          "c2-details",
+          "c2-accordion"
+        ],
+        "fieldset": [
+          "c2-fieldset"
+        ],
+        "form": [
+          "c2-form"
+        ],
+        "table": [
+          "c2-table",
+          "c2-group-table",
+          "c2-description-list"
+        ],
+        "select": [
+          "c2-select",
+          "c2-native-select"
+        ],
+        "textarea": [
+          "c2-textarea"
+        ],
+        "input": [
+          "c2-text-field",
+          "c2-checkbox",
+          "c2-radio-group",
+          "c2-switch",
+          "c2-number-input",
+          "c2-date-input",
+          "c2-upload",
+          "c2-slider"
+        ],
+        "button": [
+          "c2-button",
+          "c2-icon-button"
+        ],
+        "progress": [
+          "c2-progress"
+        ],
+        "meter": [
+          "c2-meter"
+        ],
+        "hr": [
+          "c2-separator"
+        ]
+      }
+    },
+    "experience": {
+      "rule": "Feedback and polish components exist to make an app pleasant and trustworthy, but no feature requirement asks for them, so agents leave them out. The case therefore declares ui.experience: for each required experience moment of its level, where it happens in this product and which c2n component serves it. These components are built and verified like any declared component.",
+      "moments": {
+        "loading": {
+          "when": "A view, panel or page of data is loading or paging in; placeholders keep the layout steady",
+          "components": [
+            "c2-skeleton",
+            "c2-loading-overlay",
+            "c2-navigation-progress",
+            "c2-spinner"
+          ]
+        },
+        "long-task": {
+          "when": "A save, import, upload, export or bulk action takes more than a moment; show that it runs and how far",
+          "components": [
+            "c2-working-indicator",
+            "c2-progress",
+            "c2-loading-overlay"
+          ]
+        },
+        "empty-state": {
+          "when": "A list, search or filter has no results, or a first-use screen has nothing yet; explain why and offer the next step",
+          "components": [
+            "c2-status-panel"
+          ]
+        },
+        "error-recovery": {
+          "when": "A request fails, a page is missing or the user lacks access; say what happened and offer a retry or a way out",
+          "components": [
+            "c2-status-panel",
+            "c2-banner"
+          ]
+        },
+        "action-feedback": {
+          "when": "A change succeeds or fails without leaving the screen; confirm it, and offer undo where possible",
+          "components": [
+            "c2-toast"
+          ]
+        },
+        "page-notice": {
+          "when": "A persistent condition the user must not miss: offline, stale or conflicting data, an expiring session, a form's error summary",
+          "components": [
+            "c2-banner"
+          ]
+        },
+        "destructive-confirm": {
+          "when": "Deleting, rejecting, revoking or discarding asks for confirmation (and a reason where the case needs one)",
+          "components": [
+            "c2-confirm-dialog",
+            "c2-popconfirm"
+          ]
+        },
+        "unsaved-changes": {
+          "when": "A form or settings page with unsaved edits shows it, offers save and discard, and warns before leaving",
+          "components": [
+            "c2-save-bar"
+          ]
+        },
+        "icon-labels": {
+          "when": "Icon-only buttons and compact controls name and explain themselves on hover and focus",
+          "components": [
+            "c2-tooltip",
+            "c2-icon-button"
+          ]
+        },
+        "contextual-help": {
+          "when": "A field, column, setting or metric needs an explanation without leaving the page",
+          "components": [
+            "c2-toggletip",
+            "c2-hover-card",
+            "c2-tooltip"
+          ]
+        },
+        "truncated-text": {
+          "when": "Long names and descriptions cut to fit keep their full value reachable (expand, tooltip or preview)",
+          "components": [
+            "c2-truncate",
+            "c2-tooltip",
+            "c2-hover-card"
+          ]
+        },
+        "status-at-a-glance": {
+          "when": "State, counts and unread or new items are visible at a glance with text, not colour alone",
+          "components": [
+            "c2-badge",
+            "c2-status-light",
+            "c2-indicator"
+          ]
+        },
+        "time-display": {
+          "when": "Times and dates read naturally and in the user's locale (\"3 minutes ago\", localized dates)",
+          "components": [
+            "c2-relative-time",
+            "c2-format-date"
+          ]
+        },
+        "number-display": {
+          "when": "Amounts, percentages and changes are locale-formatted, with direction where it matters",
+          "components": [
+            "c2-format-number",
+            "c2-delta"
+          ]
+        },
+        "copy-value": {
+          "when": "IDs, links, codes and references can be copied in one action with confirmation",
+          "components": [
+            "c2-copy-button"
+          ]
+        },
+        "shortcut-hints": {
+          "when": "Keyboard shortcuts are shown where they apply and listed in one place",
+          "components": [
+            "c2-kbd",
+            "c2-shortcut",
+            "c2-shortcut-sheet"
+          ]
+        },
+        "onboarding": {
+          "when": "A first-time or new feature is introduced in place and can be dismissed for good",
+          "components": [
+            "c2-tour",
+            "c2-beacon"
+          ]
+        },
+        "live-activity": {
+          "when": "Changes by other users or background jobs are signalled without reload",
+          "components": [
+            "c2-indicator",
+            "c2-notification-center",
+            "c2-status-light"
+          ]
+        }
+      }
+    }
   },
   "performance": {
     "cpuThrottle": 4,

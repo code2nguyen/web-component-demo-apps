@@ -1,0 +1,631 @@
+$ npm run test:e2e
+exit: 1
+
+
+> c2n-trial-permit-routing-v1-claude-assisted-20261215163009-907a49@0.1.0 test:e2e
+> playwright test
+
+
+Running 52 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/edge-cases.spec.js:8:1 › E1 typing over in-flight searches shows only the final result (3.9s)
+  ✓   2 [desktop] › e2e/edge-cases.spec.js:23:1 › E2 filter churn ends in the URL and survives reload (3.7s)
+  ✓   3 [desktop] › e2e/edge-cases.spec.js:33:1 › E3 switching to a routing while the queue loads (1.8s)
+  ✓   4 [desktop] › e2e/edge-cases.spec.js:43:1 › E4 background refresh keeps the typed search text (2.9s)
+  ✓   5 [desktop] › e2e/edge-cases.spec.js:51:1 › E5 double submit records one application (1.6s)
+  ✓   6 [desktop] › e2e/edge-cases.spec.js:60:1 › E6 slow network shows placeholders (7.7s)
+  ✓   7 [desktop] › e2e/edge-cases.spec.js:68:1 › E7 a failed draft save keeps the edits and says so (1.9s)
+  ✓   8 [desktop] › e2e/edge-cases.spec.js:80:1 › E8 back and forward restore the drawer from the URL (2.8s)
+  ✓   9 [desktop] › e2e/edge-cases.spec.js:91:1 › E9 search with no match shows an empty state with a way out (791ms)
+  ✓  10 [desktop] › e2e/edge-cases.spec.js:97:1 › E10 long values do not overflow at 375px (719ms)
+  ✘  11 [desktop] › e2e/s01-routing.spec.js:24:1 › S1 designer draws, validates and publishes a routing; reviewer reads it (5.0s)
+  ✓  12 [desktop] › e2e/s01-routing.spec.js:117:1 › S1 keyboard path: add, move, connect, delete a transition and a step (5.9s)
+  ✘  13 [desktop] › e2e/scenarios.spec.js:6:1 › S2 step inspector: team type-ahead, target range, generated settings, unsaved guard (1.1s)
+  ✘  14 [desktop] › e2e/scenarios.spec.js:41:1 › S3 handbook: empty state, shortcuts, autosave, outline, publish, reviewer read-only (16.0s)
+  ✘  15 [desktop] › e2e/scenarios.spec.js:75:1 › S4 required documents: add, reorder by keyboard, remove with confirmation (1.3s)
+  ✘  16 [desktop] › e2e/scenarios.spec.js:96:1 › S5 queue: groups, accent-insensitive search, chips, empty and error states (13.2s)
+  ✘  17 [desktop] › e2e/scenarios.spec.js:114:1 › S6 new application: error summary, date parts, value, registration in the first step (11.9s)
+  ✘  18 [desktop] › e2e/scenarios.spec.js:128:1 › S7 drawer: details, copy, checklist, route with undo, refusal needs a reason (1.5m)
+  ✘  19 [desktop] › e2e/scenarios.spec.js:145:1 › S8 insights: stats with change, area chart, accessible table, week opens the queue (1.7s)
+  ✘  20 [desktop] › e2e/scenarios.spec.js:156:1 › S9 settings: locale and notifications with save bar, persisted (1.5m)
+  ✓  21 [desktop] › e2e/scenarios.spec.js:168:1 › S10 auth: wrong password, 401 anonymous, 403 wrong role, sessions (4.1s)
+  ✘  22 [desktop] › e2e/scenarios.spec.js:192:1 › S11 notifications: publication and assignment emails and inbox (2.4s)
+  ✓  23 [desktop] › e2e/scenarios.spec.js:205:1 › accessibility of the queue has no serious violations (43.5s)
+  ✓  24 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (706ms)
+  ✓  25 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (217ms)
+  ✓  26 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (220ms)
+  ✓  27 [mobile-375] › e2e/edge-cases.spec.js:8:1 › E1 typing over in-flight searches shows only the final result (3.9s)
+  ✓  28 [mobile-375] › e2e/edge-cases.spec.js:23:1 › E2 filter churn ends in the URL and survives reload (2.8s)
+  ✓  29 [mobile-375] › e2e/edge-cases.spec.js:33:1 › E3 switching to a routing while the queue loads (1.8s)
+  ✓  30 [mobile-375] › e2e/edge-cases.spec.js:43:1 › E4 background refresh keeps the typed search text (2.5s)
+  ✓  31 [mobile-375] › e2e/edge-cases.spec.js:51:1 › E5 double submit records one application (1.6s)
+  ✓  32 [mobile-375] › e2e/edge-cases.spec.js:60:1 › E6 slow network shows placeholders (7.6s)
+  ✓  33 [mobile-375] › e2e/edge-cases.spec.js:68:1 › E7 a failed draft save keeps the edits and says so (1.8s)
+  ✓  34 [mobile-375] › e2e/edge-cases.spec.js:80:1 › E8 back and forward restore the drawer from the URL (2.5s)
+  ✓  35 [mobile-375] › e2e/edge-cases.spec.js:91:1 › E9 search with no match shows an empty state with a way out (803ms)
+  ✓  36 [mobile-375] › e2e/edge-cases.spec.js:97:1 › E10 long values do not overflow at 375px (811ms)
+  ✘  37 [mobile-375] › e2e/s01-routing.spec.js:24:1 › S1 designer draws, validates and publishes a routing; reviewer reads it (4.7s)
+  ✓  38 [mobile-375] › e2e/s01-routing.spec.js:117:1 › S1 keyboard path: add, move, connect, delete a transition and a step (5.8s)
+  ✘  39 [mobile-375] › e2e/scenarios.spec.js:6:1 › S2 step inspector: team type-ahead, target range, generated settings, unsaved guard (981ms)
+  ✓  40 [mobile-375] › e2e/scenarios.spec.js:41:1 › S3 handbook: empty state, shortcuts, autosave, outline, publish, reviewer read-only (4.3s)
+  ✘  41 [mobile-375] › e2e/scenarios.spec.js:75:1 › S4 required documents: add, reorder by keyboard, remove with confirmation (729ms)
+  ✘  42 [mobile-375] › e2e/scenarios.spec.js:96:1 › S5 queue: groups, accent-insensitive search, chips, empty and error states (13.3s)
+  ✘  43 [mobile-375] › e2e/scenarios.spec.js:114:1 › S6 new application: error summary, date parts, value, registration in the first step (11.0s)
+  ✘  44 [mobile-375] › e2e/scenarios.spec.js:128:1 › S7 drawer: details, copy, checklist, route with undo, refusal needs a reason (1.5m)
+  ✘  45 [mobile-375] › e2e/scenarios.spec.js:145:1 › S8 insights: stats with change, area chart, accessible table, week opens the queue (1.7s)
+  ✘  46 [mobile-375] › e2e/scenarios.spec.js:156:1 › S9 settings: locale and notifications with save bar, persisted (1.5m)
+  ✓  47 [mobile-375] › e2e/scenarios.spec.js:168:1 › S10 auth: wrong password, 401 anonymous, 403 wrong role, sessions (3.4s)
+  ✘  48 [mobile-375] › e2e/scenarios.spec.js:192:1 › S11 notifications: publication and assignment emails and inbox (2.0s)
+  ✓  49 [mobile-375] › e2e/scenarios.spec.js:205:1 › accessibility of the queue has no serious violations (37.1s)
+  ✓  50 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (628ms)
+  ✓  51 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (205ms)
+  ✓  52 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (194ms)
+
+
+  1) [desktop] › e2e/s01-routing.spec.js:24:1 › S1 designer draws, validates and publishes a routing; reviewer reads it 
+
+    Error: expect(received).not.toBeCloseTo(expected, precision)
+
+    Expected: not 458.16668701171875
+
+
+      70 |   await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 40, { steps: 10 })
+      71 |   await page.mouse.up()
+    > 72 |   expect((await node.boundingBox()).y).not.toBeCloseTo(box.y, 0)
+         |                                            ^
+      73 |
+      74 |   // 5. Validate while the step has no path to a decision; publishing is refused and names the step.
+      75 |   await page.getByRole('button', { name: 'Validate routing', exact: true }).click()
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js:72:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/s01-routing-S1-designer-dr-7acc7-a-routing-reviewer-reads-it-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/s01-routing-S1-designer-dr-7acc7-a-routing-reviewer-reads-it-desktop/error-context.md
+
+  2) [desktop] › e2e/scenarios.spec.js:6:1 › S2 step inspector: team type-ahead, target range, generated settings, unsaved guard 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('app-step-inspector').getByText('The target cannot be below 0 days.')
+    Expected: visible
+    Error: strict mode violation: locator('app-step-inspector').getByText('The target cannot be below 0 days.') resolved to 2 elements:
+        1) <span>…</span> aka getByText('The target cannot be below 0 days.', { exact: true })
+        2) <span hidden="" id="c2-field-description">…</span> aka getByText('Error: The target cannot be')
+
+    Call log:
+      - Expect "toBeVisible" locator('app-step-inspector').getByText('The target cannot be below 0 days.') with timeout 10000ms
+      - waiting for locator('app-step-inspector').getByText('The target cannot be below 0 days.')
+
+
+      18 |   const sla = inspector.locator('c2-number-input input').first()
+      19 |   await sla.fill('-1')
+    > 20 |   await expect(inspector.getByText('The target cannot be below 0 days.')).toBeVisible()
+         |                                                                           ^
+      21 |   await sla.fill('400')
+      22 |   await expect(inspector.getByText('The target cannot be above 365 days.')).toBeVisible()
+      23 |   await inspector.getByRole('button', { name: 'How the service-level target counts days' }).click()
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:20:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S2-step-inspecto-42fea-ated-settings-unsaved-guard-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S2-step-inspecto-42fea-ated-settings-unsaved-guard-desktop/error-context.md
+
+  3) [desktop] › e2e/scenarios.spec.js:41:1 › S3 handbook: empty state, shortcuts, autosave, outline, publish, reviewer read-only 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Saved/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Saved/) with timeout 15000ms
+      - waiting for getByText(/Saved/)
+
+
+      56 |   await page.keyboard.press('Enter')
+      57 |   await page.keyboard.type('> a quote')
+    > 58 |   await expect(page.getByText(/Saved/)).toBeVisible({ timeout: 15000 })
+         |                                         ^
+      59 |   await expect.poll(async () => (await call(page, 'GET', '/api/permit-types/5/handbook')).json.draft).toContain('# Zoning review')
+      60 |   const saved = (await call(page, 'GET', '/api/permit-types/5/handbook')).json.draft
+      61 |   await page.reload()
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:58:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S3-handbook-empt-addb6--publish-reviewer-read-only-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S3-handbook-empt-addb6--publish-reviewer-read-only-desktop/error-context.md
+
+  4) [desktop] › e2e/scenarios.spec.js:75:1 › S4 required documents: add, reorder by keyboard, remove with confirmation 
+
+    Error: locator.fill: Error: strict mode violation: getByPlaceholder('e.g. Structural calculations') resolved to 2 elements:
+        1) <c2-text-field maxlength="200" placeholder="e.g. Structural calculations"></c2-text-field> aka locator('c2-form-field').filter({ hasText: 'New document' }).locator('c2-text-field')
+        2) <input type="text" class="input" maxlength="200" aria-label="New document" placeholder="e.g. Structural calculations"/> aka getByRole('textbox', { name: 'New document' })
+
+    Call log:
+      - waiting for getByPlaceholder('e.g. Structural calculations')
+
+
+      77 |   await page.goto('/permit-types/2/settings')
+      78 |   const label = `Structural calculations ${test.info().project.name}`
+    > 79 |   await page.getByPlaceholder('e.g. Structural calculations').fill(label)
+         |                                                               ^
+      80 |   await page.getByRole('button', { name: 'Add document' }).click()
+      81 |   await expect(page.locator('c2-reorder-list').getByText(label)).toBeVisible()
+      82 |   const docs = async () => (await call(page, 'GET', '/api/permit-types/2')).json.required_docs.map(d => d.label)
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:79:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S4-required-docu-826cd-rd-remove-with-confirmation-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S4-required-docu-826cd-rd-remove-with-confirmation-desktop/error-context.md
+
+  5) [desktop] › e2e/scenarios.spec.js:96:1 › S5 queue: groups, accent-insensitive search, chips, empty and error states 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /Remove filter/ }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /Remove filter/ }).first() with timeout 10000ms
+      - waiting for getByRole('button', { name: /Remove filter/ }).first()
+
+
+      103 |   await expect(table.getByText(/[ÉE]glise/i).first()).toBeVisible()
+      104 |   await page.getByRole('switch', { name: 'Overdue only' }).click()
+    > 105 |   await expect(page.getByRole('button', { name: /Remove filter/ }).first()).toBeVisible()
+          |                                                                             ^
+      106 |   await page.getByRole('searchbox', { name: /Search reference/ }).fill('zzzz-no-match')
+      107 |   await expect(page.getByText('No applications match')).toBeVisible()
+      108 |   await page.route('**/api/applications?**', route => route.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"x","message":"Injected failure"}' }), { times: 1 })
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:105:77
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S5-queue-groups--320e8-hips-empty-and-error-states-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S5-queue-groups--320e8-hips-empty-and-error-states-desktop/error-context.md
+
+  6) [desktop] › e2e/scenarios.spec.js:114:1 › S6 new application: error summary, date parts, value, registration in the first step 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Leave without registering?')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Leave without registering?') with timeout 10000ms
+      - waiting for getByText('Leave without registering?')
+
+
+      122 |   // Leaving with unsaved changes asks first.
+      123 |   await page.locator('c2-list-item[href="/queue"]').first().click({ force: true }).catch(() => {})
+    > 124 |   await expect(page.getByText('Leave without registering?')).toBeVisible()
+          |                                                              ^
+      125 |   await page.getByRole('button', { name: 'Stay' }).click()
+      126 | })
+      127 |
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:124:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S6-new-applicati-ae5f3-istration-in-the-first-step-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S6-new-applicati-ae5f3-istration-in-the-first-step-desktop/error-context.md
+
+  7) [desktop] › e2e/scenarios.spec.js:128:1 › S7 drawer: details, copy, checklist, route with undo, refusal needs a reason 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Undo' })
+        - locator resolved to <button type="button" part="action" class="action">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-description-item empty-text="Not given" label="Date on the paper form">…</c2-description-item> from <c2-app-shell tablet-mode="side" close-on-navigate="" navigation-label="Main">…</c2-app-shell> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        9 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-description-item empty-text="Not given" label="Date on the paper form">…</c2-description-item> from <c2-app-shell tablet-mode="side" close-on-navigate="" navigation-label="Main">…</c2-app-shell> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+      139 |   await drawer.getByRole('button', { name: /approved → Public notice/ }).click()
+      140 |   await expect(page.getByText(/moved to Public notice/)).toBeVisible()
+    > 141 |   await page.getByRole('button', { name: 'Undo' }).click()
+          |                                                    ^
+      142 |   await expect.poll(async () => (await call(page, 'GET', `/api/applications/${rows[0].id}`)).json.step_id).toBe('zoning')
+      143 | })
+      144 |
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:141:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S7-drawer-detail-5030d-undo-refusal-needs-a-reason-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S7-drawer-detail-5030d-undo-refusal-needs-a-reason-desktop/error-context.md
+
+  8) [desktop] › e2e/scenarios.spec.js:145:1 › S8 insights: stats with change, area chart, accessible table, week opens the queue 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Open applications')
+    Expected: visible
+    Error: strict mode violation: getByText('Open applications') resolved to 2 elements:
+        1) <c2-toggletip label="How overdue is computed">…</c2-toggletip> aka getByText('Open applications past the')
+        2) <slot name="label">…</slot> aka getByText('Open applications', { exact: true })
+
+    Call log:
+      - Expect "toBeVisible" getByText('Open applications') with timeout 10000ms
+      - waiting for getByText('Open applications')
+
+
+      146 |   await signIn(page, 'reviewer')
+      147 |   await page.goto('/insights')
+    > 148 |   await expect(page.getByText('Open applications')).toBeVisible()
+          |                                                     ^
+      149 |   await expect(page.locator('c2-area-chart')).toBeVisible()
+      150 |   const table = page.locator('c2-table.weeks-table')
+      151 |   await expect(table.getByRole('row').nth(1)).toBeVisible()
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:148:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S8-insights-stat-62561--table-week-opens-the-queue-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S8-insights-stat-62561--table-week-opens-the-queue-desktop/error-context.md
+
+  9) [desktop] › e2e/scenarios.spec.js:156:1 › S9 settings: locale and notifications with save bar, persisted 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for getByRole('combobox', { name: 'Language' })
+
+
+      157 |   await signIn(page, 'reviewer2')
+      158 |   await page.goto('/settings')
+    > 159 |   await page.getByRole('combobox', { name: 'Language' }).click()
+          |                                                          ^
+      160 |   await page.getByRole('option', { name: /Tiếng Việt/ }).click()
+      161 |   await expect(page.locator('c2-save-bar')).toHaveAttribute('open', '')
+      162 |   await page.getByRole('button', { name: 'Save settings' }).click()
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:159:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S9-settings-loca-9e9be-ons-with-save-bar-persisted-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S9-settings-loca-9e9be-ons-with-save-bar-persisted-desktop/error-context.md
+
+  10) [desktop] › e2e/scenarios.spec.js:192:1 › S11 notifications: publication and assignment emails and inbox 
+
+    TypeError: (intermediate value).filter is not a function
+
+      197 |   const again = (await call(page, 'GET', '/api/permit-types/1/routing')).json
+      198 |   expect((await call(page, 'POST', '/api/permit-types/1/routing/publish', { revision: again.draft.revision })).status).toBe(200)
+    > 199 |   await expect.poll(async () => (await mails(request)).filter(m => /routing/i.test(m.subject)).length, { timeout: 15000 }).toBeGreaterThan(0)
+          |                                                        ^
+      200 |   await signIn(page, 'reviewer2')
+      201 |   await page.getByRole('button', { name: /Notifications, \d+ unread/ }).click()
+      202 |   await expect(page.locator('c2-notification-center')).toBeVisible()
+        at expect.poll.timeout (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:56)
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S11-notification-c5c93-assignment-emails-and-inbox-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S11-notification-c5c93-assignment-emails-and-inbox-desktop/error-context.md
+
+  11) [mobile-375] › e2e/s01-routing.spec.js:24:1 › S1 designer draws, validates and publishes a routing; reviewer reads it 
+
+    Error: expect(received).not.toBeCloseTo(expected, precision)
+
+    Expected: not 246.32000732421875
+
+
+      70 |   await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 40, { steps: 10 })
+      71 |   await page.mouse.up()
+    > 72 |   expect((await node.boundingBox()).y).not.toBeCloseTo(box.y, 0)
+         |                                            ^
+      73 |
+      74 |   // 5. Validate while the step has no path to a decision; publishing is refused and names the step.
+      75 |   await page.getByRole('button', { name: 'Validate routing', exact: true }).click()
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/s01-routing.spec.js:72:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/s01-routing-S1-designer-dr-7acc7-a-routing-reviewer-reads-it-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/s01-routing-S1-designer-dr-7acc7-a-routing-reviewer-reads-it-mobile-375/error-context.md
+
+  12) [mobile-375] › e2e/scenarios.spec.js:6:1 › S2 step inspector: team type-ahead, target range, generated settings, unsaved guard 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('app-step-inspector').getByText('The target cannot be below 0 days.')
+    Expected: visible
+    Error: strict mode violation: locator('app-step-inspector').getByText('The target cannot be below 0 days.') resolved to 2 elements:
+        1) <span>…</span> aka getByText('The target cannot be below 0 days.', { exact: true })
+        2) <span hidden="" id="c2-field-description">…</span> aka getByText('Error: The target cannot be')
+
+    Call log:
+      - Expect "toBeVisible" locator('app-step-inspector').getByText('The target cannot be below 0 days.') with timeout 10000ms
+      - waiting for locator('app-step-inspector').getByText('The target cannot be below 0 days.')
+
+
+      18 |   const sla = inspector.locator('c2-number-input input').first()
+      19 |   await sla.fill('-1')
+    > 20 |   await expect(inspector.getByText('The target cannot be below 0 days.')).toBeVisible()
+         |                                                                           ^
+      21 |   await sla.fill('400')
+      22 |   await expect(inspector.getByText('The target cannot be above 365 days.')).toBeVisible()
+      23 |   await inspector.getByRole('button', { name: 'How the service-level target counts days' }).click()
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:20:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S2-step-inspecto-42fea-ated-settings-unsaved-guard-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S2-step-inspecto-42fea-ated-settings-unsaved-guard-mobile-375/error-context.md
+
+  13) [mobile-375] › e2e/scenarios.spec.js:75:1 › S4 required documents: add, reorder by keyboard, remove with confirmation 
+
+    Error: locator.fill: Error: strict mode violation: getByPlaceholder('e.g. Structural calculations') resolved to 2 elements:
+        1) <c2-text-field maxlength="200" placeholder="e.g. Structural calculations"></c2-text-field> aka locator('c2-form-field').filter({ hasText: 'New document' }).locator('c2-text-field')
+        2) <input type="text" class="input" maxlength="200" aria-label="New document" placeholder="e.g. Structural calculations"/> aka getByRole('textbox', { name: 'New document' })
+
+    Call log:
+      - waiting for getByPlaceholder('e.g. Structural calculations')
+
+
+      77 |   await page.goto('/permit-types/2/settings')
+      78 |   const label = `Structural calculations ${test.info().project.name}`
+    > 79 |   await page.getByPlaceholder('e.g. Structural calculations').fill(label)
+         |                                                               ^
+      80 |   await page.getByRole('button', { name: 'Add document' }).click()
+      81 |   await expect(page.locator('c2-reorder-list').getByText(label)).toBeVisible()
+      82 |   const docs = async () => (await call(page, 'GET', '/api/permit-types/2')).json.required_docs.map(d => d.label)
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:79:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S4-required-docu-826cd-rd-remove-with-confirmation-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S4-required-docu-826cd-rd-remove-with-confirmation-mobile-375/error-context.md
+
+  14) [mobile-375] › e2e/scenarios.spec.js:96:1 › S5 queue: groups, accent-insensitive search, chips, empty and error states 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /Remove filter/ }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /Remove filter/ }).first() with timeout 10000ms
+      - waiting for getByRole('button', { name: /Remove filter/ }).first()
+
+
+      103 |   await expect(table.getByText(/[ÉE]glise/i).first()).toBeVisible()
+      104 |   await page.getByRole('switch', { name: 'Overdue only' }).click()
+    > 105 |   await expect(page.getByRole('button', { name: /Remove filter/ }).first()).toBeVisible()
+          |                                                                             ^
+      106 |   await page.getByRole('searchbox', { name: /Search reference/ }).fill('zzzz-no-match')
+      107 |   await expect(page.getByText('No applications match')).toBeVisible()
+      108 |   await page.route('**/api/applications?**', route => route.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"x","message":"Injected failure"}' }), { times: 1 })
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:105:77
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S5-queue-groups--320e8-hips-empty-and-error-states-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S5-queue-groups--320e8-hips-empty-and-error-states-mobile-375/error-context.md
+
+  15) [mobile-375] › e2e/scenarios.spec.js:114:1 › S6 new application: error summary, date parts, value, registration in the first step 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Leave without registering?')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Leave without registering?') with timeout 10000ms
+      - waiting for getByText('Leave without registering?')
+
+
+      122 |   // Leaving with unsaved changes asks first.
+      123 |   await page.locator('c2-list-item[href="/queue"]').first().click({ force: true }).catch(() => {})
+    > 124 |   await expect(page.getByText('Leave without registering?')).toBeVisible()
+          |                                                              ^
+      125 |   await page.getByRole('button', { name: 'Stay' }).click()
+      126 | })
+      127 |
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:124:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S6-new-applicati-ae5f3-istration-in-the-first-step-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S6-new-applicati-ae5f3-istration-in-the-first-step-mobile-375/error-context.md
+
+  16) [mobile-375] › e2e/scenarios.spec.js:128:1 › S7 drawer: details, copy, checklist, route with undo, refusal needs a reason 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Undo' })
+        - locator resolved to <button type="button" part="action" class="action">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-description-item empty-text="Not given" label="Date on the paper form">…</c2-description-item> from <c2-app-shell tablet-mode="side" close-on-navigate="" navigation-label="Main">…</c2-app-shell> subtree intercepts pointer events
+      8 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-description-item empty-text="Not given" label="Date on the paper form">…</c2-description-item> from <c2-app-shell tablet-mode="side" close-on-navigate="" navigation-label="Main">…</c2-app-shell> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+      139 |   await drawer.getByRole('button', { name: /approved → Public notice/ }).click()
+      140 |   await expect(page.getByText(/moved to Public notice/)).toBeVisible()
+    > 141 |   await page.getByRole('button', { name: 'Undo' }).click()
+          |                                                    ^
+      142 |   await expect.poll(async () => (await call(page, 'GET', `/api/applications/${rows[0].id}`)).json.step_id).toBe('zoning')
+      143 | })
+      144 |
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:141:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S7-drawer-detail-5030d-undo-refusal-needs-a-reason-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S7-drawer-detail-5030d-undo-refusal-needs-a-reason-mobile-375/error-context.md
+
+  17) [mobile-375] › e2e/scenarios.spec.js:145:1 › S8 insights: stats with change, area chart, accessible table, week opens the queue 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Open applications')
+    Expected: visible
+    Error: strict mode violation: getByText('Open applications') resolved to 2 elements:
+        1) <c2-toggletip label="How overdue is computed">…</c2-toggletip> aka getByText('Open applications past the')
+        2) <slot name="label">…</slot> aka getByText('Open applications', { exact: true })
+
+    Call log:
+      - Expect "toBeVisible" getByText('Open applications') with timeout 10000ms
+      - waiting for getByText('Open applications')
+
+
+      146 |   await signIn(page, 'reviewer')
+      147 |   await page.goto('/insights')
+    > 148 |   await expect(page.getByText('Open applications')).toBeVisible()
+          |                                                     ^
+      149 |   await expect(page.locator('c2-area-chart')).toBeVisible()
+      150 |   const table = page.locator('c2-table.weeks-table')
+      151 |   await expect(table.getByRole('row').nth(1)).toBeVisible()
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:148:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S8-insights-stat-62561--table-week-opens-the-queue-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S8-insights-stat-62561--table-week-opens-the-queue-mobile-375/error-context.md
+
+  18) [mobile-375] › e2e/scenarios.spec.js:156:1 › S9 settings: locale and notifications with save bar, persisted 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for getByRole('combobox', { name: 'Language' })
+
+
+      157 |   await signIn(page, 'reviewer2')
+      158 |   await page.goto('/settings')
+    > 159 |   await page.getByRole('combobox', { name: 'Language' }).click()
+          |                                                          ^
+      160 |   await page.getByRole('option', { name: /Tiếng Việt/ }).click()
+      161 |   await expect(page.locator('c2-save-bar')).toHaveAttribute('open', '')
+      162 |   await page.getByRole('button', { name: 'Save settings' }).click()
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:159:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S9-settings-loca-9e9be-ons-with-save-bar-persisted-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S9-settings-loca-9e9be-ons-with-save-bar-persisted-mobile-375/error-context.md
+
+  19) [mobile-375] › e2e/scenarios.spec.js:192:1 › S11 notifications: publication and assignment emails and inbox 
+
+    TypeError: (intermediate value).filter is not a function
+
+      197 |   const again = (await call(page, 'GET', '/api/permit-types/1/routing')).json
+      198 |   expect((await call(page, 'POST', '/api/permit-types/1/routing/publish', { revision: again.draft.revision })).status).toBe(200)
+    > 199 |   await expect.poll(async () => (await mails(request)).filter(m => /routing/i.test(m.subject)).length, { timeout: 15000 }).toBeGreaterThan(0)
+          |                                                        ^
+      200 |   await signIn(page, 'reviewer2')
+      201 |   await page.getByRole('button', { name: /Notifications, \d+ unread/ }).click()
+      202 |   await expect(page.locator('c2-notification-center')).toBeVisible()
+        at expect.poll.timeout (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:56)
+        at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-assisted-20261215163009-907a49/e2e/scenarios.spec.js:199:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-S11-notification-c5c93-assignment-emails-and-inbox-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/scenarios-S11-notification-c5c93-assignment-emails-and-inbox-mobile-375/error-context.md
+
+  19 failed
+    [desktop] › e2e/s01-routing.spec.js:24:1 › S1 designer draws, validates and publishes a routing; reviewer reads it 
+    [desktop] › e2e/scenarios.spec.js:6:1 › S2 step inspector: team type-ahead, target range, generated settings, unsaved guard 
+    [desktop] › e2e/scenarios.spec.js:41:1 › S3 handbook: empty state, shortcuts, autosave, outline, publish, reviewer read-only 
+    [desktop] › e2e/scenarios.spec.js:75:1 › S4 required documents: add, reorder by keyboard, remove with confirmation 
+    [desktop] › e2e/scenarios.spec.js:96:1 › S5 queue: groups, accent-insensitive search, chips, empty and error states 
+    [desktop] › e2e/scenarios.spec.js:114:1 › S6 new application: error summary, date parts, value, registration in the first step 
+    [desktop] › e2e/scenarios.spec.js:128:1 › S7 drawer: details, copy, checklist, route with undo, refusal needs a reason 
+    [desktop] › e2e/scenarios.spec.js:145:1 › S8 insights: stats with change, area chart, accessible table, week opens the queue 
+    [desktop] › e2e/scenarios.spec.js:156:1 › S9 settings: locale and notifications with save bar, persisted 
+    [desktop] › e2e/scenarios.spec.js:192:1 › S11 notifications: publication and assignment emails and inbox 
+    [mobile-375] › e2e/s01-routing.spec.js:24:1 › S1 designer draws, validates and publishes a routing; reviewer reads it 
+    [mobile-375] › e2e/scenarios.spec.js:6:1 › S2 step inspector: team type-ahead, target range, generated settings, unsaved guard 
+    [mobile-375] › e2e/scenarios.spec.js:75:1 › S4 required documents: add, reorder by keyboard, remove with confirmation 
+    [mobile-375] › e2e/scenarios.spec.js:96:1 › S5 queue: groups, accent-insensitive search, chips, empty and error states 
+    [mobile-375] › e2e/scenarios.spec.js:114:1 › S6 new application: error summary, date parts, value, registration in the first step 
+    [mobile-375] › e2e/scenarios.spec.js:128:1 › S7 drawer: details, copy, checklist, route with undo, refusal needs a reason 
+    [mobile-375] › e2e/scenarios.spec.js:145:1 › S8 insights: stats with change, area chart, accessible table, week opens the queue 
+    [mobile-375] › e2e/scenarios.spec.js:156:1 › S9 settings: locale and notifications with save bar, persisted 
+    [mobile-375] › e2e/scenarios.spec.js:192:1 › S11 notifications: publication and assignment emails and inbox 
+  33 passed (10.5m)
+[WebServer] 2026-12-15T17:24:13.993Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+[WebServer] 2026-12-15T17:28:45.385Z WARN [Better Auth]: Invalid password
+[WebServer] 2026-12-15T17:33:53.009Z WARN [Better Auth]: Invalid password

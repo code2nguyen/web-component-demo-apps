@@ -1,0 +1,26 @@
+{
+  "name": "c2n-trial-permit-routing-v1-claude-assisted-20261215163009-907a49",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["web", "api"],
+  "scripts": {
+    "dev": "node api/scripts/dev.mjs",
+    "build": "npm --workspace web run build",
+    "start": "node api/scripts/serve.mjs --keep-data",
+    "seed": "node api/scripts/seed.mjs",
+    "seed:reset": "node api/scripts/seed.mjs --reset",
+    "seed:perf": "node api/scripts/seed.mjs --perf",
+    "migrate": "node -e \"import('./api/scripts/services.mjs').then(m => m.migrate())\"",
+    "stop": "node api/scripts/stop.mjs",
+    "test": "playwright test --list",
+    "test:perf": "playwright test -c playwright.perf.config.js",
+    "test:e2e": "playwright test",
+    "serve:e2e": "npm run build && node api/scripts/serve.mjs",
+    "serve:perf": "npm run build && node api/scripts/serve.mjs --keep-data"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@axe-core/playwright": "4.14.1"
+  }
+}

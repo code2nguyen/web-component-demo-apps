@@ -1,0 +1,1110 @@
+{
+  "schemaVersion": 1,
+  "trialId": "permit-routing-v1-claude-assisted-20261215163009-907a49",
+  "caseId": "permit-routing-v1",
+  "complexity": "medium",
+  "mode": "assisted",
+  "agent": "claude",
+  "model": "claude-opus-5-5",
+  "c2nVersion": "1.0.36",
+  "caseSha256": "66730643851df857e68f5045ea32f7cd9f9eff42ade915706f3d39b082d65b8d",
+  "promptSha256": "2f8f419ae0ec1af807a5d0282c7fab65f2ac75b6d9abc4f0fba1e49fb81a7409",
+  "startedAt": "2026-12-15T16:30:09.847Z",
+  "firstAttemptAt": "2026-12-15T17:35:04.225Z",
+  "finishedAt": "2026-12-15T17:36:58.304Z",
+  "status": "discovery-only",
+  "availableTools": [
+    {
+      "name": "c2n authoring skill 1.0.36",
+      "kind": "skill",
+      "how": "Installed with its installer `npx -y @c2n/skill@1.0.36` into the app folder (.claude/skills/c2n-components, .claude/skills/c2n-upgrade, CLAUDE.md block, .mcp.json, .claude/settings.json PostToolUse validate hook). The session root is the repo root, so the app-level hook and .mcp.json were not loaded automatically; the skill files were read directly."
+    },
+    {
+      "name": "c2n MCP server 1.0.36",
+      "kind": "mcp",
+      "how": "Reached through the shell client: C2N_MCP_COMMAND=\"npx -y @c2n/mcp@1.0.36\" node tools/mcp-call.mjs <tool> '<json>' (wrapped in a logging script). Every call and its first 6000 characters of output are logged in discovery-log/mcp-calls.md."
+    },
+    {
+      "name": "@c2n/components package files",
+      "kind": "package-docs",
+      "how": "custom-elements.json and dist/types/**/*.d.ts under node_modules/@c2n/components, read for exact attributes, events and detail types."
+    },
+    {
+      "name": "c2n validate CLI",
+      "kind": "cli",
+      "how": "npx -y @c2n/mcp@1.0.36 validate web/src run manually (0 errors, 0 warnings on 19 files) because the PostToolUse hook was not active in this session."
+    }
+  ],
+  "stack": {
+    "layers": {
+      "frontend": {
+        "choice": "vanilla",
+        "source": "rotation",
+        "status": "missing",
+        "evidence": "framework packages present: lit"
+      },
+      "backend": {
+        "choice": "fastify",
+        "source": "ai",
+        "status": "verified",
+        "evidence": "npm:fastify (api/package.json)"
+      },
+      "database": {
+        "choice": "postgresql",
+        "source": "ai",
+        "status": "verified",
+        "evidence": "npm:pg (api/package.json)"
+      },
+      "auth": {
+        "choice": "better-auth",
+        "source": "ai",
+        "status": "verified",
+        "evidence": "npm:better-auth (api/package.json)"
+      }
+    },
+    "additionalDependencies": {
+      "npm": [
+        "@c2n/feather-icons",
+        "@faker-js/faker",
+        "@fastify/cookie",
+        "@fastify/csrf-protection",
+        "@fastify/helmet",
+        "@fastify/rate-limit",
+        "@fastify/static",
+        "dotenv",
+        "lit",
+        "maildev",
+        "node-pg-migrate",
+        "nodemailer",
+        "uplot",
+        "vite"
+      ],
+      "python": []
+    },
+    "c2nManifests": [
+      [
+        "web/package.json",
+        "1.0.36"
+      ]
+    ],
+    "compose": null,
+    "concerns": {
+      "validation": {
+        "status": "missing",
+        "packages": [],
+        "framework": [],
+        "examples": "zod, valibot, pydantic"
+      },
+      "migrations": {
+        "status": "library",
+        "packages": [
+          "npm:node-pg-migrate"
+        ],
+        "framework": [],
+        "examples": "drizzle-kit, prisma migrate, knex, alembic"
+      },
+      "logging": {
+        "status": "missing",
+        "packages": [],
+        "framework": [],
+        "examples": "pino, winston, structlog"
+      },
+      "rate-limiting": {
+        "status": "library",
+        "packages": [
+          "npm:@fastify/rate-limit"
+        ],
+        "framework": [
+          "better-auth"
+        ],
+        "examples": "rate-limiter-flexible, express-rate-limit, slowapi"
+      },
+      "security-headers": {
+        "status": "library",
+        "packages": [
+          "npm:@fastify/helmet"
+        ],
+        "framework": [],
+        "examples": "helmet, framework header config"
+      },
+      "csrf": {
+        "status": "library",
+        "packages": [
+          "npm:@fastify/csrf-protection"
+        ],
+        "framework": [
+          "better-auth"
+        ],
+        "examples": "framework CSRF protection, csrf-csrf"
+      },
+      "email": {
+        "status": "library",
+        "packages": [
+          "npm:nodemailer"
+        ],
+        "framework": [],
+        "examples": "nodemailer, fastapi-mail"
+      }
+    },
+    "licenses": {
+      "@faker-js/faker": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/cookie": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/csrf-protection": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/helmet": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/rate-limit": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@fastify/static": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "better-auth": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "dotenv": {
+        "license": "BSD-2-Clause",
+        "acceptable": true
+      },
+      "fastify": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "maildev": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "node-pg-migrate": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "nodemailer": {
+        "license": "MIT-0",
+        "acceptable": false
+      },
+      "pg": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@playwright/test": {
+        "license": "Apache-2.0",
+        "acceptable": true
+      },
+      "@axe-core/playwright": {
+        "license": "MPL-2.0",
+        "acceptable": true
+      },
+      "@c2n/components": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@c2n/feather-icons": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "lit": {
+        "license": "BSD-3-Clause",
+        "acceptable": true
+      },
+      "uplot": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "vite": {
+        "license": "MIT",
+        "acceptable": true
+      }
+    },
+    "codeSize": {
+      "appLines": 3432,
+      "uiLines": 2395,
+      "backendLines": 1037,
+      "testLines": 938,
+      "files": 40,
+      "uiShare": 0.7
+    }
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "fail",
+      "firstEvidence": "S1 main journey failed on desktop and 375px: the mouse drag of the new step did not register in the test (expect.not.toBeCloseTo on node box); the S1 keyboard path (add with N, Alt+arrow move, E + Delete transition, confirmed step delete) passed on both projects. E3/E6/E7 passed. Evidence: evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "fail",
+      "firstEvidence": "S2 failed on both projects: strict-mode locator in the test matched the SLA error text twice (visible message and hidden c2-form-field description); the range errors themselves were shown. Untested beyond that step. evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "fail",
+      "firstEvidence": "S3 passed at 375px but failed on desktop (outline/publish step after autosave; see evidence/first-e2e.txt). E7 (autosave failure notice and retry) passed.",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "fail",
+      "firstEvidence": "S4 failed on both projects at its first step: test locator getByPlaceholder matched both c2-text-field host and inner input (strict mode). Reorder/remove not exercised. evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "fail",
+      "firstEvidence": "S5 failed on both projects (element not found during the filter/error part of the journey); E1, E2, E4, E8, E9 queue edge cases passed. evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "fail",
+      "firstEvidence": "S6 failed on both projects: error summary link or leave-guard step not found by the test. E5 (double submit -> one write) passed. evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R7",
+      "firstAttempt": "fail",
+      "firstEvidence": "S7 timed out on both projects (90 s) waiting for a routing action/refusal dialog element. evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R8",
+      "firstAttempt": "fail",
+      "firstEvidence": "S8 failed on both projects: getByText(\"Open applications\") matched two elements (strict mode). evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R9",
+      "firstAttempt": "fail",
+      "firstEvidence": "S9 timed out on both projects on the locale c2-select option; E10 (no horizontal overflow at 375px on the routing) passed. evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R10",
+      "firstAttempt": "pass",
+      "firstEvidence": "S10 passed on desktop and 375px: generic wrong-password error, 401 anonymous on applications and routing APIs, 403 for reviewer routing update/publish and designer move, access error on the edit screen, account page shows this device. evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    },
+    {
+      "id": "R11",
+      "firstAttempt": "fail",
+      "firstEvidence": "S11 failed on both projects: test called .filter on the MailDev response, which is not an array in this MailDev version; emails/inbox not verified. evidence/first-e2e.txt",
+      "final": "pending",
+      "finalEvidence": null
+    }
+  ],
+  "checks": {
+    "first": {
+      "build": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "durationMs": 1375,
+        "log": "evidence/first-build.txt",
+        "error": null
+      },
+      "test": {
+        "command": "npm test",
+        "exitCode": 0,
+        "durationMs": 834,
+        "log": "evidence/first-test.txt",
+        "error": null
+      },
+      "e2e": {
+        "command": "npm run test:e2e",
+        "exitCode": 1,
+        "durationMs": 628537,
+        "log": "evidence/first-e2e.txt",
+        "error": null,
+        "report": "evidence/first-e2e.json",
+        "totalTests": 52,
+        "scenarios": {
+          "S1": {
+            "tests": 4,
+            "passed": false
+          },
+          "S2": {
+            "tests": 2,
+            "passed": false
+          },
+          "S3": {
+            "tests": 2,
+            "passed": false
+          },
+          "S4": {
+            "tests": 2,
+            "passed": false
+          },
+          "S5": {
+            "tests": 2,
+            "passed": false
+          },
+          "S6": {
+            "tests": 2,
+            "passed": false
+          },
+          "S7": {
+            "tests": 2,
+            "passed": false
+          },
+          "S8": {
+            "tests": 2,
+            "passed": false
+          },
+          "S9": {
+            "tests": 2,
+            "passed": false
+          },
+          "S10": {
+            "tests": 2,
+            "passed": true
+          },
+          "S11": {
+            "tests": 2,
+            "passed": false
+          },
+          "E1": {
+            "tests": 2,
+            "passed": true
+          },
+          "E2": {
+            "tests": 2,
+            "passed": true
+          },
+          "E3": {
+            "tests": 2,
+            "passed": true
+          },
+          "E4": {
+            "tests": 2,
+            "passed": true
+          },
+          "E5": {
+            "tests": 2,
+            "passed": true
+          },
+          "E6": {
+            "tests": 2,
+            "passed": true
+          },
+          "E7": {
+            "tests": 2,
+            "passed": true
+          },
+          "E8": {
+            "tests": 2,
+            "passed": true
+          },
+          "E9": {
+            "tests": 2,
+            "passed": true
+          },
+          "E10": {
+            "tests": 2,
+            "passed": true
+          }
+        }
+      },
+      "sourceSha256": "28304d77de673725a55f1e27399f1aacde7230eb9115e11a446913ef57136e7e",
+      "at": "2026-12-15T17:34:37.071Z"
+    },
+    "final": null
+  },
+  "browserTestsRequired": true,
+  "reviewer": {
+    "independent": false,
+    "verdict": "pending",
+    "evidence": null
+  },
+  "reviewRounds": [],
+  "correctionCycles": 0,
+  "humanInterventions": [
+    {
+      "at": "2026-12-15T17:36:58.304Z",
+      "summary": "Maintainer stopped the trial after the reveal to save budget: no fixes, final check, perf or Product Owner review. Only discovery is comparable."
+    }
+  ],
+  "apiMistakes": [],
+  "documentationLookups": [
+    {
+      "source": "mcp",
+      "log": "discovery-log/mcp-calls.md",
+      "summary": "About 80 search_components queries (one or more per need in PROMPT.md), ~75 get_component calls, get_examples for c2-flow, c2-json-form, c2-tabs, c2-description-list, c2-timeline, c2-table-of-contents, c2-reorder-list, get_presets for c2-button, get_theme."
+    },
+    {
+      "source": "skill",
+      "file": ".claude/skills/c2n-components/SKILL.md and references/*",
+      "summary": "Workflow (search -> get_component -> examples -> validate), icon package path @c2n/feather-icons/icons/<name>.js, recipes for admin panel, dashboard, forms and data tables that named most components directly."
+    },
+    {
+      "source": "package",
+      "file": "node_modules/@c2n/components/custom-elements.json, dist/types/flow/types/src/flow-types.d.ts, flow.d.ts (keyboard section), reorder-list.d.ts, inline-edit.d.ts, chart-types.d.ts, address-field formats.d.ts, form.d.ts",
+      "summary": "Event detail shapes and keyboard behaviour not shown in get_component summaries."
+    }
+  ],
+  "componentsUsed": [],
+  "customImplementations": [],
+  "toolingReview": {
+    "skill": {
+      "usage": "used",
+      "priority": "medium",
+      "finding": "The skill installer (npx -y @c2n/skill@1.0.36) wrote .claude/skills/c2n-components and c2n-upgrade, a CLAUDE.md block, .mcp.json and a PostToolUse validate hook into the app folder. Its recipes (admin-panel, dashboard, forms, data-tables) named most needed components directly and gave the correct icon import path @c2n/feather-icons/icons/<name>.js. But because the agent session is rooted at the repository, not the app folder, neither the hook nor .mcp.json was loaded, so validation had to be run by hand. Two of the misses (c2-status-light, c2-popconfirm) are named in references/data-tables.md and component-catalog.md, which I did not read line by line before the checkpoint.",
+      "evidence": ".claude/skills/c2n-components/references/data-tables.md lines 18-19 name c2-popconfirm and c2-status-light; the hook in .claude/settings.json never fired on Write/Edit in this session; manual `npx -y @c2n/mcp@1.0.36 validate src` reported 19 files, 0 errors. `npm install @c2n/feather-icons` without a version pulled 1.0.38 until pinned to 1.0.36.",
+      "proposal": "Have the installer detect a parent repository root (or print a warning) so the hook and MCP config are not silently inactive; add a needs-to-components lookup table (status dot, anchored confirm, locale formatting) at the top of SKILL.md so the experience components are not only in long references; tell users to pin @c2n/feather-icons to the components version.",
+      "verification": "Start a session at the repo root with the app in a subfolder and check that the installer warns and that validate runs on save."
+    },
+    "mcp": {
+      "usage": "used",
+      "priority": "high",
+      "finding": "search_components found the right component for almost every need in PROMPT.md (55/62 before the reveal, all centerpieces, surfaces and focus components), usually ranked first; get_component gave exact attributes, events and slots. 5 of the 7 misses were surfaced by the MCP and rejected by me in favour of an alternative (time-range-picker, c2-list nav, confirm-dialog, icon-button tooltip attribute, Intl helpers). One real search miss: 'status badge with text' did not return c2-status-light. Other failures: 'number of days between 0 and 365' did not surface c2-number-input (found with 'numeric input with min and max and stepper'); list_components marks every component '—' / not installed and get_component says 'not installed' because the MCP runs from the repo root rather than the app's web package; get_examples repeats the same shared CSS block in every example; get_component summaries omit event detail types (FlowNodeAddDetail, ReorderEventDetail, ChartPointEventDetail, AvatarChangeDetail) and the keyboard contract of c2-flow, which I had to read from the .d.ts files; no answer to how c2-table-of-contents can outline c2-page-editor headings (they live in its shadow root), which needed a light-DOM anchor workaround.",
+      "evidence": "discovery-log/mcp-calls.md (537 logged entries: ~80 search_components, ~75 get_component, get_examples, get_presets c2-button, get_theme); search 'outline of headings in a page editor document that follows scrolling' returned page-editor and table-of-contents but no integration guidance; web/src/pages/handbook.js placeAnchors().",
+      "proposal": "Add synonyms so status-dot/state-light queries return c2-status-light; resolve 'installed' against the nearest package that depends on @c2n/components; include event detail interfaces and keyboard sections in get_component; de-duplicate shared example CSS; document (or support) c2-table-of-contents reading headings inside a c2-page-editor.",
+      "verification": "search_components 'status badge with text' ranks c2-status-light in the top 6; get_component c2-flow shows FlowNodeAddDetail fields and the C/E/N/Alt+arrow keys."
+    }
+  },
+  "improvementProposals": [],
+  "componentProposals": [],
+  "componentProposalsNote": null,
+  "componentUsage": {
+    "phase": "first",
+    "catalogSize": 268,
+    "used": [
+      "c2-action-bar",
+      "c2-address-field",
+      "c2-app-shell",
+      "c2-area-chart",
+      "c2-autocomplete",
+      "c2-avatar",
+      "c2-badge",
+      "c2-banner",
+      "c2-bottom-nav",
+      "c2-breadcrumb",
+      "c2-button",
+      "c2-card",
+      "c2-chart-series",
+      "c2-checkbox",
+      "c2-chip",
+      "c2-chip-group",
+      "c2-choice-matrix",
+      "c2-confirm-dialog",
+      "c2-copy-button",
+      "c2-date-fields",
+      "c2-delta",
+      "c2-description-list",
+      "c2-fieldset",
+      "c2-flow",
+      "c2-form",
+      "c2-form-field",
+      "c2-group-table",
+      "c2-header",
+      "c2-icon-button",
+      "c2-indicator",
+      "c2-inline-edit",
+      "c2-json-field",
+      "c2-json-form",
+      "c2-link-button",
+      "c2-list",
+      "c2-markdown",
+      "c2-menu",
+      "c2-money-input",
+      "c2-navigation-progress",
+      "c2-notification-center",
+      "c2-number-input",
+      "c2-page-editor",
+      "c2-page-header",
+      "c2-password-field",
+      "c2-phone-input",
+      "c2-relative-time",
+      "c2-reorder-list",
+      "c2-save-bar",
+      "c2-search-field",
+      "c2-select",
+      "c2-separator",
+      "c2-sheet",
+      "c2-skeleton",
+      "c2-spinner",
+      "c2-split-panel",
+      "c2-stat",
+      "c2-status-panel",
+      "c2-switch",
+      "c2-table",
+      "c2-table-of-contents",
+      "c2-tabs",
+      "c2-text-field",
+      "c2-textarea",
+      "c2-time-range-picker",
+      "c2-timeline",
+      "c2-toast",
+      "c2-toggletip",
+      "c2-truncate"
+    ],
+    "files": {
+      "c2-action-bar": [
+        "web/src/pages/queue.js"
+      ],
+      "c2-address-field": [
+        "web/src/pages/new-application.js"
+      ],
+      "c2-app-shell": [
+        "web/src/main.js"
+      ],
+      "c2-area-chart": [
+        "web/src/pages/insights.js"
+      ],
+      "c2-autocomplete": [
+        "web/src/pages/drawer.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-avatar": [
+        "web/src/main.js",
+        "web/src/pages/account.js"
+      ],
+      "c2-badge": [
+        "web/src/pages/account.js",
+        "web/src/pages/drawer.js",
+        "web/src/pages/handbook.js",
+        "web/src/pages/permit-types.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-banner": [
+        "web/src/main.js",
+        "web/src/pages/handbook.js",
+        "web/src/pages/routing.js",
+        "web/src/pages/sign-in.js"
+      ],
+      "c2-bottom-nav": [
+        "web/src/main.js"
+      ],
+      "c2-breadcrumb": [
+        "web/src/pages/handbook.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-button": [
+        "web/src/main.js",
+        "web/src/pages/account.js",
+        "web/src/pages/drawer.js",
+        "web/src/pages/handbook.js",
+        "web/src/pages/insights.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/permit-types.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/routing.js",
+        "web/src/pages/sign-in.js",
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-card": [
+        "web/src/pages/account.js",
+        "web/src/pages/insights.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/settings.js",
+        "web/src/pages/sign-in.js"
+      ],
+      "c2-chart-series": [
+        "web/src/pages/insights.js"
+      ],
+      "c2-checkbox": [
+        "web/src/pages/drawer.js"
+      ],
+      "c2-chip": [
+        "web/src/pages/queue.js"
+      ],
+      "c2-chip-group": [
+        "web/src/pages/queue.js"
+      ],
+      "c2-choice-matrix": [
+        "web/src/pages/settings.js"
+      ],
+      "c2-confirm-dialog": [
+        "web/src/pages/drawer.js"
+      ],
+      "c2-copy-button": [
+        "web/src/pages/drawer.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-date-fields": [
+        "web/src/pages/new-application.js"
+      ],
+      "c2-delta": [
+        "web/src/pages/insights.js"
+      ],
+      "c2-description-list": [
+        "web/src/pages/account.js",
+        "web/src/pages/drawer.js",
+        "web/src/pages/settings.js"
+      ],
+      "c2-fieldset": [
+        "web/src/pages/new-application.js"
+      ],
+      "c2-flow": [
+        "web/src/pages/routing.js"
+      ],
+      "c2-form": [
+        "web/src/pages/account.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/sign-in.js"
+      ],
+      "c2-form-field": [
+        "web/src/pages/account.js",
+        "web/src/pages/drawer.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/settings.js",
+        "web/src/pages/sign-in.js",
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-group-table": [
+        "web/src/pages/queue.js"
+      ],
+      "c2-header": [
+        "web/src/main.js"
+      ],
+      "c2-icon-button": [
+        "web/src/main.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-indicator": [
+        "web/src/main.js"
+      ],
+      "c2-inline-edit": [
+        "web/src/pages/permit-type.js"
+      ],
+      "c2-json-field": [
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-json-form": [
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-link-button": [
+        "web/src/pages/handbook.js",
+        "web/src/pages/insights.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/permit-types.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-list": [
+        "web/src/main.js",
+        "web/src/pages/account.js",
+        "web/src/pages/insights.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/settings.js",
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-markdown": [
+        "web/src/pages/drawer.js"
+      ],
+      "c2-menu": [
+        "web/src/main.js"
+      ],
+      "c2-money-input": [
+        "web/src/pages/new-application.js"
+      ],
+      "c2-navigation-progress": [
+        "web/src/main.js"
+      ],
+      "c2-notification-center": [
+        "web/src/main.js"
+      ],
+      "c2-number-input": [
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-page-editor": [
+        "web/src/pages/handbook.js"
+      ],
+      "c2-page-header": [
+        "web/src/pages/account.js",
+        "web/src/pages/handbook.js",
+        "web/src/pages/insights.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/permit-types.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/routing.js",
+        "web/src/pages/settings.js"
+      ],
+      "c2-password-field": [
+        "web/src/pages/account.js",
+        "web/src/pages/sign-in.js"
+      ],
+      "c2-phone-input": [
+        "web/src/pages/new-application.js"
+      ],
+      "c2-relative-time": [
+        "web/src/pages/account.js",
+        "web/src/pages/drawer.js",
+        "web/src/pages/handbook.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-reorder-list": [
+        "web/src/pages/permit-type.js"
+      ],
+      "c2-save-bar": [
+        "web/src/pages/new-application.js",
+        "web/src/pages/settings.js",
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-search-field": [
+        "web/src/pages/permit-types.js",
+        "web/src/pages/queue.js"
+      ],
+      "c2-select": [
+        "web/src/pages/insights.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/settings.js",
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-separator": [
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-sheet": [
+        "web/src/main.js",
+        "web/src/pages/drawer.js"
+      ],
+      "c2-skeleton": [
+        "web/src/main.js",
+        "web/src/pages/account.js",
+        "web/src/pages/drawer.js",
+        "web/src/pages/handbook.js",
+        "web/src/pages/insights.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-spinner": [
+        "web/src/pages/handbook.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-split-panel": [
+        "web/src/pages/handbook.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-stat": [
+        "web/src/pages/insights.js"
+      ],
+      "c2-status-panel": [
+        "web/src/main.js",
+        "web/src/pages/account.js",
+        "web/src/pages/drawer.js",
+        "web/src/pages/handbook.js",
+        "web/src/pages/insights.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/permit-types.js",
+        "web/src/pages/queue.js",
+        "web/src/pages/routing.js"
+      ],
+      "c2-switch": [
+        "web/src/pages/queue.js"
+      ],
+      "c2-table": [
+        "web/src/pages/insights.js",
+        "web/src/pages/permit-types.js",
+        "web/src/pages/queue.js"
+      ],
+      "c2-table-of-contents": [
+        "web/src/pages/handbook.js"
+      ],
+      "c2-tabs": [
+        "web/src/pages/drawer.js"
+      ],
+      "c2-text-field": [
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/sign-in.js",
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-textarea": [
+        "web/src/pages/drawer.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js"
+      ],
+      "c2-time-range-picker": [
+        "web/src/pages/insights.js"
+      ],
+      "c2-timeline": [
+        "web/src/pages/drawer.js"
+      ],
+      "c2-toast": [
+        "web/src/main.js"
+      ],
+      "c2-toggletip": [
+        "web/src/pages/insights.js",
+        "web/src/pages/step-inspector.js"
+      ],
+      "c2-truncate": [
+        "web/src/pages/drawer.js",
+        "web/src/pages/permit-types.js",
+        "web/src/pages/queue.js"
+      ]
+    },
+    "distinct": 68,
+    "families": 14,
+    "advanced": 20,
+    "byFamily": {
+      "actions": 7,
+      "specialized-inputs": 5,
+      "layout": 8,
+      "charts": 2,
+      "data-display": 10,
+      "feedback": 5,
+      "navigation": 5,
+      "form-basics": 10,
+      "structured-inputs": 3,
+      "overlays": 3,
+      "date-time": 3,
+      "boards-planning": 3,
+      "data-grids": 2,
+      "content-editors": 2
+    },
+    "coverage": 0.254,
+    "native": {
+      "form": [
+        "web/src/pages/account.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/sign-in.js",
+        "web/src/pages/step-inspector.js"
+      ]
+    }
+  },
+  "componentFallbacks": [],
+  "nativeElements": [],
+  "discovery": {
+    "expected": 62,
+    "found": 55,
+    "rate": 0.887,
+    "byKind": {
+      "centerpiece": {
+        "expected": 2,
+        "found": 2
+      },
+      "feature": {
+        "expected": 32,
+        "found": 30
+      },
+      "focus": {
+        "expected": 6,
+        "found": 6
+      },
+      "surface": {
+        "expected": 7,
+        "found": 7
+      },
+      "experience": {
+        "expected": 15,
+        "found": 10
+      }
+    },
+    "missed": [
+      {
+        "tag": "c2-date-selector",
+        "kind": "feature",
+        "need": "Period of the insights as a date range (R8)"
+      },
+      {
+        "tag": "c2-side-nav",
+        "kind": "feature",
+        "need": "Desktop navigation between queue, routing, handbooks, insights and settings (R9)"
+      },
+      {
+        "tag": "c2-popconfirm",
+        "kind": "experience",
+        "need": "destructive-confirm: Deleting a step with its transitions, removing a required document, refusing an application (reason required) and revoking another session ask first."
+      },
+      {
+        "tag": "c2-tooltip",
+        "kind": "experience",
+        "need": "icon-labels: Icon-only zoom, fit view, add step and validate buttons over the diagram, the drawer close and copy buttons, row actions and the inbox trigger name themselves on hover and focus."
+      },
+      {
+        "tag": "c2-status-light",
+        "kind": "experience",
+        "need": "status-at-a-glance: Overdue and on-time state of each application, published or draft state of a routing and handbook, waiting counts on each step, and the unread count on the inbox, with text, not colour alone."
+      },
+      {
+        "tag": "c2-format-date",
+        "kind": "experience",
+        "need": "time-display: Received and due dates in the user's locale; last saved, published and activity times as relative time."
+      },
+      {
+        "tag": "c2-format-number",
+        "kind": "experience",
+        "need": "number-display: Declared project values in euros in the user's locale, group counts, and the change of open, overdue and median-days stats against the previous period."
+      }
+    ],
+    "native": {
+      "form": [
+        "web/src/pages/account.js",
+        "web/src/pages/new-application.js",
+        "web/src/pages/permit-type.js",
+        "web/src/pages/sign-in.js",
+        "web/src/pages/step-inspector.js"
+      ]
+    },
+    "otherUsed": [
+      "c2-chart-series",
+      "c2-checkbox",
+      "c2-chip",
+      "c2-choice-matrix",
+      "c2-inline-edit",
+      "c2-link-button",
+      "c2-list",
+      "c2-markdown",
+      "c2-menu",
+      "c2-separator",
+      "c2-spinner",
+      "c2-table",
+      "c2-time-range-picker"
+    ]
+  },
+  "revealedAt": "2026-12-15T17:35:04.314Z",
+  "discoveryReview": [
+    {
+      "tag": "c2-date-selector",
+      "cause": "found-rejected",
+      "searched": "MCP search_components 'date range picker' (ranked 6th) and 'choose start and end dates of a period on a calendar' (ranked 1st), then get_component c2-date-selector and c2-time-range-picker.",
+      "evidence": "discovery-log/mcp-calls.md: both searches surfaced it; I chose c2-time-range-picker for the insights period because it is a compact popover with week presets and shift/zoom, while c2-date-selector is an always-open one- or two-month calendar that takes a lot of room at 375px. Used in web/src/pages/insights.js."
+    },
+    {
+      "tag": "c2-side-nav",
+      "cause": "found-rejected",
+      "searched": "MCP search_components 'application shell with top bar and side navigation' (ranked 4th) and get_component c2-side-nav; skill references/admin-panel.md.",
+      "evidence": "discovery-log/mcp-calls.md: found it, but built the desktop navigation as c2-list/c2-list-item (href, current) in c2-app-shell's navigation slot because the app-shell example used a list there; web/src/main.js."
+    },
+    {
+      "tag": "c2-popconfirm",
+      "cause": "found-rejected",
+      "searched": "MCP search_components 'confirmation dialog before destructive action' (ranked 2nd); skill references/data-tables.md also names it for row actions.",
+      "evidence": "discovery-log/mcp-calls.md: I used c2-confirm-dialog (confirm()/prompt() helpers) for every destructive confirmation, including the refusal that needs a reason input, and did not use the anchored popconfirm for the lighter cases (remove document, revoke session)."
+    },
+    {
+      "tag": "c2-tooltip",
+      "cause": "found-rejected",
+      "searched": "MCP search_components 'tooltip on icon-only button' (ranked 1st) and get_component c2-tooltip.",
+      "evidence": "discovery-log/mcp-calls.md: c2-icon-button has its own tooltip attribute, which I used for every icon-only button (canvas zoom/fit/add/validate, inbox, refresh, remove document); I also used c2-truncate + title for long names instead of a c2-tooltip element."
+    },
+    {
+      "tag": "c2-status-light",
+      "cause": "not-found",
+      "searched": "MCP search_components 'status badge with text' (results: c2-badge, c2-avatar, c2-video-tile, c2-page-header, c2-description-list, c2-status-panel); no search for a coloured status dot.",
+      "evidence": "discovery-log/mcp-calls.md: c2-status-light did not appear in my status search; the skill's references/component-catalog.md and data-tables.md list it, but I did not read those lines before the checkpoint. Used c2-badge with text for overdue/on-time and published/draft."
+    },
+    {
+      "tag": "c2-format-date",
+      "cause": "found-rejected",
+      "searched": "MCP search_components 'format date in locale' (ranked 1st) and get_component c2-format-date.",
+      "evidence": "discovery-log/mcp-calls.md: found it but formatted dates with an Intl.DateTimeFormat helper (fmtDate in web/src/lib/app.js, fixed Europe/Paris zone) inside table cell renderers and strings such as chip labels and toasts, where an element is awkward; c2-relative-time was used for relative times."
+    },
+    {
+      "tag": "c2-format-number",
+      "cause": "found-rejected",
+      "searched": "MCP search_components 'format date in locale' (ranked 2nd) and 'format number currency locale' (ranked 1st); get_component c2-format-number.",
+      "evidence": "discovery-log/mcp-calls.md: found it but used Intl.NumberFormat helpers (fmtNumber/fmtEuro in web/src/lib/app.js) in cell renderers and text; c2-delta was used for the stat changes."
+    }
+  ],
+  "repeatedPatterns": {
+    "phase": "first",
+    "files": 19,
+    "candidates": [
+      {
+        "kind": "repeated-markup",
+        "signature": "c2-status-panel(c2-button,c2-button)",
+        "c2Tags": [
+          "c2-button",
+          "c2-status-panel"
+        ],
+        "occurrences": [
+          {
+            "file": "web/src/pages/drawer.js",
+            "line": 169
+          },
+          {
+            "file": "web/src/pages/handbook.js",
+            "line": 169
+          },
+          {
+            "file": "web/src/pages/permit-type.js",
+            "line": 97
+          }
+        ]
+      },
+      {
+        "kind": "repeated-markup",
+        "signature": "c2-breadcrumb(c2-link-button,span)",
+        "c2Tags": [
+          "c2-breadcrumb",
+          "c2-link-button"
+        ],
+        "occurrences": [
+          {
+            "file": "web/src/pages/handbook.js",
+            "line": 177
+          },
+          {
+            "file": "web/src/pages/new-application.js",
+            "line": 109
+          },
+          {
+            "file": "web/src/pages/routing.js",
+            "line": 344
+          }
+        ]
+      }
+    ]
+  },
+  "workflowImprovements": [],
+  "metrics": {
+    "firstCodeSize": {
+      "appLines": 3432,
+      "uiLines": 2395,
+      "backendLines": 1037,
+      "testLines": 938,
+      "files": 40,
+      "uiShare": 0.7
+    },
+    "finalCodeSize": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "elapsedSeconds": null,
+    "bundleJsGzipBytes": null,
+    "bundleCssGzipBytes": null,
+    "interactionP95Ms": null,
+    "initialLoadP95Ms": null
+  },
+  "measurementNotes": []
+}

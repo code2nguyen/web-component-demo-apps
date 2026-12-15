@@ -30,6 +30,11 @@ $c2n-benchmark expense-v1 assisted
 c2n gaps appear in rich interfaces, so each trial is a UI-heavy product on a thin backend:
 
 - Each requirement has `focus: "ui"` or `"backend"`, and at least 75% are UI. The case lists `ui.screens` and `ui.patterns` from a catalog (data grid, virtualized list, complex form, wizard, autosave, combobox, date picker, file upload, drag and drop, dialog and drawer, master-detail, charts, bulk actions, optimistic undo, toasts, command palette, shortcuts, loading/empty/error states, responsive navigation, theming, i18n, real-time…). Each level has a minimum count and required patterns; see `.agents/roles/product-owner.md`.
+- The case also declares `ui.components`, the c2n components the product is built from, chosen from the catalog in `benchmark.config.json` → `components` (268 components grouped into core and advanced families). Each level sets minimums (simple 15 distinct components, medium 30, complex 50, with required families and advanced components), and `trial.mjs plan` rotates in the least-tested advanced components as mandatory focus components so successive trials sweep the library. `trial.mjs check` records `ai.json.componentUsage`; `validate` fails on an unused declared component without a documented `componentFallbacks` entry. `node tools/results.mjs` reports catalog coverage across trials.
+- Each case is built around centerpieces: c2n workspace components such as editors, planners, boards and chat (35 in `benchmark.config.json` → `components.centerpieces`, grouped by kind). `trial.mjs plan` rotates in the least-tested ones, one kind at a time (simple 1, medium 2, complex 3); the Product Owner chooses the product to need them, gives each a screen (`ui.screens[].centerpiece`) with must requirements, and verifies its full interactions and persistence (`centerpieces` check).
+- **Discovery before coverage.** The frozen prompt describes every expected component as a need, without tag names. The first-attempt checkpoint records `ai.discovery` (expected components the agent found unaided, by kind), `trial.mjs reveal <trial-id>` then writes `COMPONENTS.md` with the tags, and each miss gets a cause in `ai.json.discoveryReview` (`not-searched`, `not-found`, `found-rejected`, `found-misused`). `node tools/results.mjs` compares discovery between docs and assisted trials: the difference is what the c2n skill and MCP contribute, and assisted `not-found` misses point at what they fail to surface.
+- The case declares `ui.surfaces`: the supporting screens real products have (simple: app frame, page layout, settings; medium adds account security, activity history, notifications; complex adds admin configuration, integrations, help, import and export), each built from listed c2n components with required ones. `check` also reports native elements that have a c2n equivalent (`header`, `nav`, `dialog`, `table`, `select`, `button`…) and `validate` requires a reason for each in `ai.json.nativeElements`.
+- The case declares `ui.experience` too: the feedback and polish moments each level requires (simple 7, medium 14, complex 18: loading, empty and error states, action feedback, destructive confirmation, unsaved changes, icon-only controls, truncated text, time and number display…) with where they happen and the c2n component serving each. The Product Owner reproduces every moment (`experience-moments`) and runs `auditHints` for unnamed icon-only controls.
 - The prompt asks for about 80% of the effort on UI and UX and a backend kept to framework routes, an ORM and an auth library.
 - The runner splits hand-written lines into UI and backend (`codeSize.uiShare`, shown as "UI share" in results) and warns below 65%.
 - The Product Owner checks every declared pattern on desktop and at 375px (`ui-patterns`) and runs a heuristic UX review of every screen (`ux-heuristics`).
@@ -142,12 +147,13 @@ Non-vanilla apps keep a small root `package.json` contract (`build`, `test`, `te
 
 ## Trial catalog
 
-Completed and blocked trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
+Completed, blocked and rejected trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
 
 | Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) | UI share |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | seedbank-v1 | medium | Vite / none / localStorage | docs | Codex / GPT-6 | 1.0.36 | 5/6 | 6/6 | [6/6](apps/seedbank-v1-codex-docs-20261212153613-58b57f/REPORT.md#product-owner-review) | accepted | — | — |
 | [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1255 (2) | 89% |
+| [Permit routing studio](apps/permit-routing-v1-claude-docs-20261212213510-79be97/SUMMARY.md) | permit-routing-v1 | medium | Vanilla / Fastify / PostgreSQL | docs | Claude Code / see ai.json | 1.0.36 | 10/11 | 11/11 | [7/11](apps/permit-routing-v1-claude-docs-20261212213510-79be97/REPORT.md#product-owner-review) | rejected (stopped after 2 rounds) | 3730 (7) | 77% |
 | [Folio](apps/folio-v1-codex-docs-20261212195644-017ef2/SUMMARY.md) | folio-v1 | complex | SvelteKit / SvelteKit server + PostgREST / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/13 (untested) | 13/13 | 13/13 | accepted | 2071 (1) | 84% |
 
 ## Repository layout
@@ -163,6 +169,7 @@ Completed and blocked trials, newest last. Add a row when a trial finishes; `nod
 | `templates/acceptance/` | Product Owner blind acceptance-test project copied into each trial at review time |
 | `tools/perf.mjs` | Performance interactions, budgets and scoring |
 | `tools/patterns.mjs` | Repeated c2n compositions and new component proposal checks |
+| `tools/components.mjs` | c2n catalog coverage: case declarations, focus rotation, usage scan and enforcement |
 | `tools/realism.mjs` | Data traits and edge cases: validation and prompt section |
 | `templates/starter/chaos.js` | Edge-case helpers: racing, slow and failing responses, double submits, overflow audit |
 | `templates/perf/` | In-page performance harness and example measurement |
@@ -202,6 +209,8 @@ node tools/trial.mjs check <trial-id> --phase final
 node tools/trial.mjs measure <trial-id>
 node tools/trial.mjs validate-case <case-id>          # check a case before starting a trial
 node tools/trial.mjs patterns <trial-id>             # repeated c2n compositions: candidates for new c2n components
+node tools/trial.mjs components <trial-id>           # c2n components used in the UI source, by family
+node tools/trial.mjs reveal <trial-id>               # after the first-attempt checkpoint: write COMPONENTS.md with the expected components
 node tools/trial.mjs perf <trial-id>                # after npm run seed:perf: measures P1, P2… against budgets
 node tools/trial.mjs perf-check <trial-id> --file review/perf.jsonl   # Product Owner: score its own measurements
 node tools/trial.mjs stack <trial-id>

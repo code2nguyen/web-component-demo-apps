@@ -10,7 +10,7 @@ const uiFile = /\.(m?[jt]sx?|svelte|vue|astro|html)$/
 const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'])
 const ignoredTags = new Set(['template', 'slot', 'script', 'style', 'svg', 'path', 'g', 'circle', 'rect', 'line', 'polyline', 'polygon', 'defs', 'use', 'html', 'head', 'body', 'fragment', 'Fragment'])
 
-async function uiSources(app) {
+export async function uiSources(app) {
   const files = []
   async function visit(path) {
     for (const entry of await readdir(path, { withFileTypes: true })) {

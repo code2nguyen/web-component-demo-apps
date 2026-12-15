@@ -2,6 +2,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { componentCatalog, scanComponents } from './components.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const apps = join(root, 'apps')
@@ -15,12 +16,16 @@ const cell = value => String(value ?? '—').replaceAll('|', '\\|').replaceAll('
 
 const frameworks = new Map()
 const rows = []
+const discoveryOnly = []
 for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) {
   if (!entry.isDirectory()) continue
   let ai
   try { ai = JSON.parse(await readFile(join(apps, entry.name, 'ai.json'), 'utf8')) } catch { continue }
   if (filter && ai.caseId !== filter) continue
-  if (!['completed', 'blocked'].includes(ai.status)) continue
+  // A discovery-only trial was stopped after the reveal: it counts in the
+  // discovery table and nowhere else.
+  if (ai.status === 'discovery-only') { discoveryOnly.push(ai); continue }
+  if (!['completed', 'blocked', 'rejected'].includes(ai.status)) continue
   rows.push(ai)
 }
 rows.sort((a, b) => a.trialId.localeCompare(b.trialId))
@@ -75,6 +80,41 @@ if (proposed.size) {
   for (const [name, item] of [...proposed].sort((a, b) => b[1].trials.size - a[1].trials.size || b[1].occurrences - a[1].occurrences)) {
     console.log(`| ${[name, item.trials.size, [...item.stacks].join(', '), item.occurrences, item.summaries[0]].map(cell).join(' | ')} |`)
   }
+}
+// How much of the c2n catalog the trials exercise: the benchmark only measures what apps use.
+const config = JSON.parse(await readFile(join(root, 'benchmark.config.json'), 'utf8'))
+const catalog = componentCatalog(config)
+if (catalog) {
+  const usedBy = new Map()
+  for (const ai of rows) {
+    const used = ai.componentUsage?.used ?? (await scanComponents(join(apps, ai.trialId), config).catch(() => null))?.used ?? []
+    for (const tag of used) usedBy.set(tag, (usedBy.get(tag) ?? 0) + 1)
+  }
+  console.log(`\nc2n catalog coverage: ${usedBy.size} of ${catalog.size} components used by at least one trial (${Math.round(100 * usedBy.size / catalog.size)}%).`)
+  console.log('| Family | Tier | Used | Never used |')
+  console.log('| --- | --- | --- | --- |')
+  for (const [family, entry] of Object.entries(catalog.settings.families)) {
+    const unused = entry.tags.filter(tag => !usedBy.has(tag))
+    console.log(`| ${[family, entry.tier, `${entry.tags.length - unused.length}/${entry.tags.length}`, unused.length > 8 ? `${unused.slice(0, 8).join(', ')}, … (${unused.length})` : unused.join(', ') || '—'].map(cell).join(' | ')} |`)
+  }
+}
+// Discovery: expected components found before the reveal. Comparing docs with assisted
+// trials of the same case shows what the c2n skill and MCP add; miss causes show where they fail.
+const discovered = [...rows, ...discoveryOnly].filter(ai => ai.discovery?.expected).sort((a, b) => a.trialId.localeCompare(b.trialId))
+if (discovered.length) {
+  console.log('\nc2n component discovery before the reveal (first attempt):')
+  console.log('| Trial | Case | Mode | Found | Centerpiece | Feature | Focus | Surface | Experience | Misses: not searched / not found / rejected / misused |')
+  console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
+  for (const ai of discovered) {
+    const kind = name => { const k = ai.discovery.byKind[name]; return k ? `${k.found}/${k.expected}` : '—' }
+    const causes = ['not-searched', 'not-found', 'found-rejected', 'found-misused'].map(cause => (ai.discoveryReview ?? []).filter(r => r.cause === cause).length).join(' / ')
+    console.log(`| ${[ai.trialId, ai.caseId, ai.mode, `${ai.discovery.found}/${ai.discovery.expected} (${Math.round(100 * ai.discovery.rate)}%)`, kind('centerpiece'), kind('feature'), kind('focus'), kind('surface'), kind('experience'), causes].map(cell).join(' | ')} |`)
+  }
+  for (const mode of ['docs', 'assisted']) {
+    const group = discovered.filter(ai => ai.mode === mode)
+    if (group.length) console.log(`- ${mode}: ${group.length} trial(s), ${Math.round(100 * group.reduce((n, ai) => n + ai.discovery.found, 0) / group.reduce((n, ai) => n + ai.discovery.expected, 0))}% of expected components found unaided`)
+  }
+  console.log('In assisted trials, "not found" misses are failures of the c2n skill or MCP to surface a component; "not searched" misses mean the agent never recognised the need, which recipes in the skill can address.')
 }
 console.log('\nFinal counts requirements passed by the developer tests; PO acceptance counts requirements passed by the Product Owner blind acceptance run. A gap between them shows misread or untested requirements.')
 console.log('\nRates count every frozen case requirement; untested requirements remain in the denominator. Model version, test environment and tool availability still need review in each report before attributing differences to c2n tooling.')
