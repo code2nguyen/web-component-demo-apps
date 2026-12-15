@@ -217,77 +217,88 @@
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "fail"
     },
     {
       "id": "R2",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "pass"
     },
     {
       "id": "R3",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "fail"
     },
     {
       "id": "R4",
       "firstAttempt": "fail",
       "firstEvidence": "evidence/first-e2e.txt",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "pass"
     },
     {
       "id": "R5",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "fail"
     },
     {
       "id": "R6",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "pass"
     },
     {
       "id": "R7",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "fail"
     },
     {
       "id": "R8",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "pass"
     },
     {
       "id": "R9",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "pass"
     },
     {
       "id": "R10",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "pass"
     },
     {
       "id": "R11",
       "firstAttempt": "pass",
       "firstEvidence": "evidence/first-e2e.json",
       "final": "pass",
-      "finalEvidence": "evidence/final-3-e2e.json"
+      "finalEvidence": "evidence/final-3-e2e.json",
+      "acceptance": "pass"
     }
   ],
   "checks": {
@@ -748,12 +759,38 @@
   },
   "browserTestsRequired": true,
   "reviewer": {
-    "independent": false,
-    "verdict": "pending",
-    "evidence": null
+    "independent": true,
+    "agent": "subagent c2n-product-owner",
+    "verdict": "rejected",
+    "evidence": "review.json",
+    "round": 1,
+    "reviewedAt": "2026-12-15T14:56:48.118Z"
   },
-  "reviewRounds": [],
-  "correctionCycles": 0,
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "rejected",
+      "reviewedAt": "2026-12-15T14:56:48.118Z",
+      "failedCriteria": [
+        "S5",
+        "E2",
+        "E6",
+        "R5",
+        "R1 (via E6)",
+        "R3 (via E6)",
+        "R7 (via E6)",
+        "experience-moments",
+        "ui-patterns",
+        "ux-heuristics",
+        "keyboard",
+        "accessibility",
+        "data-variance",
+        "edge-cases",
+        "performance"
+      ]
+    }
+  ],
+  "correctionCycles": 1,
   "humanInterventions": [],
   "apiMistakes": [
     "c2-button popovertarget does nothing; the documented way is commandfor + command=\"toggle-popover\" (insights period picker never opened in the first build).",

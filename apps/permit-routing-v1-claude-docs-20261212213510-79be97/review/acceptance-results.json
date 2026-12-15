@@ -102,12 +102,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 35055,
+                  "duration": 34957,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:20:24.185Z",
+                  "startTime": "2026-12-15T14:48:14.963Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -133,15 +133,15 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 9,
+                  "workerIndex": 10,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 35035,
+                  "duration": 35000,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:24:22.510Z",
+                  "startTime": "2026-12-15T14:52:27.249Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -178,31 +178,31 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 3830,
+                  "duration": 6746,
                   "error": {
-                    "message": "Error: seeded application with missing optional fields\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m",
-                    "stack": "Error: seeded application with missing optional fields\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js:73:69",
+                    "message": "Error: overflow / clipping without a way to read the value\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 9\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 202,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: overflow / clipping without a way to read the value\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 9\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 202,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js:139:80",
                     "location": {
                       "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js",
-                      "column": 69,
-                      "line": 73
+                      "column": 80,
+                      "line": 139
                     },
-                    "snippet": "  71 |   for (const r of all.filter(r => r.project_value_cents === null && !r.assignee).slice(0, 10)) { const d = await apiJson(page, `/api/applications/${r.id}`); if (!d.applicant_email && !d.applicant_phone) { sparse = d; break } }\n  72 |   findings.sparse = sparse?.reference ?? null\n> 73 |   expect(sparse, 'seeded application with missing optional fields').toBeTruthy()\n     |                                                                     ^\n  74 |   await page.goto(`/queue?open=${sparse.id}`)\n  75 |   await expect(page.locator('#drawer-host c2-sheet')).toBeVisible()\n  76 |   await expect.poll(async () => ((await deepText(page, '#drawer-host c2-sheet')) ?? '')).toMatch(/Not given/)"
+                    "snippet": "  137 |   const overflowLists = ['queueOverflow', 'extremeQueueOverflow', 'longTypeChipOverflow', 'longTypeHeaderOverflow', 'typeSelectOverflow', 'inboxOverflow', 'drawerOverflowMarkup']\n  138 |   const problems = overflowLists.flatMap(k => (findings[k] ?? []).map(p => ({ where: k, ...p })))\n> 139 |   expect.soft(problems, 'overflow / clipping without a way to read the value').toEqual([])\n      |                                                                                ^\n  140 |   await errors.expectNone()\n  141 | })\n  142 |"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js",
-                        "column": 69,
-                        "line": 73
+                        "column": 80,
+                        "line": 139
                       },
-                      "message": "Error: seeded application with missing optional fields\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n\n  71 |   for (const r of all.filter(r => r.project_value_cents === null && !r.assignee).slice(0, 10)) { const d = await apiJson(page, `/api/applications/${r.id}`); if (!d.applicant_email && !d.applicant_phone) { sparse = d; break } }\n  72 |   findings.sparse = sparse?.reference ?? null\n> 73 |   expect(sparse, 'seeded application with missing optional fields').toBeTruthy()\n     |                                                                     ^\n  74 |   await page.goto(`/queue?open=${sparse.id}`)\n  75 |   await expect(page.locator('#drawer-host c2-sheet')).toBeVisible()\n  76 |   await expect.poll(async () => ((await deepText(page, '#drawer-host c2-sheet')) ?? '')).toMatch(/Not given/)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js:73:69"
+                      "message": "Error: overflow / clipping without a way to read the value\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 9\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 202,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  137 |   const overflowLists = ['queueOverflow', 'extremeQueueOverflow', 'longTypeChipOverflow', 'longTypeHeaderOverflow', 'typeSelectOverflow', 'inboxOverflow', 'drawerOverflowMarkup']\n  138 |   const problems = overflowLists.flatMap(k => (findings[k] ?? []).map(p => ({ where: k, ...p })))\n> 139 |   expect.soft(problems, 'overflow / clipping without a way to read the value').toEqual([])\n      |                                                                                ^\n  140 |   await errors.expectNone()\n  141 | })\n  142 |\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js:139:80"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:20:59.368Z",
+                  "startTime": "2026-12-15T14:48:50.022Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -218,8 +218,8 @@
                   ],
                   "errorLocation": {
                     "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js",
-                    "column": 69,
-                    "line": 73
+                    "column": 80,
+                    "line": 139
                   }
                 }
               ],
@@ -244,13 +244,13 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 9,
+                  "workerIndex": 10,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 5303,
+                  "duration": 5488,
                   "error": {
-                    "message": "Error: overflow / clipping without a way to read the value\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 51\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 295,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of S3 handbook desktop 1797344594124 was published as versio\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 3.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 288,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of Building permit – single-family house was published as ve\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 2.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 244,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of S1 acceptance desktop 1797344540340 was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 298,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – multi-family residential building was published\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 223,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
-                    "stack": "Error: overflow / clipping without a way to read the value\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 51\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 295,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of S3 handbook desktop 1797344594124 was published as versio\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 3.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 288,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of Building permit – single-family house was published as ve\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 2.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 244,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of S1 acceptance desktop 1797344540340 was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 298,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – multi-family residential building was published\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 223,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js:139:80",
+                    "message": "Error: overflow / clipping without a way to read the value\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 51\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 297,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of S3 handbook desktop 1797346269359 was published as versio\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 3.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 288,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of Building permit – single-family house was published as ve\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 2.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 241,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of S1 acceptance desktop 1797346215449 was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 298,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – multi-family residential building was published\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 223,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: overflow / clipping without a way to read the value\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 51\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 297,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of S3 handbook desktop 1797346269359 was published as versio\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 3.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 288,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of Building permit – single-family house was published as ve\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 2.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 241,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of S1 acceptance desktop 1797346215449 was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 298,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – multi-family residential building was published\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 223,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js:139:80",
                     "location": {
                       "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js",
                       "column": 80,
@@ -265,13 +265,13 @@
                         "column": 80,
                         "line": 139
                       },
-                      "message": "Error: overflow / clipping without a way to read the value\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 51\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 295,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of S3 handbook desktop 1797344594124 was published as versio\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 3.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 288,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of Building permit – single-family house was published as ve\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 2.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 244,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of S1 acceptance desktop 1797344540340 was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 298,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – multi-family residential building was published\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 223,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  137 |   const overflowLists = ['queueOverflow', 'extremeQueueOverflow', 'longTypeChipOverflow', 'longTypeHeaderOverflow', 'typeSelectOverflow', 'inboxOverflow', 'drawerOverflowMarkup']\n  138 |   const problems = overflowLists.flatMap(k => (findings[k] ?? []).map(p => ({ where: k, ...p })))\n> 139 |   expect.soft(problems, 'overflow / clipping without a way to read the value').toEqual([])\n      |                                                                                ^\n  140 |   await errors.expectNone()\n  141 | })\n  142 |\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js:139:80"
+                      "message": "Error: overflow / clipping without a way to read the value\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 51\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 297,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of S3 handbook desktop 1797346269359 was published as versio\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 3.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 288,\u001b[39m\n\u001b[31m+     \"text\": \"The review handbook of Building permit – single-family house was published as ve\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 226,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 2.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 241,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of S1 acceptance desktop 1797346215449 was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 298,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – multi-family residential building was published\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"ul.items > li.item.item--unread > div.content > span.body\",\u001b[39m\n\u001b[31m+     \"issue\": \"truncated-without-full-text\",\u001b[39m\n\u001b[31m+     \"px\": 223,\u001b[39m\n\u001b[31m+     \"text\": \"The routing of Building permit – single-family house was published as version 1.\",\u001b[39m\n\u001b[31m+     \"where\": \"inboxOverflow\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  137 |   const overflowLists = ['queueOverflow', 'extremeQueueOverflow', 'longTypeChipOverflow', 'longTypeHeaderOverflow', 'typeSelectOverflow', 'inboxOverflow', 'drawerOverflowMarkup']\n  138 |   const problems = overflowLists.flatMap(k => (findings[k] ?? []).map(p => ({ where: k, ...p })))\n> 139 |   expect.soft(problems, 'overflow / clipping without a way to read the value').toEqual([])\n      |                                                                                ^\n  140 |   await errors.expectNone()\n  141 | })\n  142 |\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/DV.spec.js:139:80"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:24:57.656Z",
+                  "startTime": "2026-12-15T14:53:02.347Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -324,12 +324,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6423,
+                  "duration": 6499,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:21:03.778Z",
+                  "startTime": "2026-12-15T14:48:57.327Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -355,15 +355,15 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 10,
+                  "workerIndex": 11,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6349,
+                  "duration": 6425,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:25:03.541Z",
+                  "startTime": "2026-12-15T14:53:08.462Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -400,12 +400,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4600,
+                  "duration": 4575,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:21:10.310Z",
+                  "startTime": "2026-12-15T14:49:03.939Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -431,15 +431,15 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 10,
+                  "workerIndex": 11,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4670,
+                  "duration": 4660,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:25:10.017Z",
+                  "startTime": "2026-12-15T14:53:15.021Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -476,7 +476,7 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 4347,
+                  "duration": 4368,
                   "error": {
                     "message": "Error: sort indicator restored from the URL after reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ascending\"\u001b[39m\nReceived: \u001b[31m\"none\"\u001b[39m",
                     "stack": "Error: sort indicator restored from the URL after reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ascending\"\u001b[39m\nReceived: \u001b[31m\"none\"\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/E2.spec.js:54:78",
@@ -500,7 +500,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:21:14.923Z",
+                  "startTime": "2026-12-15T14:49:08.531Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -542,10 +542,10 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 10,
+                  "workerIndex": 11,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 4305,
+                  "duration": 4492,
                   "error": {
                     "message": "Error: sort indicator restored from the URL after reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ascending\"\u001b[39m\nReceived: \u001b[31m\"none\"\u001b[39m",
                     "stack": "Error: sort indicator restored from the URL after reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ascending\"\u001b[39m\nReceived: \u001b[31m\"none\"\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/E2.spec.js:54:78",
@@ -569,7 +569,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:25:14.700Z",
+                  "startTime": "2026-12-15T14:53:19.707Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -622,12 +622,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3085,
+                  "duration": 3120,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:21:19.868Z",
+                  "startTime": "2026-12-15T14:49:13.473Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -653,15 +653,15 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 11,
+                  "workerIndex": 12,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2928,
+                  "duration": 3047,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:25:19.543Z",
+                  "startTime": "2026-12-15T14:53:24.766Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -698,12 +698,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3021,
+                  "duration": 3136,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:21:23.058Z",
+                  "startTime": "2026-12-15T14:49:16.726Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -729,15 +729,15 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 11,
+                  "workerIndex": 12,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3188,
+                  "duration": 3196,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:25:22.575Z",
+                  "startTime": "2026-12-15T14:53:27.911Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -774,12 +774,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7279,
+                  "duration": 7219,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:21:26.093Z",
+                  "startTime": "2026-12-15T14:49:19.881Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -805,15 +805,15 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 11,
+                  "workerIndex": 12,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7449,
+                  "duration": 7384,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:25:25.779Z",
+                  "startTime": "2026-12-15T14:53:31.123Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -850,7 +850,7 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 19217,
+                  "duration": 19175,
                   "error": {
                     "message": "Error: queue shows skeleton rows while loading\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                     "stack": "Error: queue shows skeleton rows while loading\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/E6.spec.js:46:81",
@@ -874,7 +874,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:21:33.385Z",
+                  "startTime": "2026-12-15T14:49:27.113Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -916,10 +916,10 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 11,
+                  "workerIndex": 12,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 19052,
+                  "duration": 19065,
                   "error": {
                     "message": "Error: queue shows skeleton rows while loading\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                     "stack": "Error: queue shows skeleton rows while loading\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/E6.spec.js:46:81",
@@ -943,7 +943,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:25:33.247Z",
+                  "startTime": "2026-12-15T14:53:38.526Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -996,12 +996,12 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6743,
+                  "duration": 6268,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:21:53.197Z",
+                  "startTime": "2026-12-15T14:49:46.935Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1027,15 +1027,15 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 12,
+                  "workerIndex": 13,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6463,
+                  "duration": 6728,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:25:52.850Z",
+                  "startTime": "2026-12-15T14:53:58.217Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1072,12 +1072,12 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2508,
+                  "duration": 2453,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:22:00.050Z",
+                  "startTime": "2026-12-15T14:49:53.311Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1103,15 +1103,15 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 12,
+                  "workerIndex": 13,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2453,
+                  "duration": 2458,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:25:59.427Z",
+                  "startTime": "2026-12-15T14:54:05.073Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1148,12 +1148,12 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5514,
+                  "duration": 5785,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:22:02.572Z",
+                  "startTime": "2026-12-15T14:49:55.782Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1179,15 +1179,15 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 12,
+                  "workerIndex": 13,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5451,
+                  "duration": 5617,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:26:01.894Z",
+                  "startTime": "2026-12-15T14:54:07.544Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1224,7 +1224,7 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 11347,
+                  "duration": 11299,
                   "error": {
                     "message": "Error: Enter in the password field submits the sign-in form\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                     "stack": "Error: Enter in the password field submits the sign-in form\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/KB.spec.js:30:85",
@@ -1248,7 +1248,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:22:08.099Z",
+                  "startTime": "2026-12-15T14:50:01.584Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1290,10 +1290,10 @@
               "projectName": "mobile-375",
               "results": [
                 {
-                  "workerIndex": 12,
+                  "workerIndex": 13,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 11062,
+                  "duration": 11103,
                   "error": {
                     "message": "Error: Enter in the password field submits the sign-in form\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                     "stack": "Error: Enter in the password field submits the sign-in form\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/KB.spec.js:30:85",
@@ -1317,7 +1317,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-15T14:26:07.357Z",
+                  "startTime": "2026-12-15T14:54:13.176Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1344,6 +1344,1210 @@
           "id": "f2478234f157ffe98e16-32821221b59975b75040",
           "file": "KB.spec.js",
           "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "MOMENTS.spec.js",
+      "file": "MOMENTS.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "MOMENTS copy the reference in the drawer; median-days help on insights",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1633,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:50:13.524Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0ee2aaaa442f19e72846-b8d218ac8a9e22712304",
+          "file": "MOMENTS.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "MOMENTS copy the reference in the drawer; median-days help on insights",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1693,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:54:24.856Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0ee2aaaa442f19e72846-bb41184c96b8b5d9b716",
+          "file": "MOMENTS.spec.js",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "performance.spec.js",
+      "file": "performance.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "P1 cold load of the queue",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:50:15.252Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-cab2ad73613b578688e6",
+          "file": "performance.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "P2 overdue filter plus district",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:50:15.252Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-3f34d9ce3750a1ee1784",
+          "file": "performance.spec.js",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "P3 open an application drawer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:50:15.253Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-b5787982e578d905e0c1",
+          "file": "performance.spec.js",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "P4 typing in a 3,000-word handbook",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:50:15.253Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-bceea4cfb10f551fcf2b",
+          "file": "performance.spec.js",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "P5 drag a step of a 40-step routing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:50:15.253Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-7fe5c8cf34f1245e26e5",
+          "file": "performance.spec.js",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "P6 queue to insights and back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:50:15.253Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-47d26d334d6e92e69245",
+          "file": "performance.spec.js",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "P7 queue refresh while typing, with a move from another session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:50:15.253Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-db27a8b266c764d9620a",
+          "file": "performance.spec.js",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "P8 drawer slide transition",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:50:15.253Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-2f0e5b8cf4b5899e1f52",
+          "file": "performance.spec.js",
+          "line": 213,
+          "column": 1
+        },
+        {
+          "title": "P1 cold load of the queue",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:54:26.654Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-8c52f3f0ef2b60b297a5",
+          "file": "performance.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "P2 overdue filter plus district",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:54:26.654Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-d6133c6a20ac01d11c1e",
+          "file": "performance.spec.js",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "P3 open an application drawer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:54:26.654Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-7918c715c4bee06cb684",
+          "file": "performance.spec.js",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "P4 typing in a 3,000-word handbook",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:54:26.654Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-2fdddc0dbb96e2e5e06e",
+          "file": "performance.spec.js",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "P5 drag a step of a 40-step routing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:54:26.654Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-06451f90aa257bf8d77f",
+          "file": "performance.spec.js",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "P6 queue to insights and back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:54:26.654Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-fcf4cd3d1caaf4f9fba3",
+          "file": "performance.spec.js",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "P7 queue refresh while typing, with a move from another session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:54:26.654Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-118963d998e143d46c08",
+          "file": "performance.spec.js",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "P8 drawer slide transition",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "skip",
+                  "description": "performance runs only with C2N_PERF_JSON",
+                  "location": {
+                    "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                    "line": 7,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:54:26.654Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "performance runs only with C2N_PERF_JSON",
+                      "location": {
+                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/performance.spec.js",
+                        "line": 7,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0395ec5c307b4a8c0388-578d011039bb821dba5c",
+          "file": "performance.spec.js",
+          "line": 213,
           "column": 1
         }
       ]
@@ -1377,12 +2581,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 35439,
+                      "duration": 35465,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:22:20.062Z",
+                      "startTime": "2026-12-15T14:50:15.266Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1408,15 +2612,15 @@
                   "projectName": "mobile-375",
                   "results": [
                     {
-                      "workerIndex": 13,
+                      "workerIndex": 14,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 34131,
+                      "duration": 34350,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:26:19.038Z",
+                      "startTime": "2026-12-15T14:54:26.664Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1462,12 +2666,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5650,
+                      "duration": 5728,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:22:55.626Z",
+                      "startTime": "2026-12-15T14:50:50.748Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1493,15 +2697,15 @@
                   "projectName": "mobile-375",
                   "results": [
                     {
-                      "workerIndex": 13,
+                      "workerIndex": 14,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5382,
+                      "duration": 5152,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:26:53.291Z",
+                      "startTime": "2026-12-15T14:55:01.032Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1547,12 +2751,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6735,
+                      "duration": 6720,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:23:01.296Z",
+                      "startTime": "2026-12-15T14:50:56.494Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1578,15 +2782,15 @@
                   "projectName": "mobile-375",
                   "results": [
                     {
-                      "workerIndex": 13,
+                      "workerIndex": 14,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6069,
+                      "duration": 6278,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:26:58.689Z",
+                      "startTime": "2026-12-15T14:55:06.203Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1632,12 +2836,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5897,
+                      "duration": 5964,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:23:08.050Z",
+                      "startTime": "2026-12-15T14:51:03.231Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1652,7 +2856,7 @@
             },
             {
               "title": "S2 inspector edits team, target, settings and renders new schema fields",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -1663,55 +2867,20 @@
                   "projectName": "mobile-375",
                   "results": [
                     {
-                      "workerIndex": 13,
+                      "workerIndex": 14,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 8623,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('inspector').locator('c2-save-bar')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: serializes to the same string\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('inspector').locator('c2-save-bar') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('inspector').locator('c2-save-bar')\u001b[22m\n\u001b[2m    13 × locator resolved to <c2-save-bar data-testid=\"inspector-save-bar\"></c2-save-bar>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('inspector').locator('c2-save-bar')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: serializes to the same string\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('inspector').locator('c2-save-bar') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('inspector').locator('c2-save-bar')\u001b[22m\n\u001b[2m    13 × locator resolved to <c2-save-bar data-testid=\"inspector-save-bar\"></c2-save-bar>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S2.spec.js:83:27",
-                        "location": {
-                          "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S2.spec.js",
-                          "column": 27,
-                          "line": 83
-                        },
-                        "snippet": "  81 |     await noticeDays.fill(newDays)\n  82 |     await noticeDays.press('Tab')\n> 83 |     await expect(saveBar).toHaveAttribute('open', '')\n     |                           ^\n  84 |     await flowNode(page, other.id).click()\n  85 |     await expect(page.getByRole('button', { name: 'Stay' })).toBeVisible()\n  86 |     await snap(page, testInfo, 'S2', '05-unsaved-warning')"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S2.spec.js",
-                            "column": 27,
-                            "line": 83
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('inspector').locator('c2-save-bar')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: serializes to the same string\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByTestId('inspector').locator('c2-save-bar') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('inspector').locator('c2-save-bar')\u001b[22m\n\u001b[2m    13 × locator resolved to <c2-save-bar data-testid=\"inspector-save-bar\"></c2-save-bar>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n\n  81 |     await noticeDays.fill(newDays)\n  82 |     await noticeDays.press('Tab')\n> 83 |     await expect(saveBar).toHaveAttribute('open', '')\n     |                           ^\n  84 |     await flowNode(page, other.id).click()\n  85 |     await expect(page.getByRole('button', { name: 'Stay' })).toBeVisible()\n  86 |     await snap(page, testInfo, 'S2', '05-unsaved-warning')\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S2.spec.js:83:27"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 5564,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:27:04.781Z",
+                      "startTime": "2026-12-15T14:55:12.505Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/test-results/S2-S2-step-inspector-S2-in-a82bc-d-renders-new-schema-fields-mobile-375/test-failed-1.png"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/test-results/S2-S2-step-inspector-S2-in-a82bc-d-renders-new-schema-fields-mobile-375/error-context.md"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S2.spec.js",
-                        "column": 27,
-                        "line": 83
-                      }
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "c620f1c904cab7e5b642-86da47e45cdb8d571a47",
@@ -1752,12 +2921,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7516,
+                      "duration": 7453,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:23:13.966Z",
+                      "startTime": "2026-12-15T14:51:09.211Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1786,12 +2955,12 @@
                       "workerIndex": 14,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8254,
+                      "duration": 8199,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:27:14.005Z",
+                      "startTime": "2026-12-15T14:55:18.086Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1837,12 +3006,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2989,
+                      "duration": 3059,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:23:21.496Z",
+                      "startTime": "2026-12-15T14:51:16.686Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1871,12 +3040,12 @@
                       "workerIndex": 14,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3374,
+                      "duration": 3350,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:27:22.357Z",
+                      "startTime": "2026-12-15T14:55:26.304Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1922,7 +3091,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 11760,
+                      "duration": 11735,
                       "error": {
                         "message": "Error: row placeholders (skeleton) while loading, not only a spinner\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                         "stack": "Error: row placeholders (skeleton) while loading, not only a spinner\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S5.spec.js:24:97",
@@ -1954,7 +3123,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:23:24.502Z",
+                      "startTime": "2026-12-15T14:51:19.766Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1999,7 +3168,7 @@
                       "workerIndex": 14,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 10667,
+                      "duration": 11225,
                       "error": {
                         "message": "Error: row placeholders (skeleton) while loading, not only a spinner\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                         "stack": "Error: row placeholders (skeleton) while loading, not only a spinner\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S5.spec.js:24:97",
@@ -2031,7 +3200,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:27:25.755Z",
+                      "startTime": "2026-12-15T14:55:29.675Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2093,7 +3262,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5898,
+                      "duration": 6366,
                       "error": {
                         "message": "Error: axe serious/critical on new-application\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 34\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select[name=\\\"permitTypeId\\\"]\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-phone-input\",\u001b[39m\n\u001b[31m+           \".country\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-address-field\",\u001b[39m\n\u001b[31m+           \"c2-select[data-part=\\\"country\\\"]\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
                         "stack": "Error: axe serious/critical on new-application\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 34\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select[name=\\\"permitTypeId\\\"]\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-phone-input\",\u001b[39m\n\u001b[31m+           \".country\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-address-field\",\u001b[39m\n\u001b[31m+           \"c2-select[data-part=\\\"country\\\"]\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S6.spec.js:13:5",
@@ -2117,7 +3286,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:23:36.833Z",
+                      "startTime": "2026-12-15T14:51:32.090Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2162,7 +3331,7 @@
                       "workerIndex": 15,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5647,
+                      "duration": 5543,
                       "error": {
                         "message": "Error: axe serious/critical on new-application\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 44\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select[name=\\\"permitTypeId\\\"]\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-phone-input\",\u001b[39m\n\u001b[31m+           \".country\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-address-field\",\u001b[39m\n\u001b[31m+           \"c2-select[data-part=\\\"country\\\"]\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Links must have discernible text\",\u001b[39m\n\u001b[31m+     \"id\": \"link-name\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         \"a[slot=\\\"brand\\\"]\",\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
                         "stack": "Error: axe serious/critical on new-application\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 44\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select[name=\\\"permitTypeId\\\"]\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-phone-input\",\u001b[39m\n\u001b[31m+           \".country\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-address-field\",\u001b[39m\n\u001b[31m+           \"c2-select[data-part=\\\"country\\\"]\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Links must have discernible text\",\u001b[39m\n\u001b[31m+     \"id\": \"link-name\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         \"a[slot=\\\"brand\\\"]\",\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S6.spec.js:13:5",
@@ -2186,7 +3355,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:27:36.983Z",
+                      "startTime": "2026-12-15T14:55:41.580Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2248,7 +3417,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 19508,
+                      "duration": 19639,
                       "error": {
                         "message": "Error: axe serious/critical on drawer\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 15\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-haspopup=\\\"menu\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
                         "stack": "Error: axe serious/critical on drawer\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 15\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-haspopup=\\\"menu\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S7.spec.js:46:5",
@@ -2272,7 +3441,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:23:43.380Z",
+                      "startTime": "2026-12-15T14:51:39.133Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2317,7 +3486,7 @@
                       "workerIndex": 16,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 18978,
+                      "duration": 18866,
                       "error": {
                         "message": "Error: axe serious/critical on drawer\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 25\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-haspopup=\\\"menu\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Links must have discernible text\",\u001b[39m\n\u001b[31m+     \"id\": \"link-name\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         \"a[slot=\\\"brand\\\"]\",\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
                         "stack": "Error: axe serious/critical on drawer\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 25\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-haspopup=\\\"menu\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Links must have discernible text\",\u001b[39m\n\u001b[31m+     \"id\": \"link-name\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         \"a[slot=\\\"brand\\\"]\",\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S7.spec.js:46:5",
@@ -2341,7 +3510,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:27:43.282Z",
+                      "startTime": "2026-12-15T14:55:47.828Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2403,7 +3572,7 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4542,
+                      "duration": 4188,
                       "error": {
                         "message": "Error: axe serious/critical on insights\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 27\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"#period-trigger\",\u001b[39m\n\u001b[31m+           \"button[commandfor=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
                         "stack": "Error: axe serious/critical on insights\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 27\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"#period-trigger\",\u001b[39m\n\u001b[31m+           \"button[commandfor=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S8.spec.js:19:5",
@@ -2427,7 +3596,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:24:03.563Z",
+                      "startTime": "2026-12-15T14:51:59.472Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2472,7 +3641,7 @@
                       "workerIndex": 17,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 3919,
+                      "duration": 4025,
                       "error": {
                         "message": "Error: axe serious/critical on insights\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"#period-trigger\",\u001b[39m\n\u001b[31m+           \"button[commandfor=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Links must have discernible text\",\u001b[39m\n\u001b[31m+     \"id\": \"link-name\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         \"a[slot=\\\"brand\\\"]\",\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
                         "stack": "Error: axe serious/critical on insights\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Rémi Reviewer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"#period-trigger\",\u001b[39m\n\u001b[31m+           \"button[commandfor=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Links must have discernible text\",\u001b[39m\n\u001b[31m+     \"id\": \"link-name\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         \"a[slot=\\\"brand\\\"]\",\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S8.spec.js:19:5",
@@ -2496,7 +3665,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:28:02.840Z",
+                      "startTime": "2026-12-15T14:56:07.363Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2558,7 +3727,7 @@
                       "workerIndex": 8,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 12959,
+                      "duration": 13259,
                       "error": {
                         "message": "Error: axe serious/critical on nav routing\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 28\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must meet minimum color contrast ratio thresholds\",\u001b[39m\n\u001b[31m+     \"id\": \"color-contrast\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-list-item[current=\\\"\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-list-item__text\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Dana Designer\\\"][aria-haspopup=\\\"menu\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
                         "stack": "Error: axe serious/critical on nav routing\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 28\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must meet minimum color contrast ratio thresholds\",\u001b[39m\n\u001b[31m+     \"id\": \"color-contrast\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-list-item[current=\\\"\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-list-item__text\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Dana Designer\\\"][aria-haspopup=\\\"menu\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S9.spec.js:24:7",
@@ -2600,7 +3769,7 @@
                             "column": 60,
                             "line": 106
                           },
-                          "message": "Error: axe serious/critical on nav settings\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 34\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must meet minimum color contrast ratio thresholds\",\u001b[39m\n\u001b[31m+     \"id\": \"color-contrast\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-list-item[current=\\\"\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-list-item__text\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Dana Designer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at app.js:106\n\n  104 |   const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map(n => n.target).slice(0, 4) }))\n  105 |   await note(testInfo, { step: `axe ${where}`, url: page.url(), serious })\n> 106 |   expect.soft(serious, `axe serious/critical on ${where}`).toEqual([])\n      |                                                            ^\n  107 |   return serious\n  108 | }\n  109 |\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S9.spec.js:24:7"
+                          "message": "Error: axe serious/critical on nav settings\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 21\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Dana Designer\\\"][aria-describedby=\\\"\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-select\",\u001b[39m\n\u001b[31m+           \"#button\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at app.js:106\n\n  104 |   const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map(n => n.target).slice(0, 4) }))\n  105 |   await note(testInfo, { step: `axe ${where}`, url: page.url(), serious })\n> 106 |   expect.soft(serious, `axe serious/critical on ${where}`).toEqual([])\n      |                                                            ^\n  107 |   return serious\n  108 | }\n  109 |\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S9.spec.js:24:7"
                         },
                         {
                           "location": {
@@ -2614,7 +3783,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:24:08.843Z",
+                      "startTime": "2026-12-15T14:52:04.363Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2664,7 +3833,7 @@
                       "workerIndex": 18,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 11936,
+                      "duration": 12506,
                       "error": {
                         "message": "Error: axe serious/critical on nav routing\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 25\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Dana Designer\\\"][aria-haspopup=\\\"menu\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Links must have discernible text\",\u001b[39m\n\u001b[31m+     \"id\": \"link-name\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         \"a[slot=\\\"brand\\\"]\",\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
                         "stack": "Error: axe serious/critical on nav routing\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 25\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         Array [\u001b[39m\n\u001b[31m+           \"c2-icon-button[tooltip=\\\"Account\\\"]\",\u001b[39m\n\u001b[31m+           \".c2-icon-button[aria-label=\\\"Account menu for Dana Designer\\\"][aria-haspopup=\\\"menu\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"help\": \"Links must have discernible text\",\u001b[39m\n\u001b[31m+     \"id\": \"link-name\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Array [\u001b[39m\n\u001b[31m+         \"a[slot=\\\"brand\\\"]\",\u001b[39m\n\u001b[31m+       ],\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at softAxe (/home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/app.js:106:60)\n    at /home/user/web-component-demo-apps/apps/permit-routing-v1-claude-docs-20261212213510-79be97/acceptance/tests/S9.spec.js:24:7",
@@ -2720,7 +3889,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:28:07.415Z",
+                      "startTime": "2026-12-15T14:56:12.058Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2757,15 +3926,91 @@
           ]
         }
       ]
+    },
+    {
+      "title": "UNDO.spec.js",
+      "file": "UNDO.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "UNDO routing canvas: delete a step, undo with Ctrl+Z, reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8145,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:52:18.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9ad1de59205ad2f4d029-9a93e347e0a3df47f33c",
+          "file": "UNDO.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "UNDO routing canvas: delete a step, undo with Ctrl+Z, reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7885,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:25.230Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9ad1de59205ad2f4d029-c854917e3f0ac0506b9f",
+          "file": "UNDO.spec.js",
+          "line": 6,
+          "column": 1
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-15T14:20:23.428Z",
-    "duration": 476070.761,
-    "expected": 29,
-    "skipped": 0,
-    "unexpected": 19,
+    "startTime": "2026-12-15T14:48:14.060Z",
+    "duration": 499230.56,
+    "expected": 34,
+    "skipped": 16,
+    "unexpected": 18,
     "flaky": 0
   }
 }
