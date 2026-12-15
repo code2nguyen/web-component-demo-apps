@@ -76,3 +76,33 @@ export const flowNode = (page, id) => page.locator(`c2-flow [data-node-id="${id}
 export async function waitSaved(page) {
   await expect(page.getByTestId('save-status')).toContainText(/Saved/, { timeout: 10000 })
 }
+
+// Rendered state of the grouped queue (c2-group-table, windowed): group bands and visible rows in order.
+export const queueState = page => page.evaluate(() => {
+  const t = document.querySelector('c2-group-table')
+  if (!t) return null
+  const out = { groups: [], rows: [] }
+  let group = null
+  for (const r of t.shadowRoot.querySelectorAll('[role="row"]')) {
+    if (r.classList.contains('row--group')) {
+      const key = r.getAttribute('data-group-key')
+      const label = r.querySelector('[data-testid="group-label"]') ?? t.querySelector(`[slot="group:${key}"]`)
+      group = key.replace(/^step_label=/, '')
+      out.groups.push({ key: group, expanded: r.getAttribute('aria-expanded') === 'true', count: Number(label?.querySelector('[data-testid="group-count"]')?.textContent.trim() ?? NaN), overdue: label?.querySelector('[data-testid="group-overdue"]')?.textContent.trim() ?? '' })
+    } else if (r.hasAttribute('data-row-key')) {
+      const cell = f => r.querySelector(`[part~="cell-${f}"]`)?.textContent.replace(/\s+/g, ' ').trim()
+      out.rows.push({ key: r.getAttribute('data-row-key'), group, selected: r.getAttribute('aria-selected') === 'true', reference: cell('reference'), applicant: cell('applicant_name'), received: cell('received_at'), due: cell('due_at') })
+    }
+  }
+  return out
+})
+
+// axe check that records serious/critical violations and fails softly so the journey continues.
+import AxeBuilder from '@axe-core/playwright'
+export async function softAxe(page, testInfo, where) {
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map(n => n.target).slice(0, 4) }))
+  await note(testInfo, { step: `axe ${where}`, url: page.url(), serious })
+  expect.soft(serious, `axe serious/critical on ${where}`).toEqual([])
+  return serious
+}
