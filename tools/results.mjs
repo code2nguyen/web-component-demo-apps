@@ -21,7 +21,7 @@ for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])
   let ai
   try { ai = JSON.parse(await readFile(join(apps, entry.name, 'ai.json'), 'utf8')) } catch { continue }
   if (filter && ai.caseId !== filter) continue
-  if (!['completed', 'blocked'].includes(ai.status)) continue
+  if (!['completed', 'blocked', 'rejected'].includes(ai.status)) continue
   rows.push(ai)
 }
 rows.sort((a, b) => a.trialId.localeCompare(b.trialId))

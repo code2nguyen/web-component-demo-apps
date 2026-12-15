@@ -615,14 +615,22 @@ async function validate(id, { complete = false } = {}) {
   console.log(`Valid trial: ${id}`)
 }
 
-async function finish(id) {
-  await validate(id, { complete: true })
+// A rejected trial normally goes through correction rounds until accepted. When
+// failures persist after at least one correction round (for example defects
+// inside c2n itself), `finish ID --rejected` stops it with status rejected;
+// the verdict and every finding stay in the report.
+async function finish(id, { rejected = false } = {}) {
   const app = appPath(id)
   const ai = await json(join(app, 'ai.json'))
+  if (rejected) {
+    if (ai.reviewer?.verdict !== 'rejected') fail('--rejected applies only to a trial whose last Product Owner round was rejected')
+    if ((ai.reviewer.round ?? 0) < 2) fail('--rejected needs at least one correction round: fix round 1 findings and request round 2 first')
+  }
+  await validate(id, { complete: !rejected })
   const lock = await json(lockPath)
   if (lock.trialId !== id) fail('Active trial lock belongs to another app')
   ai.finishedAt = new Date().toISOString()
-  ai.status = ai.reviewer.verdict === 'accepted' ? 'completed' : 'blocked'
+  ai.status = ai.reviewer.verdict === 'accepted' ? 'completed' : ai.reviewer.verdict === 'rejected' ? 'rejected' : 'blocked'
   await save(join(app, 'ai.json'), ai)
   await rm(lockPath)
   console.log(`${ai.status}: ${id}`)
@@ -686,10 +694,10 @@ async function main() {
   else if (command === 'measure') await measure(id)
   else if (command === 'summary') await summary(id)
   else if (command === 'validate') await validate(id)
-  else if (command === 'finish') await finish(id)
+  else if (command === 'finish') await finish(id, { rejected: rest.includes('--rejected') })
   else if (command === 'validate-all') {
     for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) if (entry.isDirectory()) await validate(entry.name)
-  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | components ID | patterns ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | reveal ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID | validate-all')
+  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | components ID | patterns ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | reveal ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID [--rejected] | validate-all')
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1 })

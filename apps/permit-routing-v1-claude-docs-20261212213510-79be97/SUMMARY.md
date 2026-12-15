@@ -7,8 +7,8 @@
 - Product Owner verdict: rejected (independent)
 - First-attempt success: 10/11
 - Final success (developer tests): 11/11
-- Product Owner acceptance (blind tests, round 1): 7/11
-- Correction cycles: 1
+- Product Owner acceptance (blind tests, round 2): 7/11
+- Correction cycles: 2
 
 ## Product and scope
 

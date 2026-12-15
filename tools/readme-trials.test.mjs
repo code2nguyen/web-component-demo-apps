@@ -15,7 +15,7 @@ for (const entry of await readdir(new URL('apps/', root), { withFileTypes: true 
   if (!entry.isDirectory()) continue
   const folder = 'apps/' + entry.name
   const ai = JSON.parse(await readFile(new URL(folder + '/ai.json', root), 'utf8'))
-  if (!['completed', 'blocked'].includes(ai.status)) continue
+  if (!['completed', 'blocked', 'rejected'].includes(ai.status)) continue
 
   test('README indexes ' + entry.name, async () => {
     const catalog = rows('Trial catalog', folder)
@@ -24,8 +24,8 @@ for (const entry of await readdir(new URL('apps/', root), { withFileTypes: true 
     await access(new URL(folder + '/SUMMARY.md', root))
 
     const completed = rows('Completed trials', folder)
-    if (ai.status === 'blocked') {
-      assert.equal(completed.length, 0, 'Blocked trials belong only in the catalog')
+    if (ai.status !== 'completed') {
+      assert.equal(completed.length, 0, 'Blocked and rejected trials belong only in the catalog')
       return
     }
     assert.equal(completed.length, 1, 'Expected one Completed trials row')

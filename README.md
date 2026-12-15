@@ -147,12 +147,13 @@ Non-vanilla apps keep a small root `package.json` contract (`build`, `test`, `te
 
 ## Trial catalog
 
-Completed and blocked trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
+Completed, blocked and rejected trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
 
 | Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) | UI share |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Seedbank](apps/seedbank-v1-codex-docs-20261212153613-58b57f/SUMMARY.md) | seedbank-v1 | medium | Vite / none / localStorage | docs | Codex / GPT-6 | 1.0.36 | 5/6 | 6/6 | [6/6](apps/seedbank-v1-codex-docs-20261212153613-58b57f/REPORT.md#product-owner-review) | accepted | — | — |
 | [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1255 (2) | 89% |
+| [Permit routing studio](apps/permit-routing-v1-claude-docs-20261212213510-79be97/SUMMARY.md) | permit-routing-v1 | medium | Vanilla / Fastify / PostgreSQL | docs | Claude Code / see ai.json | 1.0.36 | 10/11 | 11/11 | [7/11](apps/permit-routing-v1-claude-docs-20261212213510-79be97/REPORT.md#product-owner-review) | rejected (stopped after 2 rounds) | 3730 (7) | 77% |
 
 ## Repository layout
 

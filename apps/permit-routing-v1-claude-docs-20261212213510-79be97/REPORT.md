@@ -349,7 +349,13 @@ Excluded by docs mode. Docs condition: no MCP was available. Searching custom-el
 | Queue cells use a plain `title` attribute | — | Text cells and group names carry a c2-tooltip with its text from `data-tooltip` | S5, R1-6 |
 | Performance misses | See [Performance and bundle](#performance-and-bundle) | Memoised table inputs; drawer body after the slide | perf run |
 
-The round 2 review has not run yet; the developer brief excludes review-start and review.
+**Round 2: rejected** ([review.json](review.json), `review/`; round 1 evidence in `review/rounds/round-1-evidence/`). Every round 1 app defect above was confirmed fixed at desktop and 375px. Still failing:
+
+- **Cold load (E6, loading moment, UX heuristics):** with every API call delayed by 2.5 s, the page is blank until `/api/me` answers (about 2.6 s), with no frame, progress or placeholders. Through E6 this also fails R1, R3, R5 and R7, whose own behaviour passes.
+- **Accessibility:** axe `label-content-name-mismatch` on the c2-select button (insights, settings, new application) and the c2-phone-input country button. The c2-select cause is shared (the app's label differs from the shown value, and c2-select copies the label onto its internal button); the c2-phone-input cause is inside c2n.
+- **Performance:** 2 of 8 budgets met (P1, P4); P3 drawer open 607 ms against 150 ms, P7 input waits 240 ms against 50 ms, P8 drawer frames 150 ms against 20 ms.
+
+**Trial stopped as rejected after two rounds** (`trial.mjs finish --rejected`). The maintainer chose not to run more correction rounds: the remaining performance and accessibility failures are largely inside c2n (c2-sheet's `showModal()` cost, c2-flow drag style recalculation, c2-select and c2-phone-input internal labels) and would keep failing whatever the app does. Product Owner acceptance: 7 of 11 requirements.
 
 ## Proposed c2n improvements
 
