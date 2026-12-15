@@ -1,0 +1,169 @@
+$ npm run test:e2e
+exit: 130
+
+
+> c2n-trial-folio-v1-codex-docs-20261212195644-017ef2@0.1.0 test:e2e
+> playwright test
+
+
+Running 56 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (919ms)
+  ✓   2 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (247ms)
+  ✓   3 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (208ms)
+  ✘   4 [desktop] › e2e/workflows.spec.js:19:1 › S1 private deep link and revoked session (5.3s)
+  ✘   5 [desktop] › e2e/workflows.spec.js:32:1 › S2 permissions and approval (5.3s)
+  ✘   6 [desktop] › e2e/workflows.spec.js:41:1 › S3 viewer invitation and reset (5.4s)
+  ✘   7 [desktop] › e2e/workflows.spec.js:67:1 › S4 lender and stable sort (5.3s)
+  ✘   8 [desktop] › e2e/workflows.spec.js:72:1 › S5 provenance and focus (1.5s)
+
+
+  1) [desktop] › e2e/workflows.spec.js:19:1 › S1 private deep link and revoked session ─────────────
+
+    TimeoutError: locator.click: Timeout 5000ms exceeded.
+    Call log:
+      - waiting for locator('c2-button').filter({ hasText: /^Sign in$/ }).first()
+
+
+       at flows.js:3
+
+      1 | import {expect} from '@playwright/test'
+      2 | export const button=(p,name)=>p.locator('c2-button').filter({hasText:typeof name==='string'?new RegExp('^'+name+'$'):name}).first()
+    > 3 | export const click=(p,name)=>button(p,name).click()
+        |                                             ^
+      4 | export const search=p=>p.locator('c2-search-field input').first()
+      5 | export async function login(p,role='curator',url='/'){
+      6 |  if(url)await p.goto(url)
+        at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/flows.js:3:45)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/workflows.spec.js:25:8
+
+    Error Context: test-results/workflows-S1-private-deep-link-and-revoked-session-desktop/error-context.md
+
+  2) [desktop] › e2e/workflows.spec.js:32:1 › S2 permissions and approval ──────────────────────────
+
+    TimeoutError: locator.click: Timeout 5000ms exceeded.
+    Call log:
+      - waiting for locator('c2-button').filter({ hasText: /^Sign in$/ }).first()
+
+
+       at flows.js:3
+
+      1 | import {expect} from '@playwright/test'
+      2 | export const button=(p,name)=>p.locator('c2-button').filter({hasText:typeof name==='string'?new RegExp('^'+name+'$'):name}).first()
+    > 3 | export const click=(p,name)=>button(p,name).click()
+        |                                             ^
+      4 | export const search=p=>p.locator('c2-search-field input').first()
+      5 | export async function login(p,role='curator',url='/'){
+      6 |  if(url)await p.goto(url)
+        at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/flows.js:3:45)
+        at login (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/flows.js:9:8)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/workflows.spec.js:34:2
+
+    Error Context: test-results/workflows-S2-permissions-and-approval-desktop/error-context.md
+
+  3) [desktop] › e2e/workflows.spec.js:41:1 › S3 viewer invitation and reset ───────────────────────
+
+    TimeoutError: locator.click: Timeout 5000ms exceeded.
+    Call log:
+      - waiting for locator('c2-button').filter({ hasText: /^Sign in$/ }).first()
+
+
+       at flows.js:3
+
+      1 | import {expect} from '@playwright/test'
+      2 | export const button=(p,name)=>p.locator('c2-button').filter({hasText:typeof name==='string'?new RegExp('^'+name+'$'):name}).first()
+    > 3 | export const click=(p,name)=>button(p,name).click()
+        |                                             ^
+      4 | export const search=p=>p.locator('c2-search-field input').first()
+      5 | export async function login(p,role='curator',url='/'){
+      6 |  if(url)await p.goto(url)
+        at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/flows.js:3:45)
+        at login (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/flows.js:9:8)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/workflows.spec.js:43:2
+
+    Error Context: test-results/workflows-S3-viewer-invitation-and-reset-desktop/error-context.md
+
+  4) [desktop] › e2e/workflows.spec.js:67:1 › S4 lender and stable sort ────────────────────────────
+
+    TimeoutError: locator.click: Timeout 5000ms exceeded.
+    Call log:
+      - waiting for locator('c2-button').filter({ hasText: /^Sign in$/ }).first()
+
+
+       at flows.js:3
+
+      1 | import {expect} from '@playwright/test'
+      2 | export const button=(p,name)=>p.locator('c2-button').filter({hasText:typeof name==='string'?new RegExp('^'+name+'$'):name}).first()
+    > 3 | export const click=(p,name)=>button(p,name).click()
+        |                                             ^
+      4 | export const search=p=>p.locator('c2-search-field input').first()
+      5 | export async function login(p,role='curator',url='/'){
+      6 |  if(url)await p.goto(url)
+        at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/flows.js:3:45)
+        at login (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/flows.js:9:8)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/workflows.spec.js:68:2
+
+    Error Context: test-results/workflows-S4-lender-and-stable-sort-desktop/error-context.md
+
+  5) [desktop] › e2e/workflows.spec.js:72:1 › S5 provenance and focus ──────────────────────────────
+
+    Test was interrupted.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('c2-button').filter({ hasText: /^Sign in$/ }).first()
+
+
+       at flows.js:3
+
+      1 | import {expect} from '@playwright/test'
+      2 | export const button=(p,name)=>p.locator('c2-button').filter({hasText:typeof name==='string'?new RegExp('^'+name+'$'):name}).first()
+    > 3 | export const click=(p,name)=>button(p,name).click()
+        |                                             ^
+      4 | export const search=p=>p.locator('c2-search-field input').first()
+      5 | export async function login(p,role='curator',url='/'){
+      6 |  if(url)await p.goto(url)
+        at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/flows.js:3:45)
+        at login (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/flows.js:9:8)
+        at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/e2e/workflows.spec.js:73:2
+
+    Error Context: test-results/workflows-S5-provenance-and-focus-desktop/error-context.md
+
+  4 failed
+    [desktop] › e2e/workflows.spec.js:19:1 › S1 private deep link and revoked session ──────────────
+    [desktop] › e2e/workflows.spec.js:32:1 › S2 permissions and approval ───────────────────────────
+    [desktop] › e2e/workflows.spec.js:41:1 › S3 viewer invitation and reset ────────────────────────
+    [desktop] › e2e/workflows.spec.js:67:1 › S4 lender and stable sort ─────────────────────────────
+  1 interrupted
+    [desktop] › e2e/workflows.spec.js:72:1 › S5 provenance and focus ───────────────────────────────
+  48 did not run
+  3 passed (30.7s)
+[WebServer] (node:3720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 12/Dec/2026:20:05:59 +0000: Starting PostgREST 13.0.7...
+[WebServer] 12/Dec/2026:20:05:59 +0000: API server listening on 127.0.0.1:3417
+[WebServer] 12/Dec/2026:20:05:59 +0000: Successfully connected to PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+[WebServer] 12/Dec/2026:20:05:59 +0000: Connection Pool initialized with a maximum size of 10 connections
+[WebServer] 12/Dec/2026:20:05:59 +0000: Listening for database notifications on the "pgrst" channel
+[WebServer] 12/Dec/2026:20:05:59 +0000: Config reloaded
+[WebServer] 12/Dec/2026:20:05:59 +0000: Schema cache queried in 1.7 milliseconds
+[WebServer] 12/Dec/2026:20:05:59 +0000: Schema cache loaded 2 Relations, 0 Relationships, 0 Functions, 0 Domain Representations, 4 Media Type Handlers, 598 Timezones
+[WebServer] 12/Dec/2026:20:05:59 +0000: Schema cache loaded in 0.3 milliseconds
+[WebServer] 12/Dec/2026:20:05:59 +0000: Successfully connected to PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+[WebServer] 12/Dec/2026:20:05:59 +0000: Connection Pool initialized with a maximum size of 10 connections
+[WebServer] (node:3793) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 12/Dec/2026:20:05:59 +0000: Config reloaded
+[WebServer] 12/Dec/2026:20:05:59 +0000: Schema cache queried in 1.0 milliseconds
+[WebServer] 12/Dec/2026:20:05:59 +0000: Schema cache loaded 2 Relations, 0 Relationships, 0 Functions, 0 Domain Representations, 4 Media Type Handlers, 598 Timezones
+[WebServer] 12/Dec/2026:20:05:59 +0000: Schema cache loaded in 0.3 milliseconds
+(node:3802) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4341) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4705) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

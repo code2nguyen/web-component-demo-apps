@@ -1,0 +1,23 @@
+
+> test
+> playwright test performance.spec.js --project desktop --reporter=list --output=test-results/perf
+
+
+Running 12 tests using 1 worker
+
+(node:52574) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/performance.spec.js:5:23 › P1 (6.2s)
+  ✓   2 [desktop] › tests/performance.spec.js:5:23 › P2 (9.5s)
+  ✓   3 [desktop] › tests/performance.spec.js:5:23 › P3 (10.3s)
+  ✓   4 [desktop] › tests/performance.spec.js:5:23 › P4 (7.6s)
+  ✓   5 [desktop] › tests/performance.spec.js:5:23 › P5 (5.4s)
+  ✓   6 [desktop] › tests/performance.spec.js:5:23 › P6 (4.7s)
+  ✓   7 [desktop] › tests/performance.spec.js:5:23 › P7 (4.1s)
+  ✓   8 [desktop] › tests/performance.spec.js:5:23 › P8 (6.5s)
+  ✓   9 [desktop] › tests/performance.spec.js:5:23 › P9 (10.5s)
+  ✓  10 [desktop] › tests/performance.spec.js:5:23 › P10 (12.4s)
+  ✓  11 [desktop] › tests/performance.spec.js:5:23 › P11 (6.0s)
+  ✓  12 [desktop] › tests/performance.spec.js:5:23 › P12 (6.4s)
+
+  12 passed (1.5m)

@@ -1,0 +1,537 @@
+
+> test
+> playwright test S(3|4)\.spec|E(4|6|11)\.spec --reporter=list --output=test-results/rechecks
+
+
+Running 10 tests using 1 worker
+
+(node:27552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+Expected negative test response Failed to load resource: the server responded with a status of 409 (Conflict)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 60
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797107015354 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 7"
+  - button "Gallery B · 0"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 Folio 1797106895920
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000008":
+    - text: F-000008 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000009":
+    - text: F-000009 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000010":
+    - text: F-000010 —
+    - button "Edit"
+    - button
+  ✓   1 [desktop] › tests/E11.spec.js:1:79 › E11 (2.3s)
+overflow []
+Expected negative test response Failed to load resource: the server responded with a status of 409 (Conflict)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 61
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797107017634 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 7"
+  - button "Gallery B · 0"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 Folio 1797106895920
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000008":
+    - text: F-000008 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000009":
+    - text: F-000009 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000010":
+    - text: F-000010 —
+    - button "Edit"
+    - button
+  ✓   2 [desktop] › tests/E4.spec.js:1:79 › E4 (11.3s)
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 2 objects
+  - searchbox "Search collection": cafe
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  ✓   3 [desktop] › tests/E6.spec.js:1:79 › E6 (4.0s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - button "F-000007"
+    - strong: שמש
+    - text: L-007 · Musee Nord $88,897.00
+    - button "F-000008"
+    - strong: été
+    - text: L-008 · Centro $50,168.00
+    - button "F-000009"
+    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  ✓   4 [desktop] › tests/S3.spec.js:1:79 › S3 (2.6s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 167 objects
+  - searchbox "Search collection"
+  - button "L-001 · Musee Nord":
+    - text: L-001 · Musee Nord
+    - img
+  - button "Value ↓"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-010201"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $4,000,000,000.00
+    - button "F-070801"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $4,000,000,000.00
+    - button "F-091801"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $119,071.00
+    - button "F-073201"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $118,471.00
+    - button "F-054601"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $117,871.00
+    - button "F-036001"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $117,271.00
+    - button "F-017401"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $116,671.00
+    - button "F-081601"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $114,871.00
+    - button "F-063001"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $114,271.00
+    - button "F-044401"
+    - strong: Gorgeous worth
+    - tex
+  ✓   5 [desktop] › tests/S4.spec.js:1:79 › S4 (1.1s)
+(node:28057) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+overflow []
+Expected negative test response Failed to load resource: the server responded with a status of 409 (Conflict)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 62
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797107037243 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 7"
+  - button "Gallery B · 0"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 Folio 1797106895920
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000008":
+    - text: F-000008 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000009":
+    - text: F-000009 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000010":
+    - text: F-000010 —
+    - button "Edit"
+    - button
+  ✓   6 [mobile-375] › tests/E11.spec.js:1:79 › E11 (1.6s)
+overflow []
+Expected negative test response Failed to load resource: the server responded with a status of 409 (Conflict)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Studio curator
+  - heading "Tide" [level=1]
+  - text: Draft · Version 63
+  - paragraph: 2027-01-01 — 2027-06-30
+  - paragraph: Returned · Lighting review
+  - heading "Exhibition notes" [level=2]
+  - button "Refresh"
+  - textbox "Notes":
+    - /placeholder: ""
+    - text: Folio 1797107038836 other
+  - button "Save notes"
+  - button "Browse catalog"
+  - button "Submit for approval"
+  - button "Gallery A · 7"
+  - button "Gallery B · 0"
+  - group "F-000003":
+    - text: F-000003 —
+    - button "Edit"
+    - button "Up" [disabled]
+    - button "Down"
+  - group "F-000004":
+    - text: F-000004 Folio 1797106895920
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000001":
+    - text: F-000001 Folio 1797106826058
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000002":
+    - text: F-000002 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000008":
+    - text: F-000008 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000009":
+    - text: F-000009 —
+    - button "Edit"
+    - button "Up"
+    - button "Down"
+  - group "F-000010":
+    - text: F-000010 —
+    - button "Edit"
+    - button
+  ✓   7 [mobile-375] › tests/E4.spec.js:1:79 › E4 (11.3s)
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+    - button "Create"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog curator
+  - heading "Collection" [level=1]
+  - status: 2 objects
+  - searchbox "Search collection": cafe
+  - button "Clear search":
+    - img
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - checkbox "Select F-000001"
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - checkbox "Select F-000002"
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+  - button "Previous" [disabled]
+  - text: Page 1 / 1
+  - button "Next" [disabled]
+  ✓   8 [mobile-375] › tests/E6.spec.js:1:79 › E6 (3.9s)
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 100,000 objects
+  - searchbox "Search collection"
+  - button "All lenders":
+    - text: All lenders
+    - img
+  - button "Value ↕"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-000001"
+    - strong: Café Bleu
+    - text: L-001 · Musee Nord $950.00
+    - button "F-000002"
+    - strong: Café Noir
+    - text: L-002 · Centro $950.00
+    - button "F-000003"
+    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء
+    - text: L-003 · Kunsthalle $3,813.00
+    - button "F-000004"
+    - strong: 海の波
+    - text: L-004 · Atelier $85,084.00
+    - button "F-000005"
+    - strong: Hà Nội 🌿
+    - text: L-005 · Collection $46,355.00
+    - button "F-000006"
+    - strong: <script> & "archive"
+    - text: L-006 · Musée Nord $7,626.00
+    - button "F-000007"
+    - strong: שמש
+    - text: L-007 · Musee Nord $88,897.00
+    - button "F-000008"
+    - strong: été
+    - text: L-008 · Centro $50,168.00
+    - button "F-000009"
+    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  ✓   9 [mobile-375] › tests/S3.spec.js:1:79 › S3 (2.3s)
+overflow []
+overflow []
+overflow []
+- banner:
+  - text: Folio
+  - navigation:
+    - button "Catalog"
+    - button "Exhibitions"
+    - button "Overview"
+  - button "Search ⌘K"
+  - button "Sign out"
+- main:
+  - text: Exhibition studio / Catalog viewer
+  - heading "Collection" [level=1]
+  - status: 167 objects
+  - searchbox "Search collection"
+  - button "L-001 · Musee Nord":
+    - text: L-001 · Musee Nord
+    - img
+  - button "Value ↓"
+  - button "Clear filters"
+  - region "Collection objects":
+    - button "F-010201"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $4,000,000,000.00
+    - button "F-070801"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $4,000,000,000.00
+    - button "F-091801"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $119,071.00
+    - button "F-073201"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $118,471.00
+    - button "F-054601"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $117,871.00
+    - button "F-036001"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $117,271.00
+    - button "F-017401"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $116,671.00
+    - button "F-081601"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $114,871.00
+    - button "F-063001"
+    - strong: Gorgeous worth
+    - text: L-001 · Musee Nord $114,271.00
+    - button "F-044401"
+    - strong: Gorgeous worth
+    - tex
+  ✓  10 [mobile-375] › tests/S4.spec.js:1:79 › S4 (990ms)
+
+  10 passed (42.7s)

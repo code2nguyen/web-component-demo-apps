@@ -1,0 +1,2980 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/node_modules/.bin/playwright",
+      "test",
+      "--grep-invert",
+      "^.*performance\\.spec"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../review/acceptance-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "E1.spec.js",
+      "file": "E1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2793,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 1 objects\n  - searchbox \"Search collection\": cafe bleu\n  - button \"Clear search\":\n    - img\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n  - button \"Previous\" [disabled]\n  - text: Page 1 / 1\n  - button \"Next\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:29.705Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-85a0547db27ba19e4d53",
+          "file": "E1.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4077,
+                  "error": {
+                    "message": "TimeoutError: page.waitForRequest: Timeout 3500ms exceeded while waiting for event \"request\"\n=========================== logs ===========================\nwaiting for request \"**/api/objects**\"\n============================================================",
+                    "stack": "TimeoutError: page.waitForRequest: Timeout 3500ms exceeded while waiting for event \"request\"\n=========================== logs ===========================\nwaiting for request \"**/api/objects**\"\n============================================================\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:56:88",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                      "column": 88,
+                      "line": 56
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mjourneys.js:56\n\n  54 |  await show();const q=await other();await notes.fill(name);await q.notes.fill(name+' other');await q.save();if(id==='E4'||id==='S12')await txt(/updated|conflict|changed|newer|New version available/i).waitFor({timeout:15500});await expect(notes).toHaveValue(name);await shot('real-time-updates');const response=p.waitForResponse(r=>r.request().method()==='POST',{timeout:5000});await save();expect((await response).status()).toBe(409);await click(/server|accept|reload/i);await expect(notes).toHaveValue(name+' other');break}\n  55 |  case 'S13':await show();await shot('inline-editing');await click(/^Edit$/);await p.locator('.piece input').fill(name);await click(/save label/i);await txt(name).waitFor();await click(/submit/i);await txt(/Submitted · Version/).waitFor();await click(/sign out/i);await login('director');await show();await click(/return/i);await p.locator('c2-text-field input').fill('Lighting review');await click(/return/i);await txt(/Lighting review/).waitFor();await p.reload();await txt(/Lighting review/).waitFor();break\n> 56 |  case 'E1':await outOfOrder(p,objects,{stepMs:1400});await search.fill('cafe');await p.waitForRequest(objects);await search.fill('cafe bleu');await txt(/Café Bleu/).waitFor();await p.waitForTimeout(1600);await expect(txt(/Café Noir/)).toBeHidden();await expect(search).toHaveValue('cafe bleu');break\n     |                                                                                        ^\n  57 |  case 'E2':await outOfOrder(p,objects);await click(/value/i);await next();await search.fill('F-000001');await txt('F-000001').waitFor();await p.reload();await expect(search).toHaveValue('F-000001');break\n  58 |  case 'E3':{const gate=await holdResponses(p,objects);await search.fill('cafe');await expect.poll(()=>gate.held).toBeGreaterThan(0);await click(/overview/i);gate.release();await click(/catalog/i);await grid();break}\n  59 |  case 'E5':case 'E7':case 'E12':{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                        "column": 88,
+                        "line": 56
+                      },
+                      "message": "TimeoutError: page.waitForRequest: Timeout 3500ms exceeded while waiting for event \"request\"\n=========================== logs ===========================\nwaiting for request \"**/api/objects**\"\n============================================================\n\n   at journeys.js:56\n\n  54 |  await show();const q=await other();await notes.fill(name);await q.notes.fill(name+' other');await q.save();if(id==='E4'||id==='S12')await txt(/updated|conflict|changed|newer|New version available/i).waitFor({timeout:15500});await expect(notes).toHaveValue(name);await shot('real-time-updates');const response=p.waitForResponse(r=>r.request().method()==='POST',{timeout:5000});await save();expect((await response).status()).toBe(409);await click(/server|accept|reload/i);await expect(notes).toHaveValue(name+' other');break}\n  55 |  case 'S13':await show();await shot('inline-editing');await click(/^Edit$/);await p.locator('.piece input').fill(name);await click(/save label/i);await txt(name).waitFor();await click(/submit/i);await txt(/Submitted · Version/).waitFor();await click(/sign out/i);await login('director');await show();await click(/return/i);await p.locator('c2-text-field input').fill('Lighting review');await click(/return/i);await txt(/Lighting review/).waitFor();await p.reload();await txt(/Lighting review/).waitFor();break\n> 56 |  case 'E1':await outOfOrder(p,objects,{stepMs:1400});await search.fill('cafe');await p.waitForRequest(objects);await search.fill('cafe bleu');await txt(/Café Bleu/).waitFor();await p.waitForTimeout(1600);await expect(txt(/Café Noir/)).toBeHidden();await expect(search).toHaveValue('cafe bleu');break\n     |                                                                                        ^\n  57 |  case 'E2':await outOfOrder(p,objects);await click(/value/i);await next();await search.fill('F-000001');await txt('F-000001').waitFor();await p.reload();await expect(search).toHaveValue('F-000001');break\n  58 |  case 'E3':{const gate=await holdResponses(p,objects);await search.fill('cafe');await expect.poll(()=>gate.held).toBeGreaterThan(0);await click(/overview/i);gate.release();await click(/catalog/i);await grid();break}\n  59 |  case 'E5':case 'E7':case 'E12':{\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:56:88"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 2 objects\n  - searchbox \"Search collection\": cafe\n  - button \"Clear search\":\n    - img\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - checkbox \"Select F-000002\"\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n  - button \"Previous\" [disabled]\n  - text: Page 1 / 1\n  - button \"Next\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:40.442Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E1-E1-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E1-E1-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                    "column": 88,
+                    "line": 56
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-b65c5a859e33ca0f6103",
+          "file": "E1.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E10.spec.js",
+      "file": "E10.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E10",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1148,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - checkbox \"Select F-000002\"\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - checkbox \"Select F-000003\"\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - checkbox \"Select F-000004\"\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - checkbox \"Select F-000005\"\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - checkbox \"Select F-000006\"\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - checkbox \"Sele\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:32.718Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26ee8cf01647d32c66a9-8f97c9209b377c423592",
+          "file": "E10.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E10",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1192,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - checkbox \"Select F-000002\"\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - checkbox \"Select F-000003\"\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - checkbox \"Select F-000004\"\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - checkbox \"Select F-000005\"\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - checkbox \"Select F-000006\"\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - checkbox \"Sele\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:45.025Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26ee8cf01647d32c66a9-623370df7c6ad1dfba2d",
+          "file": "E10.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E11.spec.js",
+      "file": "E11.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E11",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1532,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 2\n  - paragraph: 2027-01-01 — 2027-06-30\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106773957 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000001\":\n    - text: F-000001 —\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:33.877Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E11-E11-desktop/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E11-E11-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E11-E11-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0b4380b6061a90bfdef8-c771b41a0c973e03892e",
+          "file": "E11.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E11",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1381,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 11\n  - paragraph: 2027-01-01 — 2027-06-30\n  - paragraph: Returned · Lighting review\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106846422 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000001\":\n    - text: F-000001 Folio 1797106826058\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:46.358Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E11-E11-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E11-E11-mobile-375/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E11-E11-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0b4380b6061a90bfdef8-bca554c074fa015bca63",
+          "file": "E11.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E12.spec.js",
+      "file": "E12.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E12",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 920,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Create curator\n  - heading \"Create exhibition\" [level=1]\n  - text: Step 3 / 3\n  - heading \"Folio 1797106775995\" [level=2]\n  - paragraph: 2031-02-01 — 2031-03-01\n  - paragraph: Gallery A · Gallery B\n  - paragraph\n  - button \"Back\"\n  - button \"Create draft\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:35.774Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E12-E12-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E12-E12-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01e524ebf50766c0a98e-0cb8e20edfa06000cb71",
+          "file": "E12.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E12",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 880,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Create curator\n  - heading \"Create exhibition\" [level=1]\n  - text: Step 3 / 3\n  - heading \"Folio 1797106848324\" [level=2]\n  - paragraph: 2031-02-01 — 2031-03-01\n  - paragraph: Gallery A · Gallery B\n  - paragraph\n  - button \"Back\"\n  - button \"Create draft\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:48.086Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E12-E12-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E12-E12-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01e524ebf50766c0a98e-eb274ee77f5aa65639d8",
+          "file": "E12.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E2.spec.js",
+      "file": "E2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3619,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: Loading…\n  - searchbox \"Search collection\": F-000001\n  - button \"Clear search\":\n    - img\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↓\"\n  - button \"Clear filters\"\n  - region \"Collection objects\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 / 1\n  - button \"Next\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:37.158Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-57b828f47f87b178791c",
+          "file": "E2.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4085,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: Loading…\n  - searchbox \"Search collection\": F-000001\n  - button \"Clear search\":\n    - img\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↓\"\n  - button \"Clear filters\"\n  - region \"Collection objects\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 / 1\n  - button \"Next\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:49.420Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-37e11df461446dce5882",
+          "file": "E2.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E3.spec.js",
+      "file": "E3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 920,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - checkbox \"Select F-000002\"\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - checkbox \"Select F-000003\"\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - checkbox \"Select F-000004\"\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - checkbox \"Select F-000005\"\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - checkbox \"Select F-000006\"\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - checkbox \"Sele\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:40.913Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-c3aea02b7d6d12b9c3c1",
+          "file": "E3.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 902,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - checkbox \"Select F-000002\"\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - checkbox \"Select F-000003\"\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - checkbox \"Select F-000004\"\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - checkbox \"Select F-000005\"\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - checkbox \"Select F-000006\"\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - checkbox \"Sele\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:53.658Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-3a2ceb50d16df0774fd5",
+          "file": "E3.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E4.spec.js",
+      "file": "E4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10956,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 3\n  - paragraph: 2027-01-01 — 2027-06-30\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106781927 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000001\":\n    - text: F-000001 —\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:41.848Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E4-E4-desktop/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E4-E4-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E4-E4-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-dadc6bf951d503ecf119",
+          "file": "E4.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11188,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 409 (Conflict)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:66:31"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 12\n  - paragraph: 2027-01-01 — 2027-06-30\n  - paragraph: Returned · Lighting review\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106854652 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000001\":\n    - text: F-000001 Folio 1797106826058\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:54.580Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E4-E4-mobile-375/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E4-E4-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E4-E4-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-1b65b3d70de42132deb5",
+          "file": "E4.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E5.spec.js",
+      "file": "E5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1014,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Folio 1797106793447\" [level=1]\n  - text: Draft · Version 1\n  - paragraph: 2031-02-01 — 2031-03-01\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\" [disabled]\n  - button \"Gallery A · 0\"\n  - button \"Gallery B · 0\"\n  - paragraph: Add objects from the catalog to start planning.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:53.213Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-48ae7c51f5ff97f6e964",
+          "file": "E5.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 857,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Folio 1797106866339\" [level=1]\n  - text: Draft · Version 1\n  - paragraph: 2031-02-01 — 2031-03-01\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\" [disabled]\n  - button \"Gallery A · 0\"\n  - button \"Gallery B · 0\"\n  - paragraph: Add objects from the catalog to start planning.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:06.097Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-2e04f3ccbe5c3dddc914",
+          "file": "E5.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E6.spec.js",
+      "file": "E6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4358,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 2 objects\n  - searchbox \"Search collection\": cafe\n  - button \"Clear search\":\n    - img\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - checkbox \"Select F-000002\"\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n  - button \"Previous\" [disabled]\n  - text: Page 1 / 1\n  - button \"Next\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:54.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-386c3158e90f8656663b",
+          "file": "E6.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E6",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3996,
+                  "error": {
+                    "message": "TimeoutError: page.waitForRequest: Timeout 3500ms exceeded while waiting for event \"request\"\n=========================== logs ===========================\nwaiting for request \"**/api/objects**\"\n============================================================",
+                    "stack": "TimeoutError: page.waitForRequest: Timeout 3500ms exceeded while waiting for event \"request\"\n=========================== logs ===========================\nwaiting for request \"**/api/objects**\"\n============================================================\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:62:83",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                      "column": 83,
+                      "line": 62
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mjourneys.js:62\n\n  60 |  await wizard();const writes=countRequests(p,'**/api/*','POST');if(id==='E7')await failResponses(p,'**/api/*',{method:'POST'});if(id==='E12')await expireSession(p.context())\n  61 |  if(id==='E5'){await btn(/finish|create draft/i).dblclick();await p.keyboard.press('Enter');expect(writes.count).toBe(1)}else{await finish();if(id==='E7'){await txt(/error|failed|injected|retry/i).waitFor();await finish()}else{await email.fill('curator@example.test');await pw.fill(passwordFor('curator'));await click(/sign in/i)}}await txt(name).waitFor();break}\n> 62 |  case 'E6':await delayResponses(p,objects,3000);await search.fill('cafe');await p.waitForRequest(objects);await shot('loading');await txt(/Café Bleu/).waitFor({timeout:6000});break\n     |                                                                                   ^\n  63 |  case 'E8':await search.fill('F-000001');await p.waitForURL(/q=F-000001/);await click('F-000001');await txt(/provenance/i).waitFor();await p.goBack();await p.goForward();await p.reload();await txt(/provenance/i).waitFor();break\n  64 |  case 'E9':await search.fill('XYZdoesnotexist');await txt(/no results|no objects|nothing/i).waitFor();await search.fill('F-000001');await txt('F-000001').waitFor();await search.fill('');await grid();await p.goto('/?page=5000');await txt('F-100000').waitFor();await expect(btn(/^Next$/)).toBeDisabled();break\n  65 |  }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                        "column": 83,
+                        "line": 62
+                      },
+                      "message": "TimeoutError: page.waitForRequest: Timeout 3500ms exceeded while waiting for event \"request\"\n=========================== logs ===========================\nwaiting for request \"**/api/objects**\"\n============================================================\n\n   at journeys.js:62\n\n  60 |  await wizard();const writes=countRequests(p,'**/api/*','POST');if(id==='E7')await failResponses(p,'**/api/*',{method:'POST'});if(id==='E12')await expireSession(p.context())\n  61 |  if(id==='E5'){await btn(/finish|create draft/i).dblclick();await p.keyboard.press('Enter');expect(writes.count).toBe(1)}else{await finish();if(id==='E7'){await txt(/error|failed|injected|retry/i).waitFor();await finish()}else{await email.fill('curator@example.test');await pw.fill(passwordFor('curator'));await click(/sign in/i)}}await txt(name).waitFor();break}\n> 62 |  case 'E6':await delayResponses(p,objects,3000);await search.fill('cafe');await p.waitForRequest(objects);await shot('loading');await txt(/Café Bleu/).waitFor({timeout:6000});break\n     |                                                                                   ^\n  63 |  case 'E8':await search.fill('F-000001');await p.waitForURL(/q=F-000001/);await click('F-000001');await txt(/provenance/i).waitFor();await p.goBack();await p.goForward();await p.reload();await txt(/provenance/i).waitFor();break\n  64 |  case 'E9':await search.fill('XYZdoesnotexist');await txt(/no results|no objects|nothing/i).waitFor();await search.fill('F-000001');await txt('F-000001').waitFor();await search.fill('');await grid();await p.goto('/?page=5000');await txt('F-100000').waitFor();await expect(btn(/^Next$/)).toBeDisabled();break\n  65 |  }\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:62:83"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 2 objects\n  - searchbox \"Search collection\": cafe\n  - button \"Clear search\":\n    - img\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - checkbox \"Select F-000002\"\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n  - button \"Previous\" [disabled]\n  - text: Page 1 / 1\n  - button \"Next\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:07.110Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E6-E6-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E6-E6-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                    "column": 83,
+                    "line": 62
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-42470afd5edd05ff796c",
+          "file": "E6.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E7.spec.js",
+      "file": "E7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1137,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Folio 1797106798855\" [level=1]\n  - text: Draft · Version 1\n  - paragraph: 2031-02-01 — 2031-03-01\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\" [disabled]\n  - button \"Gallery A · 0\"\n  - button \"Gallery B · 0\"\n  - paragraph: Add objects from the catalog to start planning.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:58.739Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-6ceac57884d759609196",
+          "file": "E7.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1034,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Folio 1797106871692\" [level=1]\n  - text: Draft · Version 1\n  - paragraph: 2031-02-01 — 2031-03-01\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\" [disabled]\n  - button \"Gallery A · 0\"\n  - button \"Gallery B · 0\"\n  - paragraph: Add objects from the catalog to start planning.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:11.459Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-8c54a23b702f7074d021",
+          "file": "E7.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E8.spec.js",
+      "file": "E8.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1166,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 1 objects\n  - searchbox \"Search collection\": F-000001\n  - button \"Clear search\":\n    - img\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n  - button \"Previous\" [disabled]\n  - text: Page 1 / 1\n  - button \"Next\" [disabled]\n  - dialog \"F-000001\":\n    - text: F-000001\n    - button \"Close\":\n      - img\n    - heading \"Café Bleu\" [level=2]\n    - paragraph: Maker · Atelier 1\n    - paragraph: Date · 1601\n    - paragraph: L-001 · Musee Nord\n    - paragraph: $950.00\n    - heading \"Provenance · 1 events\" [level=3]\n    - paragraph: 2026-11-01 06:00 UTC · Record 1 · Condition checked\n    - button \"Earlier page\" [disabled]\n    - button \"More events\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:19:59.902Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-0c410e757668a31fd031",
+          "file": "E8.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1107,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 1 objects\n  - searchbox \"Search collection\": F-000001\n  - button \"Clear search\":\n    - img\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n  - button \"Previous\" [disabled]\n  - text: Page 1 / 1\n  - button \"Next\" [disabled]\n  - dialog \"F-000001\":\n    - text: F-000001\n    - button \"Close\":\n      - img\n    - heading \"Café Bleu\" [level=2]\n    - paragraph: Maker · Atelier 1\n    - paragraph: Date · 1601\n    - paragraph: L-001 · Musee Nord\n    - paragraph: $950.00\n    - heading \"Provenance · 1 events\" [level=3]\n    - paragraph: 2026-11-01 06:00 UTC · Record 1 · Condition checked\n    - button \"Earlier page\" [disabled]\n    - button \"More events\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:12.639Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-402bccbac2ed4d1c7190",
+          "file": "E8.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "E9.spec.js",
+      "file": "E9.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E9",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4465,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /last/i }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /last/i }).first()\u001b[22m\n\n    at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:64:206",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                      "column": 109,
+                      "line": 5
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mjourneys.js:5\n\n  3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'\n  4 | export function controls(p){\n> 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()\n    |                                                                                                             ^\n  6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()\n  7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}\n  8 |  const grid=()=>txt(/F-\\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                        "column": 109,
+                        "line": 5
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /last/i }).first()\u001b[22m\n\n\n   at journeys.js:5\n\n  3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'\n  4 | export function controls(p){\n> 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()\n    |                                                                                                             ^\n  6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()\n  7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}\n  8 |  const grid=()=>txt(/F-\\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}\n    at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:64:206"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - checkbox \"Select F-000002\"\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - checkbox \"Select F-000003\"\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - checkbox \"Select F-000004\"\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - checkbox \"Select F-000005\"\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - checkbox \"Select F-000006\"\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - checkbox \"Sele\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:01.146Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E9-E9-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E9-E9-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                    "column": 109,
+                    "line": 5
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-d9d29331dcab692ade87",
+          "file": "E9.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "E9",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4724,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /last/i }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /last/i }).first()\u001b[22m\n\n    at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:64:206",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                      "column": 109,
+                      "line": 5
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mjourneys.js:5\n\n  3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'\n  4 | export function controls(p){\n> 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()\n    |                                                                                                             ^\n  6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()\n  7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}\n  8 |  const grid=()=>txt(/F-\\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                        "column": 109,
+                        "line": 5
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /last/i }).first()\u001b[22m\n\n\n   at journeys.js:5\n\n  3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'\n  4 | export function controls(p){\n> 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()\n    |                                                                                                             ^\n  6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()\n  7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}\n  8 |  const grid=()=>txt(/F-\\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}\n    at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:64:206"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog curator\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - checkbox \"Select F-000001\"\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - checkbox \"Select F-000002\"\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - checkbox \"Select F-000003\"\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - checkbox \"Select F-000004\"\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - checkbox \"Select F-000005\"\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - checkbox \"Select F-000006\"\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - checkbox \"Sele\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:13.758Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E9-E9-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/E9-E9-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                    "column": 109,
+                    "line": 5
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-12727431da3a05075aea",
+          "file": "E9.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S0-example.spec.js",
+      "file": "S0-example.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "S0 example — replace me",
+          "file": "S0-example.spec.js",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "anonymous visitor is sent to sign-in and the health endpoint answers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 976,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T20:20:06.031Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da1a63ca118a01a61e77-ec51bd42b5fb9951f731",
+              "file": "S0-example.spec.js",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "anonymous visitor is sent to sign-in and the health endpoint answers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 760,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T20:21:18.916Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da1a63ca118a01a61e77-76f0cbdf0ab3b8edcdad",
+              "file": "S0-example.spec.js",
+              "line": 8,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "S1.spec.js",
+      "file": "S1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4139,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /hide password/i }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /hide password/i }).first()\u001b[22m\n\n    at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:30:179",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                      "column": 109,
+                      "line": 5
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mjourneys.js:5\n\n  3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'\n  4 | export function controls(p){\n> 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()\n    |                                                                                                             ^\n  6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()\n  7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}\n  8 |  const grid=()=>txt(/F-\\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                        "column": 109,
+                        "line": 5
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /hide password/i }).first()\u001b[22m\n\n\n   at journeys.js:5\n\n  3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'\n  4 | export function controls(p){\n> 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()\n    |                                                                                                             ^\n  6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()\n  7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}\n  8 |  const grid=()=>txt(/F-\\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}\n    at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:30:179"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "- main:\n  - text: Folio 01 / 03 Tide Collection studies Exhibition studio\n  - heading \"Sign in\" [level=1]\n  - paragraph: Access your museum collection and exhibitions.\n  - alert: Incorrect email or password.\n  - text: Email address\n  - textbox \"Email address\":\n    - /placeholder: name@museum.org\n    - text: viewer@example.test\n  - text: Password\n  - textbox \"Password\": [local fixture]\n  - button \"Show password\" [pressed]\n  - status\n  - button \"Sign in\"\n  - button \"Forgot password?\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:07.238Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/S1-S1-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/S1-S1-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                    "column": 109,
+                    "line": 5
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-d971e63f0372868bda37",
+          "file": "S1.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1161,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- main:\n  - text: Folio Exhibition studio\n  - heading \"Sign in\" [level=1]\n  - paragraph: Access your museum collection and exhibitions.\n  - text: Email address\n  - textbox \"Email address\":\n    - /placeholder: name@museum.org\n  - text: Password\n  - textbox \"Password\"\n  - button \"Show password\"\n  - status\n  - button \"Sign in\"\n  - button \"Forgot password?\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:19.844Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-77c1b46244ef881b93d5",
+          "file": "S1.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S10.spec.js",
+      "file": "S10.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S10",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1146,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog viewer\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - button \"F-000007\"\n    - strong: שמש\n    - text: L-007 · Musee Nord $88,897.00\n    - button \"F-000008\"\n    - strong: été\n    - text: L-008 · Centro $50,168.00\n    - button \"F-000009\"\n    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:11.730Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26f222ecddce2c2b2044-0ea004b1103313adeac5",
+          "file": "S10.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S10",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1007,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog viewer\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - button \"F-000007\"\n    - strong: שמש\n    - text: L-007 · Musee Nord $88,897.00\n    - button \"F-000008\"\n    - strong: été\n    - text: L-008 · Centro $50,168.00\n    - button \"F-000009\"\n    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:21.025Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26f222ecddce2c2b2044-da0b82aa5dd07b92b260",
+          "file": "S10.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S11.spec.js",
+      "file": "S11.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S11",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1521,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog viewer\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - button \"F-000021\"\n    - strong: Recycled someplace\n    - text: L-021 · Kunsthalle $26,691.00\n    - button \"F-000022\"\n    - strong: Intelligent lay\n    - text: L-022 · Atelier $107,962.00\n    - button \"F-000023\"\n    - strong: Rustic mentor\n    - text: L-023 · Collection $69,233.00\n    - button \"F-000024\"\n    - strong: Refined exhaust\n    - text: L-024 · Musée Nord $30,504.00\n    - button \"F-000025\"\n    - strong: Fantastic sand\n    - text: L-025 · Musee Nord $111,775.00\n    - button \"F-000026\"\n    - strong: Sleek sonata\n    - text: L-026 · Centro $73,046.00\n    - button \"F-000027\"\n    - strong: Rustic couch\n    - text: L-027 · Kunsthalle $34,317.00\n    - button \"F-000028\"\n    - strong: Generic rationale\n    - text: L-028 · Atelier $115,588.00\n    - button \"F-000029\"\n    - strong: Sleek loaf\n    - text: L-029 · Collection $76,859.00\n    - button \"F-000030\"\n    - strong: <script> & \"archive\"\n    - text: L-030 · Musée Nord $38,130.00\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:13.014Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c230ec3b5da6cdc14df6-05e1dfd5fa74b94cca97",
+          "file": "S11.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S11",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2152,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog viewer\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - button \"F-000021\"\n    - strong: Recycled someplace\n    - text: L-021 · Kunsthalle $26,691.00\n    - button \"F-000022\"\n    - strong: Intelligent lay\n    - text: L-022 · Atelier $107,962.00\n    - button \"F-000023\"\n    - strong: Rustic mentor\n    - text: L-023 · Collection $69,233.00\n    - button \"F-000024\"\n    - strong: Refined exhaust\n    - text: L-024 · Musée Nord $30,504.00\n    - button \"F-000025\"\n    - strong: Fantastic sand\n    - text: L-025 · Musee Nord $111,775.00\n    - button \"F-000026\"\n    - strong: Sleek sonata\n    - text: L-026 · Centro $73,046.00\n    - button \"F-000027\"\n    - strong: Rustic couch\n    - text: L-027 · Kunsthalle $34,317.00\n    - button \"F-000028\"\n    - strong: Generic rationale\n    - text: L-028 · Atelier $115,588.00\n    - button \"F-000029\"\n    - strong: Sleek loaf\n    - text: L-029 · Collection $76,859.00\n    - button \"F-000030\"\n    - strong: <script> & \"archive\"\n    - text: L-030 · Musée Nord $38,130.00\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:22.048Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c230ec3b5da6cdc14df6-d26d72ef963908529f79",
+          "file": "S11.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S12.spec.js",
+      "file": "S12.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S12",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11405,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 4\n  - paragraph: 2027-01-01 — 2027-06-30\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106814703 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000001\":\n    - text: F-000001 —\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:14.545Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02ffdea070925ad42dc0-f95dd18654d3e8cb5437",
+          "file": "S12.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S12",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11554,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 13\n  - paragraph: 2027-01-01 — 2027-06-30\n  - paragraph: Returned · Lighting review\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106884321 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000001\":\n    - text: F-000001 Folio 1797106826058\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:24.228Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02ffdea070925ad42dc0-0e57bf5490eba5de603a",
+          "file": "S12.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S13.spec.js",
+      "file": "S13.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S13",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1541,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n    - button \"Team\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio director\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 7\n  - paragraph: 2027-01-01 — 2027-06-30\n  - paragraph: Returned · Lighting review\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106814703 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000001\":\n    - text: F-000001 Folio 1797106826058\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:25.965Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c1f2f6a616f74ef33cab-295a39862dcaa6e569de",
+          "file": "S13.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S13",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1582,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n    - button \"Team\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio director\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 16\n  - paragraph: 2027-01-01 — 2027-06-30\n  - paragraph: Returned · Lighting review\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106884321 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000004\":\n    - text: F-000004 Folio 1797106895920\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000001\":\n    - text: F-000001 Folio 1797106826058\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:35.810Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c1f2f6a616f74ef33cab-863f043771fcd80db490",
+          "file": "S13.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S2.spec.js",
+      "file": "S2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1188,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n    - button \"Team\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio director\n  - heading \"Study 26\" [level=1]\n  - text: Approved · Version 2\n  - paragraph: 2027-01-01 — 2027-06-30\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - paragraph: No notes\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000001\": F-000001 —\n  - group \"F-000002\": F-000002 —\n  - group \"F-000003\": F-000003 —\n  - group \"F-000004\": F-000004 —\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:27.522Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-f8518290869c50d4b2a6",
+          "file": "S2.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1444,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n    - button \"Team\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio director\n  - heading \"Study 27\" [level=1]\n  - text: Approved · Version 2\n  - paragraph: 2027-01-01 — 2027-06-30\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - paragraph: No notes\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000001\": F-000001 —\n  - group \"F-000002\": F-000002 —\n  - group \"F-000003\": F-000003 —\n  - group \"F-000004\": F-000004 —\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:37.448Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-2ea5f418f5b749c92a85",
+          "file": "S2.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S3.spec.js",
+      "file": "S3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S3",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4083,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /invite/i }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /invite/i }).first()\u001b[22m\n\n    at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:42:104",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                      "column": 109,
+                      "line": 5
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mjourneys.js:5\n\n  3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'\n  4 | export function controls(p){\n> 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()\n    |                                                                                                             ^\n  6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()\n  7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}\n  8 |  const grid=()=>txt(/F-\\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                        "column": 109,
+                        "line": 5
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /invite/i }).first()\u001b[22m\n\n\n   at journeys.js:5\n\n  3 | import { outOfOrder,delayResponses,failResponses,holdResponses,watchErrors,auditOverflow,expireSession,countRequests } from './chaos.js'\n  4 | export function controls(p){\n> 5 |  const txt=re=>p.getByText(re).first(),btn=name=>p.getByRole('button',{name}).first(),click=name=>btn(name).click()\n    |                                                                                                             ^\n  6 |  const search=p.locator('c2-search-field input').first(),pw=p.locator('c2-password-field input').first(),email=p.locator('input[type=email]').first()\n  7 |  const login=async(role='curator')=>{await p.goto('/');await email.fill(role+'@example.test');await pw.fill(passwordFor(role));await click(/sign in/i);await search.waitFor()}\n  8 |  const grid=()=>txt(/F-\\d{6}/).waitFor(),show=async (name='Tide')=>{await click(/exhibitions|shows|studio/i);await click('Open '+name);await txt(/Exhibition notes/).waitFor()}\n    at click (/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:5:109)\n    at /workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js:42:104"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n    - button \"Team\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Team director\n  - heading \"Team access\" [level=1]\n  - heading \"Invite a viewer\" [level=2]\n  - text: Email address\n  - textbox \"Invite email\": guest1797106829228@example.test\n  - button \"Send invitation\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:28.723Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/S3-S3-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/S3-S3-desktop/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/test-results/S3-S3-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/folio-v1-codex-docs-20261212195644-017ef2/acceptance/tests/journeys.js",
+                    "column": 109,
+                    "line": 5
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-636e3d3bd03d3d529c79",
+          "file": "S3.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2241,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- main:\n  - text: Folio Exhibition studio\n  - heading \"Set password\" [level=1]\n  - paragraph: Use at least eight characters.\n  - alert: This link or address is invalid or expired.\n  - text: Password\n  - textbox \"Password\": [local fixture]\n  - button \"Show password\"\n  - status\n  - button \"Save password\"\n  - button \"Back to sign in\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:38.905Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-0b694401523596446b99",
+          "file": "S3.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S4.spec.js",
+      "file": "S4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1119,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog viewer\n  - heading \"Collection\" [level=1]\n  - status: 167 objects\n  - searchbox \"Search collection\"\n  - button \"L-001 · Musee Nord\":\n    - text: L-001 · Musee Nord\n    - img\n  - button \"Value ↓\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - button \"F-010201\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $4,000,000,000.00\n    - button \"F-070801\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $4,000,000,000.00\n    - button \"F-091801\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $119,071.00\n    - button \"F-073201\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $118,471.00\n    - button \"F-054601\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $117,871.00\n    - button \"F-036001\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $117,271.00\n    - button \"F-017401\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $116,671.00\n    - button \"F-081601\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $114,871.00\n    - button \"F-063001\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $114,271.00\n    - button \"F-044401\"\n    - strong: Gorgeous worth\n    - tex\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:33.318Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-531589d61188a87a6026",
+          "file": "S4.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1361,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog viewer\n  - heading \"Collection\" [level=1]\n  - status: 167 objects\n  - searchbox \"Search collection\"\n  - button \"L-001 · Musee Nord\":\n    - text: L-001 · Musee Nord\n    - img\n  - button \"Value ↓\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - button \"F-010201\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $4,000,000,000.00\n    - button \"F-070801\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $4,000,000,000.00\n    - button \"F-091801\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $119,071.00\n    - button \"F-073201\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $118,471.00\n    - button \"F-054601\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $117,871.00\n    - button \"F-036001\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $117,271.00\n    - button \"F-017401\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $116,671.00\n    - button \"F-081601\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $114,871.00\n    - button \"F-063001\"\n    - strong: Gorgeous worth\n    - text: L-001 · Musee Nord $114,271.00\n    - button \"F-044401\"\n    - strong: Gorgeous worth\n    - tex\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:41.159Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-eb4ae2aa99abb96836f3",
+          "file": "S4.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S5.spec.js",
+      "file": "S5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1180,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog viewer\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - button \"F-000007\"\n    - strong: שמש\n    - text: L-007 · Musee Nord $88,897.00\n    - button \"F-000008\"\n    - strong: été\n    - text: L-008 · Centro $50,168.00\n    - button \"F-000009\"\n    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:34.586Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-8c59841c4500937fe7fc",
+          "file": "S5.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1058,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Catalog viewer\n  - heading \"Collection\" [level=1]\n  - status: 100,000 objects\n  - searchbox \"Search collection\"\n  - button \"All lenders\":\n    - text: All lenders\n    - img\n  - button \"Value ↕\"\n  - button \"Clear filters\"\n  - region \"Collection objects\":\n    - button \"F-000001\"\n    - strong: Café Bleu\n    - text: L-001 · Musee Nord $950.00\n    - button \"F-000002\"\n    - strong: Café Noir\n    - text: L-002 · Centro $950.00\n    - button \"F-000003\"\n    - strong: ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء ضوء المساء\n    - text: L-003 · Kunsthalle $3,813.00\n    - button \"F-000004\"\n    - strong: 海の波\n    - text: L-004 · Atelier $85,084.00\n    - button \"F-000005\"\n    - strong: Hà Nội 🌿\n    - text: L-005 · Collection $46,355.00\n    - button \"F-000006\"\n    - strong: <script> & \"archive\"\n    - text: L-006 · Musée Nord $7,626.00\n    - button \"F-000007\"\n    - strong: שמש\n    - text: L-007 · Musee Nord $88,897.00\n    - button \"F-000008\"\n    - strong: été\n    - text: L-008 · Centro $50,168.00\n    - button \"F-000009\"\n    - strong: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:42.535Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-13556f2273b12b618cf9",
+          "file": "S5.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S6.spec.js",
+      "file": "S6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1219,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Folio 1797106835861\" [level=1]\n  - text: Draft · Version 1\n  - paragraph: 2031-02-01 — 2031-03-01\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Changed\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\" [disabled]\n  - button \"Gallery A · 0\"\n  - button \"Gallery B · 0\"\n  - paragraph: Add objects from the catalog to start planning.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:35.779Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-2fcb631d4fd1f72ce917",
+          "file": "S6.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1316,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Folio 1797106903703\" [level=1]\n  - text: Draft · Version 1\n  - paragraph: 2031-02-01 — 2031-03-01\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Changed\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\" [disabled]\n  - button \"Gallery A · 0\"\n  - button \"Gallery B · 0\"\n  - paragraph: Add objects from the catalog to start planning.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:43.606Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-7af104385e665934b4de",
+          "file": "S6.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S7.spec.js",
+      "file": "S7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1354,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 9\n  - paragraph: 2027-01-01 — 2027-06-30\n  - paragraph: Returned · Lighting review\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106814703 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000001\":\n    - text: F-000001 Folio 1797106826058\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:37.011Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-754b762adb02c0ead62f",
+          "file": "S7.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1570,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Tide\" [level=1]\n  - text: Draft · Version 18\n  - paragraph: 2027-01-01 — 2027-06-30\n  - paragraph: Returned · Lighting review\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n    - text: Folio 1797106884321 other\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 4\"\n  - button \"Gallery B · 0\"\n  - group \"F-000004\":\n    - text: F-000004 Folio 1797106895920\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000001\":\n    - text: F-000001 Folio 1797106826058\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:44.933Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-2caff75e6d2ea9df1f42",
+          "file": "S7.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S8.spec.js",
+      "file": "S8.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1153,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Panorama\" [level=1]\n  - text: Draft · Version 1\n  - paragraph: 2027-01-01 — 2027-06-30\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 500\"\n  - button \"Gallery B · 0\"\n  - group \"F-000001\":\n    - text: F-000001 —\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000005\":\n    - text: F-000005 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000006\":\n    - text: F-000006 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000007\":\n    - text: F-000007 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000008\":\n    - text: F-000008 —\n    - button \"Edit\"\n    - button \"Up\"\n  \n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:38.379Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2f125fbdb22bdbfa292b-25200448170eafe668df",
+          "file": "S8.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1539,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n    - button \"Create\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Studio curator\n  - heading \"Panorama\" [level=1]\n  - text: Draft · Version 1\n  - paragraph: 2027-01-01 — 2027-06-30\n  - heading \"Exhibition notes\" [level=2]\n  - button \"Refresh\"\n  - textbox \"Notes\":\n    - /placeholder: \"\"\n  - button \"Save notes\"\n  - button \"Browse catalog\"\n  - button \"Submit for approval\"\n  - button \"Gallery A · 500\"\n  - button \"Gallery B · 0\"\n  - group \"F-000001\":\n    - text: F-000001 —\n    - button \"Edit\"\n    - button \"Up\" [disabled]\n    - button \"Down\"\n  - group \"F-000002\":\n    - text: F-000002 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000003\":\n    - text: F-000003 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000004\":\n    - text: F-000004 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000005\":\n    - text: F-000005 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000006\":\n    - text: F-000006 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000007\":\n    - text: F-000007 —\n    - button \"Edit\"\n    - button \"Up\"\n    - button \"Down\"\n  - group \"F-000008\":\n    - text: F-000008 —\n    - button \"Edit\"\n    - button \"Up\"\n  \n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:46.515Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2f125fbdb22bdbfa292b-c2ef32e72e3a2a762f2e",
+          "file": "S8.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    },
+    {
+      "title": "S9.spec.js",
+      "file": "S9.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 555,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Overview viewer\n  - heading \"Overview\" [level=1]\n  - heading \"Exhibitions by status\" [level=2]\n  - button \"Draft · 28\"\n  - button \"Submitted · 4\"\n  - button \"Approved · 1\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:20:39.543Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "69f489e19705d8743e92-f1826e71fc5ca54c2c1a",
+          "file": "S9.spec.js",
+          "line": 1,
+          "column": 79
+        },
+        {
+          "title": "S9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 643,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "overflow []\n"
+                    },
+                    {
+                      "text": "- banner:\n  - text: Folio\n  - navigation:\n    - button \"Catalog\"\n    - button \"Exhibitions\"\n    - button \"Overview\"\n  - button \"Search ⌘K\"\n  - button \"Sign out\"\n- main:\n  - text: Exhibition studio / Overview viewer\n  - heading \"Overview\" [level=1]\n  - heading \"Exhibitions by status\" [level=2]\n  - button \"Draft · 31\"\n  - button \"Submitted · 3\"\n  - button \"Approved · 2\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T20:21:48.079Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "69f489e19705d8743e92-1fdf474bbc9a9656a327",
+          "file": "S9.spec.js",
+          "line": 1,
+          "column": 79
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T20:19:29.200Z",
+    "duration": 139644.076,
+    "expected": 40,
+    "skipped": 0,
+    "unexpected": 12,
+    "flaky": 0
+  }
+}

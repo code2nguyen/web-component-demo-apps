@@ -1,0 +1,14 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-folio-v1-codex-docs-20261212195644-017ef2@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+[WebServer] (node:44854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 12/Dec/2026:20:41:29 +0000: Starting PostgREST 13.0.7...
+[WebServer] postgrest: Network.Socket.bind: resource busy (Address in use)
+[WebServer] SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.

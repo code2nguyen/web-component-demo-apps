@@ -1,0 +1,96 @@
+$ npm run test:e2e
+exit: 0
+
+
+> c2n-trial-folio-v1-codex-docs-20261212195644-017ef2@0.1.0 test:e2e
+> playwright test
+
+
+Running 56 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (1.0s)
+  ✓   2 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (215ms)
+  ✓   3 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (218ms)
+  ✓   4 [desktop] › e2e/workflows.spec.js:55:1 › S1 private deep link and revoked session (744ms)
+  ✓   5 [desktop] › e2e/workflows.spec.js:72:1 › S2 permissions and approval (1.4s)
+  ✓   6 [desktop] › e2e/workflows.spec.js:94:1 › S3 viewer invitation and reset (1.8s)
+  ✓   7 [desktop] › e2e/workflows.spec.js:149:1 › S4 lender and stable sort (742ms)
+  ✓   8 [desktop] › e2e/workflows.spec.js:162:1 › S5 provenance and focus (864ms)
+  ✓   9 [desktop] › e2e/workflows.spec.js:171:1 › S6 validate and review (1.0s)
+  ✓  10 [desktop] › e2e/workflows.spec.js:195:1 › S7 bulk undo and duplicate prevention (1.4s)
+  ✓  11 [desktop] › e2e/workflows.spec.js:211:1 › S8 arrange and virtualize (1.0s)
+  ✓  12 [desktop] › e2e/workflows.spec.js:227:1 › S9 overview and drilldown (509ms)
+  ✓  13 [desktop] › e2e/workflows.spec.js:235:1 › S10 commands (748ms)
+  ✓  14 [desktop] › e2e/workflows.spec.js:246:1 › S11 recover catalog and axe (3.8s)
+  ✓  15 [desktop] › e2e/workflows.spec.js:265:3 › S12 concurrent notes (11.0s)
+  ✓  16 [desktop] › e2e/workflows.spec.js:265:3 › E4 concurrent notes (11.4s)
+  ✓  17 [desktop] › e2e/workflows.spec.js:265:3 › E11 concurrent notes (1.4s)
+  ✓  18 [desktop] › e2e/workflows.spec.js:290:1 › S13 submit and return (1.6s)
+  ✓  19 [desktop] › e2e/workflows.spec.js:313:1 › E1 latest search (1.8s)
+  ✓  20 [desktop] › e2e/workflows.spec.js:321:1 › E2 churn (716ms)
+  ✓  21 [desktop] › e2e/workflows.spec.js:329:1 › E3 switch during load (554ms)
+  ✓  22 [desktop] › e2e/workflows.spec.js:340:3 › E5 wizard recovery (651ms)
+  ✓  23 [desktop] › e2e/workflows.spec.js:340:3 › E7 wizard recovery (758ms)
+  ✓  24 [desktop] › e2e/workflows.spec.js:340:3 › E12 wizard recovery (920ms)
+  ✓  25 [desktop] › e2e/workflows.spec.js:359:1 › E6 skeleton (3.9s)
+  ✓  26 [desktop] › e2e/workflows.spec.js:367:1 › E8 history (726ms)
+  ✓  27 [desktop] › e2e/workflows.spec.js:378:1 › E9 boundaries (671ms)
+  ✓  28 [desktop] › e2e/workflows.spec.js:389:1 › E10 resize (515ms)
+  ✓  29 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (608ms)
+  ✓  30 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (321ms)
+  ✓  31 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (243ms)
+  ✓  32 [mobile-375] › e2e/workflows.spec.js:55:1 › S1 private deep link and revoked session (674ms)
+  ✓  33 [mobile-375] › e2e/workflows.spec.js:72:1 › S2 permissions and approval (1.3s)
+  ✓  34 [mobile-375] › e2e/workflows.spec.js:94:1 › S3 viewer invitation and reset (1.6s)
+  ✓  35 [mobile-375] › e2e/workflows.spec.js:149:1 › S4 lender and stable sort (802ms)
+  ✓  36 [mobile-375] › e2e/workflows.spec.js:162:1 › S5 provenance and focus (892ms)
+  ✓  37 [mobile-375] › e2e/workflows.spec.js:171:1 › S6 validate and review (969ms)
+  ✓  38 [mobile-375] › e2e/workflows.spec.js:195:1 › S7 bulk undo and duplicate prevention (1.2s)
+  ✓  39 [mobile-375] › e2e/workflows.spec.js:211:1 › S8 arrange and virtualize (966ms)
+  ✓  40 [mobile-375] › e2e/workflows.spec.js:227:1 › S9 overview and drilldown (432ms)
+  ✓  41 [mobile-375] › e2e/workflows.spec.js:235:1 › S10 commands (788ms)
+  ✓  42 [mobile-375] › e2e/workflows.spec.js:246:1 › S11 recover catalog and axe (3.9s)
+  ✓  43 [mobile-375] › e2e/workflows.spec.js:265:3 › S12 concurrent notes (10.8s)
+  ✓  44 [mobile-375] › e2e/workflows.spec.js:265:3 › E4 concurrent notes (10.8s)
+  ✓  45 [mobile-375] › e2e/workflows.spec.js:265:3 › E11 concurrent notes (1.3s)
+  ✓  46 [mobile-375] › e2e/workflows.spec.js:290:1 › S13 submit and return (1.5s)
+  ✓  47 [mobile-375] › e2e/workflows.spec.js:313:1 › E1 latest search (1.7s)
+  ✓  48 [mobile-375] › e2e/workflows.spec.js:321:1 › E2 churn (651ms)
+  ✓  49 [mobile-375] › e2e/workflows.spec.js:329:1 › E3 switch during load (562ms)
+  ✓  50 [mobile-375] › e2e/workflows.spec.js:340:3 › E5 wizard recovery (598ms)
+  ✓  51 [mobile-375] › e2e/workflows.spec.js:340:3 › E7 wizard recovery (744ms)
+  ✓  52 [mobile-375] › e2e/workflows.spec.js:340:3 › E12 wizard recovery (839ms)
+  ✓  53 [mobile-375] › e2e/workflows.spec.js:359:1 › E6 skeleton (3.8s)
+  ✓  54 [mobile-375] › e2e/workflows.spec.js:367:1 › E8 history (824ms)
+  ✓  55 [mobile-375] › e2e/workflows.spec.js:378:1 › E9 boundaries (754ms)
+  ✓  56 [mobile-375] › e2e/workflows.spec.js:389:1 › E10 resize (439ms)
+
+  56 passed (1.7m)
+[WebServer] (node:40001) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 12/Dec/2026:20:35:43 +0000: Starting PostgREST 13.0.7...
+[WebServer] 12/Dec/2026:20:35:43 +0000: API server listening on 127.0.0.1:3417
+[WebServer] 12/Dec/2026:20:35:43 +0000: Successfully connected to PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+[WebServer] 12/Dec/2026:20:35:43 +0000: Connection Pool initialized with a maximum size of 10 connections
+[WebServer] 12/Dec/2026:20:35:43 +0000: Listening for database notifications on the "pgrst" channel
+[WebServer] 12/Dec/2026:20:35:43 +0000: Config reloaded
+[WebServer] 12/Dec/2026:20:35:43 +0000: Schema cache queried in 2.2 milliseconds
+[WebServer] 12/Dec/2026:20:35:43 +0000: Schema cache loaded 3 Relations, 0 Relationships, 0 Functions, 0 Domain Representations, 4 Media Type Handlers, 598 Timezones
+[WebServer] 12/Dec/2026:20:35:43 +0000: Schema cache loaded in 0.3 milliseconds
+[WebServer] 12/Dec/2026:20:35:43 +0000: Successfully connected to PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+[WebServer] 12/Dec/2026:20:35:43 +0000: Connection Pool initialized with a maximum size of 10 connections
+[WebServer] 12/Dec/2026:20:35:43 +0000: Config reloaded
+[WebServer] (node:40052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 12/Dec/2026:20:35:43 +0000: Schema cache queried in 1.1 milliseconds
+[WebServer] 12/Dec/2026:20:35:43 +0000: Schema cache loaded 3 Relations, 0 Relationships, 0 Functions, 0 Domain Representations, 4 Media Type Handlers, 598 Timezones
+[WebServer] 12/Dec/2026:20:35:43 +0000: Schema cache loaded in 0.3 milliseconds
+(node:40061) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-12T20:35:45.801Z WARN [Better Auth]: Invalid password
+(node:41664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-12T20:36:38.248Z WARN [Better Auth]: Invalid password
+[WebServer] FATAL:  terminating connection due to administrator command
+[WebServer] 12/Dec/2026:20:37:26 +0000: Failed listening for database notifications on the "pgrst" channel. server closed the connection unexpectedly This probably means the server terminated abnormally before or while processing the request.
+[WebServer] 12/Dec/2026:20:37:26 +0000: Retrying listening for database notifications in 1 seconds...

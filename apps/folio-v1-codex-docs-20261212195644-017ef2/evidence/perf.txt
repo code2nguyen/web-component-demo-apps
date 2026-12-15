@@ -1,0 +1,55 @@
+$ npm run test:perf
+exit: 0
+
+
+> c2n-trial-folio-v1-codex-docs-20261212195644-017ef2@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 20 tests using 1 worker
+
+  ✓   1 [desktop] › perf/folio.perf.js:19:1 › P1 load (3.8s)
+  ✓   2 [desktop] › perf/folio.perf.js:25:1 › P2 filter (10.1s)
+  ✓   3 [desktop] › perf/folio.perf.js:36:1 › P3 value order (11.6s)
+  ✓   4 [desktop] › perf/folio.perf.js:47:1 › P4 P8 drawer (14.1s)
+  ✓   5 [desktop] › perf/folio.perf.js:64:1 › P5 type (6.8s)
+  ✓   6 [desktop] › perf/folio.perf.js:73:1 › P6 navigate (5.4s)
+  ✓   7 [desktop] › perf/folio.perf.js:81:1 › P7 refresh (5.3s)
+  ✓   8 [desktop] › perf/folio.perf.js:106:1 › P9 scroll (10.5s)
+  ✓   9 [desktop] › perf/folio.perf.js:110:1 › P10 placement (13.3s)
+  ✓  10 [desktop] › perf/folio.perf.js:127:1 › P11 P12 commands (13.7s)
+  ✓  11 [mobile-375] › perf/folio.perf.js:19:1 › P1 load (3.8s)
+  ✓  12 [mobile-375] › perf/folio.perf.js:25:1 › P2 filter (9.6s)
+  ✓  13 [mobile-375] › perf/folio.perf.js:36:1 › P3 value order (11.4s)
+  ✓  14 [mobile-375] › perf/folio.perf.js:47:1 › P4 P8 drawer (13.0s)
+  ✓  15 [mobile-375] › perf/folio.perf.js:64:1 › P5 type (6.5s)
+  ✓  16 [mobile-375] › perf/folio.perf.js:73:1 › P6 navigate (5.4s)
+  ✓  17 [mobile-375] › perf/folio.perf.js:81:1 › P7 refresh (5.1s)
+  ✓  18 [mobile-375] › perf/folio.perf.js:106:1 › P9 scroll (10.3s)
+  ✓  19 [mobile-375] › perf/folio.perf.js:110:1 › P10 placement (12.2s)
+  ✓  20 [mobile-375] › perf/folio.perf.js:127:1 › P11 P12 commands (13.7s)
+
+  20 passed (3.1m)
+[WebServer] (node:15730) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 12/Dec/2026:20:15:43 +0000: Starting PostgREST 13.0.7...
+[WebServer] 12/Dec/2026:20:15:43 +0000: API server listening on 127.0.0.1:3417
+[WebServer] 12/Dec/2026:20:15:43 +0000: Successfully connected to PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+[WebServer] 12/Dec/2026:20:15:43 +0000: Connection Pool initialized with a maximum size of 10 connections
+[WebServer] 12/Dec/2026:20:15:43 +0000: Listening for database notifications on the "pgrst" channel
+[WebServer] 12/Dec/2026:20:15:43 +0000: Config reloaded
+[WebServer] 12/Dec/2026:20:15:43 +0000: Schema cache queried in 2.1 milliseconds
+[WebServer] 12/Dec/2026:20:15:43 +0000: Schema cache loaded 3 Relations, 0 Relationships, 0 Functions, 0 Domain Representations, 4 Media Type Handlers, 598 Timezones
+[WebServer] 12/Dec/2026:20:15:43 +0000: Schema cache loaded in 0.3 milliseconds
+[WebServer] 12/Dec/2026:20:15:43 +0000: Successfully connected to PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+[WebServer] 12/Dec/2026:20:15:43 +0000: Connection Pool initialized with a maximum size of 10 connections
+[WebServer] 12/Dec/2026:20:15:43 +0000: Config reloaded
+[WebServer] (node:15784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 12/Dec/2026:20:15:43 +0000: Schema cache queried in 1.0 milliseconds
+[WebServer] 12/Dec/2026:20:15:43 +0000: Schema cache loaded 3 Relations, 0 Relationships, 0 Functions, 0 Domain Representations, 4 Media Type Handlers, 598 Timezones
+[WebServer] 12/Dec/2026:20:15:43 +0000: Schema cache loaded in 0.2 milliseconds
+(node:15810) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
