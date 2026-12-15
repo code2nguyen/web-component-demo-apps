@@ -15,7 +15,13 @@ test('E6 placeholders show at once on a slow network and nothing jumps', async (
   const shot = n => page.screenshot({ path: `../review/screenshots/E6-${testInfo.project.name}-${n}.png` })
   await page.goto('/queue')
   await page.waitForTimeout(600)
-  results.queueSkeleton = await hasSkeleton(page) || await page.locator('c2-group-table').evaluate(t => !!t.shadowRoot.querySelector('c2-skeleton'))
+  // (a) A cold load on a slow network: something content-shaped (frame + placeholders) must be on screen at once.
+  results.queueSkeletonAt600ms = await hasSkeleton(page)
+  results.frameAt600ms = await page.evaluate(() => !!document.querySelector('c2-app-shell'))
+  await shot('00-queue-cold-600ms')
+  // (b) The queue itself shows skeleton rows/groups (not a spinner) before its data arrives.
+  await expect.poll(() => hasSkeleton(page), { timeout: 5000 }).toBe(true).catch(() => {})
+  results.queueSkeleton = await hasSkeleton(page) && !(await page.getByTestId('row-total').isVisible().catch(() => false))
   await shot('01-queue-loading')
   await expect(page.getByTestId('row-total')).toBeVisible({ timeout: 15000 })
   // Change a filter: controls stay responsive.
@@ -44,6 +50,7 @@ test('E6 placeholders show at once on a slow network and nothing jumps', async (
   await note(testInfo, { step: 'E6 placeholders', results })
   expect(results.switchMs).toBeLessThan(1000)
   expect.soft(results.queueSkeleton, 'queue shows skeleton rows while loading').toBe(true)
+  expect.soft(results.frameAt600ms && results.queueSkeletonAt600ms, 'cold load on a slow network shows the frame and placeholders at once (not a blank page)').toBe(true)
   expect(results.drawerSkeleton, 'drawer placeholders').toBe(true)
   expect(results.routingSkeleton, 'routing placeholders').toBe(true)
   expect(results.handbookSkeleton, 'handbook placeholders').toBe(true)

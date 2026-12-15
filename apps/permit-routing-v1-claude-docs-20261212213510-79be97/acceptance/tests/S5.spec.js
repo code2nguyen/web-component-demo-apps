@@ -19,7 +19,8 @@ test.describe('S5 queue', () => {
     const table = page.locator('c2-group-table')
     await expect(table).toHaveAttribute('loading', '')
     await page.screenshot({ path: `../review/screenshots/S5-${testInfo.project.name}-01-loading.png` })
-    const skeletonShown = await table.evaluate(t => !!t.shadowRoot.querySelector('c2-skeleton, [part*="skeleton"], [class*="skeleton"]'))
+    // Placeholders inside the table: its shadow root or content slotted into it (e.g. slot="loading"), visible on screen.
+    const skeletonShown = await table.evaluate(t => [...t.shadowRoot.querySelectorAll('c2-skeleton, [part*="skeleton"]'), ...t.querySelectorAll('c2-skeleton')].some(el => el.getClientRects().length && el.getBoundingClientRect().width > 0))
     await note(testInfo, { step: 'loading placeholder', skeletonShown })
     expect.soft(skeletonShown, 'row placeholders (skeleton) while loading, not only a spinner').toBe(true)
     await expect(table).not.toHaveAttribute('loading', '', { timeout: 10000 })
@@ -110,11 +111,21 @@ test.describe('S5 queue', () => {
     const longRow = api.rows.reduce((a, b) => (b.applicant_name?.length ?? 0) > (a.applicant_name?.length ?? 0) ? b : a)
     await search.fill(longRow.reference)
     await expect.poll(async () => (await queueState(page)).rows.length).toBe(1)
-    const cell = table.locator(`[data-row-key="${longRow.id}"] [part~="cell-applicant_name"] span[title]`)
-    await expect(cell).toHaveAttribute('title', longRow.applicant_name)
-    await cell.hover()
+    // The full value must stay reachable: a c2-tooltip (hover and focus) or, at least, a title attribute.
+    const cellRoot = table.locator(`[data-row-key="${longRow.id}"] [part~="cell-applicant_name"]`)
+    const tip = cellRoot.locator('c2-tooltip')
+    const mechanism = (await tip.count()) ? 'c2-tooltip' : (await cellRoot.locator('[title]').count()) ? 'title attribute only' : 'none'
+    expect(mechanism, 'truncated applicant name has a way to read the full value').not.toBe('none')
+    await cellRoot.locator('.cell, span').first().hover()
+    if (mechanism === 'c2-tooltip') {
+      await expect(tip.first()).toHaveAttribute('open', '', { timeout: 3000 })
+      const tipText = await tip.first().evaluate(el => [el.textContent, el.getAttribute('content'), el.getAttribute('text'), el.shadowRoot?.textContent, el.closest('[data-tooltip]')?.getAttribute('data-tooltip')].filter(Boolean).join(' '))
+      expect(tipText.replace(/\s+/g, ' '), 'tooltip carries the full applicant name').toContain(longRow.applicant_name.replace(/\s+/g, ' ').trim())
+    } else {
+      await expect(cellRoot.locator('[title]').first()).toHaveAttribute('title', longRow.applicant_name)
+    }
     await snap(page, testInfo, 'S5', '05-truncated-name')
-    await note(testInfo, { step: 'truncated applicant', mechanism: 'title attribute only (no c2-tooltip / c2-truncate in queue cells)', length: longRow.applicant_name.length })
+    await note(testInfo, { step: 'truncated applicant', mechanism, length: longRow.applicant_name.length })
 
     // 5. Empty result, then a failing request and retry.
     await search.fill('zzzz-no-such-application-qq')

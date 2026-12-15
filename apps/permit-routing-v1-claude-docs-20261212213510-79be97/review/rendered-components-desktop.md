@@ -47,7 +47,7 @@
 | c2-select | queue, queue-selected, drawer, drawer-Documents |
 | c2-sheet | drawer, drawer-Documents, drawer-Handbook, drawer-Activity |
 | c2-side-nav | queue, queue-selected, drawer, drawer-Documents |
-| c2-skeleton | reviewer-edit-forbidden |
+| c2-skeleton | queue, queue-selected, drawer, drawer-Documents |
 | c2-split-panel | handbook-read, inbox, routing-edit, inspector |
 | c2-stat | insights, insights-period |
 | c2-status-light | queue, queue-selected, drawer, drawer-Documents |
@@ -57,7 +57,7 @@
 | c2-tabs | drawer, drawer-Documents, drawer-Handbook, drawer-Activity |
 | c2-text-field | new-application, new-application-dirty, account, account-toast |
 | c2-textarea | queue, queue-selected, drawer, drawer-Documents |
-| c2-timeline | drawer, drawer-Documents, drawer-Handbook, drawer-Activity |
+| c2-timeline | drawer-Activity, refusal-dialog |
 | c2-toast | account-toast |
 | c2-toggletip | insights, insights-period, inspector |
 | c2-tooltip | queue, queue-selected, drawer, drawer-Documents |

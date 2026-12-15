@@ -3,16 +3,60 @@
   "trialId": "permit-routing-v1-claude-docs-20261212213510-79be97",
   "round": 2,
   "reviewer": {
-    "agent": "TODO: subagent c2n-product-owner, or self",
-    "independent": false
+    "agent": "subagent c2n-product-owner",
+    "independent": true
   },
   "blind": {
     "readDeveloperTests": false,
-    "note": "Acceptance tests were written from case.json without reading the developer tests"
+    "note": "Acceptance tests were written from case.json (and the README for run instructions) without reading the developer tests or their output; REPORT.md component-selection and skill/MCP sections were read only after the blind tests."
   },
   "cleanCheckout": {
-    "path": null,
-    "commands": []
+    "path": "/tmp/c2n-review-permit-routing-v1-claude-docs-20261212213510-79be97-48da50",
+    "commands": [
+      {
+        "command": "npm install",
+        "exitCode": 0,
+        "log": "review/npm-install.log"
+      },
+      {
+        "command": "cp .env.example .env",
+        "exitCode": 0,
+        "log": "review/clean-checkout-env.log"
+      },
+      {
+        "command": "npm run dev",
+        "exitCode": 0,
+        "log": "review/dev.log",
+        "notes": "PostgreSQL 16 cluster, MailDev, migrations, seed (300 applications); /api/health {\"status\":\"ok\",\"database\":true,\"email\":true}; stopped after the check"
+      },
+      {
+        "command": "npm run serve:e2e",
+        "exitCode": 0,
+        "log": "review/serve-e2e-final.log",
+        "notes": "production build on http://127.0.0.1:4173, DB reset to seed; used for the acceptance run"
+      },
+      {
+        "command": "SEED_MODE=perf npm run serve:e2e (README: performance dataset, 5,000 applications)",
+        "exitCode": 0,
+        "log": "review/serve-e2e-perf.log"
+      },
+      {
+        "command": "cd acceptance && npm install && ACCEPTANCE_BASE_URL=http://127.0.0.1:4173 npx playwright test",
+        "exitCode": 1,
+        "log": "review/acceptance-run.log",
+        "notes": "failures are the defects listed in failedCriteria"
+      },
+      {
+        "command": "C2N_PERF_JSON=../review/perf.jsonl npx playwright test tests/performance.spec.js --project=desktop",
+        "exitCode": 0,
+        "log": "review/perf-run.log"
+      },
+      {
+        "command": "node tools/trial.mjs perf-check <id> --file review/perf.jsonl",
+        "exitCode": 1,
+        "log": "review/perf-check.txt"
+      }
+    ]
   },
   "scenarios": [
     {
@@ -21,117 +65,176 @@
         "R1",
         "R9"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S1-desktop-03-mouse-edits.png",
+        "review/screenshots/S1-mobile-375-07-second-context-375.png",
+        "review/centerpieces.md"
+      ],
+      "notes": "Mouse, keyboard and touch editing, validation and publish, reload persistence, reviewer read-only; desktop and 375px. Axe/a11y findings are recorded under the accessibility check."
     },
     {
       "id": "S2",
       "requirementIds": [
         "R2"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S2-desktop-03-sla-error.png",
+        "review/screenshots/S2-desktop-06-new-schema-field.png"
+      ],
+      "notes": "Team type-ahead, target 0-365 enforced, toggletip help, unsaved warning, new schema property renders."
     },
     {
       "id": "S3",
       "requirementIds": [
         "R3"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S3-desktop-02-toolbar.png",
+        "review/screenshots/S3-mobile-375-03-after-reload.png"
+      ],
+      "notes": "Shortcuts, slash menu, touch format bar, autosave, outline, publish, reviewer read-only, drawer section."
     },
     {
       "id": "S4",
       "requirementIds": [
         "R4"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S4-desktop-02-dragged-to-top.png",
+        "review/screenshots/S4-desktop-03-remove-confirm.png"
+      ],
+      "notes": "Add, rename, drag and keyboard reorder with announcements, popconfirm remove, reviewer checklist order."
     },
     {
       "id": "S5",
       "requirementIds": [
         "R5"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S5-desktop-01-loading.png",
+        "review/screenshots/S5-mobile-375-01-loading.png",
+        "review/screenshots/S5-desktop-05-truncated-name.png"
+      ],
+      "notes": "Round 2: skeleton group bands and rows while loading; truncated names open a c2-tooltip with the full value; no axe violations on the queue. Search, filters/chips, sort, empty/error/retry and refresh all pass."
     },
     {
       "id": "S6",
       "requirementIds": [
         "R6"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S6-desktop-02-address-japan.png",
+        "review/screenshots/S6-desktop-01-error-summary.png",
+        "review/screenshots/S6-desktop-06-leave-warning.png"
+      ],
+      "notes": "Address parts follow the country, date fields name the month, euros, phone, error summary, leave warning, created application opens. Only soft failure: axe (counted under accessibility)."
     },
     {
       "id": "S7",
       "requirementIds": [
         "R7"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S7-desktop-02-undo-toast.png",
+        "review/screenshots/S7-desktop-05-bulk-rollback.png",
+        "review/screenshots/S7-desktop-06-activity.png"
+      ],
+      "notes": "Drawer, checklist ticks persist, assignee, route with undo, refusal reason required, bulk move and rollback, activity. Round 2: no axe violations in the drawer."
     },
     {
       "id": "S8",
       "requirementIds": [
         "R8"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S8-desktop-03-range-table.png",
+        "review/screenshots/S8-desktop-05-week-queue.png",
+        "review/screenshots/S8-desktop-06-empty.png"
+      ],
+      "notes": "Chart/stats/table agree with the API, range change, keyboard week cursor and drill-down, empty period. Only soft failure: axe (counted under accessibility)."
     },
     {
       "id": "S9",
       "requirementIds": [
         "R9"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S9-desktop-01-nav-queue.png",
+        "review/screenshots/S9-mobile-375-01-nav-queue.png",
+        "review/screenshots/S9-desktop-03-vietnamese.png"
+      ],
+      "notes": "Side nav on desktop, bottom nav at 375px, breadcrumb, locale switch to Vietnamese formats dates, notification choices persist across contexts. Only soft failure: axe (counted under accessibility)."
     },
     {
       "id": "S10",
       "requirementIds": [
         "R10"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/api-auth-desktop.txt",
+        "review/api-auth-mobile-375.txt",
+        "review/screenshots/S10-desktop-05-revoke-confirm.png"
+      ],
+      "notes": "Wrong password error, reveal, session survives reload, sign-out and Back, password change, revoke other session, 401/403 by API."
     },
     {
       "id": "S11",
       "requirementIds": [
         "R11"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/maildev-desktop.json",
+        "review/maildev-mobile-375.json",
+        "review/screenshots/S11-desktop-01-inbox.png"
+      ],
+      "notes": "Publication and assignment emails captured by MailDev with type, version and link; inbox unread count and mark read."
     },
     {
       "id": "E1",
       "requirementIds": [
         "R5"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E1-desktop-final.png"
+      ],
+      "notes": "Out-of-order search responses never overwrite newer results."
     },
     {
       "id": "E2",
       "requirementIds": [
         "R5"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E2-desktop-after-reload.png",
+        "review/screenshots/E2-mobile-375-after-reload.png"
+      ],
+      "notes": "Round 2: rows, counts, open groups, sort indicator and URL match before and after reload."
     },
     {
       "id": "E3",
@@ -139,9 +242,12 @@
         "R1",
         "R5"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E3-desktop-routing-after-release.png"
+      ],
+      "notes": "Switching to a routing while the queue loads shows no stale data or errors."
     },
     {
       "id": "E4",
@@ -149,9 +255,12 @@
         "R5",
         "R7"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E4-desktop-after-refresh.png"
+      ],
+      "notes": "30-second refresh keeps selection, typed text, focus, collapsed groups and scroll; moved application shows in its new group."
     },
     {
       "id": "E5",
@@ -160,9 +269,13 @@
         "R6",
         "R7"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E5-desktop-published-once.png",
+        "review/maildev-desktop.json"
+      ],
+      "notes": "Double register, double Enter on a move and double publish write once (one email)."
     },
     {
       "id": "E6",
@@ -172,9 +285,15 @@
         "R5",
         "R7"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/R2-E6-desktop-00-first-700ms.png",
+        "review/screenshots/E6-desktop-00-queue-cold-600ms.png",
+        "review/screenshots/E6-mobile-375-00-queue-cold-600ms.png",
+        "review/screenshots/E6-desktop-01-queue-loading.png"
+      ],
+      "notes": "Round 2: the queue skeleton is fixed, and the drawer, routing and handbook skeletons are fine with nothing jumping. But with every API call delayed 2.5 s, a cold load shows a completely blank page (empty #app) until /api/me answers (~2.6 s): no frame, progress or placeholders \"at once\" (desktop and 375px)."
     },
     {
       "id": "E7",
@@ -183,9 +302,13 @@
         "R3",
         "R7"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E7-desktop-01-draft-not-saved.png",
+        "review/screenshots/E7-desktop-03-bulk-timeout.png"
+      ],
+      "notes": "Failed saves keep edits and say so; retry applies once."
     },
     {
       "id": "E8",
@@ -194,9 +317,13 @@
         "R5",
         "R7"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E8-desktop-01-back-drawer.png",
+        "review/screenshots/E8-desktop-03-reload.png"
+      ],
+      "notes": "Back/Forward/reload restore drawer and queue state from the URL."
     },
     {
       "id": "E9",
@@ -205,9 +332,13 @@
         "R5",
         "R6"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E9-desktop-01-empty.png",
+        "review/screenshots/E9-desktop-02-boundary-drawer.png"
+      ],
+      "notes": "Empty and single results, 0/365 target bounds, extreme declared values and 29 Feb dates."
     },
     {
       "id": "E10",
@@ -216,143 +347,208 @@
         "R7",
         "R9"
       ],
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E10-mobile-375-03-drawer-longest-375.png",
+        "review/screenshots/E10-desktop-02-team-combobox-375.png"
+      ],
+      "notes": "Longest values at 375px, team combobox, resize with the drawer open."
     }
   ],
   "requirements": [
     {
       "id": "R1",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/centerpieces.md",
+        "review/screenshots/S1-desktop-06-published.png",
+        "review/screenshots/E6-desktop-04-routing-loading.png"
+      ],
+      "notes": "The routing behaviour itself passes (S1, E3, E5, E7, E8, E10). It is marked fail only because edge case E6, which covers R1, R3, R5 and R7, fails (blank page on a cold slow load before the session check returns); the routing skeleton in E6 is fine."
     },
     {
       "id": "R2",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/screenshots/S2-desktop-01-inspector.png",
+        "review/screenshots/S2-desktop-06-new-schema-field.png"
+      ],
       "notes": ""
     },
     {
       "id": "R3",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/centerpieces.md",
+        "review/screenshots/S3-desktop-03-after-reload.png",
+        "review/screenshots/E6-desktop-05-handbook-loading.png"
+      ],
+      "notes": "The handbook behaviour itself passes (S3, E7). It is marked fail only because covering edge case E6 fails (blank page on a cold slow load); the handbook skeleton in E6 is fine."
     },
     {
       "id": "R4",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/screenshots/S4-desktop-02-dragged-to-top.png",
+        "review/screenshots/S4-desktop-05-reviewer-checklist.png"
+      ],
       "notes": ""
     },
     {
       "id": "R5",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S5-desktop-01-loading.png",
+        "review/screenshots/E2-desktop-after-reload.png",
+        "review/screenshots/E6-desktop-00-queue-cold-600ms.png"
+      ],
+      "notes": "Round 2: S5, E1-E4 and E8-E9 pass (skeletons, sort restore and due dates are fixed). Fails only through E6: a cold load on a slow network is blank until the session check returns."
     },
     {
       "id": "R6",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/screenshots/S6-desktop-02-address-japan.png",
+        "review/screenshots/S6-desktop-04-filled.png"
+      ],
       "notes": ""
     },
     {
       "id": "R7",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/screenshots/S7-desktop-02-undo-toast.png",
+        "review/screenshots/S7-desktop-05-bulk-rollback.png",
+        "review/screenshots/E6-desktop-03-drawer-loading.png"
+      ],
+      "notes": "The drawer and routing of applications pass (S7, E4, E5, E7, E8, E10). It is marked fail only because covering edge case E6 fails (blank page on a cold slow load); the drawer skeleton in E6 is fine."
     },
     {
       "id": "R8",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/screenshots/S8-desktop-03-range-table.png",
+        "review/screenshots/S8-desktop-05-week-queue.png"
+      ],
+      "notes": "Minor: drill-down chip shows raw ISO dates."
     },
     {
       "id": "R9",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/screenshots/S9-mobile-375-01-nav-queue.png",
+        "review/screenshots/S1-mobile-375-07-second-context-375.png",
+        "review/screenshots/S3-mobile-375-02-toolbar.png"
+      ],
+      "notes": "All journeys complete at 375px without horizontal scrolling. Minor: canvas toolbar covers the top row of steps at 375px."
     },
     {
       "id": "R10",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/api-auth-desktop.txt",
+        "review/screenshots/S10-desktop-01-wrong-password.png"
+      ],
+      "notes": "Round 2: Enter submits sign-in."
     },
     {
       "id": "R11",
       "priority": "must",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/maildev-desktop.json",
+        "review/screenshots/S11-desktop-01-inbox.png"
+      ],
       "notes": ""
     }
   ],
   "baseline": [
     {
       "item": "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/dev.log"
+      ],
       "notes": ""
     },
     {
       "item": "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md"
+      ],
       "notes": ""
     },
     {
       "item": "Configuration from environment variables, with every variable and its local default in .env.example",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md"
+      ],
       "notes": ""
     },
     {
       "item": "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/dev.log"
+      ],
+      "notes": "No containerized services: PostgreSQL 16 runs as a local cluster process and MailDev from npm, both started by npm run dev; no compose file needed."
     },
     {
       "item": "A health endpoint reporting database and service connectivity",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/dev.log"
+      ],
       "notes": ""
     },
     {
       "item": "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md"
+      ],
       "notes": ""
     },
     {
       "item": "Server-side input validation, security headers and rate limiting on sign-in",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md"
+      ],
       "notes": ""
     },
     {
       "item": "README.md with prerequisites, setup, run, seed, test and reset instructions",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/dev.log"
+      ],
       "notes": ""
     },
     {
       "item": "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md"
+      ],
       "notes": ""
     }
   ],
@@ -360,126 +556,216 @@
     {
       "id": "clean-checkout",
       "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/npm-install.log",
+        "review/dev.log",
+        "review/serve-e2e-final.log",
+        "review/serve-e2e-perf.log"
+      ],
+      "notes": "README alone was enough: npm install, cp .env.example .env, npm run dev (PG cluster, MailDev, migrations, seed, health ok); serve:e2e and SEED_MODE=perf as documented."
     },
     {
       "id": "library-use",
       "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md"
+      ],
+      "notes": "better-auth, node-pg-migrate, pg, nodemailer, maildev, Fastify helmet/csrf/rate-limit/JSON Schema; custom code is small and justified in ai.json.customImplementations."
     },
     {
       "id": "component-selection",
       "text": "Suitable specialized c2n controls are used and exercised. The reviewer verifies and documents exceptions against the pinned component catalog.",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/rendered-components-desktop.md"
+      ],
+      "notes": "Specialised controls used throughout; c2-choice-matrix for notification choices is a better fit than the declared c2-switch. Minor: queue cell truncation uses a native title attribute."
     },
     {
       "id": "component-coverage",
       "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md. Each ui.surfaces entry exists as described and uses its declared components; the application frame and page layouts are c2n layout and navigation components, not hand-written header, nav, aside or div grids, and each ai.json nativeElements justification reproduces",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/component-coverage.md",
+        "review/rendered-components-desktop.md",
+        "review/rendered-components-mobile-375.md"
+      ],
+      "notes": "All 40 declared components render and their specialised behaviour is exercised; layout/navigation are c2n; nativeElements reproduce; no componentFallbacks. discoveryReview: c2-side-nav found-rejected supported (catalog calls it a layout shell), c2-popconfirm not-searched recorded honestly, c2-tooltip found-rejected partially supported (queue cells still use title)."
     },
     {
       "id": "centerpieces",
       "text": "Each centerpiece screen is built around its component and its signature interactions work end to end with the keyboard, touch and at 375px: create, edit, move or connect, undo where offered, and the result persists after reload through the backend. A centerpiece reduced to a read-only or decorative widget fails. Record each with the journey and screenshots in review/centerpieces.md",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/centerpieces.md",
+        "review/screenshots/S1-desktop-03-mouse-edits.png",
+        "review/screenshots/S3-mobile-375-02-toolbar.png"
+      ],
+      "notes": "Flow and page editor fully editable by mouse, keyboard and touch at desktop and 375px; persist after reload. Canvas has no undo (not required; deletes are confirmed)."
     },
     {
       "id": "experience-moments",
       "text": "Every moment in case ui.experience is reproduced in the running app, at desktop and 375px, with the chaos helpers where it needs a slow, empty or failing response (loading, empty and failed views, a destructive action, unsaved edits, an icon-only control, truncated text…), and shows its declared c2n component with the expected behaviour; auditHints finds no unnamed icon-only control. Record one row per moment with a screenshot in review/experience-moments.md",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/experience-moments.md",
+        "review/screenshots/R2-E6-desktop-00-first-700ms.png",
+        "review/screenshots/E6-desktop-01-queue-loading.png",
+        "review/screenshots/S5-mobile-375-01-loading.png"
+      ],
+      "notes": "Round 2: the queue c2-skeleton is fixed, but the loading moment still fails on a cold load over a slow network: blank page, no frame or c2-navigation-progress, until /api/me answers. The other 13 moments pass at desktop and 375px, including truncated-text, now with a c2-tooltip in queue cells."
     },
     {
       "id": "ui-patterns",
       "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/screenshots/S5-desktop-02-groups.png",
+        "review/screenshots/S6-desktop-01-error-summary.png",
+        "review/screenshots/S7-desktop-01-drawer.png",
+        "review/screenshots/S1-desktop-03-mouse-edits.png",
+        "review/screenshots/S7-desktop-02-undo-toast.png",
+        "review/screenshots/S7-desktop-04-bulk-selected.png",
+        "review/screenshots/S5-desktop-01-loading.png",
+        "review/screenshots/E6-desktop-00-queue-cold-600ms.png",
+        "review/screenshots/S9-mobile-375-01-nav-queue.png",
+        "review/screenshots/S4-desktop-02-dragged-to-top.png",
+        "review/screenshots/S3-desktop-02-toolbar.png",
+        "review/screenshots/S3-desktop-03-after-reload.png",
+        "review/screenshots/S2-desktop-02-team-options.png",
+        "review/screenshots/S8-desktop-03-range-table.png",
+        "review/screenshots/S8-desktop-02-date-selector.png",
+        "review/screenshots/S9-desktop-03-vietnamese.png",
+        "review/screenshots/E2-desktop-after-reload.png"
+      ],
+      "notes": "Round 2: data-grid now passes (sort restored, E2). loading-empty-error-states is still partial: a cold load on a slow network is blank until the session check returns (E6). The other 16 patterns work at desktop and 375px."
     },
     {
       "id": "ux-heuristics",
       "text": "A heuristic UX review of every screen (feedback, consistency, error prevention and recovery, recognition over recall, efficiency, focus management) finds no major issue",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/ux-heuristics.md"
+      ],
+      "notes": "Round 2: the three round-1 major issues are fixed. One major issue remains: a blank page on a cold load over a slow network."
     },
     {
       "id": "api-unauthenticated",
       "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/api-auth-desktop.txt",
+        "review/api-auth-mobile-375.txt"
+      ],
       "notes": ""
     },
     {
       "id": "api-forbidden",
       "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
-      "result": "pending",
-      "evidence": [],
+      "result": "pass",
+      "evidence": [
+        "review/api-auth-desktop.txt",
+        "review/api-auth-mobile-375.txt"
+      ],
       "notes": ""
     },
     {
       "id": "keyboard",
       "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/KB-desktop-01-drawer-open.png",
+        "review/screenshots/KB-desktop-02-action-focused.png"
+      ],
+      "notes": "Round 2: Enter submits sign-in; the whole keyboard journey passes at desktop and 375px."
     },
     {
       "id": "mobile-375",
       "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/S9-mobile-375-01-nav-queue.png",
+        "review/screenshots/E10-mobile-375-03-drawer-longest-375.png"
+      ],
+      "notes": "Every journey completes at 375px without horizontal scrolling; failures at 375px are the same defects as desktop."
     },
     {
       "id": "accessibility",
       "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/observations.jsonl",
+        "review/acceptance-results.json"
+      ],
+      "notes": "Round 2: the account button, period trigger, brand link and side-nav contrast are fixed. Still serious (label-content-name-mismatch) at desktop and 375px: (1) the c2-select button on insights, settings and new-application. On insights the app sets aria-label \"Permit type\" while the button shows \"All permit types\"; c2-select copies the host label onto its internal #button, so the cause is shared between app usage and c2n. (2) The c2-phone-input internal country button (\"Country: France (+33)\" against a visible flag and \"+33\"), a c2n internal."
     },
     {
       "id": "local-services",
       "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/maildev-desktop.json",
+        "review/maildev-mobile-375.json",
+        "review/dev.log"
+      ],
+      "notes": "MailDev captured publication and assignment emails; PostgreSQL local cluster."
     },
     {
       "id": "data-variance",
       "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "pass",
+      "evidence": [
+        "review/screenshots/DV-desktop-01-queue.png",
+        "review/screenshots/DV-desktop-10-inbox.png",
+        "review/screenshots/DV-mobile-375-10-inbox.png",
+        "review/observations.jsonl"
+      ],
+      "notes": "Round 2: auditOverflow finds nothing on any screen. Inbox bodies wrap in full, and the Due column shows full dates. Unicode, RTL, markup (shown literally), empty fields and extreme values all render correctly."
     },
     {
       "id": "edge-cases",
       "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/screenshots/E6-desktop-00-queue-cold-600ms.png",
+        "review/screenshots/R2-E6-desktop-00-first-700ms.png"
+      ],
+      "notes": "Round 2: E2 is fixed. E6 still fails (blank page on a cold slow load before /api/me returns). E1-E5 and E7-E10 pass with no console errors."
     },
     {
       "id": "performance",
       "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
-      "result": "pending",
-      "evidence": [],
-      "notes": ""
+      "result": "fail",
+      "evidence": [
+        "review/perf.jsonl",
+        "review/perf-check.txt",
+        "review/perf-results.json",
+        "review/perf-run.log"
+      ],
+      "notes": "Round 2 re-measured on a fresh clean copy with the seed:perf dataset (5,000 applications, 40-step routing, 3,093-word handbook), 4x CPU throttling. P1 and P4 pass. P2 filter p95 373 ms > 300 (forced layout 57 ms). P3 open drawer p95 607 ms > 150 (input-to-paint 280 ms, longest frame 267 ms, forced layout 107 ms). P5 drag p95 118 ms > 50. P6 navigate longest frame 167 > 150 and input wait 121 > 100 ms. P7 refresh input wait 240 ms > 50 and frames 183 ms > 100. P8 drawer frames p95 150 ms > 20, worst 283 ms, 17.5% dropped. No change in the server since round 1."
     }
   ],
-  "verdict": "pending",
-  "summary": "",
-  "failedCriteria": [],
-  "reviewedAt": null,
-  "sourceSha256": null
+  "verdict": "rejected",
+  "summary": "Round 2 blind acceptance on a fresh clean checkout at desktop and 375px. Every round-1 functional defect is fixed: queue skeletons, sort restored from the URL (E2), Enter submits sign-in, inbox and due-date clipping, and most axe findings. Centerpieces, all components, auth, roles, MailDev and edge cases E1-E5 and E7-E10 pass. Still rejected for: (1) E6 / loading: a cold load on a slow network shows a blank page until /api/me answers (no frame, progress or placeholders), which also fails R1, R3, R5 and R7 through E6; (2) axe label-content-name-mismatch on c2-select (insights aria-label against its placeholder text) and the c2-phone-input country button; (3) 6 of 8 performance budgets still missed on the 5,000-application dataset (P2, P3, P5, P6, P7, P8).",
+  "failedCriteria": [
+    "E6",
+    "R5 (via E6)",
+    "R1 (via E6)",
+    "R3 (via E6)",
+    "R7 (via E6)",
+    "experience-moments",
+    "ui-patterns",
+    "ux-heuristics",
+    "accessibility",
+    "edge-cases",
+    "performance"
+  ],
+  "reviewedAt": "2026-12-15T16:14:07.690Z",
+  "sourceSha256": "15c33500f6cceb9afb05f1b5ded2d23e15ca67ff265f42bfb606d64b07af9d8e"
 }
