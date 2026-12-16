@@ -1,0 +1,63 @@
+{
+  "zofiaTotal": 352,
+  "zofiaCarriers": [
+    "Kowalczyk Chłodnie Sp. z o.o."
+  ],
+  "zofiaConvCarriers": [
+    "Kowalczyk Chłodnie Sp. z o.o."
+  ],
+  "zofiaChargeCarriers": [
+    "Kowalczyk Chłodnie Sp. z o.o."
+  ],
+  "notificationsStatus": 200,
+  "otherBooking": "BK-446572",
+  "otherBookingApi": 403,
+  "otherConvApi": 403,
+  "otherBookingUiForbidden": true,
+  "otherBookingUiLeaks": false,
+  "otherConvUiLeaks": false,
+  "plannerUi": true,
+  "plannerApi": 403,
+  "turnaroundUi": true,
+  "turnaroundApi": 403,
+  "dayUi": true,
+  "dayApi": 403,
+  "zofiaNav": [
+    "Overview",
+    "Bookings",
+    "Messages",
+    "Detention",
+    "Notifications",
+    "Settings",
+    "Account"
+  ],
+  "actions": {
+    "confirm": 403,
+    "move": 403,
+    "arrive": 403,
+    "settle": 403
+  },
+  "editRequest": 200,
+  "editConfirmed": 403,
+  "editConfirmedUi": "can no longer be changed here Carriers change a booking while it is still a request",
+  "cancelConfirmed": 200,
+  "overlap": {
+    "status": 409,
+    "body": {
+      "error": "Door 4 is taken 07:30–08:15 by BK-332599. Pick another time or door.",
+      "code": "door-taken",
+      "conflictWith": {
+        "id": 1254,
+        "ref": "BK-332599"
+      }
+    }
+  },
+  "chilledDoor7": {
+    "status": 422,
+    "body": {
+      "error": "Door 7 is an ambient door. Chilled loads go to doors 1–4. Pick one of those.",
+      "code": "temperature-door"
+    }
+  },
+  "ingridCarriersOnFirstPage": 50
+}

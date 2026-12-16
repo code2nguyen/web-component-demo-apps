@@ -47,8 +47,8 @@ test('lists completed reports newest first and links each verified PR once outsi
 test('invalid targets, unverified PRs and failed lookups leave the report unchanged', async t => {
   const dir = await fixture(t)
   const link = (trial, address, fetch) => linkPull(trial, address, 'Fix search', dir, fetch)
-  await assert.rejects(link('active', url, () => pull), /completed trial/)
-  await assert.rejects(link('../old', url, () => pull), /completed trial/)
+  await assert.rejects(link('active', url, () => pull), /completed or unfinished trial/)
+  await assert.rejects(link('../old', url, () => pull), /completed or unfinished trial/)
   await assert.rejects(link('old', url.replace(repo, 'other/repo'), () => pull), /Expected/)
   await assert.rejects(link('old', url, () => { throw Error('offline') }), /offline/)
   for (const patch of [{ state: 'closed' }, { html_url: url + '1' }, { base: { ...pull.base, ref: 'main' } },

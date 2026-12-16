@@ -16,6 +16,10 @@ import { appendFileSync } from 'node:fs'
 import os from 'node:os'
 
 export const CPU_THROTTLE = Number(process.env.C2N_CPU_THROTTLE ?? 4)
+// trial.mjs perf --quick sets C2N_PERF_QUICK for iteration runs while fixing:
+// a quarter of the samples and one warmup. Recorded runs use the full counts.
+const QUICK = process.env.C2N_PERF_QUICK === '1'
+const quick = (samples, min = 3) => QUICK ? Math.max(min, Math.ceil(samples / 4)) : samples
 
 const pageScript = () => {
   if (window.__c2nPerf) return
@@ -94,14 +98,26 @@ const pageScript = () => {
   }
   const metaKeys = new Set(['offset', 'computedOffset', 'easing', 'composite'])
   const composited = new Set(['transform', 'opacity', 'filter', 'backdropFilter', 'translate', 'scale', 'rotate'])
-  const layoutProps = /^(width|height|min|max|top|left|right|bottom|inset|margin|padding|border.*Width|fontSize|lineHeight|letterSpacing|flex|grid|gap|columnGap|rowGap|display|position)/
+  // Properties that lay out on every frame while they animate. Discrete ones
+  // (display, overlay, position, visibility, content-visibility) flip once at the
+  // start or end, the standard way to animate in and out of the top layer, so
+  // they are not layout animations.
+  const layoutProps = /^(width|height|min|max|top|left|right|bottom|inset|margin|padding|border.*Width|fontSize|lineHeight|letterSpacing|flex|grid|gap|columnGap|rowGap)/
   // Records frames and the properties of every running CSS/WAAPI animation for durationMs.
   perf.watchAnimations = durationMs => new Promise(resolve => {
     const props = new Map()
     const begin = performance.now()
     perf.record()
+    // document.getAnimations() misses animations inside shadow roots (web
+    // components such as c2n animate there), so walk every open shadow root.
+    const animations = () => {
+      const found = [...document.getAnimations()]
+      const visit = root => { for (const el of root.querySelectorAll('*')) if (el.shadowRoot) { found.push(...el.shadowRoot.getAnimations()); visit(el.shadowRoot) } }
+      visit(document)
+      return found
+    }
     const scan = () => {
-      for (const animation of document.getAnimations()) {
+      for (const animation of animations()) {
         if (animation.playState !== 'running') continue
         const target = animation.effect?.target
         for (const frame of animation.effect?.getKeyframes?.() ?? []) for (const key of Object.keys(frame)) if (!metaKeys.has(key)) props.set(key, target?.localName ?? '?')
@@ -172,6 +188,7 @@ async function renderCost(page) {
 const costDelta = (before, after) => before && after ? Object.fromEntries(Object.keys(after).map(key => [key, after[key] - before[key]])) : null
 
 async function sampleRuns(page, { action, until, reset, samples, warmup, probe, settleMs }) {
+  samples = quick(samples); warmup = QUICK ? Math.min(warmup, 1) : warmup
   const runs = []
   for (let i = 0; i < samples + warmup; i++) {
     if (reset) await reset(i)
@@ -231,6 +248,7 @@ export async function measureDuringLoad(page, testInfo, id, { action, until, res
  * which should be transform or opacity instead.
  */
 export async function measureAnimation(page, testInfo, id, { action, reset, durationMs = 1000, samples = 5 }) {
+  samples = quick(samples, 2)
   const runs = []
   for (let i = 0; i < samples; i++) {
     if (reset) await reset(i)
@@ -260,6 +278,7 @@ export async function measureScroll(page, testInfo, id, selector, { distance = 2
 
 // Loads a URL cold `samples` times and measures LCP, CLS, blocking time and time to usable.
 export async function measureLoad(page, testInfo, id, url, { until, samples = 5 } = {}) {
+  samples = quick(samples, 2)
   const runs = []
   for (let i = 0; i < samples; i++) {
     await page.goto('about:blank')
