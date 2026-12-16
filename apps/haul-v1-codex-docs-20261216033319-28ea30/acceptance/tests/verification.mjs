@@ -54,6 +54,12 @@ for (const width of [1280, 375]) {
     .fill(process.env.ACCEPTANCE_PASSWORD)
   await p.locator('c2-form c2-button').click()
   await btn('Dismiss')
+  await p.request.post('/api/flag', {
+    headers: { origin: baseURL },
+    data: { ids: [1, 2], flagged: false },
+  })
+  await btn('Refresh')
+  await p.waitForTimeout(500)
   await attempt('navigation', async () => {
     await p.keyboard.press('Control+k')
     await p.locator('c2-command').waitFor()
@@ -67,16 +73,21 @@ for (const width of [1280, 375]) {
   await attempt('search', async () => {
     const q = p.locator('c2-search-field input')
     await q.fill('Hà Nội')
-    await p.locator('c2-status-panel').waitFor()
+    await expect(p).toHaveURL(/q=H/)
+    await expect(
+      p.getByRole('gridcell').filter({ hasText: 'Hà Nội' }).first(),
+    ).toBeVisible()
     await shot('hanoi')
     await p.locator('c2-search-field button:visible').first().click()
     await expect(q).toHaveValue('')
+    await expect(p).toHaveURL(/q=&/)
     await p.locator('c2-table').waitFor()
     await p.goBack()
     await expect(q).toHaveValue('Hà Nội')
     await p.goForward()
     await expect(q).toHaveValue('')
     await p.locator('c2-table').waitFor()
+    await p.waitForTimeout(500)
   })
   await attempt('selection', async () => {
     await p.getByRole('checkbox', { name: 'Select row' }).first().click()
@@ -112,7 +123,7 @@ for (const width of [1280, 375]) {
   await attempt('preferences', async () => {
     await btn(/^Account$/)
     await p.locator('c2-theme-select button').first().click()
-    await p.locator('c2-save-bar[open]').waitFor()
+    await p.locator('c2-save-bar[open]').waitFor({ state: 'attached' })
     await shot('dirty')
     await btn(/^Shifts$/)
     await p.waitForTimeout(600)

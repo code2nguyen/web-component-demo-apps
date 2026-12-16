@@ -5,60 +5,8 @@
 
 Running 1 test using 1 worker
 
-(node:32058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:45462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-P4 locator.click: Timeout 4500ms exceeded.
-Call log:
-  - waiting for getByRole('gridcell').nth(1)
-    - locator resolved to <div tabindex="-1" role="gridcell" aria-colindex="2" part="cell cell-consignee" class=" cell cell--align-start ">…</div>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <c2-modal open="">…</c2-modal> from <div class="c2-app-shell measured mode-over bp-desktop ready">…</div> subtree intercepts pointer events
-    - retrying click action
-    - waiting 20ms
-    - waiting for element to be visible, enabled and stable
-    - element is visible, enabled and stable
-    - scrolling into view if needed
-    - done scrolling
-    - <c2-command-item value="Shifts">Shifts</c2-command-item> from <div class="c2-app-shell measured mode-over bp-desktop ready">…</div> subtree intercepts pointer events
-  2 × retrying click action
-      - waiting 100ms
-      - waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <c2-modal open="">…</c2-modal> from <div class="c2-app-shell measured mode-over bp-desktop ready">…</div> subtree intercepts pointer events
-  - retrying click action
-    - waiting 500ms
-    - waiting for element to be visible, enabled and stable
-    - element is visible, enabled and stable
-    - scrolling into view if needed
-    - done scrolling
-    - <c2-modal open="">…</c2-modal> from <div class="c2-app-shell measured mode-over bp-desktop ready">…</div> subtree intercepts pointer events
-  - retrying click action
-    - waiting 500ms
-    - waiting for element to be visible, enabled and stable
-    - element is visible, enabled and stable
-    - scrolling into view if needed
-    - done scrolling
-    - <c2-command-item value="Shifts">Shifts</c2-command-item> from <div class="c2-app-shell measured mode-over bp-desktop ready">…</div> subtree intercepts pointer events
-  3 × retrying click action
-      - waiting 500ms
-      - waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <c2-modal open="">…</c2-modal> from <div class="c2-app-shell measured mode-over bp-desktop ready">…</div> subtree intercepts pointer events
-  - retrying click action
-    - waiting 500ms
+  ✓  1 [desktop] › tests/performance.spec.js:11:1 › Independent depot timings (4.1m)
 
-P9 locator.waitFor: Timeout 4500ms exceeded.
-Call log:
-  - waiting for locator('c2-virtual-list').first() to be visible
-
-  ✓  1 [desktop] › tests/performance.spec.js:4:1 › Independent depot timings (3.7m)
-
-  1 passed (3.8m)
+  1 passed (4.2m)

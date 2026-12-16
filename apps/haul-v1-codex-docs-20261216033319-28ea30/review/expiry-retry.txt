@@ -1,0 +1,68 @@
+Viewer before expiry 200
+Expired only new local viewer session
+Account save result 401
+[
+  {
+    records: 100000,
+    destinations: 200,
+    min: 0,
+    max: 999999,
+    leap_days: '1000'
+  }
+]
+[
+  {
+    id: 1,
+    consignee: 'Café Saigon 東京 WarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouseWarehouse · 1',
+    weight: 0,
+    destination: 'Depot 2'
+  },
+  {
+    id: 2,
+    consignee: 'شحن الرياض · 2',
+    weight: 999999,
+    destination: 'Depot 3'
+  },
+  {
+    id: 3,
+    consignee: '<script> & "Harbor" · 3',
+    weight: 2199,
+    destination: 'Depot 4'
+  },
+  {
+    id: 4,
+    consignee: 'Café Express 1 · 4',
+    weight: 2932,
+    destination: 'Depot 5'
+  },
+  {
+    id: 5,
+    consignee: 'Café Express 2 · 5',
+    weight: 3665,
+    destination: 'Depot 6'
+  },
+  {
+    id: 6,
+    consignee: 'Hà Nội 🚚 · 6',
+    weight: 4398,
+    destination: 'Depot 7'
+  }
+]
+[
+  [
+    'shifts',
+    '[{"id":"f136dd99-679e-4271-9384-8bfad2474293","end":"14:30","date":"2026-12-13","start":"13:30","title":"Depot shift 1797397417729"},{"id":"52527df8-a425-4c8b-a288-5ae018845309","end":"14:30","date":"2026-12-13","start":"13:30","title":"Depot shift 1797397571553"}]'
+  ],
+  [
+    'sheet',
+    '[["4","3","=A1+B1","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""]]'
+  ]
+]
+[ { likes: 1 } ]
+Cloud-independent database readback
+select count(*) as delays from loads where state='open' and pickup<current_date [{"delays":"66667"}]
+select count(*) as duplicate_destination_count from loads where destination='Depot 2' [{"duplicate_destination_count":"500"}]
+select id, actor, after->>'destination' as depot, after->>'note' as note from history order by id desc limit 10 [{"id":8,"actor":"dispatcher@example.test","depot":"Depot 2","note":"Dispatch note"},{"id":7,"actor":"dispatcher@example.test","depot":"Depot 2","note":"one"},{"id":6,"actor":"dispatcher@example.test","depot":"Depot 2","note":"winner"},{"id":5,"actor":"dispatcher@example.test","depot":"Depot 2","note":"Dispatch note"},{"id":4,"actor":"dispatcher@example.test","depot":"Depot 2","note":"one"},{"id":3,"actor":"dispatcher@example.test","depot":"Depot 2","note":"winner"},{"id":2,"actor":"admin@example.test","depot":"Depot 2","note":"Saved from independent check"},{"id":1,"actor":"admin@example.test","depot":"Depot 2","note":"Saved from independent check"}]
+select count(*) as profile_photos from settings where key like 'account%' and length(value->>'portrait')>10 [{"profile_photos":"1"}]
+select value from settings where key='config' or key like 'duties%' [{"value":{"site":"3456","depot":"Dock ten","labels":{"route":"East"}}},{"value":[{"id":"manifest","done":false,"label":"Verify manifest","dropped":false},{"id":"gate","label":"Check gate"}]}]
+select id, cardinality(likes) as likes from messages order by created desc limit 4 [{"id":"9b1412cc-990d-4bc2-b597-f6e450c1707c","likes":1},{"id":"7859d20d-512b-42a0-90df-5e5f1f752d8a","likes":1},{"id":"60917f8a-ba20-4dc1-a60d-62513c2abadb","likes":0},{"id":"69cbc1a2-1b90-4475-ba30-f2b3efc4fa6d","likes":0}]

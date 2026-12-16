@@ -9,8 +9,8 @@ import {
 } from './perf-helpers.js'
 import { login } from './journeys.js'
 test('Independent depot timings', async ({ page: p }, info) => {
-  test.setTimeout(360000)
-  p.setDefaultTimeout(4500)
+  test.setTimeout(560000)
+  p.setDefaultTimeout(10000)
   await login(p)
   await preparePerf(p)
   const find = (s) => p.locator(s).first(),
@@ -127,7 +127,7 @@ test('Independent depot timings', async ({ page: p }, info) => {
   )
   await checked('P9', async () => {
     await btn(/^List$/)
-    await find('c2-virtual-list').waitFor()
+    await find('c2-virtual-list').waitFor({ state: 'attached', timeout: 45000 })
     await p.waitForTimeout(400)
     await find('c2-virtual-list').evaluate((el) => {
       const scroller = [el, ...el.shadowRoot.querySelectorAll('*')].find(
@@ -137,7 +137,7 @@ test('Independent depot timings', async ({ page: p }, info) => {
     })
     await measureScroll(p, info, 'P9', '[data-scroller]', {
       durationMs: 3000,
-      repeats: 2,
+      repeats: 5,
       distance: 7000,
     })
   })

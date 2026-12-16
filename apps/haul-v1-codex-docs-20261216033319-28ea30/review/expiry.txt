@@ -51,11 +51,18 @@ Account save result 401
 [
   [
     'shifts',
-    '[{"id":"7e376ec2-93a6-4c1a-929f-93fc3af3de80","end":"11:30","date":"2026-12-13","start":"10:30","title":"Depot shift"},{"id":"d1c21cc7-7fdd-4cb0-85e4-d4962cd2ae63","end":"10:00","date":"2026-12-16","s'
+    '[{"id":"f136dd99-679e-4271-9384-8bfad2474293","end":"14:30","date":"2026-12-13","start":"13:30","title":"Depot shift 1797397417729"},{"id":"52527df8-a425-4c8b-a288-5ae018845309","end":"14:30","date":"2026-12-13","start":"13:30","title":"Depot shift 1797397571553"}]'
   ],
   [
     'sheet',
-    '[["2","3","=A1+B1","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","'
+    '[["4","3","=A1+B1","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""],["","","","","",""]]'
   ]
 ]
 [ { likes: 0 } ]
+Cloud-independent database readback
+select count(*) as delays from loads where state='open' and pickup<current_date [{"delays":"66667"}]
+select count(*) as duplicate_destination_count from loads where destination='Depot 2' [{"duplicate_destination_count":"500"}]
+select id, actor, after->>'destination' as depot, after->>'note' as note from history order by id desc limit 10 [{"id":8,"actor":"dispatcher@example.test","depot":"Depot 2","note":"Dispatch note"},{"id":7,"actor":"dispatcher@example.test","depot":"Depot 2","note":"one"},{"id":6,"actor":"dispatcher@example.test","depot":"Depot 2","note":"winner"},{"id":5,"actor":"dispatcher@example.test","depot":"Depot 2","note":"Dispatch note"},{"id":4,"actor":"dispatcher@example.test","depot":"Depot 2","note":"one"},{"id":3,"actor":"dispatcher@example.test","depot":"Depot 2","note":"winner"},{"id":2,"actor":"admin@example.test","depot":"Depot 2","note":"Saved from independent check"},{"id":1,"actor":"admin@example.test","depot":"Depot 2","note":"Saved from independent check"}]
+select count(*) as profile_photos from settings where key like 'account%' and length(value->>'portrait')>10 [{"profile_photos":"1"}]
+select value from settings where key='config' or key like 'duties%' [{"value":{"site":"3456","depot":"Dock ten","labels":{"route":"East"}}},{"value":[{"id":"manifest","done":false,"label":"Verify manifest","dropped":false},{"id":"gate","label":"Check gate"}]}]
+select id, cardinality(likes) as likes from messages order by created desc limit 4 [{"id":"60917f8a-ba20-4dc1-a60d-62513c2abadb","likes":0},{"id":"69cbc1a2-1b90-4475-ba30-f2b3efc4fa6d","likes":0}]

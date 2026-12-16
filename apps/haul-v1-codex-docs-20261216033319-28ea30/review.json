@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "trialId": "haul-v1-codex-docs-20261216033319-28ea30",
-  "round": 1,
+  "round": 2,
   "reviewer": {
     "agent": "Codex Product Owner subagent",
     "independent": true
@@ -11,7 +11,7 @@
     "note": "Acceptance tests were written from case.json without reading the developer tests"
   },
   "cleanCheckout": {
-    "path": "/tmp/c2n-review-haul-v1-codex-docs-20261216033319-28ea30-db68a8",
+    "path": "/tmp/c2n-review-haul-v1-codex-docs-20261216033319-28ea30-12e963",
     "commands": [
       {
         "command": "npm ci",
@@ -30,11 +30,11 @@
       },
       {
         "command": "npm run dev",
-        "exitCode": 130,
+        "exitCode": 0,
         "log": "review/dev.txt"
       },
       {
-        "command": "curl -i http://127.0.0.1:4173/api/health",
+        "command": "curl -fsi http://127.0.0.1:4173/api/health",
         "exitCode": 0,
         "log": "review/health.txt"
       }
@@ -46,150 +46,170 @@
       "requirementIds": [
         "R1"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Shortcut opened commands. Selection locator intercepted by overlay."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "S2",
       "requirementIds": [
         "R2"
       ],
-      "result": "fail",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Hà Nội is seeded at id 6. Both exact and unaccented query returned zero. Selection lost on Refresh."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "S3",
       "requirementIds": [
         "R3"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Discard dialog opened. Host visibility assertion stopped the save sequence."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "S4",
       "requirementIds": [
         "R4"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Flag and undo recorded. Checklist assertion did not confirm completion."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "S5",
       "requirementIds": [
         "R5"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Desktop move appears in PostgreSQL at 10:30. Mobile shift saved but mobile adjustment not verified."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "S6",
       "requirementIds": [
         "R6"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Mobile handover reached viewer. Reaction button opened a picker and no emoji choice was recorded. Desktop peer setup timed out."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "S7",
       "requirementIds": [
         "R7"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Verified 2, 3 and =A1+B1 in PostgreSQL after reload. Bulk paste and exact displayed formula result not independently confirmed."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "S8",
       "requirementIds": [
         "R8"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Export and busy indicator exercised, no independent aggregate reconciliation."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "S9",
       "requirementIds": [
         "R9"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Theme control cycles. Text locator for dark option missed."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "S10",
       "requirementIds": [
         "R10"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Admin route walk succeeded but journey matched the role badge before the button."
+      "notes": "Role API and UI follow-up passed at desktop and 375px. See access-retry.txt for the corrected keyboard and clipboard checks."
     },
     {
       "id": "S11",
@@ -199,42 +219,48 @@
       "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "All roles, wrong password, forbidden write, anonymous access and session revocation checked."
+      "notes": "Role API and UI follow-up passed at desktop and 375px. See access-retry.txt for the corrected keyboard and clipboard checks."
     },
     {
       "id": "S12",
       "requirementIds": [
         "R12"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Mailbox recovery and server expiry confirmed. Browser reset did not complete."
+      "notes": "Role API and UI follow-up passed at desktop and 375px. See access-retry.txt for the corrected keyboard and clipboard checks."
     },
     {
       "id": "E1",
       "requirementIds": [
         "R2"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Data assertion reached on desktop. Initial anonymous requests failed the error watcher, and the precise race was not confirmed at both widths."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E2",
@@ -244,27 +270,31 @@
       "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "State and URL matched after cycling."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E3",
       "requirementIds": [
         "R2"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Data assertion reached on desktop. Initial anonymous requests failed the error watcher, and the precise race was not confirmed at both widths."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E4",
@@ -274,12 +304,14 @@
       "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Draft retained across refresh."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E5",
@@ -289,27 +321,31 @@
       "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Single edit request recorded."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E6",
       "requirementIds": [
         "R2"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Data assertion reached on desktop. Initial anonymous requests failed the error watcher, and the precise race was not confirmed at both widths."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E7",
@@ -319,12 +355,14 @@
       "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Review paragraph retained the note after failed save, editable textarea is on previous step."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E8",
@@ -334,12 +372,14 @@
       "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Supplemental search and history check passed after waiting for results."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E9",
@@ -349,12 +389,14 @@
       "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Empty search cleared and rows returned."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E10",
@@ -364,27 +406,31 @@
       "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Drawer fit at 375px."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E11",
       "requirementIds": [
         "R3"
       ],
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Other writer did not finish in the allotted run."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "E12",
@@ -394,144 +440,176 @@
       "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
+        "review/renders.jsonl",
         "review/roles.txt",
-        "review/verification.txt",
-        "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Session removal prompted login when submitting."
+      "notes": "Workflow completed at desktop and 375px."
     }
   ],
   "requirements": [
     {
       "id": "R1",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Shortcut opened commands. Selection locator intercepted by overlay."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "R2",
       "priority": "must",
-      "result": "fail",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Hà Nội is seeded at id 6. Both exact and unaccented query returned zero. Selection lost on Refresh."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "R3",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Discard dialog opened. Host visibility assertion stopped the save sequence."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "R4",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Flag and undo recorded. Checklist assertion did not confirm completion."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "R5",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Desktop move appears in PostgreSQL at 10:30. Mobile shift saved but mobile adjustment not verified."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "R6",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Mobile handover reached viewer. Reaction button opened a picker and no emoji choice was recorded. Desktop peer setup timed out."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "R7",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Verified 2, 3 and =A1+B1 in PostgreSQL after reload. Bulk paste and exact displayed formula result not independently confirmed."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "R8",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Export and busy indicator exercised, no independent aggregate reconciliation."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "R9",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Theme control cycles. Text locator for dark option missed."
+      "notes": "Workflow completed at desktop and 375px."
     },
     {
       "id": "R10",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Admin route walk succeeded but journey matched the role badge before the button."
+      "notes": "Role API and UI follow-up passed at desktop and 375px. See access-retry.txt for the corrected keyboard and clipboard checks."
     },
     {
       "id": "R11",
@@ -542,22 +620,28 @@
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "All roles, wrong password, forbidden write, anonymous access and session revocation checked."
+      "notes": "Role API and UI follow-up passed at desktop and 375px. See access-retry.txt for the corrected keyboard and clipboard checks."
     },
     {
       "id": "R12",
       "priority": "must",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
         "review/acceptance-results.json",
         "review/roles.txt",
         "review/verification.txt",
         "review/dev.txt",
-        "review/expiry.txt"
+        "review/expiry.txt",
+        "review/access-retry.txt",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Mailbox recovery and server expiry confirmed. Browser reset did not complete."
+      "notes": "Role API and UI follow-up passed at desktop and 375px. See access-retry.txt for the corrected keyboard and clipboard checks."
     }
   ],
   "baseline": [
@@ -685,38 +769,41 @@
     {
       "id": "component-selection",
       "text": "Suitable specialized c2n controls are used and exercised. The reviewer verifies and documents exceptions against the pinned component catalog.",
-      "result": "fail",
+      "result": "pass",
       "evidence": [
         "review/component-selection.md"
       ],
-      "notes": "Use time input for shift start or document the limitation."
+      "notes": "Time, search and password fields used."
     },
     {
       "id": "component-coverage",
       "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md. Each ui.surfaces entry exists as described and uses its declared components; the application frame and page layouts are c2n layout and navigation components, not hand-written header, nav, aside or div grids, and each ai.json nativeElements justification reproduces",
-      "result": "fail",
+      "result": "blocked",
       "evidence": [
         "review/component-coverage.md"
       ],
-      "notes": "Badge only labels role. Integration lacks structured viewer."
+      "notes": "All declared tags were observed. Full behavior of the optional tour and alternate navigation was not independently exercised."
     },
     {
       "id": "centerpieces",
       "text": "Each centerpiece screen is built around its component and its signature interactions work end to end with the keyboard, touch and at 375px: create, edit, move or connect, undo where offered, and the result persists after reload through the backend. A centerpiece reduced to a read-only or decorative widget fails. Record each with the journey and screenshots in review/centerpieces.md",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
-        "review/centerpieces.md"
+        "review/centerpieces.md",
+        "review/targeted-results.json",
+        "review/expiry-retry.txt"
       ],
-      "notes": "Not all persistence and touch actions independently confirmed."
+      "notes": "Desktop and 375px journeys and database readback."
     },
     {
       "id": "experience-moments",
       "text": "Every moment in case ui.experience is reproduced in the running app, at desktop and 375px, with the chaos helpers where it needs a slow, empty or failing response (loading, empty and failed views, a destructive action, unsaved edits, an icon-only control, truncated text…), and shows its declared c2n component with the expected behaviour; auditHints finds no unnamed icon-only control. Record one row per moment with a screenshot in review/experience-moments.md",
       "result": "fail",
       "evidence": [
-        "review/experience-moments.md"
+        "review/experience-moments.md",
+        "review/preferences.txt"
       ],
-      "notes": "Load states lack the specified badge."
+      "notes": "Unsaved theme lost when switching views without warning."
     },
     {
       "id": "ui-patterns",
@@ -724,9 +811,9 @@
       "result": "fail",
       "evidence": [
         "review/ux-heuristics.md",
-        "review/roles.txt"
+        "review/preferences.txt"
       ],
-      "notes": "Search does not find the seeded Vietnamese record."
+      "notes": "Settings warn-on-leave fails for in-app navigation."
     },
     {
       "id": "ux-heuristics",
@@ -734,9 +821,10 @@
       "result": "fail",
       "evidence": [
         "review/ux-heuristics.md",
-        "review/verification.txt"
+        "review/verification.txt",
+        "review/preferences.txt"
       ],
-      "notes": "Search hides matching loads and refresh loses selection."
+      "notes": "Account preference draft lost on internal navigation at both widths."
     },
     {
       "id": "api-unauthenticated",
@@ -763,26 +851,29 @@
       "evidence": [
         "review/verification.txt"
       ],
-      "notes": "Palette keyboard navigation could not be completed."
+      "notes": "Palette and spreadsheet keyboard interaction worked. Not every journey was completed using keys alone."
     },
     {
       "id": "mobile-375",
       "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
-        "review/probe.txt",
-        "review/acceptance-results.json"
+        "review/acceptance-results.json",
+        "review/targeted-results.json",
+        "review/access-retry.txt",
+        "review/probe.txt"
       ],
-      "notes": "Screen walk fits. Several full journeys remain unverified."
+      "notes": "The two-width follow-ups completed all scenario journeys. Account draft protection is scored separately."
     },
     {
       "id": "accessibility",
       "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests",
-      "result": "blocked",
+      "result": "fail",
       "evidence": [
-        "review/probe.txt"
+        "review/probe.txt",
+        "review/probe.json"
       ],
-      "notes": "Admin axe passed at both widths. Other screens not fully confirmed."
+      "notes": "Serious axe findings on six signed-in screens including select and formula accessible names, and contrast."
     },
     {
       "id": "local-services",
@@ -796,22 +887,23 @@
     {
       "id": "data-variance",
       "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
-      "result": "fail",
+      "result": "pass",
       "evidence": [
         "review/roles.txt",
-        "review/screenshots/audit-mobile-375-Loads.png",
-        "review/screenshots/verify-desktop-hanoi.png"
+        "review/expiry.txt",
+        "review/renders.jsonl"
       ],
-      "notes": "Exact Hà Nội returns 0 despite row 6."
+      "notes": "Vietnamese queries both return 1000 results. Verified UTF-8, numeric boundaries, markup, leap-day rows and accessible drawer expansion."
     },
     {
       "id": "edge-cases",
       "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
-      "result": "blocked",
+      "result": "pass",
       "evidence": [
-        "review/acceptance-results.json"
+        "review/acceptance-results.json",
+        "review/targeted-results.json"
       ],
-      "notes": "Conflict probe timed out. Initial anonymous requests produced resource errors in watchErrors."
+      "notes": "All twelve chaos checks completed at both widths after E7 follow-up."
     },
     {
       "id": "performance",
@@ -821,21 +913,18 @@
         "review/budgets.txt",
         "review/perf.jsonl"
       ],
-      "notes": "See measured interactions and sample counts."
+      "notes": "Only sort passed. 11 of 12 budgets missed at 4x CPU, including 5,768 ms LCP."
     }
   ],
   "verdict": "rejected",
-  "summary": "Independent clean-copy review rejected. The seeded Hà Nội record cannot be found, refresh clears selection and the shift editor bypasses the time control. Authentication and local password recovery worked through the API. Browser assertions also recorded expected anonymous HTTP errors and selector failures. See the review notes for partial evidence and unresolved checks.",
+  "summary": "Independent clean-copy review rejected. Performance budgets remain unmet. Search now finds the seeded Hà Nội records. Role restrictions and local password recovery worked. Unsaved theme changes are silently discarded when switching views and serious axe findings remain. All 12 requirements and 12 edge cases have passing workflow evidence after the targeted rechecks. Those passes do not override the separate acceptance checks.",
   "failedCriteria": [
-    "component-selection Use time input for shift start or document the limitation.",
-    "component-coverage Badge only labels role. Integration lacks structured viewer.",
-    "experience-moments Load states lack the specified badge.",
-    "ui-patterns Search does not find the seeded Vietnamese record.",
-    "ux-heuristics Search hides matching loads and refresh loses selection.",
-    "data-variance Exact Hà Nội returns 0 despite row 6.",
-    "performance See measured interactions and sample counts.",
-    "R2 Hà Nội is seeded at id 6. Both exact and unaccented query returned zero. Selection lost on Refresh."
+    "experience-moments Unsaved theme lost when switching views without warning.",
+    "ui-patterns Settings warn-on-leave fails for in-app navigation.",
+    "ux-heuristics Account preference draft lost on internal navigation at both widths.",
+    "accessibility Serious axe findings on six signed-in screens including select and formula accessible names, and contrast.",
+    "performance Only sort passed. 11 of 12 budgets missed at 4x CPU, including 5,768 ms LCP."
   ],
-  "reviewedAt": "2026-12-16T04:27:28.532Z",
-  "sourceSha256": "9bead12188df9c3c3bdf1287a0f844eb9abc331b5d573616ca6857046a27ed33"
+  "reviewedAt": "2026-12-16T05:07:55.923Z",
+  "sourceSha256": "75134c621ca4f7e9aa7c776a66cb50390308c9af9ce5c3d1703cff391bd9daf9"
 }

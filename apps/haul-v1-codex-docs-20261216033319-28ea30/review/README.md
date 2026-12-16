@@ -1,28 +1,30 @@
-# Independent product review
+# Round 2 acceptance review
 
-I wrote the journeys from the frozen case and adapted selectors after inspecting the clean application. No developer tests or test logs informed this review. Read review.json for the verdict, component-selection.md and component-coverage.md for field choices, ux-heuristics.md for reproductions and centerpieces.md for the persistence gaps.
+The previous round's complete outputs are under rounds/1-artifacts, including its screenshots. Resolve the review-relative references in rounds/round-1.json against that directory. The current review was isolated in a fresh copy. No developer test sources, reports of test outcomes or evidence were used.
 
-The independent browser results deliberately retain the unsuccessful attempts. The workflow runner recorded the expected anonymous session probe, and desktop Chromium also logged missing resources. Its final watchErrors assertion therefore fails even after some business assertions succeed. Use roles.txt and verification.txt to distinguish verified behavior from test failures. Do not interpret a screenshot of a control as a pass. The workflow run used three workers. The route walk ran at two widths concurrently.
+The same case-driven scenarios were rerun with narrower locators after the first round and with additional checks of the reported failures. The API matrix exercises each role, local recovery and expiry. The browser scripts run against a seeded disposable database. They change local settings and operational records. The performance run precedes the UI suite to avoid CPU contention, using desktop Chromium at 4× slowdown with the case minimum samples or more where measurable.
 
-## Replay
+## Reproduction
 
-Start a clean copy per the app README on 127.0.0.1 port 4173 and run the following in acceptance/. Set ACCEPTANCE_PASSWORD to the local seed password in that README and MAIL_FILE to the absolute path of the copy's web/.data/mail.jsonl. Use a disposable database. These checks edit records and preferences.
+Start from the app README on Linux with Node 24, npm and Chromium. Run npm ci in the clean app and in web, then npm run seed:perf and npm run dev. In acceptance/ set CLEAN_ROOT to that copy's absolute path, MAIL_FILE to its web/.data/mail.jsonl and ACCEPTANCE_PASSWORD to the local seed password documented there.
 
 ```sh
 export C2N_CHROMIUM_PATH=/usr/bin/chromium
 npm ci
-npm test -- probe --workers=2
 node tests/roles.mjs
-node tests/verification.mjs
-npm test -- '[ES][0-9]+.spec' --workers=3 --timeout=25000
 C2N_PERF_JSON=$PWD/../review/perf.jsonl npm test -- performance --project=desktop
+node tests/verification.mjs
+npm test -- probe --workers=2
+npm test -- '[ES][0-9]+.spec' --workers=2 --timeout=48000
+node tests/expiry.mjs
 ```
 
-Each Playwright invocation overwrites acceptance-results.json. Preserve a copy between runs. The 4× CPU performance script runs separately on the seeded clean copy. The harness tracks the data revision for server completions and data attributes for typed text and selected flags. Check budgets.txt for missed and missing measurements. The workload uses 250 ms post-result observation for interactive samples.
+Save the Playwright JSON report between each npm test invocation. The performance suite records data revisions after server responses and the displayed controls or their bound data attributes for interaction completions. A 250 ms observation interval follows each interactive result. See budgets.txt for the scored results and timings.txt for the harness run. A successful timing collector alone does not establish a performance pass.
 
-The additional expiry probe runs with CLEAN_ROOT set to the absolute clean copy path via `node tests/expiry.mjs`. It expires one disposable registered account and verifies PostgreSQL readback. The standalone `C2N_PERF_JSON=$PWD/../review/perf.jsonl node tests/drawer.mjs` isolates P4 after the palette intercepted its first click. The performance spec now closes the palette before P4. The follow-up verification script uses role-based button names after raw-text selectors timed out.
+An additional `node tests/preferences.mjs` check followed the verification script because the save bar exposes an open property without reflecting an open attribute. This check captures the dirty state, the page after navigation and the preference when the user returns. The expected disabled value for the selection probe is false because Flag selected should still be available after refresh.
 
-P9 also ran in isolation via `C2N_PERF_JSON=$PWD/../review/perf.jsonl node tests/list.mjs`, loading the list route directly and checking scroll travel inside the open shadow root. For the supplemental database readback, set CLEAN_ROOT as described above. The database probe records the raw inputs in the sheet, the shift times and the reactions present at the time of inspection.
+## Supplemental probes
 
-All 12 independent measurements missed at least one budget. P9 observed only 58 frames against a minimum of 100, with 183.3 ms frame p95. This sample is insufficient for acceptance. P8 detected no animation in the observation window. These are measurements of the whole application and harness under throttling, not evidence that any single component caused the delay.
-The reviewer stopped npm run dev with SIGINT after the checks. The command chain exited with 130. dev.txt records the database shutdown.
+The targeted recovery runs retain the initial JSON outcome and the follow-up evidence. Run `node tests/access-retry.mjs` to test the actual inner copy button, await sign-out completion and enter reset codes using the keyboard. See access-retry.txt. Use `npm test -- 'E7.spec|S6.spec|S9.spec' --workers=2 --timeout=48000` to reproduce the targeted recheck. The edit error now returns automatically to the editable field. The initial reviewer attempted an extra Back action. The reaction picker requires selecting an emoji button within the group. Timeline actor labels are properties rather than reflected attributes. The raw original run remains in acceptance-results.json and the recheck is in targeted-results.json. Re-run the expiry probe after those workflows for fresh database readback. The first round used the same scenarios with earlier locator choices.
+
+The original 48 browser executions recorded 37 passes. The six targeted executions passed with the revised selectors, and the supplemental access probe passed admin copy, sign-out and password recovery at both widths. Together these establish the case workflows. The additional unsaved draft, accessibility, and performance checks still fail. The reviewer stopped the local server with SIGINT after the final probes. The command chain exited with zero and PostgreSQL shut down cleanly.

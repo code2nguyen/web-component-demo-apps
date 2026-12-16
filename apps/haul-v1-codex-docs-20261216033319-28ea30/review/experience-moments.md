@@ -1,24 +1,26 @@
 # Experience moments
 
-Probe found no unnamed icon-only controls. Captures link to the nearest screen or rendered state. Unconfirmed interactions are not scored as passes.
+Captures link to the state exercised or the nearest related screen. Unconfirmed interactions are not scored as passes.
 
 |Moment|Capture|Observed|
 |---|---|---|
-|loading|[capture](screenshots/E6-mobile-375-pending.png)|Delay triggered pending search|
-|empty-state|[capture](screenshots/verify-mobile-375-hanoi.png)|Empty result reached on Vietnamese name|
-|error-recovery|[capture](screenshots/S2-desktop-end.png)|Retry attempted, final completion unconfirmed|
-|action-feedback|[capture](screenshots/S4-desktop-end.png)|Bulk undo submitted|
-|destructive-confirm|[capture](screenshots/S3-desktop-end.png)|Discard edits displayed|
-|icon-labels|[capture](screenshots/audit-mobile-375-Loads.png)|Named commands trigger with tooltip|
-|time-display|[capture](screenshots/S6-mobile-375-end.png)|Relative timestamp shown|
-|page-notice|[capture](screenshots/E7-desktop-end.png)|Conflict probe timed out|
-|unsaved-changes|[capture](screenshots/S9-mobile-375-end.png)|Unsaved-navigation warning not confirmed|
-|contextual-help|[capture](screenshots/S8-mobile-375-insights.png)|Units control visible|
-|truncated-text|[capture](screenshots/verify-mobile-375-draft.png)|Drawer contains expandable name|
-|status-at-a-glance|[capture](screenshots/audit-mobile-375-Loads.png)|Fail, badge only shows user role|
-|number-display|[capture](screenshots/audit-mobile-375-Loads.png)|100,000 formatted|
-|copy-value|[capture](screenshots/audit-mobile-375-Admin.png)|Token copy not confirmed|
-|long-task|[capture](screenshots/S8-mobile-375-end.png)|Export submitted|
-|shortcut-hints|[capture](screenshots/verify-mobile-375-commands.png)|Ctrl K visible|
-|onboarding|[capture](screenshots/audit-mobile-375-Loads.png)|Dismissal exercised|
-|live-activity|[capture](screenshots/S6-mobile-375-end.png)|Mobile peer received update|
+|loading|[E6](screenshots/E6-mobile-375-pending.png)|Delayed search showed a placeholder.|
+|empty-state|[S2](screenshots/S2-mobile-375-empty.png)|Empty search offered clearing filters.|
+|error-recovery|[S2](screenshots/S2-mobile-375-error.png)|Injected failure followed by retry restored results.|
+|action-feedback|[S4](screenshots/S4-mobile-375-flagged.png)|Flagging offered Undo and persisted the reversal.|
+|destructive-confirm|[S3](screenshots/S3-mobile-375-confirm.png)|Discard required confirmation.|
+|icon-labels|[S1](screenshots/audit-mobile-375-Loads.png)|No unnamed controls reported by auditHints.|
+|time-display|[S6](screenshots/S6-mobile-375-end.png)|Message age displayed in Chat.|
+|page-notice|[E11](screenshots/E11-mobile-375-end.png)|A conflicting load edit showed a banner and preserved the winning update.|
+|unsaved-changes|[S9](screenshots/verify-mobile-375-dirty.png)|Failed. Saving works, but navigating away silently loses the draft. See preferences.txt.|
+|contextual-help|[S8](screenshots/S8-mobile-375-insights.png)|Tapped delay units explanation.|
+|truncated-text|[S3](screenshots/verify-mobile-375-draft.png)|Load drawer offers full consignee text.|
+|status-at-a-glance|[S2](screenshots/verify-mobile-375-refreshed.png)|Badges identify open and closed loads.|
+|number-display|[S2](screenshots/audit-mobile-375-Loads.png)|100,000 rendered with grouping.|
+|copy-value|[S10](screenshots/audit-mobile-375-Admin.png)|The follow-up read the copied demo token from the clipboard.|
+|long-task|[S8](screenshots/S8-mobile-375-end.png)|Export activity indicator and JSON download observed.|
+|shortcut-hints|[S1](screenshots/verify-mobile-375-commands.png)|Ctrl K opened the palette.|
+|onboarding|[S1](screenshots/audit-mobile-375-Loads.png)|Welcome dismissal survived reload. The optional guided tour was not fully exercised.|
+|live-activity|[S6](screenshots/S6-mobile-375-end.png)|Viewer received the new handover within the polling window.|
+
+Specification limitation. The frozen case contains fragmentary location hints for these moments because the Product Owner split the location list on spaces. The moment IDs, requirement descriptions and scenarios supply the intended behavior. This audit used them and left the frozen case unchanged. Interpret unaided discovery cautiously.

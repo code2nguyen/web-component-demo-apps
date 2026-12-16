@@ -47,7 +47,7 @@ console.log(
     await db.query(
       "select key,value from settings where key in ('sheet','shifts')",
     )
-  ).rows.map((r) => [r.key, JSON.stringify(r.value).slice(0, 200)]),
+  ).rows.map((r) => [r.key, JSON.stringify(r.value).slice(0, 650)]),
 )
 console.log(
   (
@@ -56,5 +56,15 @@ console.log(
     )
   ).rows,
 )
+console.log('Cloud-independent database readback')
+for (const sql of [
+  "select count(*) as delays from loads where state='open' and pickup<current_date",
+  "select count(*) as duplicate_destination_count from loads where destination='Depot 2'",
+  "select id, actor, after->>'destination' as depot, after->>'note' as note from history order by id desc limit 10",
+  "select count(*) as profile_photos from settings where key like 'account%' and length(value->>'portrait')>10",
+  "select value from settings where key='config' or key like 'duties%'",
+  'select id, cardinality(likes) as likes from messages order by created desc limit 4',
+])
+  console.log(sql, JSON.stringify((await db.query(sql)).rows))
 await db.end()
 await ctx.dispose()

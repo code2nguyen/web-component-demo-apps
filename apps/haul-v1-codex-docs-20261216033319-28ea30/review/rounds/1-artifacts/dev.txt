@@ -1,0 +1,1499 @@
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 dev
+> npm run build && npm run serve:e2e
+
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 build
+> npm --prefix web run build && node -e "require('fs').cpSync('web/build/client','dist',{recursive:true})"
+
+
+> web@0.0.1 build
+> vite build
+
+vite v8.4.4 building ssr environment for production...
+transforming...
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:135:12 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+133:               ></c2-password-field>{/if}
+134:             {#if error}<c2-banner message={error}></c2-banner>{/if}
+135:             <c2-button type="button" onclick={access} disabled={busy}>
+                             ^
+136:               {mode}
+137:             </c2-button>
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:135:12 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+133:               ></c2-password-field>{/if}
+134:             {#if error}<c2-banner message={error}></c2-banner>{/if}
+135:             <c2-button type="button" onclick={access} disabled={busy}>
+                             ^
+136:               {mode}
+137:             </c2-button>
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:141:88 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+139:         </c2-form>
+140:         <div class="row">
+141:           {#each ['Sign in', 'Register', 'Request code'].filter((v) => v !== mode) as v}<c2-button
+                             ^
+142:               onclick={() => {
+143:                 mode = v
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:141:88 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+139:         </c2-form>
+140:         <div class="row">
+141:           {#each ['Sign in', 'Register', 'Request code'].filter((v) => v !== mode) as v}<c2-button
+                             ^
+142:               onclick={() => {
+143:                 mode = v
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:158:8 Visible, non-interactive element `<c2-icon-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+156:       <strong slot="brand" class="logo">◩ HAUL</strong>
+157:       <div class="row" slot="actions">
+158:         <c2-icon-button
+                            ^
+159:           id="launch"
+160:           aria-label="Commands"
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:158:8 `<c2-icon-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+156:       <strong slot="brand" class="logo">◩ HAUL</strong>
+157:       <div class="row" slot="actions">
+158:         <c2-icon-button
+                            ^
+159:           id="launch"
+160:           aria-label="Commands"
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:166:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+164:           ⌘
+165:         </c2-icon-button><c2-tooltip for="launch">Commands</c2-tooltip>
+166:         <c2-button onclick={() => help.show()}>Help</c2-button>
+                                                                    ^
+167:         <c2-button
+168:           onclick={async () => {
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:166:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+164:           ⌘
+165:         </c2-icon-button><c2-tooltip for="launch">Commands</c2-tooltip>
+166:         <c2-button onclick={() => help.show()}>Help</c2-button>
+                                                                    ^
+167:         <c2-button
+168:           onclick={async () => {
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:167:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+165:         </c2-icon-button><c2-tooltip for="launch">Commands</c2-tooltip>
+166:         <c2-button onclick={() => help.show()}>Help</c2-button>
+167:         <c2-button
+                       ^
+168:           onclick={async () => {
+169:             await api('auth/sign-out', {})
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:167:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+165:         </c2-icon-button><c2-tooltip for="launch">Commands</c2-tooltip>
+166:         <c2-button onclick={() => help.show()}>Help</c2-button>
+167:         <c2-button
+                       ^
+168:           onclick={async () => {
+169:             await api('auth/sign-out', {})
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:181:24 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+179:     <c2-side-nav bind:this={side} desktop-mode="over">
+180:       <div class="stack" slot="side-nav-content">
+181:         {#each nav as v}<c2-button
+                           ^
+182:             onclick={() => {
+183:               side.toggle()
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:181:24 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+179:     <c2-side-nav bind:this={side} desktop-mode="over">
+180:       <div class="stack" slot="side-nav-content">
+181:         {#each nav as v}<c2-button
+                           ^
+182:             onclick={() => {
+183:               side.toggle()
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:192:10 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+190:       <main>
+191:         <div class="row">
+192:           <c2-button onclick={() => side.toggle()}>Menu</c2-button><c2-badge>
+                                                                        ^
+193:             {user.role}
+194:           </c2-badge>{user.email} <c2-kbd>Ctrl K</c2-kbd>
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:192:10 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+190:       <main>
+191:         <div class="row">
+192:           <c2-button onclick={() => side.toggle()}>Menu</c2-button><c2-badge>
+                                                                        ^
+193:             {user.role}
+194:           </c2-badge>{user.email} <c2-kbd>Ctrl K</c2-kbd>
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:197:26 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+195:         </div>
+196:         <div class="row tabs">
+197:           {#each nav as v}<c2-button
+                             ^
+198:               class:active={page === v}
+199:               selected={page === v}
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:197:26 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+195:         </div>
+196:         <div class="row tabs">
+197:           {#each nav as v}<c2-button
+                             ^
+198:               class:active={page === v}
+199:               selected={page === v}
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:209:12 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+207:             message="Open a load to review its route. Use Ctrl K to switch desks."
+208:           >
+209:             <c2-button slot="actions" onclick={dismiss}>
+                             ^
+210:               Dismiss
+211:             </c2-button><c2-button
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:209:12 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+207:             message="Open a load to review its route. Use Ctrl K to switch desks."
+208:           >
+209:             <c2-button slot="actions" onclick={dismiss}>
+                             ^
+210:               Dismiss
+211:             </c2-button><c2-button
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:211:24 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+209:             <c2-button slot="actions" onclick={dismiss}>
+210:               Dismiss
+211:             </c2-button><c2-button
+                             ^
+212:               slot="actions"
+213:               onclick={() => document.querySelector('c2-tour').start()}
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:211:24 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+209:             <c2-button slot="actions" onclick={dismiss}>
+210:               Dismiss
+211:             </c2-button><c2-button
+                             ^
+212:               slot="actions"
+213:               onclick={() => document.querySelector('c2-tour').start()}
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:241:24 Visible, non-interactive element `<c2-command-item>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+239:     <c2-modal label="Commands" open={palette} onclose={() => (palette = false)}>
+240:       <c2-command oncommand-select={(e) => go(e.detail.value)}>
+241:         {#each nav as v}<c2-command-item value={v} onclick={() => go(v)}>
+                                 ^
+242:             {v}
+243:           </c2-command-item>{/each}
+4:14:28 AM [vite-plugin-svelte] src/routes/+page.svelte:241:24 `<c2-command-item>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+239:     <c2-modal label="Commands" open={palette} onclose={() => (palette = false)}>
+240:       <c2-command oncommand-select={(e) => go(e.detail.value)}>
+241:         {#each nav as v}<c2-command-item value={v} onclick={() => go(v)}>
+                                 ^
+242:             {v}
+243:           </c2-command-item>{/each}
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:165:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+163:         </c2-list-item>{/each}
+164:     </c2-select>
+165:     <c2-button
+                   ^
+166:       onclick={() => {
+167:         sort = sort === 'asc' ? 'desc' : 'asc'
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:165:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+163:         </c2-list-item>{/each}
+164:     </c2-select>
+165:     <c2-button
+                   ^
+166:       onclick={() => {
+167:         sort = sort === 'asc' ? 'desc' : 'asc'
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:173:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+171:       Weight {sort === 'asc' ? '↑' : sort === 'desc' ? '↓' : '↕'}
+172:     </c2-button>
+173:     <c2-button
+                   ^
+174:       onclick={() => {
+175:         list = !list
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:173:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+171:       Weight {sort === 'asc' ? '↑' : sort === 'desc' ? '↓' : '↕'}
+172:     </c2-button>
+173:     <c2-button
+                   ^
+174:       onclick={() => {
+175:         list = !list
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:181:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+179:       {list ? 'Grid' : 'List'}
+180:     </c2-button>
+181:     <c2-button onclick={() => load(false, false)}>Refresh</c2-button>
+                                                                          ^
+182:     {#if write}<c2-button
+183:         disabled={!selected.length}
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:181:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+179:       {list ? 'Grid' : 'List'}
+180:     </c2-button>
+181:     <c2-button onclick={() => load(false, false)}>Refresh</c2-button>
+                                                                          ^
+182:     {#if write}<c2-button
+183:         disabled={!selected.length}
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:182:15 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+180:     </c2-button>
+181:     <c2-button onclick={() => load(false, false)}>Refresh</c2-button>
+182:     {#if write}<c2-button
+                       ^
+183:         disabled={!selected.length}
+184:         onclick={() => flag(selected, true)}
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:182:15 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+180:     </c2-button>
+181:     <c2-button onclick={() => load(false, false)}>Refresh</c2-button>
+182:     {#if write}<c2-button
+                       ^
+183:         disabled={!selected.length}
+184:         onclick={() => flag(selected, true)}
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:197:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+195:   <div class="results">
+196:     {#if failure}<c2-status-panel heading="Search failed" description={failure}>
+197:         <c2-button slot="actions" onclick={() => load()}>Retry</c2-button>
+                                                                               ^
+198:       </c2-status-panel>
+199:     {:else if busy && !rows.length}{#each Array(10) as _}<c2-skeleton
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:197:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+195:   <div class="results">
+196:     {#if failure}<c2-status-panel heading="Search failed" description={failure}>
+197:         <c2-button slot="actions" onclick={() => load()}>Retry</c2-button>
+                                                                               ^
+198:       </c2-status-panel>
+199:     {:else if busy && !rows.length}{#each Array(10) as _}<c2-skeleton
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:203:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+201:         ></c2-skeleton>{/each}
+202:     {:else if !rows.length}<c2-status-panel heading="No matches">
+203:         <c2-button
+                       ^
+204:           slot="actions"
+205:           onclick={() => {
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:203:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+201:         ></c2-skeleton>{/each}
+202:     {:else if !rows.length}<c2-status-panel heading="No matches">
+203:         <c2-button
+                       ^
+204:           slot="actions"
+205:           onclick={() => {
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:240:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+238:   </div>
+239:   <div class="row">
+240:     <c2-button
+                   ^
+241:       disabled={!offset}
+242:       onclick={() => {
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:240:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+238:   </div>
+239:   <div class="row">
+240:     <c2-button
+                   ^
+241:       disabled={!offset}
+242:       onclick={() => {
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:249:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+247:       Previous
+248:     </c2-button>{offset + 1}–{offset + rows.length}
+249:     <c2-button
+                   ^
+250:       disabled={offset + rows.length >= total}
+251:       onclick={() => {
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:249:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+247:       Previous
+248:     </c2-button>{offset + 1}–{offset + rows.length}
+249:     <c2-button
+                   ^
+250:       disabled={offset + rows.length >= total}
+251:       onclick={() => {
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:288:19 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+286:           {draft.destination} • {draft.note || 'No note'}
+287:         </p>
+288:         {#if write}<c2-button onclick={() => (review = false)}>
+                           ^
+289:             Back
+290:           </c2-button><c2-button disabled={saving} onclick={save}>
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:288:19 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+286:           {draft.destination} • {draft.note || 'No note'}
+287:         </p>
+288:         {#if write}<c2-button onclick={() => (review = false)}>
+                           ^
+289:             Back
+290:           </c2-button><c2-button disabled={saving} onclick={save}>
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:290:22 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+288:         {#if write}<c2-button onclick={() => (review = false)}>
+289:             Back
+290:           </c2-button><c2-button disabled={saving} onclick={save}>
+                           ^
+291:             Save route
+292:           </c2-button>{/if}
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:290:22 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+288:         {#if write}<c2-button onclick={() => (review = false)}>
+289:             Back
+290:           </c2-button><c2-button disabled={saving} onclick={save}>
+                           ^
+291:             Save route
+292:           </c2-button>{/if}
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:309:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+307:           oninput={(e) => (draft.note = e.currentTarget.value)}
+308:         ></c2-textarea>
+309:         <c2-button
+                       ^
+310:           disabled={!options.includes(draft.destination)}
+311:           onclick={() => (review = true)}
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:309:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+307:           oninput={(e) => (draft.note = e.currentTarget.value)}
+308:         ></c2-textarea>
+309:         <c2-button
+                       ^
+310:           disabled={!options.includes(draft.destination)}
+311:           onclick={() => (review = true)}
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:315:6 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+313:           Review
+314:         </c2-button>{/if}
+315:       <c2-button onclick={() => (write ? confirm.show() : (draft = null))}>
+                       ^
+316:         {write ? 'Discard' : 'Close'}
+317:       </c2-button>
+4:14:29 AM [vite-plugin-svelte] src/routes/Loads.svelte:315:6 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+313:           Review
+314:         </c2-button>{/if}
+315:       <c2-button onclick={() => (write ? confirm.show() : (draft = null))}>
+                       ^
+316:         {write ? 'Discard' : 'Close'}
+317:       </c2-button>
+✓ 819 modules transformed.
+rendering chunks...
+computing gzip size...
+.svelte-kit/output/server/.vite/manifest.json                           8.19 kB │ gzip:   1.14 kB
+.svelte-kit/output/server/_app/immutable/assets/_page.BzMkAV1D.css    352.11 kB │ gzip:  28.80 kB
+.svelte-kit/output/server/chunks/index-server.js                        0.03 kB │ gzip:   0.05 kB
+.svelte-kit/output/server/handler.js                                    0.05 kB │ gzip:   0.07 kB
+.svelte-kit/output/server/adapter-env.js                                0.06 kB │ gzip:   0.08 kB
+.svelte-kit/output/server/chunks/kysely-adapter.js                      0.07 kB │ gzip:   0.08 kB
+.svelte-kit/output/server/entries/pages/_page.js                        0.09 kB │ gzip:   0.10 kB │ map:     0.16 kB
+.svelte-kit/output/server/env.js                                        0.13 kB │ gzip:   0.12 kB
+.svelte-kit/output/server/chunks/server.js                              0.21 kB │ gzip:   0.14 kB │ map:     0.56 kB
+.svelte-kit/output/server/chunks/config.js                              0.32 kB │ gzip:   0.20 kB │ map:     0.58 kB
+.svelte-kit/output/server/chunks/compiled-query.js                      0.42 kB │ gzip:   0.28 kB │ map:     1.31 kB
+.svelte-kit/output/server/entries/hooks.server.js                       0.61 kB │ gzip:   0.36 kB │ map:     1.04 kB
+.svelte-kit/output/server/chunks/functions.js                           0.62 kB │ gzip:   0.36 kB │ map:     0.98 kB
+.svelte-kit/output/server/entries/fallbacks/error.svelte.js             1.02 kB │ gzip:   0.42 kB │ map:     2.58 kB
+.svelte-kit/output/server/entries/pages/_page.svelte.js                 2.00 kB │ gzip:   0.62 kB │ map:    20.59 kB
+.svelte-kit/output/server/adapter-node-env.js                           2.09 kB │ gzip:   0.93 kB │ map:     3.54 kB
+.svelte-kit/output/server/chunks/sqlite-adapter.js                      2.10 kB │ gzip:   0.84 kB │ map:     4.11 kB
+.svelte-kit/output/server/index.js                                      2.31 kB │ gzip:   0.91 kB │ map:     3.33 kB
+.svelte-kit/output/server/entries/pages/_layout.svelte.js               2.58 kB │ gzip:   1.06 kB │ map:     2.67 kB
+.svelte-kit/output/server/adapter-index.js                              3.04 kB │ gzip:   1.15 kB │ map:     5.72 kB
+.svelte-kit/output/server/chunks/node-sqlite-dialect.js                 3.11 kB │ gzip:   1.06 kB │ map:     5.46 kB
+.svelte-kit/output/server/chunks/bun-sqlite-dialect-C1xgdqho.js         3.12 kB │ gzip:   1.07 kB │ map:     5.46 kB
+.svelte-kit/output/server/chunks/d1-sqlite-dialect-CFQyWgtB.js          5.22 kB │ gzip:   1.73 kB │ map:     9.09 kB
+.svelte-kit/output/server/entries/endpoints/api/_...path_/_server.js    5.40 kB │ gzip:   2.33 kB │ map:    11.19 kB
+.svelte-kit/output/server/chunks/dist2.js                              15.63 kB │ gzip:   4.38 kB │ map:    26.00 kB
+.svelte-kit/output/server/chunks/exports.js                            19.78 kB │ gzip:   5.26 kB │ map:    48.83 kB
+.svelte-kit/output/server/chunks/uneval.js                             22.20 kB │ gzip:   6.65 kB │ map:    45.20 kB
+.svelte-kit/output/server/adapter-node-handler.js                      22.80 kB │ gzip:   7.75 kB │ map:    42.57 kB
+.svelte-kit/output/server/chunks/server-errors.js                      23.41 kB │ gzip:   4.78 kB │ map:    37.33 kB
+.svelte-kit/output/server/chunks/server2.js                            42.38 kB │ gzip:  11.85 kB │ map:   128.13 kB
+.svelte-kit/output/server/remote-entry.js                              54.84 kB │ gzip:  11.99 kB │ map:    91.52 kB
+.svelte-kit/output/server/chunks/internal.js                          103.36 kB │ gzip:  28.45 kB │ map:   226.74 kB
+.svelte-kit/output/server/chunks/factory.js                           107.90 kB │ gzip:  26.66 kB │ map:   202.50 kB
+.svelte-kit/output/server/chunks/instance.js                          126.36 kB │ gzip:  34.34 kB │ map:   256.80 kB
+.svelte-kit/output/server/chunks/dist.js                              227.76 kB │ gzip:  42.39 kB │ map:   444.25 kB
+.svelte-kit/output/server/chunks/sqlite-introspector-DeY-XxNH.js      280.61 kB │ gzip:  47.51 kB │ map:   536.89 kB
+.svelte-kit/output/server/chunks/db.js                                807.94 kB │ gzip: 193.02 kB │ map: 1,559.11 kB
+
+✓ built in 1.45s
+Analysing routes
+Building app
+vite v8.4.4 building client environment for production...
+transforming...
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:135:12 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+133:               ></c2-password-field>{/if}
+134:             {#if error}<c2-banner message={error}></c2-banner>{/if}
+135:             <c2-button type="button" onclick={access} disabled={busy}>
+                             ^
+136:               {mode}
+137:             </c2-button>
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:135:12 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+133:               ></c2-password-field>{/if}
+134:             {#if error}<c2-banner message={error}></c2-banner>{/if}
+135:             <c2-button type="button" onclick={access} disabled={busy}>
+                             ^
+136:               {mode}
+137:             </c2-button>
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:141:88 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+139:         </c2-form>
+140:         <div class="row">
+141:           {#each ['Sign in', 'Register', 'Request code'].filter((v) => v !== mode) as v}<c2-button
+                             ^
+142:               onclick={() => {
+143:                 mode = v
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:141:88 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+139:         </c2-form>
+140:         <div class="row">
+141:           {#each ['Sign in', 'Register', 'Request code'].filter((v) => v !== mode) as v}<c2-button
+                             ^
+142:               onclick={() => {
+143:                 mode = v
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:158:8 Visible, non-interactive element `<c2-icon-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+156:       <strong slot="brand" class="logo">◩ HAUL</strong>
+157:       <div class="row" slot="actions">
+158:         <c2-icon-button
+                            ^
+159:           id="launch"
+160:           aria-label="Commands"
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:158:8 `<c2-icon-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+156:       <strong slot="brand" class="logo">◩ HAUL</strong>
+157:       <div class="row" slot="actions">
+158:         <c2-icon-button
+                            ^
+159:           id="launch"
+160:           aria-label="Commands"
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:166:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+164:           ⌘
+165:         </c2-icon-button><c2-tooltip for="launch">Commands</c2-tooltip>
+166:         <c2-button onclick={() => help.show()}>Help</c2-button>
+                                                                    ^
+167:         <c2-button
+168:           onclick={async () => {
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:166:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+164:           ⌘
+165:         </c2-icon-button><c2-tooltip for="launch">Commands</c2-tooltip>
+166:         <c2-button onclick={() => help.show()}>Help</c2-button>
+                                                                    ^
+167:         <c2-button
+168:           onclick={async () => {
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:167:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+165:         </c2-icon-button><c2-tooltip for="launch">Commands</c2-tooltip>
+166:         <c2-button onclick={() => help.show()}>Help</c2-button>
+167:         <c2-button
+                       ^
+168:           onclick={async () => {
+169:             await api('auth/sign-out', {})
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:167:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+165:         </c2-icon-button><c2-tooltip for="launch">Commands</c2-tooltip>
+166:         <c2-button onclick={() => help.show()}>Help</c2-button>
+167:         <c2-button
+                       ^
+168:           onclick={async () => {
+169:             await api('auth/sign-out', {})
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:181:24 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+179:     <c2-side-nav bind:this={side} desktop-mode="over">
+180:       <div class="stack" slot="side-nav-content">
+181:         {#each nav as v}<c2-button
+                           ^
+182:             onclick={() => {
+183:               side.toggle()
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:181:24 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+179:     <c2-side-nav bind:this={side} desktop-mode="over">
+180:       <div class="stack" slot="side-nav-content">
+181:         {#each nav as v}<c2-button
+                           ^
+182:             onclick={() => {
+183:               side.toggle()
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:192:10 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+190:       <main>
+191:         <div class="row">
+192:           <c2-button onclick={() => side.toggle()}>Menu</c2-button><c2-badge>
+                                                                        ^
+193:             {user.role}
+194:           </c2-badge>{user.email} <c2-kbd>Ctrl K</c2-kbd>
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:192:10 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+190:       <main>
+191:         <div class="row">
+192:           <c2-button onclick={() => side.toggle()}>Menu</c2-button><c2-badge>
+                                                                        ^
+193:             {user.role}
+194:           </c2-badge>{user.email} <c2-kbd>Ctrl K</c2-kbd>
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:197:26 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+195:         </div>
+196:         <div class="row tabs">
+197:           {#each nav as v}<c2-button
+                             ^
+198:               class:active={page === v}
+199:               selected={page === v}
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:197:26 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+195:         </div>
+196:         <div class="row tabs">
+197:           {#each nav as v}<c2-button
+                             ^
+198:               class:active={page === v}
+199:               selected={page === v}
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:209:12 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+207:             message="Open a load to review its route. Use Ctrl K to switch desks."
+208:           >
+209:             <c2-button slot="actions" onclick={dismiss}>
+                             ^
+210:               Dismiss
+211:             </c2-button><c2-button
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:209:12 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+207:             message="Open a load to review its route. Use Ctrl K to switch desks."
+208:           >
+209:             <c2-button slot="actions" onclick={dismiss}>
+                             ^
+210:               Dismiss
+211:             </c2-button><c2-button
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:211:24 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+209:             <c2-button slot="actions" onclick={dismiss}>
+210:               Dismiss
+211:             </c2-button><c2-button
+                             ^
+212:               slot="actions"
+213:               onclick={() => document.querySelector('c2-tour').start()}
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:211:24 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+209:             <c2-button slot="actions" onclick={dismiss}>
+210:               Dismiss
+211:             </c2-button><c2-button
+                             ^
+212:               slot="actions"
+213:               onclick={() => document.querySelector('c2-tour').start()}
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:241:24 Visible, non-interactive element `<c2-command-item>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+239:     <c2-modal label="Commands" open={palette} onclose={() => (palette = false)}>
+240:       <c2-command oncommand-select={(e) => go(e.detail.value)}>
+241:         {#each nav as v}<c2-command-item value={v} onclick={() => go(v)}>
+                                 ^
+242:             {v}
+243:           </c2-command-item>{/each}
+4:14:32 AM [vite-plugin-svelte] src/routes/+page.svelte:241:24 `<c2-command-item>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+239:     <c2-modal label="Commands" open={palette} onclose={() => (palette = false)}>
+240:       <c2-command oncommand-select={(e) => go(e.detail.value)}>
+241:         {#each nav as v}<c2-command-item value={v} onclick={() => go(v)}>
+                                 ^
+242:             {v}
+243:           </c2-command-item>{/each}
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:21:24 This reference only captures the initial value of `profile`. Did you mean to reference it inside a `$derived(...)` instead?
+https://svelte.dev/e/state_referenced_locally
+19:     progress = $state(0),
+20:     history = $state.raw([]),
+21:     prefs = $state({ ...profile }),
+                                   ^
+22:     dirty = $state(false),
+23:     config = $state.raw({
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:125:6 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+123: <div class="stack">
+124:   {#if err}<c2-banner message={err}>
+125:       <c2-button slot="actions" onclick={init}>Retry</c2-button>
+                                                                     ^
+126:     </c2-banner>{/if}
+127:   {#if !ready}<c2-skeleton></c2-skeleton>
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:125:6 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+123: <div class="stack">
+124:   {#if err}<c2-banner message={err}>
+125:       <c2-button slot="actions" onclick={init}>Retry</c2-button>
+                                                                     ^
+126:     </c2-banner>{/if}
+127:   {#if !ready}<c2-skeleton></c2-skeleton>
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:144:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+142:           oninput={(e) => (start = e.currentTarget.value)}
+143:         ></c2-text-field>
+144:         <c2-button
+                       ^
+145:           disabled={!title || !start}
+146:           onclick={() =>
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:144:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+142:           oninput={(e) => (start = e.currentTarget.value)}
+143:         ></c2-text-field>
+144:         <c2-button
+                       ^
+145:           disabled={!title || !start}
+146:           onclick={() =>
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:263:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+261:       Only open loads due before today count. Whiskers summarize delay in days.
+262:     </c2-details>
+263:     <c2-button onclick={download}>Export JSON</c2-button>
+                                                              ^
+264:     {#if progress}<c2-working-indicator
+265:         label={progress === 100 ? 'Export complete' : 'Exporting'}
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:263:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+261:       Only open loads due before today count. Whiskers summarize delay in days.
+262:     </c2-details>
+263:     <c2-button onclick={download}>Export JSON</c2-button>
+                                                              ^
+264:     {#if progress}<c2-working-indicator
+265:         label={progress === 100 ? 'Export complete' : 'Exporting'}
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:328:21 The scope attribute should only be used with `<th>` elements
+https://svelte.dev/e/a11y_misplaced_scope
+326:       value={{ depot: config.depot }}
+327:     >
+328:       <c2-json-field scope="depot"></c2-json-field>
+                                       ^
+329:     </c2-json-form>
+330:     <c2-mask-input
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:350:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+348:       value={JSON.stringify(config.labels)}
+349:     ></c2-code-editor>
+350:     <c2-button onclick={configure}>Save integration</c2-button>
+                                                                    ^
+351:     <c2-secret-field label="Demo token" value={token}
+352:     ></c2-secret-field><c2-copy-button
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:350:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+348:       value={JSON.stringify(config.labels)}
+349:     ></c2-code-editor>
+350:     <c2-button onclick={configure}>Save integration</c2-button>
+                                                                    ^
+351:     <c2-secret-field label="Demo token" value={token}
+352:     ></c2-secret-field><c2-copy-button
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:9:4 `chat` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update
+ 7:     err = $state(''),
+ 8:     messages = $state.raw([]),
+ 9:     chat,
+            ^
+10:     shifts = $state.raw([]),
+11:     date = $state(new Date().toISOString().slice(0, 10)),
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:16:4 `sheet` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update
+14:     active = $state(''),
+15:     cells = $state.raw([]),
+16:     sheet,
+             ^
+17:     saveQueue = Promise.resolve()
+18:   let stats = $state.raw([]),
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:28:4 `schema` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update
+26:       labels: { region: 'East' },
+27:     }),
+28:     schema,
+              ^
+29:     mask,
+30:     pairs,
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:29:4 `mask` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update
+27:     }),
+28:     schema,
+29:     mask,
+            ^
+30:     pairs,
+31:     editor
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:30:4 `pairs` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update
+28:     schema,
+29:     mask,
+30:     pairs,
+             ^
+31:     editor
+32:   const token = 'haul-demo-local-9246'
+4:14:32 AM [vite-plugin-svelte] src/routes/Desk.svelte:31:4 `editor` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates
+https://svelte.dev/e/non_reactive_update
+29:     mask,
+30:     pairs,
+31:     editor
+              ^
+32:   const token = 'haul-demo-local-9246'
+33:   async function init() {
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:165:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+163:         </c2-list-item>{/each}
+164:     </c2-select>
+165:     <c2-button
+                   ^
+166:       onclick={() => {
+167:         sort = sort === 'asc' ? 'desc' : 'asc'
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:165:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+163:         </c2-list-item>{/each}
+164:     </c2-select>
+165:     <c2-button
+                   ^
+166:       onclick={() => {
+167:         sort = sort === 'asc' ? 'desc' : 'asc'
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:173:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+171:       Weight {sort === 'asc' ? '↑' : sort === 'desc' ? '↓' : '↕'}
+172:     </c2-button>
+173:     <c2-button
+                   ^
+174:       onclick={() => {
+175:         list = !list
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:173:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+171:       Weight {sort === 'asc' ? '↑' : sort === 'desc' ? '↓' : '↕'}
+172:     </c2-button>
+173:     <c2-button
+                   ^
+174:       onclick={() => {
+175:         list = !list
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:181:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+179:       {list ? 'Grid' : 'List'}
+180:     </c2-button>
+181:     <c2-button onclick={() => load(false, false)}>Refresh</c2-button>
+                                                                          ^
+182:     {#if write}<c2-button
+183:         disabled={!selected.length}
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:181:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+179:       {list ? 'Grid' : 'List'}
+180:     </c2-button>
+181:     <c2-button onclick={() => load(false, false)}>Refresh</c2-button>
+                                                                          ^
+182:     {#if write}<c2-button
+183:         disabled={!selected.length}
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:182:15 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+180:     </c2-button>
+181:     <c2-button onclick={() => load(false, false)}>Refresh</c2-button>
+182:     {#if write}<c2-button
+                       ^
+183:         disabled={!selected.length}
+184:         onclick={() => flag(selected, true)}
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:182:15 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+180:     </c2-button>
+181:     <c2-button onclick={() => load(false, false)}>Refresh</c2-button>
+182:     {#if write}<c2-button
+                       ^
+183:         disabled={!selected.length}
+184:         onclick={() => flag(selected, true)}
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:197:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+195:   <div class="results">
+196:     {#if failure}<c2-status-panel heading="Search failed" description={failure}>
+197:         <c2-button slot="actions" onclick={() => load()}>Retry</c2-button>
+                                                                               ^
+198:       </c2-status-panel>
+199:     {:else if busy && !rows.length}{#each Array(10) as _}<c2-skeleton
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:197:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+195:   <div class="results">
+196:     {#if failure}<c2-status-panel heading="Search failed" description={failure}>
+197:         <c2-button slot="actions" onclick={() => load()}>Retry</c2-button>
+                                                                               ^
+198:       </c2-status-panel>
+199:     {:else if busy && !rows.length}{#each Array(10) as _}<c2-skeleton
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:203:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+201:         ></c2-skeleton>{/each}
+202:     {:else if !rows.length}<c2-status-panel heading="No matches">
+203:         <c2-button
+                       ^
+204:           slot="actions"
+205:           onclick={() => {
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:203:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+201:         ></c2-skeleton>{/each}
+202:     {:else if !rows.length}<c2-status-panel heading="No matches">
+203:         <c2-button
+                       ^
+204:           slot="actions"
+205:           onclick={() => {
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:240:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+238:   </div>
+239:   <div class="row">
+240:     <c2-button
+                   ^
+241:       disabled={!offset}
+242:       onclick={() => {
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:240:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+238:   </div>
+239:   <div class="row">
+240:     <c2-button
+                   ^
+241:       disabled={!offset}
+242:       onclick={() => {
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:249:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+247:       Previous
+248:     </c2-button>{offset + 1}–{offset + rows.length}
+249:     <c2-button
+                   ^
+250:       disabled={offset + rows.length >= total}
+251:       onclick={() => {
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:249:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+247:       Previous
+248:     </c2-button>{offset + 1}–{offset + rows.length}
+249:     <c2-button
+                   ^
+250:       disabled={offset + rows.length >= total}
+251:       onclick={() => {
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:288:19 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+286:           {draft.destination} • {draft.note || 'No note'}
+287:         </p>
+288:         {#if write}<c2-button onclick={() => (review = false)}>
+                           ^
+289:             Back
+290:           </c2-button><c2-button disabled={saving} onclick={save}>
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:288:19 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+286:           {draft.destination} • {draft.note || 'No note'}
+287:         </p>
+288:         {#if write}<c2-button onclick={() => (review = false)}>
+                           ^
+289:             Back
+290:           </c2-button><c2-button disabled={saving} onclick={save}>
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:290:22 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+288:         {#if write}<c2-button onclick={() => (review = false)}>
+289:             Back
+290:           </c2-button><c2-button disabled={saving} onclick={save}>
+                           ^
+291:             Save route
+292:           </c2-button>{/if}
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:290:22 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+288:         {#if write}<c2-button onclick={() => (review = false)}>
+289:             Back
+290:           </c2-button><c2-button disabled={saving} onclick={save}>
+                           ^
+291:             Save route
+292:           </c2-button>{/if}
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:309:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+307:           oninput={(e) => (draft.note = e.currentTarget.value)}
+308:         ></c2-textarea>
+309:         <c2-button
+                       ^
+310:           disabled={!options.includes(draft.destination)}
+311:           onclick={() => (review = true)}
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:309:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+307:           oninput={(e) => (draft.note = e.currentTarget.value)}
+308:         ></c2-textarea>
+309:         <c2-button
+                       ^
+310:           disabled={!options.includes(draft.destination)}
+311:           onclick={() => (review = true)}
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:315:6 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+313:           Review
+314:         </c2-button>{/if}
+315:       <c2-button onclick={() => (write ? confirm.show() : (draft = null))}>
+                       ^
+316:         {write ? 'Discard' : 'Close'}
+317:       </c2-button>
+4:14:32 AM [vite-plugin-svelte] src/routes/Loads.svelte:315:6 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+313:           Review
+314:         </c2-button>{/if}
+315:       <c2-button onclick={() => (write ? confirm.show() : (draft = null))}>
+                       ^
+316:         {write ? 'Discard' : 'Close'}
+317:       </c2-button>
+✓ 1795 modules transformed.
+rendering chunks...
+computing gzip size...
+.svelte-kit/output/client/_app/version.json                             0.02 kB │ gzip:   0.04 kB
+.svelte-kit/output/client/.vite/manifest.json                         119.69 kB │ gzip:  13.33 kB
+.svelte-kit/output/client/_app/immutable/assets/2.BzMkAV1D.css        352.11 kB │ gzip:  28.80 kB
+.svelte-kit/output/client/_app/immutable/chunks/qC1ih5nt.js             0.05 kB │ gzip:   0.07 kB
+.svelte-kit/output/client/_app/immutable/entry/payload.DSmR2FwN.js      0.06 kB │ gzip:   0.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/hI_V7P5B.js             0.11 kB │ gzip:   0.12 kB
+.svelte-kit/output/client/_app/immutable/chunks/DK3Fl9T5.js             0.15 kB │ gzip:   0.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/P3Pd_6ND.js             0.22 kB │ gzip:   0.19 kB
+.svelte-kit/output/client/_app/immutable/chunks/C1WY-LtZ.js             0.25 kB │ gzip:   0.19 kB
+.svelte-kit/output/client/_app/immutable/nodes/1.2PiRr-4C.js            0.32 kB │ gzip:   0.24 kB
+.svelte-kit/output/client/_app/immutable/chunks/Df4-SAIv.js             0.49 kB │ gzip:   0.31 kB
+.svelte-kit/output/client/_app/immutable/entry/start.B3uCzj0L.js        0.52 kB │ gzip:   0.30 kB
+.svelte-kit/output/client/_app/immutable/chunks/C8r90Shi.js             0.54 kB │ gzip:   0.31 kB
+.svelte-kit/output/client/_app/immutable/chunks/DFLRddre.js             0.69 kB │ gzip:   0.40 kB
+.svelte-kit/output/client/_app/immutable/chunks/CdpvfG-_.js             0.70 kB │ gzip:   0.42 kB
+.svelte-kit/output/client/_app/immutable/chunks/sltzmVWM.js             0.73 kB │ gzip:   0.33 kB
+.svelte-kit/output/client/_app/immutable/chunks/C4Yx6B9D.js             0.82 kB │ gzip:   0.42 kB
+.svelte-kit/output/client/_app/immutable/chunks/DfKx2jy4.js             0.83 kB │ gzip:   0.48 kB
+.svelte-kit/output/client/_app/immutable/chunks/BJbmhy3-.js             0.83 kB │ gzip:   0.45 kB
+.svelte-kit/output/client/_app/immutable/chunks/B_NU-g5Q.js             0.89 kB │ gzip:   0.53 kB
+.svelte-kit/output/client/_app/immutable/chunks/D0zKT9ux.js             0.91 kB │ gzip:   0.58 kB
+.svelte-kit/output/client/_app/immutable/chunks/YF29PM_G.js             0.97 kB │ gzip:   0.43 kB
+.svelte-kit/output/client/_app/immutable/chunks/DCQb3MpD.js             0.99 kB │ gzip:   0.44 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dx-8-gkx.js             1.13 kB │ gzip:   0.36 kB
+.svelte-kit/output/client/_app/immutable/chunks/DDqZBno9.js             1.22 kB │ gzip:   0.52 kB
+.svelte-kit/output/client/_app/immutable/chunks/C5e7ucwe.js             1.25 kB │ gzip:   0.70 kB
+.svelte-kit/output/client/_app/immutable/chunks/Beqi9dRN.js             1.32 kB │ gzip:   0.65 kB
+.svelte-kit/output/client/_app/immutable/chunks/BDvhE4eN.js             1.34 kB │ gzip:   0.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/CKxJaXZP.js             1.35 kB │ gzip:   0.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/_5a1GRtc.js             1.41 kB │ gzip:   0.52 kB
+.svelte-kit/output/client/_app/immutable/chunks/DnqA_Xz2.js             1.45 kB │ gzip:   0.68 kB
+.svelte-kit/output/client/_app/immutable/chunks/B5B4dYe2.js             1.47 kB │ gzip:   0.80 kB
+.svelte-kit/output/client/_app/immutable/chunks/B5eOa1yu.js             1.51 kB │ gzip:   0.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/9L6u1q5U.js             1.53 kB │ gzip:   0.80 kB
+.svelte-kit/output/client/_app/immutable/chunks/R4sQ-3Hc.js             1.64 kB │ gzip:   0.68 kB
+.svelte-kit/output/client/_app/immutable/chunks/DUTjbZNf.js             1.73 kB │ gzip:   0.88 kB
+.svelte-kit/output/client/_app/immutable/chunks/IyjqRm3v.js             1.73 kB │ gzip:   0.59 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dlh5hvp9.js             1.82 kB │ gzip:   0.75 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bczc5xTa.js             1.88 kB │ gzip:   0.89 kB
+.svelte-kit/output/client/_app/immutable/entry/app.DabLi6hW.js          1.89 kB │ gzip:   0.86 kB
+.svelte-kit/output/client/_app/immutable/chunks/DnzBQ7o4.js             2.07 kB │ gzip:   1.30 kB
+.svelte-kit/output/client/_app/immutable/chunks/BF3Xeq6j.js             2.12 kB │ gzip:   1.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/DVIbLNYx.js             2.12 kB │ gzip:   0.62 kB
+.svelte-kit/output/client/_app/immutable/chunks/C8pVoKbM.js             2.15 kB │ gzip:   1.08 kB
+.svelte-kit/output/client/_app/immutable/chunks/DXw9l8Rf.js             2.23 kB │ gzip:   0.61 kB
+.svelte-kit/output/client/_app/immutable/chunks/DJ4auo4l.js             2.27 kB │ gzip:   0.66 kB
+.svelte-kit/output/client/_app/immutable/chunks/CRGYupPL.js             2.33 kB │ gzip:   0.69 kB
+.svelte-kit/output/client/_app/immutable/nodes/0.DdFX9Ymx.js            2.38 kB │ gzip:   0.98 kB
+.svelte-kit/output/client/_app/immutable/chunks/woXpYk--.js             2.56 kB │ gzip:   0.68 kB
+.svelte-kit/output/client/_app/immutable/chunks/CSRkHgEL.js             2.57 kB │ gzip:   0.81 kB
+.svelte-kit/output/client/_app/immutable/chunks/CZbG8q4J.js             2.64 kB │ gzip:   1.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dwb2fmPK.js             2.71 kB │ gzip:   1.37 kB
+.svelte-kit/output/client/_app/immutable/chunks/BqpY3yvY.js             2.81 kB │ gzip:   1.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/BUDT5pXO.js             2.81 kB │ gzip:   1.00 kB
+.svelte-kit/output/client/_app/immutable/chunks/BNLmms1o.js             2.84 kB │ gzip:   0.89 kB
+.svelte-kit/output/client/_app/immutable/chunks/DWI_zeNI.js             2.87 kB │ gzip:   0.81 kB
+.svelte-kit/output/client/_app/immutable/chunks/CA96_NUW.js             2.92 kB │ gzip:   0.79 kB
+.svelte-kit/output/client/_app/immutable/chunks/DKpUyyne.js             2.99 kB │ gzip:   0.80 kB
+.svelte-kit/output/client/_app/immutable/chunks/CmCQp5Yx.js             3.00 kB │ gzip:   0.78 kB
+.svelte-kit/output/client/_app/immutable/chunks/CAbsLppf.js             3.04 kB │ gzip:   1.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dr2qYkwE.js             3.10 kB │ gzip:   1.26 kB
+.svelte-kit/output/client/_app/immutable/chunks/CYpm1nAK.js             3.10 kB │ gzip:   0.78 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cluzi2Zq.js             3.12 kB │ gzip:   1.46 kB
+.svelte-kit/output/client/_app/immutable/chunks/BiJDBrnU.js             3.23 kB │ gzip:   0.90 kB
+.svelte-kit/output/client/_app/immutable/chunks/BR5RXkoi.js             3.24 kB │ gzip:   0.82 kB
+.svelte-kit/output/client/_app/immutable/chunks/BMqwQI7S.js             3.25 kB │ gzip:   1.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/DMoTqEGO.js             3.28 kB │ gzip:   0.84 kB
+.svelte-kit/output/client/_app/immutable/chunks/C0MpOrj4.js             3.30 kB │ gzip:   0.72 kB
+.svelte-kit/output/client/_app/immutable/chunks/CV2tkWYe.js             3.34 kB │ gzip:   1.20 kB
+.svelte-kit/output/client/_app/immutable/chunks/BtDbiS_P.js             3.36 kB │ gzip:   1.10 kB
+.svelte-kit/output/client/_app/immutable/chunks/zf12oZj6.js             3.36 kB │ gzip:   1.18 kB
+.svelte-kit/output/client/_app/immutable/chunks/BC2Px7Mm.js             3.42 kB │ gzip:   1.51 kB
+.svelte-kit/output/client/_app/immutable/chunks/D9YRZRX5.js             3.49 kB │ gzip:   1.08 kB
+.svelte-kit/output/client/_app/immutable/chunks/C2X5LjPY.js             3.56 kB │ gzip:   1.71 kB
+.svelte-kit/output/client/_app/immutable/chunks/C03EYrpw.js             3.60 kB │ gzip:   0.89 kB
+.svelte-kit/output/client/_app/immutable/chunks/BgfXC-Er.js             3.61 kB │ gzip:   1.59 kB
+.svelte-kit/output/client/_app/immutable/chunks/CJTPZ8u_.js             3.61 kB │ gzip:   1.03 kB
+.svelte-kit/output/client/_app/immutable/chunks/CsD5j6eV.js             3.62 kB │ gzip:   1.03 kB
+.svelte-kit/output/client/_app/immutable/chunks/_X_XdTYD.js             3.66 kB │ gzip:   1.09 kB
+.svelte-kit/output/client/_app/immutable/chunks/B3hJYMho.js             3.68 kB │ gzip:   1.44 kB
+.svelte-kit/output/client/_app/immutable/chunks/ByJddavk.js             3.69 kB │ gzip:   0.96 kB
+.svelte-kit/output/client/_app/immutable/chunks/D13-SVdq.js             3.78 kB │ gzip:   1.56 kB
+.svelte-kit/output/client/_app/immutable/chunks/BnlCZFoB.js             3.90 kB │ gzip:   1.28 kB
+.svelte-kit/output/client/_app/immutable/chunks/VUp2lXgN.js             3.90 kB │ gzip:   0.97 kB
+.svelte-kit/output/client/_app/immutable/chunks/ilITqXS6.js             3.99 kB │ gzip:   1.47 kB
+.svelte-kit/output/client/_app/immutable/chunks/4ZHwLPI5.js             4.14 kB │ gzip:   1.67 kB
+.svelte-kit/output/client/_app/immutable/chunks/DaXJ3pBV.js             4.24 kB │ gzip:   1.77 kB
+.svelte-kit/output/client/_app/immutable/chunks/DKqolcvs.js             4.38 kB │ gzip:   1.04 kB
+.svelte-kit/output/client/_app/immutable/chunks/CZd0xW_V.js             4.42 kB │ gzip:   1.50 kB
+.svelte-kit/output/client/_app/immutable/chunks/CmVfRyGT.js             4.43 kB │ gzip:   1.98 kB
+.svelte-kit/output/client/_app/immutable/chunks/C5JeTiTv.js             4.49 kB │ gzip:   1.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/CAekHB0j.js             4.51 kB │ gzip:   1.05 kB
+.svelte-kit/output/client/_app/immutable/chunks/DKwgD4ze.js             4.52 kB │ gzip:   2.22 kB
+.svelte-kit/output/client/_app/immutable/chunks/CW8yKMo9.js             4.64 kB │ gzip:   1.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/C7UOKdEL.js             4.66 kB │ gzip:   1.12 kB
+.svelte-kit/output/client/_app/immutable/chunks/bTVj8UrX.js             4.69 kB │ gzip:   2.00 kB
+.svelte-kit/output/client/_app/immutable/chunks/DQxkIbk2.js             4.76 kB │ gzip:   1.53 kB
+.svelte-kit/output/client/_app/immutable/chunks/U_Pbrdrz.js             4.76 kB │ gzip:   2.20 kB
+.svelte-kit/output/client/_app/immutable/chunks/Ci_nEsc7.js             4.78 kB │ gzip:   0.83 kB
+.svelte-kit/output/client/_app/immutable/chunks/DqHOMS-s.js             5.03 kB │ gzip:   2.01 kB
+.svelte-kit/output/client/_app/immutable/chunks/C-0yXcbu.js             5.06 kB │ gzip:   2.29 kB
+.svelte-kit/output/client/_app/immutable/chunks/BsKzXJz4.js             5.13 kB │ gzip:   1.38 kB
+.svelte-kit/output/client/_app/immutable/chunks/BCNUyKfg.js             5.26 kB │ gzip:   1.32 kB
+.svelte-kit/output/client/_app/immutable/chunks/DWEl-n2Y.js             5.32 kB │ gzip:   1.37 kB
+.svelte-kit/output/client/_app/immutable/chunks/CMLA9XwU.js             5.33 kB │ gzip:   1.55 kB
+.svelte-kit/output/client/_app/immutable/chunks/BkyTk9wS.js             5.35 kB │ gzip:   2.21 kB
+.svelte-kit/output/client/_app/immutable/chunks/CUHmPFLl.js             5.37 kB │ gzip:   1.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/CSNDsZ1C.js             5.42 kB │ gzip:   1.23 kB
+.svelte-kit/output/client/_app/immutable/chunks/BWXHIvNe.js             5.45 kB │ gzip:   1.37 kB
+.svelte-kit/output/client/_app/immutable/chunks/C1vMeKnb.js             5.60 kB │ gzip:   2.20 kB
+.svelte-kit/output/client/_app/immutable/chunks/D9K9iiBF.js             5.62 kB │ gzip:   1.36 kB
+.svelte-kit/output/client/_app/immutable/chunks/CewbzKMR.js             5.77 kB │ gzip:   1.91 kB
+.svelte-kit/output/client/_app/immutable/chunks/DNMTfnFr.js             5.89 kB │ gzip:   1.51 kB
+.svelte-kit/output/client/_app/immutable/chunks/4Rifxk1h.js             5.91 kB │ gzip:   2.08 kB
+.svelte-kit/output/client/_app/immutable/chunks/ClKdZ_lG.js             5.94 kB │ gzip:   1.71 kB
+.svelte-kit/output/client/_app/immutable/chunks/DuBRPxYg.js             6.03 kB │ gzip:   1.95 kB
+.svelte-kit/output/client/_app/immutable/chunks/DOwzaHZ0.js             6.06 kB │ gzip:   2.32 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dvv8R3o2.js             6.10 kB │ gzip:   2.28 kB
+.svelte-kit/output/client/_app/immutable/chunks/BSWPekZh.js             6.28 kB │ gzip:   1.70 kB
+.svelte-kit/output/client/_app/immutable/chunks/CBce3t8t.js             6.31 kB │ gzip:   1.72 kB
+.svelte-kit/output/client/_app/immutable/chunks/4CJ0cIlV.js             6.35 kB │ gzip:   1.80 kB
+.svelte-kit/output/client/_app/immutable/chunks/B2gwz-sJ.js             6.40 kB │ gzip:   1.92 kB
+.svelte-kit/output/client/_app/immutable/chunks/DqKBuwfJ.js             6.40 kB │ gzip:   1.41 kB
+.svelte-kit/output/client/_app/immutable/chunks/BXeXVLqQ.js             6.41 kB │ gzip:   1.90 kB
+.svelte-kit/output/client/_app/immutable/chunks/DX1BQOs8.js             6.41 kB │ gzip:   1.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/CcmNWLt0.js             6.41 kB │ gzip:   1.28 kB
+.svelte-kit/output/client/_app/immutable/chunks/DB4EqR-F.js             6.54 kB │ gzip:   1.41 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cs4N9fyR.js             6.62 kB │ gzip:   1.85 kB
+.svelte-kit/output/client/_app/immutable/chunks/C1IUL_tW.js             6.62 kB │ gzip:   1.74 kB
+.svelte-kit/output/client/_app/immutable/chunks/CohzipZa.js             6.75 kB │ gzip:   1.48 kB
+.svelte-kit/output/client/_app/immutable/chunks/DqdH_88U.js             6.78 kB │ gzip:   1.87 kB
+.svelte-kit/output/client/_app/immutable/chunks/Ckw8ddFX.js             6.90 kB │ gzip:   1.97 kB
+.svelte-kit/output/client/_app/immutable/chunks/C2jEXxoI.js             6.91 kB │ gzip:   2.32 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dr8FGkQW.js             6.91 kB │ gzip:   2.81 kB
+.svelte-kit/output/client/_app/immutable/chunks/BiZCIJtw.js             6.91 kB │ gzip:   1.62 kB
+.svelte-kit/output/client/_app/immutable/chunks/DDpmG2fV.js             6.96 kB │ gzip:   1.88 kB
+.svelte-kit/output/client/_app/immutable/chunks/UdsmMDCL.js             6.99 kB │ gzip:   1.81 kB
+.svelte-kit/output/client/_app/immutable/chunks/DQCgrYNe.js             7.16 kB │ gzip:   2.04 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cvrh5tZx.js             7.25 kB │ gzip:   2.18 kB
+.svelte-kit/output/client/_app/immutable/chunks/Fe1Jh2GI.js             7.46 kB │ gzip:   2.57 kB
+.svelte-kit/output/client/_app/immutable/chunks/DS5YonZY.js             7.50 kB │ gzip:   2.50 kB
+.svelte-kit/output/client/_app/immutable/chunks/mihrfdpl.js             7.64 kB │ gzip:   3.44 kB
+.svelte-kit/output/client/_app/immutable/chunks/DMgNhnYS.js             7.73 kB │ gzip:   1.48 kB
+.svelte-kit/output/client/_app/immutable/chunks/BxMlprV5.js             7.86 kB │ gzip:   2.54 kB
+.svelte-kit/output/client/_app/immutable/chunks/C5rFC9np.js             7.90 kB │ gzip:   2.78 kB
+.svelte-kit/output/client/_app/immutable/chunks/B_bV9PQ9.js             8.02 kB │ gzip:   1.93 kB
+.svelte-kit/output/client/_app/immutable/chunks/BySRFKEN.js             8.03 kB │ gzip:   1.45 kB
+.svelte-kit/output/client/_app/immutable/chunks/CW6a0_mZ.js             8.30 kB │ gzip:   1.84 kB
+.svelte-kit/output/client/_app/immutable/chunks/QuBLY5Iy.js             8.46 kB │ gzip:   1.68 kB
+.svelte-kit/output/client/_app/immutable/chunks/DGHpHOYJ.js             8.50 kB │ gzip:   2.99 kB
+.svelte-kit/output/client/_app/immutable/chunks/CnvKMtbv.js             8.61 kB │ gzip:   1.99 kB
+.svelte-kit/output/client/_app/immutable/chunks/CE9ld1lL.js             8.77 kB │ gzip:   1.94 kB
+.svelte-kit/output/client/_app/immutable/chunks/DhhofPvG.js             8.77 kB │ gzip:   2.12 kB
+.svelte-kit/output/client/_app/immutable/chunks/DSNQnXHK.js             8.78 kB │ gzip:   1.96 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dixweg8N.js             8.95 kB │ gzip:   1.76 kB
+.svelte-kit/output/client/_app/immutable/chunks/vGVdxbeo.js             9.01 kB │ gzip:   2.35 kB
+.svelte-kit/output/client/_app/immutable/chunks/D_ncLvkt.js             9.06 kB │ gzip:   3.81 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cs2F2srj.js             9.09 kB │ gzip:   2.10 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cd7Ivy12.js             9.10 kB │ gzip:   2.58 kB
+.svelte-kit/output/client/_app/immutable/chunks/DnToyrRv.js             9.11 kB │ gzip:   1.96 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dgaz7aur.js             9.12 kB │ gzip:   1.51 kB
+.svelte-kit/output/client/_app/immutable/chunks/DXrisJhu.js             9.28 kB │ gzip:   2.48 kB
+.svelte-kit/output/client/_app/immutable/chunks/DQwYfKfQ.js             9.29 kB │ gzip:   1.96 kB
+.svelte-kit/output/client/_app/immutable/chunks/B2OO5cIa.js             9.42 kB │ gzip:   2.08 kB
+.svelte-kit/output/client/_app/immutable/chunks/HA4f0YEx.js             9.68 kB │ gzip:   1.86 kB
+.svelte-kit/output/client/_app/immutable/chunks/ZK0nSg8N.js             9.71 kB │ gzip:   3.09 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bj61d0ZC.js             9.84 kB │ gzip:   3.37 kB
+.svelte-kit/output/client/_app/immutable/chunks/BlHdGzfg.js             9.87 kB │ gzip:   3.31 kB
+.svelte-kit/output/client/_app/immutable/chunks/DVQuIRkW.js             9.93 kB │ gzip:   2.27 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dh228itO.js            10.04 kB │ gzip:   1.93 kB
+.svelte-kit/output/client/_app/immutable/chunks/CjSn6Hzr.js            10.23 kB │ gzip:   2.20 kB
+.svelte-kit/output/client/_app/immutable/chunks/ot-7Btpt.js            10.36 kB │ gzip:   1.37 kB
+.svelte-kit/output/client/_app/immutable/chunks/D-usSTwE.js            10.36 kB │ gzip:   1.43 kB
+.svelte-kit/output/client/_app/immutable/chunks/DJMQeKeT.js            10.43 kB │ gzip:   2.13 kB
+.svelte-kit/output/client/_app/immutable/chunks/DW3nJb8Q.js            10.46 kB │ gzip:   2.25 kB
+.svelte-kit/output/client/_app/immutable/chunks/B3gFvitq.js            10.46 kB │ gzip:   2.94 kB
+.svelte-kit/output/client/_app/immutable/chunks/CZ-1oe-K.js            10.55 kB │ gzip:   2.30 kB
+.svelte-kit/output/client/_app/immutable/chunks/QvwBCL01.js            10.61 kB │ gzip:   5.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/3gq6dHoK.js            10.64 kB │ gzip:   4.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/Br-8CBcT.js            10.78 kB │ gzip:   2.59 kB
+.svelte-kit/output/client/_app/immutable/chunks/vqTvgg9C.js            10.93 kB │ gzip:   3.04 kB
+.svelte-kit/output/client/_app/immutable/chunks/C-MnaGM-.js            10.94 kB │ gzip:   2.09 kB
+.svelte-kit/output/client/_app/immutable/chunks/EUqPIrTm.js            11.18 kB │ gzip:   2.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/iXnhIJG7.js            11.34 kB │ gzip:   3.84 kB
+.svelte-kit/output/client/_app/immutable/chunks/DswuEJGm.js            11.38 kB │ gzip:   2.51 kB
+.svelte-kit/output/client/_app/immutable/chunks/C-LZuMrd.js            11.40 kB │ gzip:   2.53 kB
+.svelte-kit/output/client/_app/immutable/chunks/CDv2pdJW.js            11.43 kB │ gzip:   2.10 kB
+.svelte-kit/output/client/_app/immutable/chunks/C_8bwKvT.js            11.49 kB │ gzip:   2.57 kB
+.svelte-kit/output/client/_app/immutable/chunks/DExj1W_8.js            11.93 kB │ gzip:   5.04 kB
+.svelte-kit/output/client/_app/immutable/chunks/ByWQv1Qj.js            12.00 kB │ gzip:   2.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/CxZEssPk.js            12.04 kB │ gzip:   1.64 kB
+.svelte-kit/output/client/_app/immutable/chunks/QSWGrRP5.js            12.05 kB │ gzip:   3.29 kB
+.svelte-kit/output/client/_app/immutable/chunks/DgNZOb9O.js            12.13 kB │ gzip:   2.36 kB
+.svelte-kit/output/client/_app/immutable/chunks/U0d_L8uA.js            12.44 kB │ gzip:   3.71 kB
+.svelte-kit/output/client/_app/immutable/chunks/DdrHHSXu.js            12.73 kB │ gzip:   1.99 kB
+.svelte-kit/output/client/_app/immutable/chunks/qdxAdBWQ.js            12.88 kB │ gzip:   3.23 kB
+.svelte-kit/output/client/_app/immutable/chunks/BJitypiv.js            13.03 kB │ gzip:   1.73 kB
+.svelte-kit/output/client/_app/immutable/chunks/CjNLYCLg.js            13.11 kB │ gzip:   4.06 kB
+.svelte-kit/output/client/_app/immutable/chunks/DBj4K9d_.js            13.32 kB │ gzip:   2.75 kB
+.svelte-kit/output/client/_app/immutable/chunks/VbXTXTou.js            13.61 kB │ gzip:   3.03 kB
+.svelte-kit/output/client/_app/immutable/chunks/CDeNXAV0.js            13.65 kB │ gzip:   2.28 kB
+.svelte-kit/output/client/_app/immutable/chunks/fwtXNY1n.js            13.67 kB │ gzip:   3.05 kB
+.svelte-kit/output/client/_app/immutable/chunks/DyRKIf4z.js            13.69 kB │ gzip:   3.60 kB
+.svelte-kit/output/client/_app/immutable/chunks/BZCL-v6S.js            13.75 kB │ gzip:   3.06 kB
+.svelte-kit/output/client/_app/immutable/chunks/DtPQHT8P.js            13.82 kB │ gzip:   2.57 kB
+.svelte-kit/output/client/_app/immutable/chunks/nFMaYfgc.js            14.03 kB │ gzip:   2.85 kB
+.svelte-kit/output/client/_app/immutable/chunks/BHpQb5nM.js            14.11 kB │ gzip:   2.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/BXViO-2h.js            14.15 kB │ gzip:   3.02 kB
+.svelte-kit/output/client/_app/immutable/chunks/B68TUdTA.js            14.27 kB │ gzip:   3.00 kB
+.svelte-kit/output/client/_app/immutable/chunks/CtfBBspg.js            14.35 kB │ gzip:   2.50 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bx1FflLF.js            14.43 kB │ gzip:   3.11 kB
+.svelte-kit/output/client/_app/immutable/chunks/DXG-b-1a.js            14.43 kB │ gzip:   3.12 kB
+.svelte-kit/output/client/_app/immutable/chunks/B_tTalzw.js            14.59 kB │ gzip:   3.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/7GGW24-e.js            14.77 kB │ gzip:   3.27 kB
+.svelte-kit/output/client/_app/immutable/chunks/99vkzuSK.js            15.02 kB │ gzip:   5.85 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cfkwpbl8.js            15.06 kB │ gzip:   2.71 kB
+.svelte-kit/output/client/_app/immutable/chunks/C7mF5XQf.js            15.16 kB │ gzip:   3.92 kB
+.svelte-kit/output/client/_app/immutable/chunks/qsa9ZX_m.js            15.50 kB │ gzip:   4.37 kB
+.svelte-kit/output/client/_app/immutable/chunks/IvuFDN5E.js            15.50 kB │ gzip:   2.47 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cs6JJXT5.js            15.53 kB │ gzip:   2.70 kB
+.svelte-kit/output/client/_app/immutable/chunks/D1LuzQ9b.js            15.58 kB │ gzip:   3.18 kB
+.svelte-kit/output/client/_app/immutable/chunks/CLvhMVsD.js            15.84 kB │ gzip:   5.93 kB
+.svelte-kit/output/client/_app/immutable/chunks/D7qyCx1q.js            16.07 kB │ gzip:   3.06 kB
+.svelte-kit/output/client/_app/immutable/chunks/C2pBCSgt.js            16.13 kB │ gzip:   3.54 kB
+.svelte-kit/output/client/_app/immutable/chunks/DfkooQKe.js            16.14 kB │ gzip:   5.13 kB
+.svelte-kit/output/client/_app/immutable/chunks/CE9AQfxI.js            16.19 kB │ gzip:   2.04 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bmhlvo4n.js            16.25 kB │ gzip:   2.76 kB
+.svelte-kit/output/client/_app/immutable/chunks/BqDpEhgV.js            16.30 kB │ gzip:   3.99 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bj7E1mRn.js            16.40 kB │ gzip:   3.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/Deji15S0.js            16.50 kB │ gzip:   2.03 kB
+.svelte-kit/output/client/_app/immutable/chunks/B1RWQWA5.js            16.50 kB │ gzip:   2.92 kB
+.svelte-kit/output/client/_app/immutable/chunks/BML5mF2J.js            17.11 kB │ gzip:   2.90 kB
+.svelte-kit/output/client/_app/immutable/chunks/BmuOG9ZW.js            17.11 kB │ gzip:   2.91 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bozd7klA.js            17.12 kB │ gzip:   2.92 kB
+.svelte-kit/output/client/_app/immutable/chunks/BYnGhZoM.js            17.65 kB │ gzip:   3.06 kB
+.svelte-kit/output/client/_app/immutable/chunks/DFsT7jFi.js            18.04 kB │ gzip:   2.51 kB
+.svelte-kit/output/client/_app/immutable/chunks/8elZRQmW.js            18.07 kB │ gzip:   3.13 kB
+.svelte-kit/output/client/_app/immutable/chunks/C8GzHk1h.js            18.17 kB │ gzip:   7.20 kB
+.svelte-kit/output/client/_app/immutable/chunks/pBZca1WQ.js            18.21 kB │ gzip:   3.12 kB
+.svelte-kit/output/client/_app/immutable/chunks/BlQwapL7.js            18.32 kB │ gzip:   3.86 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bm3Qr25_.js            18.61 kB │ gzip:   3.10 kB
+.svelte-kit/output/client/_app/immutable/chunks/2IIEA8gg.js            18.62 kB │ gzip:   3.10 kB
+.svelte-kit/output/client/_app/immutable/chunks/CHQ94UKr.js            18.62 kB │ gzip:   3.12 kB
+.svelte-kit/output/client/_app/immutable/chunks/uhdI0v04.js            18.63 kB │ gzip:   3.10 kB
+.svelte-kit/output/client/_app/immutable/chunks/B5W6OYN7.js            18.63 kB │ gzip:   3.11 kB
+.svelte-kit/output/client/_app/immutable/chunks/DYvRD3hg.js            19.08 kB │ gzip:   3.76 kB
+.svelte-kit/output/client/_app/immutable/chunks/CacY0gHj.js            19.17 kB │ gzip:   3.59 kB
+.svelte-kit/output/client/_app/immutable/chunks/BGO0y7QU.js            20.05 kB │ gzip:   2.92 kB
+.svelte-kit/output/client/_app/immutable/chunks/CWcBTKcx.js            20.05 kB │ gzip:   2.92 kB
+.svelte-kit/output/client/_app/immutable/chunks/F0ZAkU3r.js            20.05 kB │ gzip:   6.79 kB
+.svelte-kit/output/client/_app/immutable/chunks/DluEY0Gj.js            20.07 kB │ gzip:   3.93 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bqwy1Gya.js            20.08 kB │ gzip:   3.91 kB
+.svelte-kit/output/client/_app/immutable/chunks/C3h-C4tm.js            20.14 kB │ gzip:   3.89 kB
+.svelte-kit/output/client/_app/immutable/chunks/CCSX75yM.js            20.15 kB │ gzip:   4.05 kB
+.svelte-kit/output/client/_app/immutable/chunks/DvXPmvsu.js            20.35 kB │ gzip:   6.73 kB
+.svelte-kit/output/client/_app/immutable/chunks/Df49b7nA.js            20.39 kB │ gzip:   6.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/DC_UFn3_.js            20.61 kB │ gzip:   6.96 kB
+.svelte-kit/output/client/_app/immutable/chunks/4G7pJPwS.js            20.77 kB │ gzip:   3.80 kB
+.svelte-kit/output/client/_app/immutable/chunks/DHYfO66s.js            20.87 kB │ gzip:   5.36 kB
+.svelte-kit/output/client/_app/immutable/chunks/BHWKrbxM.js            21.06 kB │ gzip:   3.99 kB
+.svelte-kit/output/client/_app/immutable/chunks/5eyTD99u.js            21.07 kB │ gzip:   4.02 kB
+.svelte-kit/output/client/_app/immutable/chunks/DdvCle-K.js            21.46 kB │ gzip:   2.87 kB
+.svelte-kit/output/client/_app/immutable/chunks/DMld5_p6.js            21.47 kB │ gzip:   3.74 kB
+.svelte-kit/output/client/_app/immutable/chunks/aMsaMD1D.js            21.73 kB │ gzip:   3.88 kB
+.svelte-kit/output/client/_app/immutable/chunks/DO-qXg-I.js            21.74 kB │ gzip:   3.89 kB
+.svelte-kit/output/client/_app/immutable/chunks/8PwUyIlP.js            21.74 kB │ gzip:   3.89 kB
+.svelte-kit/output/client/_app/immutable/chunks/C28VZsk1.js            22.28 kB │ gzip:   6.54 kB
+.svelte-kit/output/client/_app/immutable/chunks/CSft5qEM.js            22.41 kB │ gzip:   3.13 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cv5bFMCO.js            22.57 kB │ gzip:   6.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/C820rvS2.js            22.63 kB │ gzip:   4.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/MrdJrrXF.js            22.63 kB │ gzip:   4.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/BC_s9l72.js            22.63 kB │ gzip:   4.16 kB
+.svelte-kit/output/client/_app/immutable/chunks/BSMLrYjP.js            22.63 kB │ gzip:   4.16 kB
+.svelte-kit/output/client/_app/immutable/chunks/BPjhmG05.js            22.63 kB │ gzip:   4.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/BAWPOn9u.js            22.63 kB │ gzip:   4.16 kB
+.svelte-kit/output/client/_app/immutable/chunks/Brq8gaU7.js            23.47 kB │ gzip:   7.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/CQ2zXKGN.js            23.66 kB │ gzip:   3.65 kB
+.svelte-kit/output/client/_app/immutable/chunks/D7CNl02i.js            23.98 kB │ gzip:   7.58 kB
+.svelte-kit/output/client/_app/immutable/chunks/B0xZ0Jv2.js            24.00 kB │ gzip:   4.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/BL1Uguau.js            24.04 kB │ gzip:   5.40 kB
+.svelte-kit/output/client/_app/immutable/chunks/BPMn--Ur.js            24.22 kB │ gzip:   3.97 kB
+.svelte-kit/output/client/_app/immutable/chunks/BroJfC0k.js            24.25 kB │ gzip:   3.86 kB
+.svelte-kit/output/client/_app/immutable/chunks/9MfHhQsQ.js            24.67 kB │ gzip:   3.24 kB
+.svelte-kit/output/client/_app/immutable/chunks/BiypvWBu.js            24.90 kB │ gzip:   3.01 kB
+.svelte-kit/output/client/_app/immutable/chunks/DgjMoLWr.js            24.93 kB │ gzip:   3.76 kB
+.svelte-kit/output/client/_app/immutable/chunks/BRdr0IET.js            25.03 kB │ gzip:   2.62 kB
+.svelte-kit/output/client/_app/immutable/chunks/Yf0g_uY-.js            25.29 kB │ gzip:   4.12 kB
+.svelte-kit/output/client/_app/immutable/chunks/D7Lr4KcI.js            25.29 kB │ gzip:   3.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/DpRtsP-t.js            25.46 kB │ gzip:   3.58 kB
+.svelte-kit/output/client/_app/immutable/chunks/eJ-hLW7d.js            25.89 kB │ gzip:   4.23 kB
+.svelte-kit/output/client/_app/immutable/chunks/C5E5myix.js            25.92 kB │ gzip:   6.83 kB
+.svelte-kit/output/client/_app/immutable/chunks/D0apG41V.js            26.37 kB │ gzip:   3.97 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dh5ihWbf.js            26.54 kB │ gzip:   4.85 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cb4Vim4T.js            26.72 kB │ gzip:   4.35 kB
+.svelte-kit/output/client/_app/immutable/chunks/-NvmF2R1.js            26.80 kB │ gzip:  12.74 kB
+.svelte-kit/output/client/_app/immutable/chunks/oeQT6MSM.js            26.87 kB │ gzip:   3.79 kB
+.svelte-kit/output/client/_app/immutable/chunks/BoNC2-28.js            26.96 kB │ gzip:   8.83 kB
+.svelte-kit/output/client/_app/immutable/chunks/DcBK-XU0.js            27.24 kB │ gzip:   4.21 kB
+.svelte-kit/output/client/_app/immutable/chunks/COVTCR8P.js            27.26 kB │ gzip:   4.29 kB
+.svelte-kit/output/client/_app/immutable/chunks/CGe2A6Hr.js            27.41 kB │ gzip:   6.34 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bmri4WOE.js            27.44 kB │ gzip:   3.54 kB
+.svelte-kit/output/client/_app/immutable/chunks/W8T1nO-m.js            28.60 kB │ gzip:  11.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/BKfvgB3E.js            28.68 kB │ gzip:   8.04 kB
+.svelte-kit/output/client/_app/immutable/chunks/BiFt_7mu.js            28.88 kB │ gzip:   3.93 kB
+.svelte-kit/output/client/_app/immutable/chunks/DhmEMT88.js            28.91 kB │ gzip:   5.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/CXWzbt5y.js            28.93 kB │ gzip:   9.59 kB
+.svelte-kit/output/client/_app/immutable/chunks/u0YBf1zc.js            29.37 kB │ gzip:   4.42 kB
+.svelte-kit/output/client/_app/immutable/chunks/CCn79oCD.js            29.56 kB │ gzip:   5.94 kB
+.svelte-kit/output/client/_app/immutable/chunks/ecZ1zUO1.js            30.98 kB │ gzip:   4.29 kB
+.svelte-kit/output/client/_app/immutable/chunks/B6D30XZt.js            31.06 kB │ gzip:   8.01 kB
+.svelte-kit/output/client/_app/immutable/chunks/CA9gdOdF.js            31.43 kB │ gzip:   7.82 kB
+.svelte-kit/output/client/_app/immutable/chunks/DRFjx7u4.js            33.49 kB │ gzip:   5.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/CFSibQeG.js            33.63 kB │ gzip:  13.01 kB
+.svelte-kit/output/client/_app/immutable/chunks/CLwyXe_n.js            33.78 kB │ gzip:   5.50 kB
+.svelte-kit/output/client/_app/immutable/chunks/KYRAD2b_.js            33.94 kB │ gzip:   8.35 kB
+.svelte-kit/output/client/_app/immutable/chunks/7iWjqhyn.js            35.34 kB │ gzip:   4.45 kB
+.svelte-kit/output/client/_app/immutable/chunks/CsvMBhTu.js            35.41 kB │ gzip:   5.76 kB
+.svelte-kit/output/client/_app/immutable/chunks/6YJQsHXy.js            35.54 kB │ gzip:  12.24 kB
+.svelte-kit/output/client/_app/immutable/chunks/oM2G3aXe.js            35.66 kB │ gzip:   6.22 kB
+.svelte-kit/output/client/_app/immutable/chunks/C8oCnwJJ.js            35.94 kB │ gzip:   6.00 kB
+.svelte-kit/output/client/_app/immutable/chunks/TZTvVfp9.js            35.98 kB │ gzip:   3.50 kB
+.svelte-kit/output/client/_app/immutable/chunks/CXuKk5E8.js            37.46 kB │ gzip:   4.36 kB
+.svelte-kit/output/client/_app/immutable/chunks/B-EP2G5w.js            37.50 kB │ gzip:  13.34 kB
+.svelte-kit/output/client/_app/immutable/chunks/CAL5elzw.js            37.74 kB │ gzip:  13.29 kB
+.svelte-kit/output/client/_app/immutable/chunks/5V2aWTlF.js            37.84 kB │ gzip:  14.09 kB
+.svelte-kit/output/client/_app/immutable/chunks/CYIUgYqB.js            38.67 kB │ gzip:   8.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/BgJay04r.js            39.06 kB │ gzip:  10.88 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cmm7eHzH.js            40.71 kB │ gzip:   8.16 kB
+.svelte-kit/output/client/_app/immutable/chunks/D8IpX4py.js            41.48 kB │ gzip:   6.41 kB
+.svelte-kit/output/client/_app/immutable/chunks/tecK5QO9.js            41.52 kB │ gzip:   6.12 kB
+.svelte-kit/output/client/_app/immutable/chunks/B-RTKe9N.js            43.11 kB │ gzip:   4.62 kB
+.svelte-kit/output/client/_app/immutable/chunks/qD-0Kul2.js            43.78 kB │ gzip:   8.43 kB
+.svelte-kit/output/client/_app/immutable/chunks/_6rzW9BS.js            45.05 kB │ gzip:   9.87 kB
+.svelte-kit/output/client/_app/immutable/chunks/D1VE9IXC.js            46.53 kB │ gzip:   5.66 kB
+.svelte-kit/output/client/_app/immutable/chunks/rLFTqkRN.js            46.81 kB │ gzip:   5.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/KFGFyKwG.js            47.88 kB │ gzip:   6.85 kB
+.svelte-kit/output/client/_app/immutable/chunks/C5qYipkI.js            48.07 kB │ gzip:   5.96 kB
+.svelte-kit/output/client/_app/immutable/chunks/D3EESCYR.js            48.52 kB │ gzip:  18.94 kB
+.svelte-kit/output/client/_app/immutable/chunks/B1BEETOd.js            49.09 kB │ gzip:  11.95 kB
+.svelte-kit/output/client/_app/immutable/chunks/DKOxKMMS.js            49.41 kB │ gzip:  15.30 kB
+.svelte-kit/output/client/_app/immutable/chunks/-3UCR3um.js            49.71 kB │ gzip:  16.72 kB
+.svelte-kit/output/client/_app/immutable/chunks/DsUTQ-LC.js            49.92 kB │ gzip:   9.47 kB
+.svelte-kit/output/client/_app/immutable/chunks/DjuaAJKi.js            50.84 kB │ gzip:   8.47 kB
+.svelte-kit/output/client/_app/immutable/chunks/CtsyrtPq.js            50.84 kB │ gzip:   8.48 kB
+.svelte-kit/output/client/_app/immutable/chunks/C9Q5zVZY.js            50.85 kB │ gzip:   8.48 kB
+.svelte-kit/output/client/_app/immutable/chunks/R8nAf1vR.js            50.85 kB │ gzip:   8.48 kB
+.svelte-kit/output/client/_app/immutable/chunks/sB-x3p7T.js            53.74 kB │ gzip:   8.37 kB
+.svelte-kit/output/client/_app/immutable/chunks/Df2xbC6M.js            53.74 kB │ gzip:   8.36 kB
+.svelte-kit/output/client/_app/immutable/chunks/BxpfTIzt.js            54.80 kB │ gzip:   4.79 kB
+.svelte-kit/output/client/_app/immutable/chunks/ClFFjSW2.js            55.87 kB │ gzip:   4.81 kB
+.svelte-kit/output/client/_app/immutable/chunks/B0gwuBIw.js            56.98 kB │ gzip:  12.39 kB
+.svelte-kit/output/client/_app/immutable/chunks/RBTT9FHC.js            57.29 kB │ gzip:  11.76 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bd8xe4k3.js            57.36 kB │ gzip:  12.24 kB
+.svelte-kit/output/client/_app/immutable/chunks/B7ZEbQpA.js            58.68 kB │ gzip:   8.10 kB
+.svelte-kit/output/client/_app/immutable/chunks/BYOwaDjH.js            59.32 kB │ gzip:   5.66 kB
+.svelte-kit/output/client/_app/immutable/chunks/DRAPADoJ.js            62.29 kB │ gzip:  22.59 kB
+.svelte-kit/output/client/_app/immutable/chunks/O90oeIOV.js            62.44 kB │ gzip:   5.04 kB
+.svelte-kit/output/client/_app/immutable/chunks/fg40_ntQ.js            69.51 kB │ gzip:   9.20 kB
+.svelte-kit/output/client/_app/immutable/chunks/gzcpVVnB.js            69.94 kB │ gzip:   9.09 kB
+.svelte-kit/output/client/_app/immutable/chunks/DOPhSlxK.js            72.16 kB │ gzip:  10.54 kB
+.svelte-kit/output/client/_app/immutable/chunks/CTE3SAul.js            72.87 kB │ gzip:   6.74 kB
+.svelte-kit/output/client/_app/immutable/chunks/CgoNMtux.js            74.64 kB │ gzip:  10.69 kB
+.svelte-kit/output/client/_app/immutable/chunks/DQW_fdze.js            81.06 kB │ gzip:  26.44 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bd0N4Ou0.js            84.76 kB │ gzip:  33.79 kB
+.svelte-kit/output/client/_app/immutable/chunks/CyEgAFGc.js            87.22 kB │ gzip:  14.79 kB
+.svelte-kit/output/client/_app/immutable/chunks/zN60op_1.js            87.60 kB │ gzip:  25.03 kB
+.svelte-kit/output/client/_app/immutable/chunks/CYNrtFtB.js            88.96 kB │ gzip:  11.18 kB
+.svelte-kit/output/client/_app/immutable/chunks/oqKa8noW.js            90.18 kB │ gzip:  10.71 kB
+.svelte-kit/output/client/_app/immutable/chunks/DcIDlBhZ.js            92.38 kB │ gzip:  15.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/DVTAwKKz.js            97.62 kB │ gzip:  14.84 kB
+.svelte-kit/output/client/_app/immutable/chunks/DDyCFk0g.js           104.92 kB │ gzip:  28.27 kB
+.svelte-kit/output/client/_app/immutable/chunks/D1A_Heim.js           105.40 kB │ gzip:  23.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/DasHtqzM.js           107.85 kB │ gzip:  39.62 kB
+.svelte-kit/output/client/_app/immutable/chunks/D-01uI27.js           113.05 kB │ gzip:  28.82 kB
+.svelte-kit/output/client/_app/immutable/chunks/B_6fpBnc.js           115.36 kB │ gzip:  38.56 kB
+.svelte-kit/output/client/_app/immutable/chunks/SCjQUq34.js           136.04 kB │ gzip:   9.45 kB
+.svelte-kit/output/client/_app/immutable/chunks/DQZ5AkYe.js           136.10 kB │ gzip:  23.54 kB
+.svelte-kit/output/client/_app/immutable/chunks/YPlNXc27.js           146.35 kB │ gzip:  47.95 kB
+.svelte-kit/output/client/_app/immutable/chunks/BCXMw6UU.js           148.60 kB │ gzip:  49.84 kB
+.svelte-kit/output/client/_app/immutable/chunks/4BzU7Puc.js           163.13 kB │ gzip:  10.73 kB
+.svelte-kit/output/client/_app/immutable/chunks/BsSzOQcm.js           171.96 kB │ gzip:  30.98 kB
+.svelte-kit/output/client/_app/immutable/chunks/CM-iQjST.js           173.41 kB │ gzip:  41.67 kB
+.svelte-kit/output/client/_app/immutable/chunks/cxiOsq7B.js           174.87 kB │ gzip:  16.67 kB
+.svelte-kit/output/client/_app/immutable/chunks/B57CCW2K.js           175.58 kB │ gzip:  16.66 kB
+.svelte-kit/output/client/_app/immutable/chunks/OKmcsjST.js           177.84 kB │ gzip:  16.76 kB
+.svelte-kit/output/client/_app/immutable/chunks/BPyeH-OP.js           181.12 kB │ gzip:  16.28 kB
+.svelte-kit/output/client/_app/immutable/chunks/YfgI8Yju.js           183.71 kB │ gzip:  16.77 kB
+.svelte-kit/output/client/_app/immutable/chunks/Csk9WfcM.js           190.01 kB │ gzip:  18.04 kB
+.svelte-kit/output/client/_app/immutable/chunks/CD4OiYjI.js           205.68 kB │ gzip:  66.34 kB
+.svelte-kit/output/client/_app/immutable/chunks/B_vmWfeF.js           209.54 kB │ gzip:  69.93 kB
+.svelte-kit/output/client/_app/immutable/chunks/B66vcfsv.js           238.49 kB │ gzip:  82.29 kB
+.svelte-kit/output/client/_app/immutable/chunks/DLL8P-h_.js           262.38 kB │ gzip:  77.63 kB
+.svelte-kit/output/client/_app/immutable/nodes/2.DoPW2KmZ.js          575.03 kB │ gzip: 140.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/D3pY0cGq.js           756.51 kB │ gzip: 242.83 kB
+.svelte-kit/output/client/_app/immutable/chunks/C7XzFQBN.js           785.51 kB │ gzip:  58.25 kB
+.svelte-kit/output/client/_app/immutable/chunks/c_oH4hRZ.js           790.00 kB │ gzip: 200.30 kB
+.svelte-kit/output/client/_app/immutable/chunks/CEotZOxn.js         1,338.31 kB │ gzip: 357.36 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.42s
+
+Run npm run preview to preview your production build locally.
+
+> Using @sveltejs/adapter-node
+Copying assets
+Hashing assets
+✔ done
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 serve:e2e
+> cd web && node local.js
+
+2026-12-16 04:14:40.671 UTC [21249] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-16 04:14:40.671 UTC [21249] LOG:  listening on IPv6 address "::1", port 55439
+2026-12-16 04:14:40.671 UTC [21249] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+
+2026-12-16 04:14:40.674 UTC [21249] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+
+2026-12-16 04:14:40.678 UTC [21252] LOG:  database system was shut down at 2026-12-16 04:14:25 UTC
+
+2026-12-16 04:14:40.692 UTC [21249] LOG:  database system is ready to accept connections
+
+Listening on http://127.0.0.1:4173
+{"level":50,"time":1797394504109,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394504460,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394528094,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394528199,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+2026-12-16T04:15:28.770Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+{"level":50,"time":1797394575546,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394576176,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394576634,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394586052,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394591192,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394592321,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394597828,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394604430,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394604636,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":30,"time":1797394609544,"pid":21235,"hostname":"f145a10c0231","p":"edit","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394611076,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394618741,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394620121,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394624663,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+2026-12-16T04:17:04.999Z WARN [Better Auth]: Invalid password
+{"level":50,"time":1797394625277,"pid":21235,"hostname":"f145a10c0231","status":403,"message":"Permission denied"}
+{"level":50,"time":1797394625307,"pid":21235,"hostname":"f145a10c0231","status":403,"message":"Permission denied"}
+{"level":50,"time":1797394626521,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394627101,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394627131,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+2026-12-16T04:17:07.363Z WARN [Better Auth]: Invalid password
+{"level":50,"time":1797394628111,"pid":21235,"hostname":"f145a10c0231","status":403,"message":"Permission denied"}
+{"level":30,"time":1797394628190,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394629866,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394629880,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+2026-12-16T04:17:10.170Z WARN [Better Auth]: Invalid password
+{"level":30,"time":1797394630820,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"admin","msg":"Saved"}
+{"level":50,"time":1797394634056,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394638012,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+2026-12-16T04:17:18.317Z WARN [Better Auth]: Invalid password
+{"level":50,"time":1797394639931,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394641417,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394642837,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394646079,"pid":21235,"hostname":"f145a10c0231","status":403,"message":"Permission denied"}
+{"level":50,"time":1797394646245,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394651510,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394660226,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394660292,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394668283,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":30,"time":1797394672561,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797394673980,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394677986,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":30,"time":1797394681163,"pid":21235,"hostname":"f145a10c0231","p":"shifts","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797394681553,"pid":21235,"hostname":"f145a10c0231","p":"shifts","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394689575,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394690414,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394694774,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":30,"time":1797394697073,"pid":21235,"hostname":"f145a10c0231","p":"sheet","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797394697174,"pid":21235,"hostname":"f145a10c0231","p":"sheet","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394698656,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":30,"time":1797394699280,"pid":21235,"hostname":"f145a10c0231","p":"sheet","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394709810,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394716547,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394725524,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394734283,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394739040,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394739848,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394743109,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394746858,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394756248,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394762029,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":30,"time":1797394766951,"pid":21235,"hostname":"f145a10c0231","p":"edit","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394771151,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+2026-12-16 04:19:40.779 UTC [21250] LOG:  checkpoint starting: time
+
+{"level":50,"time":1797394782233,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394784148,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394785418,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394794503,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394802241,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394806274,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394809366,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394819237,"pid":21235,"hostname":"f145a10c0231","status":403,"message":"Permission denied"}
+{"level":50,"time":1797394824834,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394833332,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394837324,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394850084,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394854081,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":30,"time":1797394855793,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797394857379,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394864173,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394871731,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":30,"time":1797394872789,"pid":21235,"hostname":"f145a10c0231","p":"shifts","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394879536,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394880005,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":30,"time":1797394881674,"pid":21235,"hostname":"f145a10c0231","p":"chat","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797394884474,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394893498,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797394915188,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+2026-12-16 04:22:15.276 UTC [21250] LOG:  checkpoint complete: wrote 1429 buffers (8.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=154.399 s, sync=0.036 s, total=154.498 s; sync files=49, longest=0.006 s, average=0.001 s; distance=484 kB, estimate=484 kB; lsn=0/452CD00, redo lsn=0/451AB60
+
+{"level":50,"time":1797395042526,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+2026-12-16 04:24:40.377 UTC [21250] LOG:  checkpoint starting: time
+
+2026-12-16 04:24:42.839 UTC [21250] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.418 s, sync=0.033 s, total=2.463 s; sync files=20, longest=0.006 s, average=0.002 s; distance=74 kB, estimate=443 kB; lsn=0/452D540, redo lsn=0/452D4E8
+
+{"level":30,"time":1797395084245,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395085137,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395087102,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395088186,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395090139,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395091669,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395093196,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395094354,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395095473,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395096303,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395098348,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395099040,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395100932,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395102038,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395104039,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395105562,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395107871,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395108733,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395110378,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395111288,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395112696,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395113445,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395115267,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395116284,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395117704,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395118455,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395120052,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395120831,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395122177,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395123019,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":30,"time":1797395124867,"pid":21235,"hostname":"f145a10c0231","p":"flag","role":"dispatcher","msg":"Saved"}
+{"level":50,"time":1797395141888,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+{"level":50,"time":1797395204249,"pid":21235,"hostname":"f145a10c0231","status":401,"message":"Sign in again"}
+2026-12-16 04:27:17.673 UTC [21249] LOG:  received fast shutdown request
+2026-12-16 04:27:17.675 UTC [21249] LOG:  aborting any active transactions
+2026-12-16 04:27:17.681 UTC [31314] FATAL:  terminating connection due to administrator command
+2026-12-16 04:27:17.682 UTC [22072] FATAL:  terminating connection due to administrator command
+2026-12-16 04:27:17.684 UTC [21256] FATAL:  terminating connection due to administrator command
+2026-12-16 04:27:17.707 UTC [21249] LOG:  background worker "logical replication launcher" (PID 21255) exited with exit code 1
+2026-12-16 04:27:17.722 UTC [21250] LOG:  shutting down
+2026-12-16 04:27:17.728 UTC [21250] LOG:  checkpoint starting: shutdown immediate
+2026-12-16 04:27:17.939 UTC [21250] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.048 s, sync=0.030 s, total=0.216 s; sync files=7, longest=0.017 s, average=0.004 s; distance=38 kB, estimate=403 kB; lsn=0/4536E30, redo lsn=0/4536E30
+
+2026-12-16 04:27:18.015 UTC [21249] LOG:  database system is shut down
+

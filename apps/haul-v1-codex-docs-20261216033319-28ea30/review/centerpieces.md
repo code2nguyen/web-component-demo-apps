@@ -1,9 +1,9 @@
-# Workspaces
+# Workspace checks
 
-- S5. Created Depot shift and dragged it. Two desktop server writes are visible in dev.txt. The title survived return to Shifts after reload. The mobile adjustment remains unverified. See screenshots/S5-desktop-end.png and screenshots/audit-mobile-375-Shifts.png.
-- S6. Mobile posted a handover and the viewer received it. The desktop peer setup timed out. No verified reaction persisted after reload. See screenshots/S6-mobile-375-end.png and screenshots/audit-desktop-Chat.png.
-- S7. Desktop keyboard edits reached PostgreSQL via the sheet endpoint. The broad text assertion cannot prove the exact formula cell value. The pasted range remains unverified. See screenshots/S7-desktop-end.png and screenshots/audit-mobile-375-Capacity.png.
+**Weekly shifts.** S5 ran on desktop and a 375px touch-capable project. The typed 23:30 start was disallowed. A valid 08:00 shift was created, dragged, selected, edited to 13:30 using the time control and saved with Enter. Both persisted as one-hour shifts ending at 14:30. See expiry.txt and screenshots/S5-mobile-375-end.png.
 
-All three workspaces have dedicated c2n controls. Full acceptance is blocked pending precise checks of persistence and touch actions.
+**Capacity.** S7 pasted a horizontal pair, entered =A1+B1 and edited A1. Returning to the sheet after reload yielded 7 from 4 and 3. See expiry.txt and screenshots/S7-mobile-375-end.png.
 
-The separate database probe in expiry.txt confirms the first shift moved from the initial 09:00 to 10:30, the sheet persisted 2, 3 and =A1+B1, and the latest message had zero likes. The single tap exercised the picker launcher only. This does not demonstrate a broken reaction endpoint. The mobile screenshot S6-mobile-375-end.png shows the incoming message, relative time and notification.
+**Chat.** S6 used two sessions and waited for the viewer to receive each posted message without reload. The first run opened the quick reaction group and clicked its container. The follow-up selected the individual thumbs-up button and checked server state before returning to Chat. See targeted-results.json, expiry-retry.txt and screenshots/S6-mobile-375-end.png.
+
+These are real workspace controls backed by PostgreSQL. At 375px the runner emulates a touch-capable device. Drag operations used Playwright pointer events. This leaves real finger gesture behavior less certain than keyboard and pointer behavior.
