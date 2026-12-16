@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -19,6 +19,16 @@ const fixtureExperience = { loading: 'c2-skeleton', 'empty-state': 'c2-status-pa
 const fixtureSurfaces = { 'app-frame': ['c2-app-shell', 'c2-header', 'c2-side-nav', 'c2-bottom-nav', 'c2-page-header'], 'page-layout': ['c2-card', 'c2-fieldset', 'c2-tabs', 'c2-separator'], settings: ['c2-form', 'c2-switch', 'c2-select', 'c2-save-bar'] }
 const fixtureUsed = [...new Set([...fixtureComponents, ...Object.values(fixtureExperience), ...Object.values(fixtureSurfaces).flat()])].sort()
 
+// A complete design direction, as every new case freezes one.
+const fixtureDesign = {
+  brand: { name: 'Fixture', personality: 'Plain and exact.' },
+  references: [{ product: 'Linear', take: 'restrained color and crisp small type' }],
+  color: { primary: '#1F5F8B', neutral: '#5B6472', scheme: 'light', usage: 'Primary only on the main action.' },
+  typography: { ui: 'Inter, system-ui, sans-serif', scale: 'Titles 24px semibold, body 14px.' },
+  density: 'comfortable', shape: 'Small corners, hairline borders.', voice: 'Plain sentence case.',
+  principles: ['One primary action per view.', 'Numbers are tabular.', 'Empty states say what to do next.']
+}
+
 async function fillReview(app, overrides = {}) {
   const review = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
   await mkdir(join(app, 'review'), { recursive: true })
@@ -28,6 +38,12 @@ async function fillReview(app, overrides = {}) {
   if (selection) {
     await writeFile(join(app, 'review', 'component-selection.md'), 'Checked task-specific controls against the catalog.\n')
     selection.evidence = ['review/component-selection.md']
+  }
+  for (const [check, file] of [['screens', 'review/screens.md'], ['visual-design', 'review/visual-design.md']]) {
+    const item = review.checks.find(c => c.id === check)
+    if (!item) continue
+    await writeFile(join(app, file), 'One row per screen with screenshots.\n')
+    item.evidence = [file]
   }
   Object.assign(review, {
     reviewer: { agent: 'subagent c2n-product-owner', independent: true },
@@ -52,6 +68,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await cp(join(source, 'tools', 'realism.mjs'), join(root, 'tools', 'realism.mjs'))
     await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
     await cp(join(source, 'tools', 'components.mjs'), join(root, 'tools', 'components.mjs'))
+    await cp(join(source, 'tools', 'design.mjs'), join(root, 'tools', 'design.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
@@ -68,7 +85,8 @@ test('a trial keeps its case and first attempt frozen through final review', asy
       constraints: ['Use @c2n/components'],
       requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', focus: 'backend', areas: ['authentication'] }, { id: 'R2', text: 'Fill a validated form.', priority: 'must', focus: 'ui' }, { id: 'R3', text: 'See loading and empty states.', priority: 'must', focus: 'ui' }, { id: 'R4', text: 'Navigate at 375px.', priority: 'must', focus: 'ui' }],
       testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3', 'R4'], steps: ['Open the page.'], expected: 'The page is visible.' }],
-      ui: { screens: [{ id: 'home', purpose: 'Form and a board of items', centerpiece: 'kanban' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })), components: fixtureComponents.map(tag => ({ tag, use: 'Part of the fixture page.', requirementIds: ['R2'], ...(fixtureFocus.includes(tag) ? { source: 'rotation' } : {}) })), experience: Object.entries(fixtureExperience).map(([moment, tag]) => ({ moment, where: 'The fixture list.', components: [tag] })), surfaces: Object.entries(fixtureSurfaces).map(([surface, components]) => ({ surface, where: 'The fixture page.', components, requirementIds: ['R4'] })) },
+      design: fixtureDesign,
+      ui: { screens: [{ id: 'sign-in', purpose: 'Sign in', route: '/sign-in' }, { id: 'home', purpose: 'Form and a board of items', centerpiece: 'kanban', route: '/' }, { id: 'item', purpose: 'One item in a drawer', within: 'home' }, { id: 'settings', purpose: 'Preferences', route: '/settings' }, { id: 'account', purpose: 'Profile and password', route: '/account' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })), components: fixtureComponents.map(tag => ({ tag, use: 'Part of the fixture page.', requirementIds: ['R2'], ...(fixtureFocus.includes(tag) ? { source: 'rotation' } : {}) })), experience: Object.entries(fixtureExperience).map(([moment, tag]) => ({ moment, where: 'The fixture list.', components: [tag] })), surfaces: Object.entries(fixtureSurfaces).map(([surface, components]) => ({ surface, where: 'The fixture page.', components, requirementIds: ['R4'] })) },
       acceptance: { testKinds: ['workflow', 'integration', 'accessibility', 'build'] }
     }
     await writeFile(join(root, 'cases', 'fixture.json'), `${JSON.stringify(spec)}\n`)
@@ -168,11 +186,30 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await writeFile(join(app, '.data', 'pg', 'base'), String(Date.now()))
     assert.equal(await sourceDigest(app), after.checks.final.sourceSha256, 'local service data is not source')
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
+    // The design detector is a recorded signal bound to the final source; a stub stands in for the pinned package.
+    assert.match(run('validate', id).stderr, /Missing design detector record/)
+    await writeFile(join(root, 'fake-detector.mjs'), "console.log(JSON.stringify(process.argv.includes('--viewport') ? [] : [{ antipattern: 'side-tab', file: 'src/style.css', line: 3 }]))\n")
+    const designed = spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), 'design', id, '--url', 'http://127.0.0.1:4173'], { cwd: root, encoding: 'utf8', env: { ...process.env, C2N_DESIGN_DETECTOR: `${process.execPath} ${join(root, 'fake-detector.mjs')}` } })
+    assert.equal(designed.status, 0, designed.stderr)
+    const detected = JSON.parse(await readFile(aiPath, 'utf8')).metrics.designDetector
+    assert.equal(detected.findings, 1)
+    assert.deepEqual(detected.scans.map(scan => scan.findings), [1, 0, 0])
+    assert.deepEqual(detected.scans[0].byRule, { 'side-tab': 1 })
+    assert.equal(JSON.parse(await readFile(join(app, detected.file), 'utf8')).scans[0].raw[0].file, 'src/style.css')
+    // Every screen needs a desktop and a 375px screenshot; they are an output, not source.
+    await readFile(join(app, 'e2e', 'screens.spec.js'))
+    assert.match(run('validate', id).stderr, /Missing screenshots\/item-mobile-375\.png/)
+    await mkdir(join(app, 'screenshots'))
+    for (const screen of spec.ui.screens) for (const project of ['desktop', 'mobile-375']) await writeFile(join(app, 'screenshots', `${screen.id}-${project}.png`), 'png')
+    assert.equal(await sourceDigest(app), after.checks.final.sourceSha256, 'screenshots are not source')
+    assert.match(run('validate', id).stderr, /SCREENS.md is missing or stale/)
     assert.equal(run('review', id).status, 0)
     assert.equal(JSON.parse(await readFile(aiPath, 'utf8')).reviewer.verdict, 'accepted')
     assert.equal(run('summary', id).status, 0)
     assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /Product Owner acceptance \(blind tests, round 1\): 4\/4/)
     assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /## Proposed c2n components\n\n- None\./)
+    assert.match(await readFile(join(app, 'SCREENS.md'), 'utf8'), /## item\n\nOne item in a drawer Opens within home\.\n\n\| Desktop \| 375px \|\n\| --- \| --- \|\n\| !\[item on desktop\]\(screenshots\/item-desktop\.png\) \| !\[item at 375px\]\(screenshots\/item-mobile-375\.png\) \|/)
+    assert.match(await readFile(join(app, 'SUMMARY.md'), 'utf8'), /## Visual design\n\n- Product Owner visual review: pass\n- Detector impeccable@[\d.]+ .*\n  - source src index\.html: 1 finding\(s\) side-tab ×1/)
     assert.equal(run('validate', id).status, 0, run('validate', id).stderr)
     const reportPath = join(app, 'REPORT.md')
     const report = await readFile(reportPath, 'utf8')
@@ -196,6 +233,13 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await writeFile(join(app, 'PROMPT.md'), `${prompt}\nA changed instruction.\n`)
     assert.match(run('validate', id).stderr, /Frozen developer prompt changed/)
     await writeFile(join(app, 'PROMPT.md'), prompt)
+    assert.match(prompt, /## Screens and navigation[\s\S]*\*\*settings\*\* at `\/settings`[\s\S]*Overlays:\n- \*\*item\*\* opens within home/)
+    assert.match(prompt, /## Design direction[\s\S]*\*\*Fixture\*\* — Plain and exact\.[\s\S]*Primary: #1F5F8B[\s\S]*### Craft rules for every screen/)
+    const designFile = await readFile(join(app, 'DESIGN.md'), 'utf8')
+    assert.match(designFile, /^# Fixture design direction[\s\S]*## Colors\n\n- Primary: #1F5F8B/)
+    await writeFile(join(app, 'DESIGN.md'), designFile.replace('#1F5F8B', '#FF00FF'))
+    assert.match(run('validate', id).stderr, /DESIGN.md differs from the frozen design direction/)
+    await writeFile(join(app, 'DESIGN.md'), designFile)
     const changed = { ...spec, title: 'Changed case' }
     await writeFile(join(app, 'case.json'), `${JSON.stringify(changed)}\n`)
     assert.match(run('validate', id).stderr, /Frozen case changed/)
@@ -243,6 +287,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await cp(join(source, 'tools', 'realism.mjs'), join(root, 'tools', 'realism.mjs'))
     await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
     await cp(join(source, 'tools', 'components.mjs'), join(root, 'tools', 'components.mjs'))
+    await cp(join(source, 'tools', 'design.mjs'), join(root, 'tools', 'design.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -255,6 +300,20 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     const noBrowser = { ...spec, id: 'no-browser', acceptance: { testKinds: ['unit', 'build'] } }
     await writeFile(join(root, 'cases', 'no-browser.json'), JSON.stringify(noBrowser))
     assert.match(run('start', '--case', 'no-browser', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /must list test kind "workflow"/)
+    // A product needs screens with their own URL and a frozen design direction.
+    const attemptCase = async (id, change, pattern) => {
+      const variant = { ...structuredClone(spec), id }
+      change(variant)
+      await writeFile(join(root, 'cases', `${id}.json`), JSON.stringify(variant))
+      assert.match(run('validate-case', id).stderr, pattern)
+    }
+    await attemptCase('one-page', v => { for (const screen of v.ui.screens.slice(2)) { delete screen.route; screen.within = 'expenses' } }, /medium case needs at least 7 screens with their own route; it has 2/)
+    await attemptCase('shared-route', v => { v.ui.screens[2].route = '/expenses' }, /Screens share the route \/expenses/)
+    await attemptCase('no-route', v => { delete v.ui.screens[1].route }, /Screen expenses needs route/)
+    await attemptCase('undesigned', v => { delete v.design }, /Case needs design/)
+    await attemptCase('bad-color', v => { v.design.color.primary = 'blue' }, /design.color.primary must be a hex color/)
+    await attemptCase('few-principles', v => { v.design.principles = ['Be nice.'] }, /design.principles needs at least 3/)
+    await attemptCase('tagged-design', v => { v.design.principles[0] = 'Use c2-card everywhere.' }, /design must not name c2- tags/)
     const started = run('start', '--case', 'expense-v1', '--mode', 'docs', '--agent', 'claude', '--model', 'm')
     assert.equal(started.status, 0, started.stderr)
     const app = join(root, 'apps', started.stdout.trim())
@@ -295,7 +354,7 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -362,7 +421,7 @@ test('every case is a real app with server-side data and authentication', async 
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -424,7 +483,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -443,7 +502,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
     const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
     assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10'])
-    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'component-selection', 'component-coverage', 'centerpieces', 'experience-moments', 'ui-patterns', 'ux-heuristics', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'component-selection', 'component-coverage', 'centerpieces', 'experience-moments', 'ui-patterns', 'ux-heuristics', 'screens', 'visual-design', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
     assert.equal(opened.baseline.length, 9)
     assert.match(run('review-start', id).stderr, /review\.json is open/)
     assert.match(run('review', id).stderr, /Run check --phase final/)
@@ -502,7 +561,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     await writeFile(join(app, 'dev.db'), 'data')
     const copyTo = join(root, 'clean')
     assert.equal(run('review-copy', id, '--to', copyTo).stdout.trim(), copyTo)
-    const copied = spawnSync('find', [copyTo, '-printf', '%P\n'], { encoding: 'utf8' }).stdout.split('\n')
+    const copied = await readdir(copyTo, { recursive: true })
     for (const name of ['package.json', 'case.json', '.env.example', 'src/fix.js']) assert.ok(copied.includes(name), name)
     for (const name of ['node_modules', '.env', 'dev.db', 'review.json', 'review', 'acceptance', 'ai.json']) assert.ok(!copied.includes(name), name)
   } finally { await rm(root, { recursive: true, force: true }) }
@@ -513,7 +572,7 @@ test('performance budgets are declared, measured on the reviewed source and enfo
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -614,7 +673,7 @@ test('cases declare messy data and edge cases, and every edge case gets a workfl
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -705,7 +764,7 @@ test('cases are specified around the c2n catalog, rotate in untested components 
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })

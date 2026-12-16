@@ -10,12 +10,14 @@ const hash = value => createHash('sha256').update(value).digest('hex')
 const save = async (path, value) => writeFile(path, `${JSON.stringify(value, null, 2)}\n`)
 const exists = path => stat(path).then(() => true, () => false)
 const results = ['pass', 'fail', 'blocked']
+// Checks that pass only with their written audit as evidence.
+const requiredEvidence = { screens: 'review/screens.md', 'visual-design': 'review/visual-design.md' }
 
 // Directories and files that are not app source: dependencies, build output,
 // developer evidence, trial records, local service data (a PostgreSQL cluster
 // in .data changes on every write) and the Product Owner's own review files.
-const skipDirs = new Set(['.data', 'node_modules', 'dist', 'build', '.next', '.svelte-kit', '.nuxt', '.output', '.angular', '.venv', 'venv', '__pycache__', '.pytest_cache', 'evidence', 'coverage', 'test-results', 'playwright-report', '.git', 'acceptance', 'review'])
-const skipFiles = new Set(['ai.json', 'first-attempt.json', 'review.json', 'SUMMARY.md', 'REPORT.md', '.DS_Store'])
+const skipDirs = new Set(['.data', 'node_modules', 'dist', 'build', '.next', '.svelte-kit', '.nuxt', '.output', '.angular', '.venv', 'venv', '__pycache__', '.pytest_cache', 'evidence', 'coverage', 'test-results', 'playwright-report', '.git', 'acceptance', 'review', 'screenshots'])
+const skipFiles = new Set(['ai.json', 'first-attempt.json', 'review.json', 'SUMMARY.md', 'REPORT.md', 'SCREENS.md', '.DS_Store'])
 const skipFile = name => skipFiles.has(name) || (name.startsWith('.env') && name !== '.env.example') || /\.(db|sqlite|sqlite3|log)(-journal|-wal|-shm)?$/.test(name)
 
 export async function sourceFiles(app) {
@@ -47,6 +49,8 @@ function requiredChecks(spec, config, version = 2) {
     : when === 'realism' ? Boolean(spec.data?.traits?.length || spec.edgeCases?.length)
     : when === 'components' ? Boolean(spec.ui?.components?.length)
     : when === 'experience' ? Boolean(spec.ui?.experience?.length)
+    : when === 'design' ? Boolean(spec.design)
+    : when === 'screens' ? Boolean(spec.ui?.screens?.some(screen => screen.route))
     : when === 'centerpieces' ? Boolean(spec.ui?.screens?.some(screen => screen.centerpiece))
     : areas.has(when)
   const checks = (config.review?.checks ?? []).filter(check => !check.when || applies(check.when))
@@ -138,6 +142,9 @@ export async function reviewErrors(app, review, spec, config, { digest, stamped 
     if (item.id === 'component-selection' && item.result === 'pass' && !item.evidence?.includes('review/component-selection.md')) {
       errors.push('review.json component-selection: cite review/component-selection.md for a passing audit')
     }
+    for (const [check, file] of Object.entries(requiredEvidence)) {
+      if (item.id === check && item.result === 'pass' && !item.evidence?.includes(file)) errors.push(`review.json ${check}: cite ${file} for a passing check`)
+    }
     if (item.result !== 'pass' && !item.notes?.trim()) errors.push(`review.json ${label}: a ${item.result} result needs notes`)
     await evidenceMissing(item)
   }
@@ -174,7 +181,7 @@ export async function reviewRecord(app, ai, spec, config, digest) {
   review.reviewedAt = new Date().toISOString()
   review.sourceSha256 = digest
   await save(path, review)
-  ai.reviewer = { independent: Boolean(review.reviewer.independent), agent: review.reviewer.agent, verdict: review.verdict, evidence: 'review.json', round: review.round, reviewedAt: review.reviewedAt }
+  ai.reviewer = { independent: Boolean(review.reviewer.independent), agent: review.reviewer.agent, verdict: review.verdict, evidence: 'review.json', round: review.round, reviewedAt: review.reviewedAt, ...(review.checks.some(c => c.id === 'visual-design') ? { visualDesign: review.checks.find(c => c.id === 'visual-design').result } : {}) }
   for (const requirement of ai.requirements) requirement.acceptance = review.requirements.find(r => r.id === requirement.id)?.result ?? 'untested'
   ai.reviewRounds = [...(ai.reviewRounds ?? []).filter(r => r.round !== review.round), { round: review.round, verdict: review.verdict, reviewedAt: review.reviewedAt, failedCriteria: review.failedCriteria ?? [] }]
   if (review.verdict === 'rejected') ai.correctionCycles = (ai.correctionCycles ?? 0) + 1

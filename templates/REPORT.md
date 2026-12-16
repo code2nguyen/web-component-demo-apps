@@ -8,6 +8,10 @@ TODO: State the product, users, feature scope, frontend, backend, database, data
 
 TODO: For every screen and declared UI pattern, state the c2n components and libraries used, keyboard, touch and 375px behaviour, loading, empty and error states, and screenshots. Give the UI/backend code split (codeSize.uiShare) and explain any deviation from about 80/20. List c2n gaps met in complex UI.
 
+## Visual design and screens
+
+TODO: Link SCREENS.md. For each part of the frozen design direction (brand, colors, typography, density, shape, voice, principles), give the c2n theme tokens or documented options that express it and the file that sets them. List every part c2n could not express (missing token, part or variant) with the component, what was tried and the workaround, and add the important ones to the proposals. List each routed screen with its URL and how it is reached. Give the design detector result from ai.metrics.designDetector and, for each finding, the fix or the reason it stands. State the Product Owner's visual-design scores and what changed after a low score.
+
 ## Component selection
 
 TODO: Map user tasks to the specialized controls used and the workflows that exercise them. For each fallback, identify the candidate component, the concrete limitation in the pinned version, the source location and the alternative used.

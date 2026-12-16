@@ -11,6 +11,7 @@ import { componentProposalErrors, detectPatterns } from './patterns.mjs'
 import { componentErrors, componentRulesApply, discoveryOf, discoveryReviewErrors, planComponents, renderComponents, scanComponents, validateComponents } from './components.mjs'
 import { evaluatePerformance, performanceRequired, renderPerformance, validatePerformance } from './perf.mjs'
 import { detectStack, plan, renderStack, stackErrors, validateStack } from './stack.mjs'
+import { designApplies, detectDesign, renderDesign, renderDesignFile, renderScreens, screenshotErrors, validateDesign, validateScreens } from './design.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const apps = join(root, 'apps')
@@ -73,6 +74,8 @@ function validateCase(caseData, config) {
   validateServices(caseData, config)
   validateAuth(caseData, config)
   validateUi(caseData, config)
+  validateScreens(caseData, config)
+  validateDesign(caseData, config)
   validateComponents(caseData, config)
   validatePerformance(caseData, config)
   validateRealism(caseData, config)
@@ -190,7 +193,7 @@ function renderPrompt(caseData, config) {
   const bullets = values => values.map(value => `- ${value}`).join('\n')
   const requirements = caseData.requirements.map(r => `- ${r.id} (${r.priority}${r.focus ? `, ${r.focus}` : ''}): ${r.text}`).join('\n')
   const scenarios = caseData.testScenarios.map(s => `### ${s.id} — ${s.requirementIds.join(', ')}\n${s.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected: ${s.expected}`).join('\n\n')
-  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderUi(caseData)}${renderComponents(caseData, config)}${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n${renderRealism(caseData, config)}${renderPerformance(caseData, config)}## Testing: workflows, not unit tests\n\nThis is a benchmark app, so put test effort into user workflows. Write one Playwright test per acceptance scenario${caseData.edgeCases?.length ? ' and per edge case' : ''} above, titled with its ID (for example \`S3 reviewer rejects with a reason\`), that follows the scenario steps through the real UI against the real backend and database, and checks the expected outcome. Use the \`request\` fixture inside those tests for API-level checks such as 401 and 403 responses, and axe for accessibility. Every test runs on desktop and at 375px. Do not write unit tests for components, routes or routine code; add one only for intricate pure logic where a workflow test cannot pin the cause, and keep it small. Run workflow tests against the seeded data, with its long, empty, unicode and extreme values, not against tidy fixtures. The runner reads the Playwright JSON report and fails validation when a scenario${caseData.edgeCases?.length ? ' or edge case' : ''} has no workflow test.\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
+  return `# Frozen developer prompt: ${caseData.title}\n\nOriginal request: ${caseData.origin.request}\n\nBuild an independent ${caseData.complexity} application that uses @c2n/components. Keep this product specification fixed for the trial. Explain architecture decisions in the report.\n\n## Product\n\nDomain: ${caseData.domain}\n\n${caseData.problem}\n\n## Architecture\n\n${caseData.architecture.rationale}\n\n${renderUi(caseData)}${renderDesign(caseData, config)}${renderComponents(caseData, config)}${renderStack(caseData)}\n${renderServices(caseData)}${renderAuth(caseData)}\n${caseData.realApp ? realAppBaseline({ realApp: caseData.realApp }) : ''}## Users and scale\n\nRoles: ${caseData.users.roles.join(', ')}. Expected users: ${caseData.users.expectedUsers}. Concurrent users: ${caseData.users.concurrentUsers}. Seed records: ${caseData.data.seedRecords}. Expected growth per month: ${caseData.data.growthRecordsPerMonth ?? 'unspecified'}.\n\n## Constraints\n\n${bullets(caseData.constraints)}\n\n## Requirements\n\n${requirements}\n\n## Acceptance scenarios\n\n${scenarios}\n\n${renderRealism(caseData, config)}${renderPerformance(caseData, config)}## Testing: workflows, not unit tests\n\nThis is a benchmark app, so put test effort into user workflows. Write one Playwright test per acceptance scenario${caseData.edgeCases?.length ? ' and per edge case' : ''} above, titled with its ID (for example \`S3 reviewer rejects with a reason\`), that follows the scenario steps through the real UI against the real backend and database, and checks the expected outcome. Use the \`request\` fixture inside those tests for API-level checks such as 401 and 403 responses, and axe for accessibility. Every test runs on desktop and at 375px. Do not write unit tests for components, routes or routine code; add one only for intricate pure logic where a workflow test cannot pin the cause, and keep it small. Run workflow tests against the seeded data, with its long, empty, unicode and extreme values, not against tidy fixtures. The runner reads the Playwright JSON report and fails validation when a scenario${caseData.edgeCases?.length ? ' or edge case' : ''} has no workflow test.\n\nTest kinds: ${(caseData.acceptance?.testKinds ?? []).join(', ')}. ${caseData.acceptance?.notes ?? ''}\n\nRun and record first-attempt and final checks separately. Report unmet criteria and evidence honestly.\n`
 }
 
 async function writeStarter(app, trialId, caseData, c2nVersion, config) {
@@ -218,6 +221,7 @@ async function writeStarter(app, trialId, caseData, c2nVersion, config) {
     await cp(join(root, 'templates', 'starter', 'playwright.config.js'), join(app, 'playwright.config.js'))
     await cp(join(root, 'templates', 'starter', 'smoke.spec.js'), join(app, 'e2e', 'smoke.spec.js'))
     await cp(join(root, 'templates', 'starter', 'chaos.js'), join(app, 'e2e', 'chaos.js'))
+    if (designApplies(caseData, config)) for (const file of ['screens.js', 'screens.spec.js']) await cp(join(root, 'templates', 'starter', file), join(app, 'e2e', file))
   }
   await save(join(app, 'package.json'), {
     name: `c2n-trial-${trialId}`, private: true, version: '0.1.0', type: 'module',
@@ -261,6 +265,7 @@ async function start(options) {
     const prompt = renderPrompt(caseData, config)
     await save(join(app, 'benchmark.config.json'), { ...config, c2nVersion })
     await writeFile(join(app, 'PROMPT.md'), prompt)
+    if (designApplies(caseData, config)) await writeFile(join(app, 'DESIGN.md'), renderDesignFile(caseData))
     await writeStarter(app, id, caseData, c2nVersion, config)
     await save(join(app, 'ai.json'), {
       schemaVersion: 1, trialId: id, caseId, complexity: caseData.complexity, mode, agent, model,
@@ -272,7 +277,7 @@ async function start(options) {
       correctionCycles: 0, humanInterventions: [], apiMistakes: [], documentationLookups: [], componentsUsed: [], customImplementations: [],
       toolingReview: initialToolReview(mode),
       improvementProposals: [], componentProposals: [], componentProposalsNote: null, componentUsage: null, componentFallbacks: [], nativeElements: [], discovery: null, revealedAt: null, discoveryReview: [], repeatedPatterns: null, workflowImprovements: [],
-      metrics: { firstCodeSize: null, finalCodeSize: null, inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null },
+      metrics: { firstCodeSize: null, finalCodeSize: null, inputTokens: null, outputTokens: null, elapsedSeconds: null, bundleJsGzipBytes: null, bundleCssGzipBytes: null, interactionP95Ms: null, initialLoadP95Ms: null, designDetector: null },
       measurementNotes: []
     })
   } catch (error) {
@@ -391,6 +396,36 @@ async function perf(id, options) {
   console.log(evaluation.allPassed ? 'All performance budgets met' : 'Performance budgets missed')
 }
 
+// Records what the pinned design detector finds in the final source and, with
+// --url, in the running app at desktop and phone widths. Never fatal.
+async function design(id, options) {
+  const app = appPath(id)
+  const ai = await json(join(app, 'ai.json'))
+  const spec = await json(join(app, 'case.json'))
+  const config = await trialConfig(app)
+  if (!designApplies(spec, config)) fail('This trial predates the design rules; nothing to record')
+  const urls = (options.url ?? '').split(',').map(url => url.trim()).filter(Boolean)
+  const round = (ai.metrics.designDetectorHistory?.length ?? 0) + (ai.metrics.designDetector ? 1 : 0) + 1
+  const file = `evidence/design-detector${round > 1 ? `-${round}` : ''}.json`
+  const { detector, scans } = await detectDesign(app, config, { urls, timeoutMs: Number(options.timeout ?? 300) * 1000 })
+  await mkdir(join(app, 'evidence'), { recursive: true })
+  await save(join(app, file), { detector, scans })
+  if (ai.metrics.designDetector) ai.metrics.designDetectorHistory = [...(ai.metrics.designDetectorHistory ?? []), ai.metrics.designDetector]
+  const counted = scans.filter(scan => scan.findings !== null)
+  ai.metrics.designDetector = { at: new Date().toISOString(), sourceSha256: await sourceDigest(app), detector, file, findings: counted.length ? counted.reduce((sum, scan) => sum + scan.findings, 0) : null, scans: scans.map(({ raw, ...scan }) => scan) }
+  await save(join(app, 'ai.json'), ai)
+  for (const scan of scans) console.log(scan.findings === null ? `NOT RUN ${scan.label}: ${scan.error}` : `${scan.findings} finding(s) ${scan.label}${scan.findings ? ` ${JSON.stringify(scan.byRule)}` : ''}`)
+  console.log(`Wrote ${file}. Findings are a recorded signal, not a verdict: fix real ones, explain the rest in REPORT.md`)
+}
+
+function designSummary(ai) {
+  const measured = ai.metrics.designDetector
+  if (!measured) return ''
+  const rows = measured.scans.map(scan => `- ${scan.label}: ${scan.findings === null ? `not run (${scan.error})` : `${scan.findings} finding(s)${scan.findings ? ` ${Object.entries(scan.byRule).map(([rule, count]) => `${rule} ×${count}`).join(', ')}` : ''}`}`).join('\n')
+  const visual = ai.reviewer?.visualDesign
+  return `## Visual design\n\n- Product Owner visual review: ${visual ?? 'pending'}\n- Detector ${measured.detector} ([raw findings](${measured.file})):\n${rows.replace(/^/gm, '  ')}\n\n`
+}
+
 function perfSummary(ai) {
   const measured = ai.metrics.performance
   if (!measured) return `- Interaction p95: ${ai.metrics.interactionP95Ms ?? 'unavailable'} ms\n- Initial load p95: ${ai.metrics.initialLoadP95Ms ?? 'unavailable'} ms\n`
@@ -476,8 +511,9 @@ async function summary(id) {
   const proposals = (ai.improvementProposals ?? []).slice(0, 3).map(p => `- **${p.priority}:** ${p.summary} (${p.evidence})`).join('\n') || '- No c2n proposal recorded yet.'
   const components = (ai.componentProposals ?? []).map(p => `- **${p.name}** (${p.priority}): ${p.summary} Replaces ${p.replaces.join(', ')}; repeated ${p.occurrences.length} times (${[...new Set(p.occurrences.map(o => o.file))].join(', ')}).`).join('\n') || `- None. ${ai.componentProposalsNote ?? ''}`.trim()
   const workflow = (ai.workflowImprovements ?? []).slice(0, 3).map(p => `- ${p}`).join('\n') || '- No agent workflow improvement recorded yet.'
-  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}${untested ? ` (${untested} untested)` : ''}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n${perfSummary(ai)}\n## c2n recommendations\n\n${proposals}\n\n## Proposed c2n components\n\n${components}\n\n${toolingSection(ai, true)}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.\n`
+  const content = `# ${spec.title} — trial summary\n\n- Trial: \`${id}\`\n- Complexity: ${ai.complexity}\n- Agent / model: ${ai.agent} / ${ai.model}\n- Condition: ${ai.mode}; c2n ${ai.c2nVersion}\n- Product Owner verdict: ${ai.reviewer.verdict}${ai.reviewer.independent ? ' (independent)' : ' (self-review)'}\n- First-attempt success: ${successes('firstAttempt')}${untested ? ` (${untested} untested)` : ''}\n- Final success (developer tests): ${successes('final')}\n- Product Owner acceptance (blind tests, round ${ai.reviewer.round ?? '—'}): ${successes('acceptance')}\n- Correction cycles: ${ai.correctionCycles}\n\n## Product and scope\n\n${spec.problem}\n\n## Requirements\n\n| ID | First attempt | Final | PO acceptance | Evidence |\n| --- | --- | --- | --- | --- |\n${table}\n\n## Performance\n\n- JavaScript bundle, gzip: ${ai.metrics.bundleJsGzipBytes ?? 'unavailable'} bytes\n- CSS bundle, gzip: ${ai.metrics.bundleCssGzipBytes ?? 'unavailable'} bytes\n${perfSummary(ai)}\n${designSummary(ai)}## c2n recommendations\n\n${proposals}\n\n## Proposed c2n components\n\n${components}\n\n${toolingSection(ai, true)}\n\n## Agent workflow improvements\n\n${workflow}\n\nSee [REPORT.md](REPORT.md) for reproduction steps, impact and verification methods.${designApplies(spec, await trialConfig(app)) ? ' See [SCREENS.md](SCREENS.md) for a screenshot of every screen.' : ''}\n`
   await writeFile(join(app, 'SUMMARY.md'), content)
+  if (designApplies(spec, await trialConfig(app))) await writeFile(join(app, 'SCREENS.md'), renderScreens(spec, id))
   console.log(`Wrote ${relative(root, join(app, 'SUMMARY.md'))}`)
 }
 
@@ -573,6 +609,16 @@ async function validate(id, { complete = false } = {}) {
       if (ai.reviewer?.verdict === 'accepted' && !measured.allPassed) errors.push(`An accepted app must meet every performance budget: ${measured.results.filter(r => !r.pass).map(r => `${r.id} ${r.problems.join(', ')}`).join('; ')}`)
     }
   }
+  if (designApplies(spec, config)) {
+    const frozenDesign = await readFile(join(app, 'DESIGN.md'), 'utf8').catch(() => '')
+    if (frozenDesign !== renderDesignFile(spec)) errors.push('DESIGN.md differs from the frozen design direction in case.json')
+    errors.push(...screenshotErrors(app, spec))
+    if (await readFile(join(app, 'SCREENS.md'), 'utf8').catch(() => '') !== renderScreens(spec, id)) errors.push(`SCREENS.md is missing or stale. Run node tools/trial.mjs summary ${id}`)
+    const scanned = ai.metrics.designDetector
+    if (!scanned) errors.push(`Missing design detector record; run trial.mjs design ${id} after the final check`)
+    else if (scanned.sourceSha256 !== ai.checks.final?.sourceSha256) errors.push('The design detector ran on different source than the last final check; run trial.mjs design again')
+    else if (scanned.findings) console.warn(`warning: design detector reports ${scanned.findings} finding(s); address them in REPORT.md`)
+  }
   for (const phase of ['first', 'final']) {
     const commands = ['build', 'e2e', ...(ai.checks[phase]?.test ? ['test'] : [])]
     for (const command of commands) if (!Number.isInteger(ai.checks[phase]?.[command]?.exitCode)) errors.push(`${phase} ${command} exit code missing`)
@@ -645,7 +691,8 @@ async function main() {
     const options = argsOf([id, ...rest].filter(Boolean))
     const config = await loadConfig()
     const planned = await plan({ complexity: options.complexity, stackText: options.stack }, config, apps)
-    console.log(JSON.stringify({ ...planned, components: await planComponents(options.complexity, config, apps) }, null, 2))
+    const design = config.design && { minScreens: config.complexity[options.complexity]?.minScreens, schemes: config.design.schemes, densities: config.design.densities, minPrinciples: config.design.minPrinciples, craft: config.design.craft, rubric: config.design.rubric }
+    console.log(JSON.stringify({ ...planned, components: await planComponents(options.complexity, config, apps), ...(design ? { design } : {}) }, null, 2))
   } else if (command === 'validate-case') {
     assertId(id)
     const caseData = await json(join(root, 'cases', `${id}.json`))
@@ -666,6 +713,8 @@ async function main() {
     console.log(JSON.stringify(await detectStack(app, await json(join(app, 'case.json')), await trialConfig(app)), null, 2))
   } else if (command === 'perf') {
     await perf(id, argsOf(rest))
+  } else if (command === 'design') {
+    await design(id, argsOf(rest))
   } else if (command === 'perf-check') {
     // Scores a measurement file (for example the Product Owner's clean-copy run) against the case budgets.
     const app = appPath(id)
@@ -700,7 +749,7 @@ async function main() {
   else if (command === 'finish') await finish(id, { rejected: rest.includes('--rejected') })
   else if (command === 'validate-all') {
     for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) if (entry.isDirectory()) await validate(entry.name)
-  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | components ID | patterns ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | reveal ID | measure ID | summary ID | perf ID [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID [--rejected] | validate-all')
+  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | components ID | patterns ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | reveal ID | measure ID | summary ID | perf ID [--timeout SECONDS] | design ID [--url URL[,URL]] [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID [--rejected] | validate-all')
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1 })

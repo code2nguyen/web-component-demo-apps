@@ -157,37 +157,45 @@
     "screens": [
       {
         "id": "sign-in",
-        "purpose": "Email and password sign-in with clear errors and redirect back"
+        "purpose": "Email and password sign-in with clear errors and redirect back",
+        "route": "/sign-in"
       },
       {
         "id": "expenses",
-        "purpose": "Data grid with filters, totals, bulk actions and the detail drawer"
+        "purpose": "Data grid with filters, totals, bulk actions and the detail drawer",
+        "route": "/expenses"
       },
       {
         "id": "expense-detail",
         "purpose": "Drawer with details, review actions and history; a threaded review discussion with mentions and resolution",
-        "centerpiece": "comment-thread"
+        "centerpiece": "comment-thread",
+        "route": "/expenses/:id"
       },
       {
         "id": "new-expense",
-        "purpose": "Rich expense form with draft autosave"
+        "purpose": "Rich expense form with draft autosave",
+        "route": "/expenses/new"
       },
       {
         "id": "dashboard",
         "purpose": "Monthly spend charts linked to the grid; reviewers rearrange and resize the chart cards, and the layout persists per user",
-        "centerpiece": "dashboard"
+        "centerpiece": "dashboard",
+        "route": "/dashboard"
       },
       {
         "id": "command-palette",
-        "purpose": "Global search and actions overlay"
+        "purpose": "Global search and actions overlay",
+        "within": "expenses"
       },
       {
         "id": "settings",
-        "purpose": "Locale, currency and notification preferences that apply immediately"
+        "purpose": "Locale, currency and notification preferences that apply immediately",
+        "route": "/settings"
       },
       {
         "id": "account",
-        "purpose": "Profile, password change and active sessions"
+        "purpose": "Profile, password change and active sessions",
+        "route": "/account"
       }
     ],
     "patterns": [
@@ -853,6 +861,41 @@
           "R8"
         ]
       }
+    ]
+  },
+  "design": {
+    "brand": {
+      "name": "Ledgerline",
+      "personality": "Calm, exact and quick: a finance tool that people trust with money and open many times a day."
+    },
+    "references": [
+      {
+        "product": "Ramp",
+        "take": "dense but airy expense tables, quiet chrome, one clear action per view"
+      },
+      {
+        "product": "Linear",
+        "take": "keyboard-first feel, restrained color, crisp small type"
+      }
+    ],
+    "color": {
+      "primary": "#1F5F8B",
+      "neutral": "#5B6472",
+      "accent": "#C7791A",
+      "scheme": "both",
+      "usage": "Neutral surfaces throughout. Primary only on the main action, the active navigation item and selection; accent only for amounts that need attention; status colors only for expense status."
+    },
+    "typography": {
+      "ui": "Inter, system-ui, sans-serif",
+      "scale": "Page titles 24px semibold, section titles 16px semibold, body and table text 14px regular, captions 12px; amounts in tabular numbers, right-aligned."
+    },
+    "density": "compact",
+    "shape": "Small 6px corners, hairline borders to separate regions, shadow only on overlays.",
+    "voice": "Plain and specific, sentence case, no exclamation marks. Say what happened and what to do next: \"3 expenses approved. Undo\" rather than \"Success!\".",
+    "principles": [
+      "Amounts are the most important thing on every screen: aligned, in tabular numbers, with their currency.",
+      "The grid is the product: give it the full width and keep filters and totals attached to it.",
+      "Review decisions are never ambiguous: approve and reject look different and say what they will do."
     ]
   },
   "requirements": [

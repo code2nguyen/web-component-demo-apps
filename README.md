@@ -39,6 +39,18 @@ c2n gaps appear in rich interfaces, so each trial is a UI-heavy product on a thi
 - The runner splits hand-written lines into UI and backend (`codeSize.uiShare`, shown as "UI share" in results) and warns below 65%.
 - The Product Owner checks every declared pattern on desktop and at 375px (`ui-patterns`) and runs a heuristic UX review of every screen (`ux-heuristics`).
 
+## A designed, multi-screen product
+
+Early trials passed every functional check and still looked like demos: the default theme, placeholder wording, and a whole product on one page. A case now fixes both before any code is written, checked by `trial.mjs validate-case`:
+
+- **Screens with their own URL.** Each `ui.screens` entry has a `route`, or `within` for an overlay. A simple case needs at least 4 routed screens, medium 7, complex 12. The Product Owner opens every URL, reloads it and uses back and forward (`screens` check); tabs of one page do not count.
+- **A frozen design direction.** `design` names the brand and its personality, reference products, colors, typography, density, shape, voice and at least three product-specific principles. The runner renders it into `PROMPT.md`, with craft rules for every screen, and writes `DESIGN.md`. The developer applies it through the c2n theme; anything the theme cannot express is a c2n finding.
+- **Screenshots as an output.** `e2e/screens.spec.js` captures every screen with seeded data at desktop and 375px into `screenshots/`, and `trial.mjs summary` builds `SCREENS.md`, a gallery beside `SUMMARY.md` and `REPORT.md`. `validate` fails while a screen has no picture.
+- **A visual review.** The Product Owner scores each screen from screenshots, 1 to 5 on hierarchy, spacing, typography, color, content, fidelity to the direction and responsive layout (`benchmark.config.json` → `design.rubric`); a score below 3 on any screen rejects the app (`visual-design` check).
+- **A detector as a signal.** `node tools/trial.mjs design <trial-id> [--url URL]` runs the pinned [Impeccable](https://impeccable.style) anti-pattern detector on the source and, with `--url`, on rendered pages, and records the findings in `ai.metrics.designDetector`. It never fails a trial: on 16 December 2026 its source scan found nothing in four earlier, plain-looking apps, so it catches generated-looking patterns, not plainness.
+
+The design direction follows the `DESIGN.md` format used by tools such as designmd.ai. Cases in `design.legacyCases` predate these rules and keep their original prompt for paired comparisons.
+
 ## Smooth with large data
 
 For a UI-focused benchmark, performance is part of the experience. From medium up, each case declares a dataset (≥ 5,000 records for medium, ≥ 100,000 for complex, loaded by `npm run seed:perf`) and the interactions users repeat most, each with a p95 budget:
@@ -196,7 +208,7 @@ For `$c2n-benchmark medium`, the Product Owner agent chooses a new product and w
 3. Implement the app. Before fixing the first implementation, run `node tools/trial.mjs check <trial-id> --phase first`, record each requirement's first-attempt result, and call `node tools/trial.mjs checkpoint <trial-id>`. Do not rewrite this checkpoint.
 4. Fix and retest. Complete the [skill and MCP review](#skill-and-mcp-improvements) and run `trial.mjs summary` before independent review. Record correction cycles, API mistakes, documentation lookups, component coverage, human intervention, performance and evidence in `ai.json` and `REPORT.md`.
 5. Have the Product Owner run its acceptance review (see above) and record an `accepted`, `rejected` or `blocked` verdict with `trial.mjs review`. Iterate on rejections, retaining failed findings in the report.
-6. Run the final check and `node tools/trial.mjs measure <trial-id>` after a successful build. Generate `SUMMARY.md`, run `node tools/trial.mjs validate <trial-id>` and `npm test`, then call `node tools/trial.mjs finish <trial-id>`. Push the completed app and updated catalog. If a metric is unavailable, use `null` and explain why.
+6. Run the final check and `node tools/trial.mjs measure <trial-id>` after a successful build. Run `node tools/trial.mjs design <trial-id>` to record the design detector's findings; `summary` also writes `SCREENS.md` from the screenshots of every screen. Generate `SUMMARY.md`, run `node tools/trial.mjs validate <trial-id>` and `npm test`, then call `node tools/trial.mjs finish <trial-id>`. Push the completed app and updated catalog. If a metric is unavailable, use `null` and explain why.
 
 The CLI can also be used directly:
 
