@@ -175,7 +175,7 @@ Completed, blocked and rejected trials, newest last. Add a row when a trial fini
 | `templates/perf/` | In-page performance harness and example measurement |
 | `tools/review.mjs` | Acceptance review rounds, clean copies and source-bound verdicts |
 | `templates/starter/` | Playwright config and axe smoke test copied into apps whose case needs browser or accessibility tests |
-| `benchmark.config.json` | Pinned c2n, Playwright and axe versions, the complexity rubric and the stack catalog |
+| `benchmark.config.json` | c2n version selector, pinned Playwright and axe versions, the complexity rubric and the stack catalog |
 | `BASELINE.md` | Verified build baseline for the minimal starter |
 | `.agents/skills/c2n-benchmark/` | Codex benchmark skill |
 | `.claude/skills/c2n-benchmark/` | Claude Code benchmark skill |
@@ -192,7 +192,7 @@ For `$c2n-benchmark medium`, the Product Owner agent chooses a new product and w
 ## Trial protocol
 
 1. The Product Owner role writes or selects a case with measurable acceptance criteria, user scale, data volume and performance targets. Freeze the case before implementation.
-2. Record agent, model, c2n version, condition, available tools and a unique trial ID. Start with `node tools/trial.mjs start --case <case-id> --mode docs|assisted --agent codex|claude --model <model>`.
+2. Record agent, model, c2n version, condition, available tools and a unique trial ID. Start with `node tools/trial.mjs start --case <case-id> --mode docs|assisted --agent codex|claude --model <model>`. By default, `start` resolves the npm `latest` tag for `@c2n/components` once and pins the exact version in the trial’s `ai.json` and `benchmark.config.json`. For a paired comparison or offline start, pass `--c2n-version X.Y.Z` with the first trial’s exact version. If npm lookup fails, the runner stops before creating a trial.
 3. Implement the app. Before fixing the first implementation, run `node tools/trial.mjs check <trial-id> --phase first`, record each requirement's first-attempt result, and call `node tools/trial.mjs checkpoint <trial-id>`. Do not rewrite this checkpoint.
 4. Fix and retest. Complete the [skill and MCP review](#skill-and-mcp-improvements) and run `trial.mjs summary` before independent review. Record correction cycles, API mistakes, documentation lookups, component coverage, human intervention, performance and evidence in `ai.json` and `REPORT.md`.
 5. Have the Product Owner run its acceptance review (see above) and record an `accepted`, `rejected` or `blocked` verdict with `trial.mjs review`. Iterate on rejections, retaining failed findings in the report.
