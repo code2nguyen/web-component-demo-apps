@@ -1,0 +1,20 @@
+{
+  "name": "c2n-trial-haul-v1-codex-docs-20261216033319-28ea30",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && npm run serve:e2e",
+    "build": "npm --prefix web run build && node -e \"const fs=require('fs');if (!fs.existsSync('dist'))fs.symlinkSync('web/build/client','dist','dir')\"",
+    "seed": "cd web && node local.js seed",
+    "seed:perf": "npm run seed",
+    "test:perf": "playwright test -c playwright.perf.config.js",
+    "test:e2e": "playwright test",
+    "serve:e2e": "cd web && node local.js",
+    "test": "npm --prefix web run prepare"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0"
+  }
+}

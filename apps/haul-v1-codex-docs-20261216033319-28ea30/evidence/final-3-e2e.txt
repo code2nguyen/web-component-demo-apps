@@ -1,0 +1,386 @@
+$ npm run test:e2e
+exit: 1
+
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 test:e2e
+> playwright test
+
+
+Running 54 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe (13.4s)
+  ✓   2 [desktop] › e2e/dispatch.spec.js:55:1 › S2 freight search, sort, list and retry (6.8s)
+  ✓   3 [desktop] › e2e/dispatch.spec.js:79:1 › S3 required destination, discard, save and reload (8.3s)
+  ✓   4 [desktop] › e2e/dispatch.spec.js:101:1 › S4 flag, undo and checklist (5.4s)
+  ✓   5 [desktop] › e2e/dispatch.spec.js:124:1 › S5 create and move shift (5.3s)
+  ✓   6 [desktop] › e2e/dispatch.spec.js:160:1 › S6 message and reaction across sessions (8.8s)
+  ✓   7 [desktop] › e2e/dispatch.spec.js:191:1 › S7 range paste and formula persistence (3.7s)
+  ✓   8 [desktop] › e2e/dispatch.spec.js:217:1 › S8 overview export (5.3s)
+  ✓   9 [desktop] › e2e/dispatch.spec.js:229:1 › S9 preferences and audit (5.0s)
+  ✓  10 [desktop] › e2e/dispatch.spec.js:251:1 › S10 admin integration (4.7s)
+  ✓  11 [desktop] › e2e/dispatch.spec.js:267:1 › S11 role boundaries and revocation (7.9s)
+  ✓  12 [desktop] › e2e/dispatch.spec.js:293:1 › S12 register and recover (4.7s)
+  ✓  13 [desktop] › e2e/dispatch.spec.js:342:3 › E1 race (5.1s)
+  ✓  14 [desktop] › e2e/dispatch.spec.js:342:3 › E2 filter churn (4.3s)
+  ✓  15 [desktop] › e2e/dispatch.spec.js:342:3 › E3 switch (3.7s)
+  ✓  16 [desktop] › e2e/dispatch.spec.js:342:3 › E4 refresh (4.3s)
+  ✓  17 [desktop] › e2e/dispatch.spec.js:342:3 › E5 repeat (4.9s)
+  ✓  18 [desktop] › e2e/dispatch.spec.js:342:3 › E6 delay (3.7s)
+  ✓  19 [desktop] › e2e/dispatch.spec.js:342:3 › E7 failure (3.3s)
+  ✓  20 [desktop] › e2e/dispatch.spec.js:342:3 › E8 history (5.4s)
+  ✓  21 [desktop] › e2e/dispatch.spec.js:342:3 › E9 empty (4.7s)
+  ✓  22 [desktop] › e2e/dispatch.spec.js:342:3 › E10 overflow (3.5s)
+  ✓  23 [desktop] › e2e/dispatch.spec.js:342:3 › E11 conflict (2.9s)
+  ✓  24 [desktop] › e2e/dispatch.spec.js:342:3 › E12 expiry (4.2s)
+  ✓  25 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (2.3s)
+  ✓  26 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (1.3s)
+  ✓  27 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (1.9s)
+  ✘  28 [mobile-375] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe (18.4s)
+  ✓  29 [mobile-375] › e2e/dispatch.spec.js:55:1 › S2 freight search, sort, list and retry (8.0s)
+  ✓  30 [mobile-375] › e2e/dispatch.spec.js:79:1 › S3 required destination, discard, save and reload (5.8s)
+  ✓  31 [mobile-375] › e2e/dispatch.spec.js:101:1 › S4 flag, undo and checklist (5.3s)
+  ✓  32 [mobile-375] › e2e/dispatch.spec.js:124:1 › S5 create and move shift (12.0s)
+  ✓  33 [mobile-375] › e2e/dispatch.spec.js:160:1 › S6 message and reaction across sessions (9.6s)
+  ✓  34 [mobile-375] › e2e/dispatch.spec.js:191:1 › S7 range paste and formula persistence (6.2s)
+  ✓  35 [mobile-375] › e2e/dispatch.spec.js:217:1 › S8 overview export (4.6s)
+  ✓  36 [mobile-375] › e2e/dispatch.spec.js:229:1 › S9 preferences and audit (5.1s)
+  ✓  37 [mobile-375] › e2e/dispatch.spec.js:251:1 › S10 admin integration (7.9s)
+  ✓  38 [mobile-375] › e2e/dispatch.spec.js:267:1 › S11 role boundaries and revocation (7.0s)
+  ✓  39 [mobile-375] › e2e/dispatch.spec.js:293:1 › S12 register and recover (5.0s)
+  ✓  40 [mobile-375] › e2e/dispatch.spec.js:342:3 › E1 race (5.1s)
+  ✓  41 [mobile-375] › e2e/dispatch.spec.js:342:3 › E2 filter churn (5.4s)
+  ✓  42 [mobile-375] › e2e/dispatch.spec.js:342:3 › E3 switch (5.1s)
+  ✓  43 [mobile-375] › e2e/dispatch.spec.js:342:3 › E4 refresh (4.5s)
+  ✓  44 [mobile-375] › e2e/dispatch.spec.js:342:3 › E5 repeat (4.6s)
+  ✓  45 [mobile-375] › e2e/dispatch.spec.js:342:3 › E6 delay (3.0s)
+  ✓  46 [mobile-375] › e2e/dispatch.spec.js:342:3 › E7 failure (3.4s)
+  ✓  47 [mobile-375] › e2e/dispatch.spec.js:342:3 › E8 history (5.0s)
+  ✓  48 [mobile-375] › e2e/dispatch.spec.js:342:3 › E9 empty (3.1s)
+  ✓  49 [mobile-375] › e2e/dispatch.spec.js:342:3 › E10 overflow (2.5s)
+  ✓  50 [mobile-375] › e2e/dispatch.spec.js:342:3 › E11 conflict (3.9s)
+  ✓  51 [mobile-375] › e2e/dispatch.spec.js:342:3 › E12 expiry (4.2s)
+  ✓  52 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (3.2s)
+  ✓  53 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (1.6s)
+  ✓  54 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (2.0s)
+
+
+  1) [mobile-375] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe ────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    + ]
+
+      51 |       .filter((v) => ['serious', 'critical'].includes(v.impact))
+      52 |       .map((v) => v.id),
+    > 53 |   ).toEqual([])
+         |     ^
+      54 | })
+      55 | test('S2 freight search, sort, list and retry', async ({ page: p }) => {
+      56 |   await login(p)
+        at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/e2e/dispatch.spec.js:53:5
+
+    Error Context: test-results/dispatch-S1-guide-shortcuts-navigation-and-axe-mobile-375/error-context.md
+
+  1 failed
+    [mobile-375] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe ─────────────
+  53 passed (5.0m)
+[WebServer] (node:34879) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:34925) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-16T04:30:31.760Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+[WebServer] 2026-12-16T04:31:39.945Z WARN [Better Auth]: Invalid password
+(node:36681) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-16T04:34:16.805Z WARN [Better Auth]: Invalid password
+[WebServer] node:events:505
+[WebServer]     throw er; // Unhandled 'error' event
+[WebServer]     ^
+[WebServer] 
+[WebServer] error: terminating connection due to administrator command
+[WebServer]     at parseErrorMessage (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg-protocol/dist/parser.js:306:11)
+[WebServer]     at Parser.handlePacket (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg-protocol/dist/parser.js:143:27)
+[WebServer]     at Parser.parse (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg-protocol/dist/parser.js:37:38)
+[WebServer]     at Socket.<anonymous> (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg-protocol/dist/index.js:12:42)
+[WebServer]     at Socket.emit (node:events:514:28)
+[WebServer]     at addChunk (node:internal/streams/readable:569:12)
+[WebServer]     at readableAddChunkPushByteMode (node:internal/streams/readable:520:3)
+[WebServer]     at Readable.push (node:internal/streams/readable:400:5)
+[WebServer]     at TCP.onStreamRead (node:internal/stream_base_commons:194:23)
+[WebServer] Emitted 'error' event on BoundPool instance at:
+[WebServer]     at Client.idleListener (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg-pool/index.js:62:10)
+[WebServer]     at Client.emit (node:events:514:28)
+[WebServer]     at Client._handleErrorEvent (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg/lib/client.js:422:10)
+[WebServer]     at Client._handleErrorMessage (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg/lib/client.js:433:12)
+[WebServer]     at Connection.emit (node:events:514:28)
+[WebServer]     at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg/lib/connection.js:143:12
+[WebServer]     at Parser.parse (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg-protocol/dist/parser.js:38:17)
+[WebServer]     at Socket.<anonymous> (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/web/node_modules/pg-protocol/dist/index.js:12:42)
+[WebServer]     at Socket.emit (node:events:514:28)
+[WebServer]     at addChunk (node:internal/streams/readable:569:12) {
+[WebServer]   length: 116,
+[WebServer]   severity: 'FATAL',
+[WebServer]   code: '57P01',
+[WebServer]   detail: undefined,
+[WebServer]   hint: undefined,
+[WebServer]   position: undefined,
+[WebServer]   internalPosition: undefined,
+[WebServer]   internalQuery: undefined,
+[WebServer]   where: undefined,
+[WebServer]   schema: undefined,
+[WebServer]   table: undefined,
+[WebServer]   column: undefined,
+[WebServer]   dataType: undefined,
+[WebServer]   constraint: undefined,
+[WebServer]   file: 'postgres.c',
+[WebServer]   line: '3322',
+[WebServer]   routine: 'ProcessInterrupts',
+[WebServer]   client: Client {
+[WebServer]     _events: [Object: null prototype] { error: [Function (anonymous)] },
+[WebServer]     _eventsCount: 1,
+[WebServer]     _maxListeners: undefined,
+[WebServer]     connectionParameters: ConnectionParameters {
+[WebServer]       user: 'postgres',
+[WebServer]       database: 'postgres',
+[WebServer]       port: 55439,
+[WebServer]       host: '127.0.0.1',
+[WebServer]       binary: false,
+[WebServer]       options: undefined,
+[WebServer]       ssl: false,
+[WebServer]       sslnegotiation: undefined,
+[WebServer]       client_encoding: '',
+[WebServer]       replication: undefined,
+[WebServer]       isDomainSocket: false,
+[WebServer]       application_name: undefined,
+[WebServer]       fallback_application_name: undefined,
+[WebServer]       statement_timeout: false,
+[WebServer]       lock_timeout: false,
+[WebServer]       idle_in_transaction_session_timeout: false,
+[WebServer]       query_timeout: false,
+[WebServer]       connect_timeout: 0
+[WebServer]     },
+[WebServer]     user: 'postgres',
+[WebServer]     database: 'postgres',
+[WebServer]     port: 55439,
+[WebServer]     host: '127.0.0.1',
+[WebServer]     replication: undefined,
+[WebServer]     _Promise: [Function: Promise],
+[WebServer]     _types: TypeOverrides {
+[WebServer]       _types: {
+[WebServer]         getTypeParser: [Function: getTypeParser],
+[WebServer]         setTypeParser: [Function: setTypeParser],
+[WebServer]         arrayParser: { create: [Function: create] },
+[WebServer]         builtins: {
+[WebServer]           BOOL: 16,
+[WebServer]           BYTEA: 17,
+[WebServer]           CHAR: 18,
+[WebServer]           INT8: 20,
+[WebServer]           INT2: 21,
+[WebServer]           INT4: 23,
+[WebServer]           REGPROC: 24,
+[WebServer]           TEXT: 25,
+[WebServer]           OID: 26,
+[WebServer]           TID: 27,
+[WebServer]           XID: 28,
+[WebServer]           CID: 29,
+[WebServer]           JSON: 114,
+[WebServer]           XML: 142,
+[WebServer]           PG_NODE_TREE: 194,
+[WebServer]           SMGR: 210,
+[WebServer]           PATH: 602,
+[WebServer]           POLYGON: 604,
+[WebServer]           CIDR: 650,
+[WebServer]           FLOAT4: 700,
+[WebServer]           FLOAT8: 701,
+[WebServer]           ABSTIME: 702,
+[WebServer]           RELTIME: 703,
+[WebServer]           TINTERVAL: 704,
+[WebServer]           CIRCLE: 718,
+[WebServer]           MACADDR8: 774,
+[WebServer]           MONEY: 790,
+[WebServer]           MACADDR: 829,
+[WebServer]           INET: 869,
+[WebServer]           ACLITEM: 1033,
+[WebServer]           BPCHAR: 1042,
+[WebServer]           VARCHAR: 1043,
+[WebServer]           DATE: 1082,
+[WebServer]           TIME: 1083,
+[WebServer]           TIMESTAMP: 1114,
+[WebServer]           TIMESTAMPTZ: 1184,
+[WebServer]           INTERVAL: 1186,
+[WebServer]           TIMETZ: 1266,
+[WebServer]           BIT: 1560,
+[WebServer]           VARBIT: 1562,
+[WebServer]           NUMERIC: 1700,
+[WebServer]           REFCURSOR: 1790,
+[WebServer]           REGPROCEDURE: 2202,
+[WebServer]           REGOPER: 2203,
+[WebServer]           REGOPERATOR: 2204,
+[WebServer]           REGCLASS: 2205,
+[WebServer]           REGTYPE: 2206,
+[WebServer]           UUID: 2950,
+[WebServer]           TXID_SNAPSHOT: 2970,
+[WebServer]           PG_LSN: 3220,
+[WebServer]           PG_NDISTINCT: 3361,
+[WebServer]           PG_DEPENDENCIES: 3402,
+[WebServer]           TSVECTOR: 3614,
+[WebServer]           TSQUERY: 3615,
+[WebServer]           GTSVECTOR: 3642,
+[WebServer]           REGCONFIG: 3734,
+[WebServer]           REGDICTIONARY: 3769,
+[WebServer]           JSONB: 3802,
+[WebServer]           REGNAMESPACE: 4089,
+[WebServer]           REGROLE: 4096
+[WebServer]         }
+[WebServer]       },
+[WebServer]       text: {},
+[WebServer]       binary: {}
+[WebServer]     },
+[WebServer]     _ending: true,
+[WebServer]     _ended: false,
+[WebServer]     _connecting: false,
+[WebServer]     _connected: true,
+[WebServer]     _connectionError: false,
+[WebServer]     _queryable: false,
+[WebServer]     _activeQuery: null,
+[WebServer]     _txStatus: 'I',
+[WebServer]     enableChannelBinding: false,
+[WebServer]     scramMaxIterations: 100000,
+[WebServer]     connection: Connection {
+[WebServer]       _events: [Object: null prototype] {
+[WebServer]         newListener: [Function (anonymous)],
+[WebServer]         connect: [Function (anonymous)],
+[WebServer]         sslconnect: [Function (anonymous)],
+[WebServer]         authenticationCleartextPassword: [Function: bound _handleAuthCleartextPassword],
+[WebServer]         authenticationMD5Password: [Function: bound _handleAuthMD5Password],
+[WebServer]         authenticationSASL: [Function: bound _handleAuthSASL],
+[WebServer]         authenticationSASLContinue: [Function: bound _handleAuthSASLContinue] AsyncFunction,
+[WebServer]         authenticationSASLFinal: [Function: bound _handleAuthSASLFinal],
+[WebServer]         backendKeyData: [Function: bound _handleBackendKeyData],
+[WebServer]         error: [Function: bound _handleErrorEvent],
+[WebServer]         errorMessage: [Function: bound _handleErrorMessage],
+[WebServer]         readyForQuery: [Function: bound _handleReadyForQuery],
+[WebServer]         notice: [Function: bound _handleNotice],
+[WebServer]         rowDescription: [Function: bound _handleRowDescription],
+[WebServer]         dataRow: [Function: bound _handleDataRow],
+[WebServer]         portalSuspended: [Function: bound _handlePortalSuspended],
+[WebServer]         emptyQuery: [Function: bound _handleEmptyQuery],
+[WebServer]         commandComplete: [Function: bound _handleCommandComplete],
+[WebServer]         parseComplete: [Function: bound _handleParseComplete],
+[WebServer]         copyInResponse: [Function: bound _handleCopyInResponse],
+[WebServer]         copyData: [Function: bound _handleCopyData],
+[WebServer]         notification: [Function: bound _handleNotification],
+[WebServer]         end: [
+[WebServer]           [Function: wrapper] { listener: [Function (anonymous)] },
+[WebServer]           [Function: wrapper] { listener: [Function (anonymous)] },
+[WebServer]           Symbol(events.emitting): 0
+[WebServer]         ]
+[WebServer]       },
+[WebServer]       _eventsCount: 23,
+[WebServer]       _maxListeners: undefined,
+[WebServer]       stream: Socket {
+[WebServer]         connecting: false,
+[WebServer]         _hadError: false,
+[WebServer]         _parent: null,
+[WebServer]         _host: null,
+[WebServer]         _closeAfterHandlingError: false,
+[WebServer]         _events: {
+[WebServer]           close: [Function (anonymous)],
+[WebServer]           error: [Function: reportStreamError],
+[WebServer]           prefinish: undefined,
+[WebServer]           finish: undefined,
+[WebServer]           drain: undefined,
+[WebServer]           data: [Function (anonymous)],
+[WebServer]           end: [
+[WebServer]             [Function: onReadableStreamEnd],
+[WebServer]             [Function (anonymous)],
+[WebServer]             Symbol(events.emitting): 0
+[WebServer]           ],
+[WebServer]           readable: undefined,
+[WebServer]           connect: undefined
+[WebServer]         },
+[WebServer]         _readableState: ReadableState {
+[WebServer]           highWaterMark: 65536,
+[WebServer]           buffer: [],
+[WebServer]           bufferIndex: 0,
+[WebServer]           length: 0,
+[WebServer]           pipes: [],
+[WebServer]           awaitDrainWriters: null,
+[WebServer]           Symbol(kState): 194519348
+[WebServer]         },
+[WebServer]         _writableState: WritableState {
+[WebServer]           highWaterMark: 65536,
+[WebServer]           length: 0,
+[WebServer]           corked: 0,
+[WebServer]           onwrite: [Function (anonymous)],
+[WebServer]           writelen: 0,
+[WebServer]           bufferedIndex: 0,
+[WebServer]           pendingcb: 0,
+[WebServer]           Symbol(kState): 17563956,
+[WebServer]           Symbol(kBufferedValue): null,
+[WebServer]           Symbol(kWriteCbValue): null
+[WebServer]         },
+[WebServer]         allowHalfOpen: false,
+[WebServer]         _maxListeners: undefined,
+[WebServer]         _eventsCount: 4,
+[WebServer]         _sockname: null,
+[WebServer]         _pendingData: null,
+[WebServer]         _pendingEncoding: '',
+[WebServer]         server: null,
+[WebServer]         _server: null,
+[WebServer]         Symbol(async_id_symbol): 23878,
+[WebServer]         Symbol(kHandle): null,
+[WebServer]         Symbol(lastWriteQueueSize): 0,
+[WebServer]         Symbol(timeout): null,
+[WebServer]         Symbol(kBuffer): null,
+[WebServer]         Symbol(kBufferCb): null,
+[WebServer]         Symbol(kBufferGen): null,
+[WebServer]         Symbol(shapeMode): true,
+[WebServer]         Symbol(kCapture): false,
+[WebServer]         Symbol(kSetNoDelay): true,
+[WebServer]         Symbol(kSetKeepAlive): false,
+[WebServer]         Symbol(kSetKeepAliveInitialDelay): 0,
+[WebServer]         Symbol(kSetTOS): undefined,
+[WebServer]         Symbol(kBytesRead): 99060,
+[WebServer]         Symbol(kBytesWritten): 39584
+[WebServer]       },
+[WebServer]       _keepAlive: false,
+[WebServer]       _keepAliveInitialDelayMillis: 0,
+[WebServer]       parsedStatements: {},
+[WebServer]       submittedNamedStatements: {},
+[WebServer]       ssl: false,
+[WebServer]       sslNegotiation: 'postgres',
+[WebServer]       _ending: false,
+[WebServer]       _emitMessage: false,
+[WebServer]       _connecting: true,
+[WebServer]       Symbol(shapeMode): false,
+[WebServer]       Symbol(kCapture): false
+[WebServer]     },
+[WebServer]     _queryQueue: [],
+[WebServer]     _sentQueryQueue: [],
+[WebServer]     pipeline: false,
+[WebServer]     binary: false,
+[WebServer]     processID: 37024,
+[WebServer]     secretKey: 675068453,
+[WebServer]     ssl: false,
+[WebServer]     sslNegotiation: 'postgres',
+[WebServer]     _connectionTimeoutMillis: 0,
+[WebServer]     _connectionCallback: null,
+[WebServer]     release: [Function (anonymous)],
+[WebServer]     readyForQuery: true,
+[WebServer]     hasExecuted: true,
+[WebServer]     _poolUseCount: 199,
+[WebServer]     Symbol(shapeMode): false,
+[WebServer]     Symbol(kCapture): false
+[WebServer]   }
+[WebServer] }
+[WebServer] 
+[WebServer] Node.js v24.22.3
