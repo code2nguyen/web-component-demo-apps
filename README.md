@@ -155,6 +155,7 @@ Completed, blocked and rejected trials, newest last. Add a row when a trial fini
 | [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1255 (2) | 89% |
 | [Permit routing studio](apps/permit-routing-v1-claude-docs-20261212213510-79be97/SUMMARY.md) | permit-routing-v1 | medium | Vanilla / Fastify / PostgreSQL | docs | Claude Code / see ai.json | 1.0.36 | 10/11 | 11/11 | [7/11](apps/permit-routing-v1-claude-docs-20261212213510-79be97/REPORT.md#product-owner-review) | rejected (stopped after 2 rounds) | 3730 (7) | 77% |
 | [Folio](apps/folio-v1-codex-docs-20261212195644-017ef2/SUMMARY.md) | folio-v1 | complex | SvelteKit / SvelteKit server + PostgREST / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/13 (untested) | 13/13 | 13/13 | accepted | 2071 (1) | 84% |
+| [Haul](apps/haul-v1-codex-docs-20261216033319-28ea30/SUMMARY.md) | haul-v1 | complex | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/12 (untested) | 12/12 | [12/12](apps/haul-v1-codex-docs-20261216033319-28ea30/REPORT.md#product-owner-review) | rejected (round 2, trial in progress) | 1587 (0) | 86% |
 
 ## Repository layout
 

@@ -187,3 +187,7 @@ Excluded by docs mode. Docs-only hypothesis. Searching by task did not make the 
 
 [Trial evidence](first-attempt.json)
 <!-- c2n-tooling:end -->
+
+## Upstream pull requests
+
+- [web-components#637](https://github.com/code2nguyen/web-components/pull/637) — Proposes per-tag registration imports, accessible names for the select and spreadsheet controls, stronger text contrast, dispatch checklist discovery and guidance for schema fields and raw JSON. The changes are under review. This trial still uses c2n 1.0.36.
