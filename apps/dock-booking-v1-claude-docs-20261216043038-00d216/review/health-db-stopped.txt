@@ -1,0 +1,9 @@
+# docker stop bayline-dock-booking-postgres-1
+bayline-dock-booking-postgres-1
+# curl -sS -m 25 -w ' status=%{http_code} time=%{time_total}s' http://127.0.0.1:4173/api/health
+{"status":"degraded","database":"down","mailbox":"up","time":"2026-12-16T12:33:28.260Z"} status=503 time=0.004631s
+exit 0
+# docker start
+bayline-dock-booking-postgres-1
+# health after restart
+{"status":"ok","database":"up","mailbox":"up","time":"2026-12-16T12:33:34.371Z"} status=200 time=0.010310s

@@ -1,0 +1,28 @@
+# Screens
+
+The spec is `acceptance/tests/screens.spec.js` (both projects). Signed in as Ingrid Vermeulen, or Zofia Kowalczyk where a carrier view is meant. For each screen it checks that the URL opens directly, survives a reload, and that back and forward return to it, and that the screen is reachable from the navigation or from its record. It also runs axe, auditHints and auditOverflow. Data: notes/screens-desktop.json, notes/screens-mobile-375.json.
+
+| Screen | URL visited | Desktop | 375px | Direct, reload, back/forward | Reached from |
+| --- | --- | --- | --- | --- | --- |
+| sign-in | /sign-in | screenshots/screens-desktop-sign-in.png | screenshots/screens-mobile-375-sign-in.png | yes | sign-out, expired session |
+| overview | /overview | screenshots/screens-desktop-overview.png | screenshots/screens-mobile-375-overview.png | yes | nav |
+| planner | /planner?door=4&week=… | screenshots/screens-desktop-planner.png | screenshots/screens-mobile-375-planner.png | yes | nav |
+| booking-sheet (overlay) | /planner?door=4&week=…&booking=1251 | screenshots/S3-desktop-sheet-open.png | screenshots/E10-mobile-375-sheet.png | yes (E8: Back closes, Forward reopens, reload keeps it) | planner block |
+| day-sheet | /day/2026-12-16 | screenshots/screens-desktop-day-sheet.png | screenshots/screens-mobile-375-day-sheet.png | yes | nav, overview figures |
+| bookings | /bookings | screenshots/screens-desktop-bookings.png | screenshots/screens-mobile-375-bookings.png | yes | nav |
+| booking-new | /bookings/new | screenshots/screens-desktop-booking-new.png | screenshots/screens-mobile-375-booking-new.png | yes | New booking action, planner slot |
+| booking-detail | /bookings/:id | screenshots/screens-desktop-booking-detail.png | screenshots/screens-mobile-375-booking-detail.png | yes | grid row, sheet link, email link |
+| decline-dialog (overlay) | /bookings/:id, More actions > Decline | screenshots/S5-desktop-decline-empty.png | not captured at 375. The same c2-modal at 375 is in screenshots/E10-mobile-375-dialog-back-375.png | opens within the detail screen | detail |
+| booking-edit | /bookings/:id/edit | screenshots/screens-desktop-booking-edit.png | screenshots/screens-mobile-375-booking-edit.png | yes | detail Edit |
+| messages | /messages | screenshots/screens-desktop-messages.png | screenshots/screens-mobile-375-messages.png | yes | nav |
+| conversation | /messages/:id | screenshots/screens-desktop-conversation.png | screenshots/screens-mobile-375-conversation.png | yes | messages list, detail, notification |
+| detention | /detention | screenshots/screens-desktop-detention.png | screenshots/screens-mobile-375-detention.png | yes | nav, overview figure |
+| charges-sheet (overlay) | /detention?carrier=…&bucket=31-60 | screenshots/S7-desktop-sheet-31-60.png | screenshots/E10-mobile-375-detention.png | yes (URL state) | aging table cell |
+| turnaround | /turnaround | screenshots/screens-desktop-turnaround.png | screenshots/screens-mobile-375-turnaround.png | yes | nav |
+| notifications | /notifications | screenshots/screens-desktop-notifications.png | screenshots/screens-mobile-375-notifications.png | yes | bell, nav, bottom bar "Inbox" |
+| settings | /settings | screenshots/screens-desktop-settings.png | screenshots/screens-mobile-375-settings.png | yes | nav, account menu |
+| account | /account | screenshots/screens-desktop-account.png | screenshots/screens-mobile-375-account.png | yes | nav, account menu |
+
+No horizontal scroll at 375px on any screen; the bookings grid scrolls inside its own region.
+
+Result: pass. Every screen has its own URL and survives a reload and back/forward. Accessibility findings from the same spec are recorded under the accessibility check.

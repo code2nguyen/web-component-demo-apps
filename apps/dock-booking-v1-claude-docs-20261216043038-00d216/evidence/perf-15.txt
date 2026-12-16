@@ -1,0 +1,189 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-dock-booking-v1-claude-docs-20261216043038-00d216@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 14 tests using 1 worker
+
+  ✓   1 [desktop] › perf/bayline.perf.js:10:1 › P1 P2 P3 bookings grid: load, filter, sort (1.1m)
+  ✓   2 [desktop] › perf/bayline.perf.js:43:1 › P4 P6 P11 planner: open sheet, drag, sheet transition (39.2s)
+  ✓   3 [desktop] › perf/bayline.perf.js:86:1 › P5 carrier picker (25.7s)
+  ✓   4 [desktop] › perf/bayline.perf.js:100:1 › P7 navigate between bookings, planner and messages (11.6s)
+  ✓   5 [desktop] › perf/bayline.perf.js:113:1 › P8 P10 conversation: live burst while typing, scrolling older messages (30.9s)
+  ✓   6 [desktop] › perf/bayline.perf.js:140:1 › P9 day sheet refresh while scrolling (13.1s)
+  ✘   7 [desktop] › perf/bayline.perf.js:164:1 › P11 P12 detention: sheet transition, settle forty charges (11.7s)
+  ✓   8 [mobile-375] › perf/bayline.perf.js:10:1 › P1 P2 P3 bookings grid: load, filter, sort (1.2m)
+  ✓   9 [mobile-375] › perf/bayline.perf.js:43:1 › P4 P6 P11 planner: open sheet, drag, sheet transition (30.8s)
+  ✓  10 [mobile-375] › perf/bayline.perf.js:86:1 › P5 carrier picker (25.7s)
+  ✓  11 [mobile-375] › perf/bayline.perf.js:100:1 › P7 navigate between bookings, planner and messages (11.5s)
+  ✓  12 [mobile-375] › perf/bayline.perf.js:113:1 › P8 P10 conversation: live burst while typing, scrolling older messages (30.6s)
+  ✘  13 [mobile-375] › perf/bayline.perf.js:140:1 › P9 day sheet refresh while scrolling (1.3s)
+  ✘  14 [mobile-375] › perf/bayline.perf.js:164:1 › P11 P12 detention: sheet transition, settle forty charges (11.8s)
+
+
+  1) [desktop] › perf/bayline.perf.js:164:1 › P11 P12 detention: sheet transition, settle forty charges 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('c2-sheet.charges-sheet').locator('c2-action-bar')
+    Timeout: 5000ms
+    - Expected substring  -  1
+    + Received string     + 18
+
+    - 40 selected
+    + 5 selected · €420.00Mark settled
+    +       
+    +         
+    +         
+    +         
+    +       
+    +     5 selected
+    +       
+    +         5 selected
+    +                 
+    +         
+    +           
+    +         
+    +         
+    +                 
+    +                     
+    +               
+    +       
+
+    Call log:
+      - Expect "toContainText" locator('c2-sheet.charges-sheet').locator('c2-action-bar') with timeout 5000ms
+      - waiting for locator('c2-sheet.charges-sheet').locator('c2-action-bar')
+        13 × locator resolved to <c2-action-bar class="bar-open">…</c2-action-bar>
+           - unexpected value "5 selected · €420.00Mark settled
+          
+            
+            
+            
+          
+        5 selected
+          
+            5 selected
+                    
+            
+              
+            
+            
+                    
+                        
+                  
+          "
+
+
+      191 |       await expect.poll(chosen).toBe(rows)
+      192 |       for (let n = 1; n <= rows - 40; n++) await boxes.nth(n).click()
+    > 193 |       await expect(sheet.locator('c2-action-bar')).toContainText('40 selected')
+          |                                                    ^
+      194 |     },
+      195 |     action: () => sheet.locator('c2-action-bar c2-button', { hasText: 'Mark settled' }).click(),
+      196 |     // The line above the table counts the charges left in the list and their total; both change when the forty are gone.
+        at reset (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:193:52)
+        at sampleRuns (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:194:16)
+        at measureInteraction (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:227:16)
+        at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:177:3
+
+    Error Context: test-results/perf/bayline.perf.js-P11-P12-de-6882c-sition-settle-forty-charges-desktop/error-context.md
+
+  2) [mobile-375] › perf/bayline.perf.js:140:1 › P9 day sheet refresh while scrolling ──────────────
+
+    TypeError: Cannot read properties of undefined (reading 'id')
+
+      153 |     samples: 8, warmup: 1,
+      154 |     action: async i => {
+    > 155 |       const arriving = post(ingrid.page, `/bookings/${due[i].id}/arrive`)
+          |                                                              ^
+      156 |       for (let step = 0; step < 6; step++) { await page.mouse.wheel(0, 240); await page.waitForTimeout(40) }
+      157 |       await arriving
+      158 |     },
+        at action (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:155:62)
+        at sampleRuns (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:197:11)
+        at measureDuringLoad (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:239:16)
+        at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:152:3
+
+    Error Context: test-results/perf/bayline.perf.js-P9-day-sheet-refresh-while-scrolling-mobile-375/error-context.md
+
+  3) [mobile-375] › perf/bayline.perf.js:164:1 › P11 P12 detention: sheet transition, settle forty charges 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('c2-sheet.charges-sheet').locator('c2-action-bar')
+    Timeout: 5000ms
+    - Expected substring  -  1
+    + Received string     + 18
+
+    - 40 selected
+    + 5 selected · €420.00Mark settled
+    +       
+    +         
+    +         
+    +         
+    +       
+    +     5 selected
+    +       
+    +         5 selected
+    +                 
+    +         
+    +           
+    +         
+    +         
+    +                 
+    +                     
+    +               
+    +       
+
+    Call log:
+      - Expect "toContainText" locator('c2-sheet.charges-sheet').locator('c2-action-bar') with timeout 5000ms
+      - waiting for locator('c2-sheet.charges-sheet').locator('c2-action-bar')
+        13 × locator resolved to <c2-action-bar class="bar-open">…</c2-action-bar>
+           - unexpected value "5 selected · €420.00Mark settled
+          
+            
+            
+            
+          
+        5 selected
+          
+            5 selected
+                    
+            
+              
+            
+            
+                    
+                        
+                  
+          "
+
+
+      191 |       await expect.poll(chosen).toBe(rows)
+      192 |       for (let n = 1; n <= rows - 40; n++) await boxes.nth(n).click()
+    > 193 |       await expect(sheet.locator('c2-action-bar')).toContainText('40 selected')
+          |                                                    ^
+      194 |     },
+      195 |     action: () => sheet.locator('c2-action-bar c2-button', { hasText: 'Mark settled' }).click(),
+      196 |     // The line above the table counts the charges left in the list and their total; both change when the forty are gone.
+        at reset (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:193:52)
+        at sampleRuns (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:194:16)
+        at measureInteraction (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:227:16)
+        at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:177:3
+
+    Error Context: test-results/perf/bayline.perf.js-P11-P12-de-6882c-sition-settle-forty-charges-mobile-375/error-context.md
+
+  3 failed
+    [desktop] › perf/bayline.perf.js:164:1 › P11 P12 detention: sheet transition, settle forty charges 
+    [mobile-375] › perf/bayline.perf.js:140:1 › P9 day sheet refresh while scrolling ───────────────
+    [mobile-375] › perf/bayline.perf.js:164:1 › P11 P12 detention: sheet transition, settle forty charges 
+  11 passed (6.4m)
+[WebServer]  Container bayline-dock-booking-mailpit-1  Running
+[WebServer]  Container bayline-dock-booking-postgres-1  Running
+[WebServer]  Container bayline-dock-booking-postgres-1  Waiting
+[WebServer]  Container bayline-dock-booking-mailpit-1  Waiting
+[WebServer]  Container bayline-dock-booking-mailpit-1  Healthy
+[WebServer]  Container bayline-dock-booking-postgres-1  Healthy

@@ -1,0 +1,46 @@
+{
+  "sinceRound": 3,
+  "verdict": "rejected",
+  "failedCriteria": [
+    "data-variance"
+  ],
+  "files": {
+    "changed": [
+      "web/src/app.css",
+      "web/src/pages/Bookings.tsx"
+    ],
+    "added": [],
+    "removed": []
+  },
+  "carryable": [
+    "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+    "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+    "Configuration from environment variables, with every variable and its local default in .env.example",
+    "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+    "A health endpoint reporting database and service connectivity",
+    "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+    "Server-side input validation, security headers and rate limiting on sign-in",
+    "README.md with prerequisites, setup, run, seed, test and reset instructions",
+    "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
+    "library-use",
+    "component-selection",
+    "component-coverage",
+    "centerpieces",
+    "experience-moments",
+    "ui-patterns",
+    "ux-heuristics",
+    "screens",
+    "visual-design",
+    "api-unauthenticated",
+    "api-forbidden",
+    "keyboard",
+    "mobile-375",
+    "accessibility",
+    "local-services",
+    "lived-in-data",
+    "system-pages",
+    "edge-cases",
+    "performance"
+  ],
+  "note": "Re-check every failed criterion and every audit touched by a changed file; carry the other passed audits with carriedFrom. Run the full blind suite and the clean checkout every round."
+}

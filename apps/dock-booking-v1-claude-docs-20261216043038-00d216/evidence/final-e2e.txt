@@ -1,0 +1,236 @@
+$ npm run test:e2e
+exit: 1
+
+
+> c2n-trial-dock-booking-v1-claude-docs-20261216043038-00d216@0.1.0 test:e2e
+> playwright test --workers=1
+
+
+Running 96 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/core.spec.js:13:1 › S1 scheduler creates a booking in the rich form and edits it (3.8s)
+  ✓   2 [desktop] › e2e/core.spec.js:79:1 › S2 bookings grid searches, filters, sorts and pages from the URL (8.3s)
+  ✓   3 [desktop] › e2e/core.spec.js:136:1 › S5 booking page: confirm, decline, checklist, gate actions, history, stale edit (11.2s)
+  ✘   4 [desktop] › e2e/core.spec.js:205:1 › S9 every screen has its URL, frame, settings apply and persist (30.0s)
+  ✓   5 [desktop] › e2e/core.spec.js:270:1 › S10 sign-in, session, rate limit, sessions and password change (4.0s)
+  ✓   6 [desktop] › e2e/core.spec.js:311:1 › S11 the server enforces roles and company scope (3.7s)
+  ✓   7 [desktop] › e2e/core.spec.js:355:1 › S12 emails and inbox entries follow booking events and email choices (5.0s)
+  ✓   8 [desktop] › e2e/edge.spec.js:13:1 › E1 stale-response: typing over in-flight searches (4.7s)
+  ✓   9 [desktop] › e2e/edge.spec.js:37:1 › E2 filter-churn: the last combination wins before and after reload (2.2s)
+  ✓  10 [desktop] › e2e/edge.spec.js:61:1 › E3 switch-during-load: a late answer never lands in another view (5.9s)
+  ✓  11 [desktop] › e2e/edge.spec.js:98:1 › E4 edit-while-refresh: draft, focus and place survive live updates (2.4s)
+  ✓  12 [desktop] › e2e/edge.spec.js:136:1 › E5 rapid-repeat: double submits write once (3.9s)
+  ✓  13 [desktop] › e2e/edge.spec.js:185:1 › E6 slow-network: skeletons at once, optimistic message, nothing jumps (26.7s)
+  ✓  14 [desktop] › e2e/edge.spec.js:217:1 › E7 server-error: move, send and settle fail once, then retry applies once (3.9s)
+  ✓  15 [desktop] › e2e/edge.spec.js:260:1 › E8 back-forward: filters, door, week, sheet and day come back from the URL (4.1s)
+  ✓  16 [desktop] › e2e/edge.spec.js:307:1 › E9 empty-and-boundary: nothing found, single result, limits, midnight, last charge (7.6s)
+  ✓  17 [desktop] › e2e/edge.spec.js:364:1 › E10 resize-overflow: long values stay readable, overlays survive a resize (4.8s)
+  ✓  18 [desktop] › e2e/edge.spec.js:407:1 › E11 concurrent-edit: the second writer is refused and told who was first (4.0s)
+  ✓  19 [desktop] › e2e/edge.spec.js:447:1 › E12 session-expired: the message survives signing in again and is sent once (1.8s)
+  ✓  20 [desktop] › e2e/flows.spec.js:15:1 › S3 planner: draw, drag, undo, resize, keyboard move, conflicts, sheet, live, phone (7.7s)
+  ✓  21 [desktop] › e2e/flows.spec.js:130:1 › S4 messages: live conversation, paging, retry, lost connection, event line (17.3s)
+  ✓  22 [desktop] › e2e/flows.spec.js:220:1 › S6 day sheet at the gate: strip, reference, one-tap stages, no-show, live refresh (5.9s)
+  ✓  23 [desktop] › e2e/flows.spec.js:311:1 › S7 detention: totals add up, settle with undo, failure, new charge, carrier view (18.2s)
+  ✓  24 [desktop] › e2e/flows.spec.js:402:1 › S8 overview and turnaround: counts, door tiles, box plot, outlier, empty period (5.5s)
+  ✓  25 [desktop] › e2e/journey.spec.js:11:1 › S13 a booking travels from request to completed across carrier, scheduler and gate (20.6s)
+  ✓  26 [desktop] › e2e/journey.spec.js:146:1 › S14 a newcomer with no records is guided to the first booking (12.8s)
+  ✓  27 [desktop] › e2e/journey.spec.js:206:1 › S15 system pages: not found, forbidden, session ended, server unreachable, health (9.2s)
+  ✓  28 [desktop] › e2e/screens.spec.js:53:3 › screen sign-in (716ms)
+  ✓  29 [desktop] › e2e/screens.spec.js:53:3 › screen overview (1.7s)
+  ✓  30 [desktop] › e2e/screens.spec.js:53:3 › screen planner (2.3s)
+  ✓  31 [desktop] › e2e/screens.spec.js:53:3 › screen booking-sheet (1.6s)
+  ✓  32 [desktop] › e2e/screens.spec.js:53:3 › screen day-sheet (1.8s)
+  ✓  33 [desktop] › e2e/screens.spec.js:53:3 › screen bookings (1.8s)
+  ✓  34 [desktop] › e2e/screens.spec.js:53:3 › screen booking-new (1.7s)
+  ✓  35 [desktop] › e2e/screens.spec.js:53:3 › screen booking-detail (1.7s)
+  ✓  36 [desktop] › e2e/screens.spec.js:53:3 › screen decline-dialog (1.9s)
+  ✓  37 [desktop] › e2e/screens.spec.js:53:3 › screen booking-edit (1.7s)
+  ✓  38 [desktop] › e2e/screens.spec.js:53:3 › screen messages (1.8s)
+  ✓  39 [desktop] › e2e/screens.spec.js:53:3 › screen conversation (1.8s)
+  ✓  40 [desktop] › e2e/screens.spec.js:53:3 › screen detention (1.7s)
+  ✓  41 [desktop] › e2e/screens.spec.js:53:3 › screen charges-sheet (1.6s)
+  ✓  42 [desktop] › e2e/screens.spec.js:53:3 › screen turnaround (2.9s)
+  ✓  43 [desktop] › e2e/screens.spec.js:53:3 › screen notifications (1.8s)
+  ✓  44 [desktop] › e2e/screens.spec.js:53:3 › screen settings (1.7s)
+  ✓  45 [desktop] › e2e/screens.spec.js:53:3 › screen account (1.7s)
+  ✓  46 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (453ms)
+  ✓  47 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (186ms)
+  ✓  48 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (173ms)
+  ✓  49 [mobile-375] › e2e/core.spec.js:13:1 › S1 scheduler creates a booking in the rich form and edits it (3.9s)
+  ✓  50 [mobile-375] › e2e/core.spec.js:79:1 › S2 bookings grid searches, filters, sorts and pages from the URL (7.8s)
+  ✓  51 [mobile-375] › e2e/core.spec.js:136:1 › S5 booking page: confirm, decline, checklist, gate actions, history, stale edit (11.4s)
+  ✘  52 [mobile-375] › e2e/core.spec.js:205:1 › S9 every screen has its URL, frame, settings apply and persist (30.0s)
+  ✓  53 [mobile-375] › e2e/core.spec.js:270:1 › S10 sign-in, session, rate limit, sessions and password change (8.8s)
+  ✓  54 [mobile-375] › e2e/core.spec.js:311:1 › S11 the server enforces roles and company scope (4.2s)
+  ✓  55 [mobile-375] › e2e/core.spec.js:355:1 › S12 emails and inbox entries follow booking events and email choices (5.0s)
+  ✓  56 [mobile-375] › e2e/edge.spec.js:13:1 › E1 stale-response: typing over in-flight searches (4.7s)
+  ✓  57 [mobile-375] › e2e/edge.spec.js:37:1 › E2 filter-churn: the last combination wins before and after reload (1.7s)
+  ✓  58 [mobile-375] › e2e/edge.spec.js:61:1 › E3 switch-during-load: a late answer never lands in another view (5.9s)
+  ✓  59 [mobile-375] › e2e/edge.spec.js:98:1 › E4 edit-while-refresh: draft, focus and place survive live updates (2.4s)
+  ✓  60 [mobile-375] › e2e/edge.spec.js:136:1 › E5 rapid-repeat: double submits write once (3.8s)
+  ✓  61 [mobile-375] › e2e/edge.spec.js:185:1 › E6 slow-network: skeletons at once, optimistic message, nothing jumps (26.8s)
+  ✓  62 [mobile-375] › e2e/edge.spec.js:217:1 › E7 server-error: move, send and settle fail once, then retry applies once (3.9s)
+  ✓  63 [mobile-375] › e2e/edge.spec.js:260:1 › E8 back-forward: filters, door, week, sheet and day come back from the URL (4.0s)
+  ✓  64 [mobile-375] › e2e/edge.spec.js:307:1 › E9 empty-and-boundary: nothing found, single result, limits, midnight, last charge (7.6s)
+  ✓  65 [mobile-375] › e2e/edge.spec.js:364:1 › E10 resize-overflow: long values stay readable, overlays survive a resize (4.8s)
+  ✓  66 [mobile-375] › e2e/edge.spec.js:407:1 › E11 concurrent-edit: the second writer is refused and told who was first (4.1s)
+  ✓  67 [mobile-375] › e2e/edge.spec.js:447:1 › E12 session-expired: the message survives signing in again and is sent once (1.8s)
+  ✘  68 [mobile-375] › e2e/flows.spec.js:15:1 › S3 planner: draw, drag, undo, resize, keyboard move, conflicts, sheet, live, phone (9.7s)
+  ✓  69 [mobile-375] › e2e/flows.spec.js:130:1 › S4 messages: live conversation, paging, retry, lost connection, event line (17.3s)
+  ✓  70 [mobile-375] › e2e/flows.spec.js:220:1 › S6 day sheet at the gate: strip, reference, one-tap stages, no-show, live refresh (5.9s)
+  ✓  71 [mobile-375] › e2e/flows.spec.js:311:1 › S7 detention: totals add up, settle with undo, failure, new charge, carrier view (18.3s)
+  ✓  72 [mobile-375] › e2e/flows.spec.js:402:1 › S8 overview and turnaround: counts, door tiles, box plot, outlier, empty period (5.5s)
+  ✓  73 [mobile-375] › e2e/journey.spec.js:11:1 › S13 a booking travels from request to completed across carrier, scheduler and gate (21.6s)
+  ✓  74 [mobile-375] › e2e/journey.spec.js:146:1 › S14 a newcomer with no records is guided to the first booking (2.1s)
+  ✓  75 [mobile-375] › e2e/journey.spec.js:206:1 › S15 system pages: not found, forbidden, session ended, server unreachable, health (9.1s)
+  ✓  76 [mobile-375] › e2e/screens.spec.js:53:3 › screen sign-in (711ms)
+  ✓  77 [mobile-375] › e2e/screens.spec.js:53:3 › screen overview (1.7s)
+  ✓  78 [mobile-375] › e2e/screens.spec.js:53:3 › screen planner (2.3s)
+  ✓  79 [mobile-375] › e2e/screens.spec.js:53:3 › screen booking-sheet (1.6s)
+  ✓  80 [mobile-375] › e2e/screens.spec.js:53:3 › screen day-sheet (1.8s)
+  ✓  81 [mobile-375] › e2e/screens.spec.js:53:3 › screen bookings (1.7s)
+  ✓  82 [mobile-375] › e2e/screens.spec.js:53:3 › screen booking-new (1.7s)
+  ✓  83 [mobile-375] › e2e/screens.spec.js:53:3 › screen booking-detail (1.8s)
+  ✓  84 [mobile-375] › e2e/screens.spec.js:53:3 › screen decline-dialog (1.9s)
+  ✓  85 [mobile-375] › e2e/screens.spec.js:53:3 › screen booking-edit (1.7s)
+  ✓  86 [mobile-375] › e2e/screens.spec.js:53:3 › screen messages (1.7s)
+  ✓  87 [mobile-375] › e2e/screens.spec.js:53:3 › screen conversation (1.8s)
+  ✓  88 [mobile-375] › e2e/screens.spec.js:53:3 › screen detention (1.7s)
+  ✓  89 [mobile-375] › e2e/screens.spec.js:53:3 › screen charges-sheet (1.6s)
+  ✓  90 [mobile-375] › e2e/screens.spec.js:53:3 › screen turnaround (2.9s)
+  ✓  91 [mobile-375] › e2e/screens.spec.js:53:3 › screen notifications (1.2s)
+  ✓  92 [mobile-375] › e2e/screens.spec.js:53:3 › screen settings (1.7s)
+  ✓  93 [mobile-375] › e2e/screens.spec.js:53:3 › screen account (1.8s)
+  ✓  94 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (456ms)
+  ✓  95 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (178ms)
+  ✓  96 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (177ms)
+
+
+  1) [desktop] › e2e/core.spec.js:205:1 › S9 every screen has its URL, frame, settings apply and persist 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('h1').first()
+    Expected: visible
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('h1').first() with timeout 5000ms
+      - waiting for locator('h1').first()
+      - Test timeout of 30000ms exceeded.
+
+
+      262 |   // Skip link.
+      263 |   await page.goto('/overview')
+    > 264 |   await expect(page.locator('h1').first()).toBeVisible()
+          |                                            ^
+      265 |   await page.waitForTimeout(400)
+      266 |   await page.keyboard.press('Tab')
+      267 |   await expect(page.locator('c2-app-shell').getByRole('link', { name: /skip to main content/i })).toBeFocused()
+        at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/core.spec.js:264:44
+
+    Error Context: test-results/core-S9-every-screen-has-i-c2c45--settings-apply-and-persist-desktop/error-context.md
+
+  2) [mobile-375] › e2e/core.spec.js:205:1 › S9 every screen has its URL, frame, settings apply and persist 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('c2-icon-button[aria-label^="Notifications"]')
+        - locator resolved to <c2-icon-button aria-label="Notifications, 12 unread">…</c2-icon-button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-toast-region position="top-center"></c2-toast-region> from <div class="c2-app-shell measured mode-over bp-phone ready">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-toast-region position="top-center"></c2-toast-region> from <div class="c2-app-shell measured mode-over bp-phone ready">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        20 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <c2-toast-region position="top-center"></c2-toast-region> from <div class="c2-app-shell measured mode-over bp-phone ready">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      254 |   await expect(toast(page, 'Settings saved')).toBeVisible()
+      255 |   await choose(page.locator('c2-select[aria-label="Regional format"]'), 'English (United Kingdom)')
+    > 256 |   await page.locator('c2-icon-button[aria-label^="Notifications"]').click()
+          |                                                                     ^
+      257 |   await expect(page.locator('c2-confirm-dialog')).toContainText('Leave without saving?')
+      258 |   await page.locator('c2-confirm-dialog').getByRole('button', { name: 'Stay here' }).click()
+      259 |   await page.locator('c2-radio', { hasText: 'Follow this device' }).click()
+        at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/core.spec.js:256:69
+
+    Error Context: test-results/core-S9-every-screen-has-i-c2c45--settings-apply-and-persist-mobile-375/error-context.md
+
+  3) [mobile-375] › e2e/flows.spec.js:15:1 › S3 planner: draw, drag, undo, resize, keyboard move, conflicts, sheet, live, phone 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('c2-sheet').getByText('Open the full booking')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('c2-sheet').getByText('Open the full booking') with timeout 5000ms
+      - waiting for locator('c2-sheet').getByText('Open the full booking')
+
+
+      110 |   await page.goForward()
+      111 |   await expect(page).toHaveURL(new RegExp(`booking=${mine.id}`))
+    > 112 |   await expect(sheet.getByText('Open the full booking')).toBeVisible()
+          |                                                          ^
+      113 |   // Kwame's move shows on Ingrid's planner without a reload.
+      114 |   const kwame = await newPerson(browser, testInfo, 'kwame')
+      115 |   await gotoLive(page, `/planner?door=4&week=${day}`)
+        at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js:112:58
+
+    Error Context: test-results/flows-S3-planner-draw-drag-a3ffa--conflicts-sheet-live-phone-mobile-375/error-context.md
+
+  3 failed
+    [desktop] › e2e/core.spec.js:205:1 › S9 every screen has its URL, frame, settings apply and persist 
+    [mobile-375] › e2e/core.spec.js:205:1 › S9 every screen has its URL, frame, settings apply and persist 
+    [mobile-375] › e2e/flows.spec.js:15:1 › S3 planner: draw, drag, undo, resize, keyboard move, conflicts, sheet, live, phone 
+  93 passed (9.0m)
+[WebServer]  Container bayline-dock-booking-postgres-1  Running
+[WebServer]  Container bayline-dock-booking-mailpit-1  Running
+[WebServer]  Container bayline-dock-booking-mailpit-1  Waiting
+[WebServer]  Container bayline-dock-booking-postgres-1  Waiting
+[WebServer]  Container bayline-dock-booking-postgres-1  Healthy
+[WebServer]  Container bayline-dock-booking-mailpit-1  Healthy
+[WebServer] 2026-12-16T07:57:12.996Z WARN [Better Auth]: Invalid password
+[WebServer] 2026-12-16T07:57:16.117Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T07:57:16.179Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T07:57:16.241Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T07:57:16.302Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T07:57:16.364Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T07:57:16.425Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T07:57:16.486Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T07:57:16.547Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T07:57:16.609Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T07:57:16.670Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:41.540Z WARN [Better Auth]: Invalid password
+[WebServer] 2026-12-16T08:01:49.436Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:49.498Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:49.559Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:49.621Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:49.682Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:49.743Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:49.804Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:49.865Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:49.924Z WARN [Better Auth]: User not found
+[WebServer] 2026-12-16T08:01:49.983Z WARN [Better Auth]: User not found

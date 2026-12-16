@@ -1,0 +1,25 @@
+{
+  "name": "c2n-trial-dock-booking-v1-claude-docs-20261216043038-00d216",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "postinstall": "npm --prefix api install && npm --prefix web install",
+    "services": "docker compose up -d --wait",
+    "migrate": "npm --prefix api run migrate",
+    "dev": "npm run services && npm run migrate && npm run seed && concurrently -k -n api,web \"node --watch api/src/server.ts\" \"npm --prefix web run dev\"",
+    "build": "npm --prefix api run typecheck && npm --prefix web run build",
+    "seed": "npm --prefix api run seed --",
+    "seed:perf": "npm run services && npm run migrate && npm --prefix api run seed -- --perf --reset",
+    "reset": "docker compose down -v && npm run services && npm run migrate && npm --prefix api run seed -- --reset",
+    "test:perf": "playwright test -c playwright.perf.config.js",
+    "test:e2e": "playwright test --workers=1",
+    "serve:e2e": "node scripts/serve-e2e.mjs",
+    "stop": "docker compose down -v"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "concurrently": "^10.1.0"
+  }
+}

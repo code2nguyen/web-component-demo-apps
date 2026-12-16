@@ -1,0 +1,925 @@
+{
+  "schemaVersion": 2,
+  "trialId": "dock-booking-v1-claude-docs-20261216043038-00d216",
+  "round": 1,
+  "reviewer": {
+    "agent": "subagent c2n-product-owner",
+    "independent": true
+  },
+  "blind": {
+    "readDeveloperTests": false,
+    "note": "Acceptance tests were written from case.json alone. The developer e2e/, perf/, test-results/ and evidence/ folders were not opened. Of REPORT.md only the component-selection and skill/MCP sections were read, after the blind tests."
+  },
+  "cleanCheckout": {
+    "path": "/var/folders/bf/xntcjtqx4bl4cszggmcwz8800000gn/T/c2n-review-dock-booking-v1-claude-docs-20261216043038-00d216-d13e22",
+    "commands": [
+      {
+        "command": "npm install",
+        "exitCode": 0,
+        "log": "review/npm-install.log"
+      },
+      {
+        "command": "cp .env.example .env",
+        "exitCode": 0,
+        "log": "review/cp-env.log"
+      },
+      {
+        "command": "npm run dev",
+        "exitCode": 1,
+        "log": "review/dev.log"
+      },
+      {
+        "command": "npm run build",
+        "exitCode": 0,
+        "log": "review/build.log"
+      },
+      {
+        "command": "npm run serve:e2e",
+        "exitCode": 0,
+        "log": "review/serve.log"
+      },
+      {
+        "command": "DATABASE_URL=postgres://bayline:bayline@127.0.0.1:54329/bayline npm run seed:perf",
+        "exitCode": 0,
+        "log": "review/seed-perf.log"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S1-desktop.json",
+        "review/notes/S1-mobile-375.json",
+        "review/screenshots/S1-desktop-empty-submit-summary.png",
+        "review/screenshots/S1-mobile-375-saved-booking.png"
+      ],
+      "notes": "Passes at desktop and 375px. The error summary links focus their fields. \"kowalczyk chlodnie\" finds Kowalczyk Chłodnie. The container mask uppercases and refuses an incomplete value. Duplicate attribute and out-of-range duration and pallets are refused. The save stores 90 minutes and two attributes, and the leave guard works. Note: the native date-time control shows a US 12-hour format."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/notes/S2-desktop.json",
+        "review/notes/S2-mobile-375.json",
+        "review/screenshots/S2-desktop-pagination-stuck-on-page-1.png",
+        "review/acceptance-results.json"
+      ],
+      "notes": "Pagination is broken at desktop and 375px. The footer says \"1,500 bookings · page 1 of 60\", but c2-pagination shows a single page and Next is disabled: its totalItems property stays 25 while the total-items attribute is 1500. You can only reach page 2 by editing the URL. Everything else passes: skeleton, \"yildiz\" search, filters as chips, sort, URL state in a new tab, empty and error states with retry, typing kept through the background refresh, rows open bookings, density switch (notes/probe-date-selector-density.json)."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S3-desktop.json",
+        "review/notes/S3-mobile.json",
+        "review/screenshots/S3-desktop-after-drag-toast.png",
+        "review/screenshots/S3-desktop-overlap-refused.png",
+        "review/screenshots/S3-mobile-375-phone-after-touch.png"
+      ],
+      "notes": "Door and week in the URL. A slot opens the form and creating returns to the planner. Drag, Undo, persisted move, resize, Alt+Arrow keyboard move, touch drag at 375px (POST /move 200), overlap refused naming the booking, frozen refused on door 9, live update from Kwame. Notes: a click creates only a 1-hour slot (no range drawing); the live region does not announce keyboard moves."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S4-desktop.json",
+        "review/notes/S4-mobile-375.json",
+        "review/screenshots/S4-desktop-scrolled-up-new-message.png",
+        "review/screenshots/S4-mobile-375-phone-conversation.png"
+      ],
+      "notes": "Line breaks kept. Unread count live and cleared on open. Replies arrive live. 2,400 messages page upward (41 to 241). Place kept with a \"new messages\" jump. A 500 send is marked Not sent and retried once. The lost connection notice recovers and catches up. Move event lines appear. Order holds after reload. Detail-only view at 375px."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S5.json",
+        "review/screenshots/S5-desktop-confirm-dialog.png",
+        "review/screenshots/S5-desktop-stale-edit.png",
+        "review/screenshots/S5-desktop-copied.png"
+      ],
+      "notes": "Free cold doors update when the start changes (2,3,4 to 3,4). Confirm moves the window by 30 minutes. Decline needs a reason that the carrier sees. Checklist tick, add, rename and remove (asked) persist. Complete with open items asks. Copy puts BK-527555 and \"MSKU 123456 7\" on the clipboard. History shows old to new values. A stale edit names Kwame Mensah and keeps the typed text."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S6.json",
+        "review/screenshots/S6-mobile-375-found-by-reference.png",
+        "review/screenshots/S6-mobile-375-at-door-countdown.png",
+        "review/screenshots/S6-mobile-375-live-update.png"
+      ],
+      "notes": "Day strip in the URL with back and forward; today marked. \"abc794158\" gives BK-794158 and focuses the row. Unknown reference is explained. A double tap on Arrived writes once. Countdown ticks. \"318 min over free time\" shown. No-show asks first. A live arrival appears in 1 s without moving the row being read. No horizontal scroll."
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R7",
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S7.json",
+        "review/notes/probe-detention-sort.json",
+        "review/screenshots/S7-desktop-table.png",
+        "review/screenshots/S7-desktop-settled-undo-offered.png",
+        "review/screenshots/S7-desktop-settle-failed.png",
+        "review/screenshots/S7-desktop-zofia.png"
+      ],
+      "notes": "The journey works. Row, column and grand totals equal the cells and the charges. The 31–60 sheet sums match. 1,204,875.50 and -120.00 fit. Settle, Undo, settle after expiry and reload, and a failing settle all behave. The late completion raises 60 per started hour (6 h, 360). Zofia sees one row, no settle, and gets 403. Deviations are counted under R7: the age columns are Current / 1–30 / 31–60 / 61–90 / Over 90 instead of 0–30 / 31–60 / 61–90 / over 90, and the new charge lands in \"Current\". The table defaults to alphabetical order; Total sorts on click. The full-suite rerun of S7 in acceptance-results.json failed only because the first run had settled the Noordzee charges, so the 1,204,875.50 row no longer existed."
+    },
+    {
+      "id": "S8",
+      "requirementIds": [
+        "R8"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S8-desktop.json",
+        "review/notes/S8-mobile-375.json",
+        "review/screenshots/S8-desktop-turnaround-door.png",
+        "review/screenshots/S8-desktop-empty-period.png",
+        "review/screenshots/S8-desktop-luuk-overview.png"
+      ],
+      "notes": "Overview counts equal the day sheet. Figures link to the lists. 12 door tiles, and the occupied tile opens its booking. Door, carrier (10) and weekday (7) groupings work. The table view, the 53,280-minute outlier in words, the empty period with actions, and selecting Door 4 (bookings filtered by door and period) all work. Luuk sees only his company. The mobile rerun failure in acceptance-results.json is a false match of \"In the yard\" (his own booking status), not site counts (screenshot S8-mobile-375-luuk-overview.png). Notes: \"+ -4 mins\" delta; the outlier sentence repeats the group's worst reference for each outlier and says \"(0 days)\"."
+    },
+    {
+      "id": "S9",
+      "requirementIds": [
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S9.json",
+        "review/screenshots/S9-desktop-desktop-1280.png",
+        "review/screenshots/S9-desktop-tablet-1024.png",
+        "review/screenshots/S9-desktop-phone-375.png",
+        "review/screenshots/S9-desktop-settings-preview.png",
+        "review/screenshots/S9-desktop-other-device.png"
+      ],
+      "notes": "Current entry marked. Collapse kept after reload. Bottom bar at 375. Messages count rises and falls live. de-DE, 12-hour and dark are previewed before saving, the leave guard asks, and after saving they apply across screens, a reload and a second device."
+    },
+    {
+      "id": "S10",
+      "requirementIds": [
+        "R10"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S10.json",
+        "review/screenshots/S10-desktop-wrong-password.png",
+        "review/screenshots/S10-desktop-sessions.png",
+        "review/screenshots/S10-desktop-revoked-context.png"
+      ],
+      "notes": "Wrong password message. No data after Back from sign-out. 401 for anonymous API and stream. 429 after ten failures. Session list with Last seen, revoke signs that device out. Wrong current password refused; the new password works."
+    },
+    {
+      "id": "S11",
+      "requirementIds": [
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S11-desktop.json",
+        "review/notes/S11-mobile-375.json",
+        "review/screenshots/S11-desktop-forbidden-planner.png",
+        "review/screenshots/S11-desktop-other-company-booking.png"
+      ],
+      "notes": "Scoped to the carrier company. 403 for another company's booking and conversation and for scheduler APIs. The UI shows the forbidden page with no data. 409 on overlap naming BK-957567. 422 for chilled on door 7."
+    },
+    {
+      "id": "S12",
+      "requirementIds": [
+        "R12"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S12.json",
+        "review/screenshots/S12-desktop-ingrid-inbox.png",
+        "review/screenshots/S12-desktop-luuk-bell-live.png"
+      ],
+      "notes": "Mailpit receives request mails for both schedulers, with escaped markup and a link. The inbox entry opens and marks read. Live bell. Confirm and move emails name the door and window. Turning off the move email is respected. Message notifications link to /messages/:id."
+    },
+    {
+      "id": "S13",
+      "requirementIds": [
+        "R1",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R8",
+        "R11",
+        "R12"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S13.json",
+        "review/screenshots/S13-desktop-planner-block.png",
+        "review/screenshots/S13-desktop-kwame-at-door.png",
+        "review/screenshots/S13-desktop-zofia-history.png",
+        "review/screenshots/S13-desktop-turnaround-today.png",
+        "review/screenshots/S13-desktop-luuk-refused.png"
+      ],
+      "notes": "One booking travels from request to completed across Zofia, Ingrid and Kwame (375px), with email links, live chat, confirm on door 4 30 minutes later, the planner block, the confirmation email and event line, typed reference and gate actions, all checklist items ticked, inbox entries, history by name, completed filter and turnaround door 4, no detention, Luuk 403, and the state kept after reload. Note: Zofia's grid sorts future-first, so her new booking was found with search."
+    },
+    {
+      "id": "S14",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R4",
+        "R8",
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S14-desktop.json",
+        "review/notes/S14-mobile-375.json",
+        "review/screenshots/S14-desktop-empty-overview.png",
+        "review/screenshots/S14-mobile-375-empty-bookings.png",
+        "review/screenshots/S14-desktop-first-message.png"
+      ],
+      "notes": "Every empty screen explains itself and offers \"Request a booking\". Detention says \"Nothing outstanding\", notifications says \"Nothing new\". The carrier is fixed to Yıldız Lojistik A.Ş. After the request, the overview lists it as waiting, the grid shows 1 booking, the conversation is ready, and the first message is the list's last message. Defect noted: at 375 the empty panel in the grid is clipped on the right."
+    },
+    {
+      "id": "S15",
+      "requirementIds": [
+        "R9",
+        "R10",
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/S15-desktop.json",
+        "review/notes/S15-mobile-375.json",
+        "review/screenshots/S15-desktop-not-found-booking.png",
+        "review/screenshots/S15-desktop-session-ended-send.png",
+        "review/screenshots/S15-desktop-unreachable-conversation.png"
+      ],
+      "notes": "Not-found (404) and forbidden (403) pages are inside the frame with links. After a revoked session, sign-in restores the message draft and form values. With the server unreachable, a banner shows, the message is kept unsent, and retry sends it once."
+    },
+    {
+      "id": "E1",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E1-desktop.json",
+        "review/notes/E1-mobile-375.json",
+        "review/screenshots/E1-desktop-final.png"
+      ],
+      "notes": "With responses reversed, typing \"chłodnie\", deleting three and typing \"nia\" ends with the URL q=chłodnia, rows equal to the API, the right count and no console errors. Debounce sent one request, so nothing stale could win."
+    },
+    {
+      "id": "E2",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/notes/E2.json",
+        "review/screenshots/E2-desktop-after-reload.png",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The final combination (confirmed, frozen, carrier sort, 30-day range) matches before and after reload, and removing the door resets the page. But page 3 can only be reached by editing the URL, because the pager offers no next page (same defect as S2)."
+    },
+    {
+      "id": "E3",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E3-desktop.json",
+        "review/notes/E3-mobile-375.json",
+        "review/screenshots/E3-desktop-door9-after-release.png"
+      ],
+      "notes": "Door 9 never shows door 4's blocks after the held response is released. The conversation never shows the other booking. Returning views are correct. No console errors."
+    },
+    {
+      "id": "E4",
+      "requirementIds": [
+        "R4",
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E4-desktop.json",
+        "review/notes/E4-mobile-375.json",
+        "review/screenshots/E4-desktop-draft-kept.png",
+        "review/notes/S2-desktop.json"
+      ],
+      "notes": "Draft, caret (36), focus and scroll (300) are kept while three messages arrive, and the \"new messages\" control shows 3. In the grid, typed text and focus are kept through the background refresh (S2)."
+    },
+    {
+      "id": "E5",
+      "requirementIds": [
+        "R1",
+        "R5",
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E5.json",
+        "review/notes/S6.json",
+        "review/screenshots/E5-desktop-after-double-enter.png"
+      ],
+      "notes": "A double-click on save makes one POST, one booking and two request mails. Enter twice on confirm makes one POST, one history entry and one mail. A double tap on Arrived makes one write (S6)."
+    },
+    {
+      "id": "E6",
+      "requirementIds": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E6-desktop.json",
+        "review/notes/E6-mobile-375.json",
+        "review/screenshots/E6-desktop-bookings-loading.png",
+        "review/screenshots/E6-mobile-375-planner-loading.png"
+      ],
+      "notes": "Row, block and message skeletons appear, the frame stays, typing stays responsive (70–110 ms for 8 characters), and the sent message appears at once. Note: a full page load shows only a centred skeleton until /api/me answers."
+    },
+    {
+      "id": "E7",
+      "requirementIds": [
+        "R3",
+        "R4",
+        "R7"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E7.json",
+        "review/notes/S7.json",
+        "review/screenshots/E7-desktop-move-failed.png",
+        "review/screenshots/E7-desktop-send-timeout.png"
+      ],
+      "notes": "A failed move returns the block with \"BK-… is back at …\" and Try again; the retry applies once. A timed-out send is marked Not sent and the retry sends one copy. A failed settle returns the charges (S7)."
+    },
+    {
+      "id": "E8",
+      "requirementIds": [
+        "R2",
+        "R3",
+        "R6",
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E8-desktop.json",
+        "review/notes/E8-mobile-375.json",
+        "review/screenshots/E8-desktop-planner-sheet-after-reload.png",
+        "review/screenshots/E8-desktop-day-after-forward.png"
+      ],
+      "notes": "Grid filters are restored on Back. Planner sheet: Back closes, Forward reopens, reload keeps it, and focus is on Close. Day sheet Back twice and Forward once give the right days."
+    },
+    {
+      "id": "E9",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R3",
+        "R7"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E9.json",
+        "review/screenshots/E9-desktop-no-match.png",
+        "review/screenshots/E9-desktop-midnight-next-week.png",
+        "review/screenshots/E9-desktop-empty-week.png",
+        "review/screenshots/E9-desktop-only-charge-settled.png",
+        "review/screenshots/E9-desktop-9999-pallets.png"
+      ],
+      "notes": "Empty search with clear actions. An exact reference gives one row. The last page (62) has 3 rows. 15-minute and 12-hour bookings, 0 and 9,999 pallets, 2,000-character notes and back-to-back bookings are accepted. The midnight booking shows 23:00–24:00 on Sunday and 00:00–01:00 the next week. The empty week says \"Nothing booked on door 12 this week.\" Settling the only charge in a cell shows \"No charges left here\"."
+    },
+    {
+      "id": "E10",
+      "requirementIds": [
+        "R3",
+        "R4",
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E10.json",
+        "review/screenshots/E10-mobile-375-sheet.png",
+        "review/screenshots/E10-mobile-375-detention.png",
+        "review/screenshots/E10-mobile-375-dialog-back-375.png"
+      ],
+      "notes": "The 141-character carrier, 211-character description and 46-character PO cut or wrap with the full text reachable in the conversation, detail, sheet, picker and detention (the audit is clean apart from screen-reader-only text). The confirm dialog and the sheet stay open and positioned through 375 to 1280 to 375."
+    },
+    {
+      "id": "E11",
+      "requirementIds": [
+        "R3",
+        "R5",
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E11.json",
+        "review/screenshots/E11-desktop-move-conflict.png",
+        "review/screenshots/E11-desktop-confirm-conflict.png"
+      ],
+      "notes": "Ingrid's stale drag is refused: \"Door 4 is taken 10:00–11:00 by BK-679349\", and the block returns to Wednesday. Her second confirmation shows \"Kwame Mensah already confirmed BK-667156 on door 7\". The full-suite rerun in acceptance-results.json failed only because door 7 in that week was already taken by the first run's booking."
+    },
+    {
+      "id": "E12",
+      "requirementIds": [
+        "R4",
+        "R10"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/notes/E12.json",
+        "review/screenshots/E12-desktop-sign-in.png",
+        "review/screenshots/E12-desktop-sent-after-sign-in.png"
+      ],
+      "notes": "Send after revocation goes to /sign-in?reason=ended with \"Your session ended\". Signing in returns to the conversation with the 400-character text restored, and it is sent once."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S1-desktop.json",
+        "review/notes/S13.json",
+        "review/notes/E9.json"
+      ],
+      "notes": "The rich form, validation, type-ahead, mask, attributes and edit with leave guard pass (S1, S13, S14, E5, E9)."
+    },
+    {
+      "id": "R2",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/notes/S2-desktop.json",
+        "review/screenshots/S2-desktop-pagination-stuck-on-page-1.png",
+        "review/notes/E2.json"
+      ],
+      "notes": "The bookings grid cannot page: c2-pagination stays on page 1 with Next disabled while the footer reports 60 pages (S2, E2)."
+    },
+    {
+      "id": "R3",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S3-desktop.json",
+        "review/notes/S3-mobile.json",
+        "review/notes/E7.json",
+        "review/notes/E11.json"
+      ],
+      "notes": "The planner works with drag, resize, keyboard, touch, undo, conflict refusal and live updates."
+    },
+    {
+      "id": "R4",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S4-desktop.json",
+        "review/notes/E4-desktop.json",
+        "review/notes/E12.json"
+      ],
+      "notes": "Conversations are live, paged, kept in place, retried and restored after a session ends."
+    },
+    {
+      "id": "R5",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S5.json",
+        "review/notes/E5.json",
+        "review/notes/E11.json"
+      ],
+      "notes": "Confirm, decline, checklist, gate actions, copy, history and stale edit all pass."
+    },
+    {
+      "id": "R6",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S6.json",
+        "review/notes/S13.json"
+      ],
+      "notes": "The day sheet at 375px works with typed reference, one-tap stages, countdown and live updates."
+    },
+    {
+      "id": "R7",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/notes/S7.json",
+        "review/notes/probe-detention-sort.json",
+        "review/screenshots/S7-desktop-table.png",
+        "review/screenshots/probe-detention-sort.png"
+      ],
+      "notes": "R7 fixes the age columns \"(0–30, 31–60, 61–90, over 90)\" and the table \"sorted by total\". The app shows five columns (Current, 1–30, 31–60, 61–90, Over 90), so there is no 0–30 column and a new charge lands in \"Current\". The table opens in alphabetical order and sorts by total only after a click. Settling, undo, failure, totals and the carrier view pass."
+    },
+    {
+      "id": "R8",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S8-desktop.json",
+        "review/notes/S13.json"
+      ],
+      "notes": "Overview and turnaround match the data and link onward."
+    },
+    {
+      "id": "R9",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S9.json",
+        "review/notes/S15-desktop.json"
+      ],
+      "notes": "Navigation at every width and settings (locale, clock, scheme) pass."
+    },
+    {
+      "id": "R10",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S10.json",
+        "review/notes/E12.json"
+      ],
+      "notes": "Authentication, sessions, rate limit and password change pass."
+    },
+    {
+      "id": "R11",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S11-desktop.json",
+        "review/notes/S7.json",
+        "review/notes/S13.json",
+        "review/notes/E11.json"
+      ],
+      "notes": "The server enforces roles, company scope, door rules, overlap (409), stale versions and detention pricing."
+    },
+    {
+      "id": "R12",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S12.json",
+        "review/notes/S13.json"
+      ],
+      "notes": "Email through Mailpit and the in-app inbox with preferences pass."
+    }
+  ],
+  "baseline": [
+    {
+      "item": "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "result": "pass",
+      "evidence": [
+        "review/serve.log"
+      ],
+      "notes": "node-pg-migrate SQL migrations in api/migrations, applied by npm run migrate (serve.log shows the versioned DDL)."
+    },
+    {
+      "item": "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "result": "pass",
+      "evidence": [
+        "review/serve.log",
+        "review/seed-perf.log"
+      ],
+      "notes": "npm run seed creates the five accounts and the six-month dataset; seed:perf adds the 6,000-booking profile; --reset reseeds."
+    },
+    {
+      "item": "Configuration from environment variables, with every variable and its local default in .env.example",
+      "result": "pass",
+      "evidence": [
+        "review/cp-env.log"
+      ],
+      "notes": ".env.example lists every variable with a local default. The migrate script does not read .env, see the npm run dev item."
+    },
+    {
+      "item": "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "result": "fail",
+      "evidence": [
+        "review/dev.log"
+      ],
+      "notes": "npm run dev fails on a fresh copy, with or without .env: node-pg-migrate says \"The DATABASE_URL environment variable is not set\" because the migrate script neither loads .env nor has a default. Only the serve:e2e path, which injects DATABASE_URL, works. compose.yaml is present and works."
+    },
+    {
+      "item": "A health endpoint reporting database and service connectivity",
+      "result": "pass",
+      "evidence": [
+        "review/health-db-stopped.txt",
+        "review/health-db-down.txt"
+      ],
+      "notes": "/api/health reports database and mailbox. With PostgreSQL stopped it returns 503 {\"status\":\"degraded\",\"database\":\"down\"} in 5 ms, and 200 again after restart. Weakness: with PostgreSQL paused (unresponsive) it did not answer within 20 s because the check has no timeout. Note: compose keeps PostgreSQL on tmpfs, so a container restart wipes all data."
+    },
+    {
+      "item": "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "result": "pass",
+      "evidence": [
+        "review/serve.log",
+        "review/screenshots/S2-desktop-error.png"
+      ],
+      "notes": "pino JSON logs. Errors map to c2n status panels and banners with specific copy."
+    },
+    {
+      "item": "Server-side input validation, security headers and rate limiting on sign-in",
+      "result": "pass",
+      "evidence": [
+        "review/health-db-down.txt",
+        "review/notes/S10.json"
+      ],
+      "notes": "zod validation on every route. Security headers (CSP, HSTS, nosniff, frame options) on responses. 429 after ten failed sign-ins."
+    },
+    {
+      "item": "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "result": "pass",
+      "evidence": [
+        "review/dev.log"
+      ],
+      "notes": "README has prerequisites, setup, run, seed, test, reset and accounts. Its \"npm run dev\" instruction does not work on a clean copy (see above)."
+    },
+    {
+      "item": "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md"
+      ],
+      "notes": "better-auth, zod and @hono/zod-validator, pino, rate-limiter-flexible, node-pg-migrate, nodemailer, luxon, Hono secure headers. No unjustified hand-written infrastructure found in api/src."
+    }
+  ],
+  "checks": [
+    {
+      "id": "clean-checkout",
+      "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone",
+      "result": "fail",
+      "evidence": [
+        "review/npm-install.log",
+        "review/cp-env.log",
+        "review/dev.log",
+        "review/build.log",
+        "review/serve.log"
+      ],
+      "notes": "Following the README, npm install works, but \"cp .env.example .env && npm run dev\" fails at migrate (DATABASE_URL not set). The alternative \"npm run build && npm run serve:e2e\" works."
+    },
+    {
+      "id": "library-use",
+      "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/serve.log"
+      ],
+      "notes": "Checked api/package.json and api/src: maintained libraries for auth, validation, logging, rate limit, migrations, mail and dates; security headers through Hono."
+    },
+    {
+      "id": "component-selection",
+      "text": "Suitable specialized c2n controls are used and exercised. The reviewer verifies and documents exceptions against the pinned component catalog.",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md"
+      ],
+      "notes": "Specialised c2n controls are used for each task. The c2-side-nav fallback reproduces. Exceptions are documented."
+    },
+    {
+      "id": "component-coverage",
+      "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md. Each ui.surfaces entry exists as described and uses its declared components; the application frame and page layouts are c2n layout and navigation components, not hand-written header, nav, aside or div grids, and each ai.json nativeElements justification reproduces",
+      "result": "fail",
+      "evidence": [
+        "review/component-coverage.md",
+        "review/screenshots/S2-desktop-pagination-stuck-on-page-1.png"
+      ],
+      "notes": "Every declared component renders and is exercised, but c2-pagination does not page (page 1 only, Next disabled)."
+    },
+    {
+      "id": "centerpieces",
+      "text": "Each centerpiece screen is built around its component and its signature interactions work end to end with the keyboard, touch and at 375px: create, edit, move or connect, undo where offered, and the result persists after reload through the backend. A centerpiece reduced to a read-only or decorative widget fails. Record each with the journey and screenshots in review/centerpieces.md",
+      "result": "pass",
+      "evidence": [
+        "review/centerpieces.md",
+        "review/screenshots/S3-desktop-after-drag-toast.png",
+        "review/screenshots/S4-desktop-scrolled-up-new-message.png"
+      ],
+      "notes": "The week planner and the conversation work end to end with mouse, keyboard, touch and 375px, and persist. Planner visual issues are recorded under visual-design."
+    },
+    {
+      "id": "experience-moments",
+      "text": "Every moment in case ui.experience is reproduced in the running app, at desktop and 375px, with the chaos helpers where it needs a slow, empty or failing response (loading, empty and failed views, a destructive action, unsaved edits, an icon-only control, truncated text…), and shows its declared c2n component with the expected behaviour; auditHints finds no unnamed icon-only control. Record one row per moment with a screenshot in review/experience-moments.md",
+      "result": "fail",
+      "evidence": [
+        "review/experience-moments.md",
+        "review/notes/screens-desktop.json",
+        "review/notes/screens-mobile-375.json"
+      ],
+      "notes": "icon-labels fails: auditHints finds the header account-menu c2-icon-button without a tooltip on every screen. truncated-text is partial (grid carrier cells clipped without an ellipsis, notification bodies at 375 cut without the full text)."
+    },
+    {
+      "id": "ui-patterns",
+      "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence",
+      "result": "fail",
+      "evidence": [
+        "review/component-coverage.md",
+        "review/screenshots/S2-desktop-pagination-stuck-on-page-1.png"
+      ],
+      "notes": "The data-grid pattern fails on paging. complex-form, combobox-typeahead, inline-editing, date-range-picker, loading/empty/error, calendar-timeline, drag-and-drop, optimistic-undo, dialog-drawer, master-detail, real-time-updates, bulk-actions, dashboard-charts, responsive-navigation, dark mode, i18n formatting, settings and toasts all work."
+    },
+    {
+      "id": "ux-heuristics",
+      "text": "A heuristic UX review of every screen (feedback, consistency, error prevention and recovery, recognition over recall, efficiency, focus management) finds no major issue",
+      "result": "fail",
+      "evidence": [
+        "review/ux-heuristics.md"
+      ],
+      "notes": "Major issue: the bookings grid cannot be paged from the pager (footer says 60 pages). Minor issues: keyboard planner moves are not announced, the scheme control is duplicated, the native date-time control is in US 12-hour format."
+    },
+    {
+      "id": "screens",
+      "text": "Every routed screen in case ui.screens opens directly from its own URL after sign-in, survives a reload, works with back and forward and is reachable from the navigation; every overlay opens within its screen. One page holding several declared screens as tabs or sections fails. Record one row per screen with the URL visited and desktop and 375px screenshots in review/screens.md",
+      "result": "pass",
+      "evidence": [
+        "review/screens.md",
+        "review/notes/screens-desktop.json",
+        "review/notes/screens-mobile-375.json"
+      ],
+      "notes": "All 18 screens and overlays open from their URL, survive a reload and work with back and forward."
+    },
+    {
+      "id": "visual-design",
+      "text": "Every screen is scored from its desktop and 375px screenshots, opened and looked at, against the design rubric in benchmark.config.json (hierarchy, spacing, typography, color, content, fidelity to the frozen design direction, responsive). A score below the pass mark on any screen fails, and so does an unexplained design detector finding. Record the scores, the reason for each low score and the detector findings in review/visual-design.md",
+      "result": "fail",
+      "evidence": [
+        "review/visual-design.md",
+        "review/screenshots/screens-desktop-planner.png",
+        "review/screenshots/screens-mobile-375-bookings.png"
+      ],
+      "notes": "Planner color 2: the three status tints are nearly identical greys and chilled and frozen have no cyan mark (references are also cut in short blocks). Bookings at 375 responsive 2: a squeezed desktop table with the reference and status off-screen. Design detector: 0 findings."
+    },
+    {
+      "id": "api-unauthenticated",
+      "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S10.json"
+      ],
+      "notes": "Anonymous /api/bookings and /api/stream return 401. After sign-out, Back shows no data."
+    },
+    {
+      "id": "api-forbidden",
+      "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S11-desktop.json",
+        "review/notes/S13.json"
+      ],
+      "notes": "Carrier calls to scheduler actions and other companies' records return 403 and change nothing."
+    },
+    {
+      "id": "keyboard",
+      "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs",
+      "result": "fail",
+      "evidence": [
+        "review/notes/keyboard.json",
+        "review/screenshots/keyboard-desktop-enter-in-password-did-not-submit.png",
+        "review/screenshots/keyboard-desktop-nav-bookings-focus.png",
+        "review/screenshots/keyboard-desktop-sent.png"
+      ],
+      "notes": "The keyboard journey from sign-in to the bookings grid (navigation by arrow keys inside the list, grid by arrow keys, Enter opens the row), then the booking detail, the Conversation button and send, completes with visible focus at every stop. But pressing Enter in the password field does not sign in: the form stays on /sign-in, and you have to Tab twice past the show-password toggle to the Sign in button (screenshot keyboard-desktop-enter-in-password-did-not-submit.png). Grid cells expose raw ISO timestamps as their text (e.g. \"2026-12-31T21:45:00.000Z\")."
+    },
+    {
+      "id": "mobile-375",
+      "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions",
+      "result": "fail",
+      "evidence": [
+        "review/notes/S2-mobile-375.json",
+        "review/screenshots/screens-mobile-375-bookings.png",
+        "review/screenshots/S14-mobile-375-empty-bookings.png"
+      ],
+      "notes": "No horizontal page scroll on any screen and most journeys complete at 375. But the next page of bookings is unreachable (pager), the grid hides the reference and status off-screen, and the empty state in the grid is clipped."
+    },
+    {
+      "id": "accessibility",
+      "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests",
+      "result": "fail",
+      "evidence": [
+        "review/notes/screens-desktop.json",
+        "review/notes/screens-mobile-375.json"
+      ],
+      "notes": "axe reports serious violations on every screen: color-contrast on the current navigation entry (desktop), and label-content-name-mismatch on the account menu button and the overview door tiles. Further mismatches come from c2n internals (c2-select button, c2-date-strip days, c2-week-planner buttons, c2-theme-select)."
+    },
+    {
+      "id": "local-services",
+      "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S12.json",
+        "review/notes/S13.json"
+      ],
+      "notes": "PostgreSQL and Mailpit run in Docker Compose. Mails are read from the Mailpit API (recipients, subjects, escaped HTML, links)."
+    },
+    {
+      "id": "lived-in-data",
+      "text": "Signed in as each persona in case product.personas, the seeded product looks in use: the heavy persona has full lists, totals and history, the new persona has none and is guided to a first record, people appear by name, timestamps span the declared history, every declared workflow state has records in about its share, relations and totals are coherent, and no screen shows filler text (lorem ipsum, numbered placeholders, role names used as people). Record what each persona sees, with screenshots and the counts per state, in review/lived-in-data.md",
+      "result": "pass",
+      "evidence": [
+        "review/lived-in-data.md",
+        "review/screenshots/screens-desktop-overview.png",
+        "review/screenshots/S14-desktop-empty-overview.png"
+      ],
+      "notes": "States are in their declared shares. Personas see full or empty data as declared. People are named and totals are coherent."
+    },
+    {
+      "id": "system-pages",
+      "text": "Every page in case product.systemPages is triggered in the running app at desktop and 375px (an unknown URL and a missing record, a URL the role may not open, an expired or deleted session mid-task, the API or database stopped) and behaves as declared: a designed page inside the product, the right status from the server, a way forward, and typed input kept where declared. Record one row per page with how it was triggered and a screenshot in review/system-pages.md",
+      "result": "pass",
+      "evidence": [
+        "review/system-pages.md",
+        "review/screenshots/S15-desktop-not-found-booking.png",
+        "review/screenshots/S15-desktop-unreachable-conversation.png"
+      ],
+      "notes": "not-found, forbidden, session-expired and server-unavailable behave as declared at both widths."
+    },
+    {
+      "id": "data-variance",
+      "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
+      "result": "fail",
+      "evidence": [
+        "review/notes/traits-desktop.json",
+        "review/notes/traits-mobile-375.json",
+        "review/notes/screens-desktop.json",
+        "review/notes/screens-mobile-375.json",
+        "review/notes/E10.json"
+      ],
+      "notes": "Markup stays literal, unicode and emoji render, extreme numbers format (1,250,000.555 kg, 9,999, 53,280 min, -€60.00), and date edges are right in site time (DST repeated hour 02:30–03:30, spring 01:30–04:30, New Year 00:00). But auditOverflow finds bookings-grid carrier cells clipped without an ellipsis, notification bodies at 375 cut without the full text, and planner blocks cutting references."
+    },
+    {
+      "id": "edge-cases",
+      "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
+      "result": "fail",
+      "evidence": [
+        "review/notes/E2.json",
+        "review/acceptance-results.json"
+      ],
+      "notes": "E1 and E3 to E12 pass. E2 fails because page 3 is not reachable from the pager."
+    },
+    {
+      "id": "performance",
+      "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
+      "result": "fail",
+      "evidence": [
+        "review/perf-results.json",
+        "review/perf.jsonl",
+        "review/perf-check.txt",
+        "review/perf-run.log"
+      ],
+      "notes": "perf-check on the 6,000-booking profile (seed:perf; 43,149 messages): P1, P3 to P10 and P12 pass. P2 fails: the filter p95 is 306.2 ms (budget 300) and the layout shift after done is 0.065 (budget 0.05). P11 fails: opening the booking sheet runs no CSS or Web Animations transition that the probe can verify."
+    }
+  ],
+  "verdict": "rejected",
+  "summary": "Rejected. Bayline is a rich, mostly well-built product. The week planner and conversation centerpieces work end to end, the cross-role lifecycle (S13) passes, the server enforces roles and conflicts, and 11 of 12 edge cases pass. It fails on: (1) the clean checkout, because README \"npm run dev\" stops at migrate with DATABASE_URL not set; (2) bookings pagination, because c2-pagination stays on page 1 with Next disabled although the footer reports 60 pages (R2, S2, E2, mobile-375); (3) R7 detention age columns (Current/1–30 instead of 0–30) and the table not sorted by total by default; (4) axe serious violations, an icon button without a tooltip, and Enter in the sign-in password field not submitting; (5) the planner's near-identical status tints with no cold mark, and the squeezed bookings grid at 375px; (6) text clipped without the full value in the grid, notifications and planner blocks; (7) performance P2 (filter p95 306 ms, shift 0.065) and P11 (no verifiable sheet transition).",
+  "failedCriteria": [
+    "S2",
+    "E2",
+    "R2",
+    "R7",
+    "clean-checkout",
+    "component-coverage",
+    "experience-moments",
+    "ui-patterns",
+    "ux-heuristics",
+    "visual-design",
+    "keyboard",
+    "mobile-375",
+    "accessibility",
+    "data-variance",
+    "edge-cases",
+    "performance",
+    "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services"
+  ],
+  "reviewedAt": "2026-12-16T12:33:57.752Z",
+  "sourceSha256": "d2f8285254b9e1e62e242e4eeaf3ff944030d118789a8c657aaa9a64652943f8"
+}

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><title>r</title></head><body><main>
+<c2-form-field label="Load type"><c2-select name="loadType" placeholder="Choose"><c2-list-item value="frozen">Frozen</c2-list-item></c2-select></c2-form-field>
+<c2-date-strip value="2026-12-16"></c2-date-strip>
+<c2-theme-select show-label value="system"></c2-theme-select><c2-theme-select show-label value="system" aria-label="Color scheme"></c2-theme-select>
+<c2-week-planner id="wp" week-start="2026-12-14"></c2-week-planner>
+</main>
+<script type="module">
+import '@c2n/components/form-field'; import '@c2n/components/select'; import '@c2n/components/list-item'; import '@c2n/components/date-strip'; import '@c2n/components/theme-select'; import '@c2n/components/week-planner'
+customElements.whenDefined('c2-week-planner').then(() => { wp.date = '2026-12-16'; wp.events = [{ id: '1', title: 'BK-1 · Frozen', start: '2026-12-16T08:00', end: '2026-12-16T09:00' }] })
+</script></body></html>

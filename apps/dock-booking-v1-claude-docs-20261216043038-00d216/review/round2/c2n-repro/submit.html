@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><body>
+<form id="f"><c2-text-field name="a" label="A"></c2-text-field><c2-password-field name="p" label="P"></c2-password-field><c2-button type="submit">Go</c2-button></form>
+<form id="g"><input name="x"><button type="submit">Native</button></form>
+<script type="module">import '@c2n/components/text-field'; import '@c2n/components/password-field'; import '@c2n/components/button'; window.submits=[]; f.addEventListener('submit', e => { e.preventDefault(); submits.push('f') }); g.addEventListener('submit', e => { e.preventDefault(); submits.push('g') })</script></body></html>

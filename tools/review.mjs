@@ -9,13 +9,19 @@ const fail = message => { throw new Error(message) }
 const hash = value => createHash('sha256').update(value).digest('hex')
 const save = async (path, value) => writeFile(path, `${JSON.stringify(value, null, 2)}\n`)
 const exists = path => stat(path).then(() => true, () => false)
-const results = ['pass', 'fail', 'blocked']
+const results = ['pass', 'fail', 'blocked', 'c2n-defect']
+// A criterion that fails only because of a defect inside a c2n component is
+// recorded as c2n-defect: it does not reject the app, but it needs the tag and a
+// reproduction, and the developer must have logged the same tag in ai.json.
+const c2nTag = /^c2-[a-z0-9-]+$/
+// Checks that pass only with their written audit as evidence.
+const requiredEvidence = { screens: 'review/screens.md', 'visual-design': 'review/visual-design.md', 'lived-in-data': 'review/lived-in-data.md', 'system-pages': 'review/system-pages.md' }
 
 // Directories and files that are not app source: dependencies, build output,
 // developer evidence, trial records, local service data (a PostgreSQL cluster
 // in .data changes on every write) and the Product Owner's own review files.
-const skipDirs = new Set(['.data', 'node_modules', 'dist', 'build', '.next', '.svelte-kit', '.nuxt', '.output', '.angular', '.venv', 'venv', '__pycache__', '.pytest_cache', 'evidence', 'coverage', 'test-results', 'playwright-report', '.git', 'acceptance', 'review'])
-const skipFiles = new Set(['ai.json', 'first-attempt.json', 'review.json', 'SUMMARY.md', 'REPORT.md', '.DS_Store'])
+const skipDirs = new Set(['.data', 'node_modules', 'dist', 'build', '.next', '.svelte-kit', '.nuxt', '.output', '.angular', '.venv', 'venv', '__pycache__', '.pytest_cache', 'evidence', 'coverage', 'test-results', 'playwright-report', '.git', 'acceptance', 'review', 'screenshots'])
+const skipFiles = new Set(['ai.json', 'first-attempt.json', 'review.json', 'SUMMARY.md', 'REPORT.md', 'SCREENS.md', '.DS_Store'])
 const skipFile = name => skipFiles.has(name) || (name.startsWith('.env') && name !== '.env.example') || /\.(db|sqlite|sqlite3|log)(-journal|-wal|-shm)?$/.test(name)
 
 export async function sourceFiles(app) {
@@ -47,6 +53,9 @@ function requiredChecks(spec, config, version = 2) {
     : when === 'realism' ? Boolean(spec.data?.traits?.length || spec.edgeCases?.length)
     : when === 'components' ? Boolean(spec.ui?.components?.length)
     : when === 'experience' ? Boolean(spec.ui?.experience?.length)
+    : when === 'design' ? Boolean(spec.design)
+    : when === 'product' ? Boolean(spec.product)
+    : when === 'screens' ? Boolean(spec.ui?.screens?.some(screen => screen.route))
     : when === 'centerpieces' ? Boolean(spec.ui?.screens?.some(screen => screen.centerpiece))
     : areas.has(when)
   const checks = (config.review?.checks ?? []).filter(check => !check.when || applies(check.when))
@@ -111,6 +120,33 @@ export async function reviewCopy(app, id, to) {
   return target
 }
 
+// Rounds after the first re-review what changed. The source file hashes of
+// every stamped round are kept, so the next round sees which files changed,
+// what failed and which audits may be carried over unchanged.
+const roundsDir = app => join(app, 'review', 'rounds')
+// Audits re-done every round: the clean start, and every scenario and
+// requirement, which the full blind suite re-runs anyway.
+const neverCarried = new Set(['clean-checkout'])
+
+export async function reviewScope(app) {
+  const dir = roundsDir(app)
+  const rounds = (await readdir(dir).catch(() => [])).map(name => /^round-(\d+)\.json$/.exec(name)?.[1]).filter(Boolean).map(Number).sort((a, b) => a - b)
+  if (!rounds.length) return null
+  const round = rounds.at(-1)
+  const previous = JSON.parse(await readFile(join(dir, `round-${round}.json`), 'utf8'))
+  const before = await readFile(join(dir, `round-${round}-files.json`), 'utf8').then(JSON.parse, () => null)
+  const now = await sourceFiles(app)
+  const files = before && {
+    changed: Object.keys(now).filter(f => f in before && before[f] !== now[f]).sort(),
+    added: Object.keys(now).filter(f => !(f in before)).sort(),
+    removed: Object.keys(before).filter(f => !(f in now)).sort()
+  }
+  const carryable = [...previous.baseline, ...previous.checks].filter(item => ['pass', 'c2n-defect'].includes(item.result) && !neverCarried.has(item.id)).map(item => item.id ?? item.item)
+  const scope = { sinceRound: round, verdict: previous.verdict, failedCriteria: previous.failedCriteria ?? [], files, carryable, note: files ? 'Re-check every failed criterion and every audit touched by a changed file; carry the other passed audits with carriedFrom. Run the full blind suite and the clean checkout every round.' : `Round ${round} kept no file hashes; review everything.` }
+  await save(join(app, 'review', 'scope.json'), scope)
+  return scope
+}
+
 function verdictOf(review) {
   const items = [...review.scenarios, ...review.requirements, ...review.baseline, ...review.checks]
   if (items.some(item => item.result === 'fail')) return 'rejected'
@@ -138,11 +174,24 @@ export async function reviewErrors(app, review, spec, config, { digest, stamped 
     if (item.id === 'component-selection' && item.result === 'pass' && !item.evidence?.includes('review/component-selection.md')) {
       errors.push('review.json component-selection: cite review/component-selection.md for a passing audit')
     }
+    for (const [check, file] of Object.entries(requiredEvidence)) {
+      if (item.id === check && item.result === 'pass' && !item.evidence?.includes(file)) errors.push(`review.json ${check}: cite ${file} for a passing check`)
+    }
     if (item.result !== 'pass' && !item.notes?.trim()) errors.push(`review.json ${label}: a ${item.result} result needs notes`)
+    if (item.carriedFrom !== undefined) {
+      const previous = await readFile(join(roundsDir(app), `round-${item.carriedFrom}.json`), 'utf8').then(JSON.parse, () => null)
+      const before = previous && [...previous.baseline, ...previous.checks].find(p => (p.id ?? p.item) === label)
+      if (review.scenarios?.includes(item) || review.requirements?.includes(item) || neverCarried.has(item.id)) errors.push(`review.json ${label}: scenarios, requirements and clean-checkout are re-checked every round and cannot be carried`)
+      else if (item.carriedFrom !== review.round - 1 || !before) errors.push(`review.json ${label}: carriedFrom must name the previous round, ${review.round - 1}, which recorded this item`)
+      else if (!['pass', 'c2n-defect'].includes(before.result) || before.result !== item.result) errors.push(`review.json ${label}: only a passed or c2n-defect result can be carried, unchanged`)
+    }
+    if (item.result === 'c2n-defect' && (!c2nTag.test(item.c2nDefect?.tag ?? '') || !item.c2nDefect?.reproduction?.trim())) errors.push(`review.json ${label}: a c2n-defect result needs c2nDefect { tag, reproduction }`)
+    if (item.result === 'c2n-defect' && item.c2nDefect?.budgets && !item.c2nDefect.budgets.every(id => (spec.performance?.interactions ?? []).some(p => p.id === id))) errors.push(`review.json ${label}: c2nDefect.budgets names an unknown performance interaction`)
     await evidenceMissing(item)
   }
   for (const requirement of review.requirements ?? []) {
     const failing = (review.scenarios ?? []).filter(s => s.requirementIds?.includes(requirement.id) && s.result !== 'pass')
+    if (requirement.result === 'c2n-defect' && failing.some(s => s.result !== 'c2n-defect')) errors.push(`review.json ${requirement.id} is a c2n-defect but scenario ${failing.filter(s => s.result !== 'c2n-defect').map(s => s.id).join(', ')} failed for another reason`)
     if (requirement.result === 'pass' && failing.length) errors.push(`review.json ${requirement.id} passes but scenario ${failing.map(s => s.id).join(', ')} did not`)
   }
   if (!review.reviewer?.agent?.trim() || review.reviewer.agent.startsWith('TODO')) errors.push('review.json reviewer.agent must name the reviewing agent')
@@ -163,6 +212,12 @@ export async function reviewErrors(app, review, spec, config, { digest, stamped 
   return errors
 }
 
+// c2n defects the reviewer accepted, with the tags the developer logged.
+export const c2nDefects = review => [...(review.scenarios ?? []), ...(review.requirements ?? []), ...(review.baseline ?? []), ...(review.checks ?? [])]
+  .filter(item => item.result === 'c2n-defect').map(item => ({ criterion: item.id ?? item.item, ...item.c2nDefect }))
+
+const loggedTags = ai => JSON.stringify([ai.improvementProposals ?? [], ai.componentFallbacks ?? []])
+
 export async function reviewRecord(app, ai, spec, config, digest) {
   const path = join(app, 'review.json')
   const review = JSON.parse(await readFile(path, 'utf8').catch(() => fail('No review.json; run trial.mjs review-start first')))
@@ -170,11 +225,14 @@ export async function reviewRecord(app, ai, spec, config, digest) {
   if (!ai.checks.final?.sourceSha256) fail('Run check --phase final before the review')
   if (ai.checks.final.sourceSha256 !== digest) fail('App source changed since the last final check; the developer must run check --phase final again')
   const errors = await reviewErrors(app, review, spec, config, { digest, stamped: false })
+  for (const defect of c2nDefects(review)) if (defect.tag && !loggedTags(ai).includes(defect.tag)) errors.push(`review.json ${defect.criterion}: c2n defect ${defect.tag} is not logged in ai.json improvementProposals or componentFallbacks`)
   if (errors.length) fail(errors.join('\n'))
   review.reviewedAt = new Date().toISOString()
   review.sourceSha256 = digest
   await save(path, review)
-  ai.reviewer = { independent: Boolean(review.reviewer.independent), agent: review.reviewer.agent, verdict: review.verdict, evidence: 'review.json', round: review.round, reviewedAt: review.reviewedAt }
+  await mkdir(roundsDir(app), { recursive: true })
+  await save(join(roundsDir(app), `round-${review.round}-files.json`), await sourceFiles(app))
+  ai.reviewer = { independent: Boolean(review.reviewer.independent), agent: review.reviewer.agent, verdict: review.verdict, evidence: 'review.json', round: review.round, reviewedAt: review.reviewedAt, ...(review.checks.some(c => c.id === 'visual-design') ? { visualDesign: review.checks.find(c => c.id === 'visual-design').result } : {}), c2nDefects: c2nDefects(review) }
   for (const requirement of ai.requirements) requirement.acceptance = review.requirements.find(r => r.id === requirement.id)?.result ?? 'untested'
   ai.reviewRounds = [...(ai.reviewRounds ?? []).filter(r => r.round !== review.round), { round: review.round, verdict: review.verdict, reviewedAt: review.reviewedAt, failedCriteria: review.failedCriteria ?? [] }]
   if (review.verdict === 'rejected') ai.correctionCycles = (ai.correctionCycles ?? 0) + 1

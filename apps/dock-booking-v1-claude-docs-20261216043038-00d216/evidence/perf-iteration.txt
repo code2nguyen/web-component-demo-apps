@@ -1,0 +1,21 @@
+$ npm run test:perf -- --project desktop --grep \bP2\b|\bP11\b
+exit: 0
+
+
+> c2n-trial-dock-booking-v1-claude-docs-20261216043038-00d216@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js --project desktop --grep \bP2\b|\bP11\b
+
+
+Running 3 tests using 1 worker
+
+  ✓  1 [desktop] › perf/bayline.perf.js:10:1 › P1 P2 P3 bookings grid: load, filter, sort (23.2s)
+  ✓  2 [desktop] › perf/bayline.perf.js:43:1 › P4 P6 P11 planner: open sheet, drag, sheet transition (13.8s)
+  ✓  3 [desktop] › perf/bayline.perf.js:164:1 › P11 P12 detention: sheet transition, settle forty charges (17.1s)
+
+  3 passed (59.3s)
+[WebServer]  Container bayline-dock-booking-mailpit-1  Running
+[WebServer]  Container bayline-dock-booking-postgres-1  Running
+[WebServer]  Container bayline-dock-booking-mailpit-1  Waiting
+[WebServer]  Container bayline-dock-booking-postgres-1  Waiting
+[WebServer]  Container bayline-dock-booking-postgres-1  Healthy
+[WebServer]  Container bayline-dock-booking-mailpit-1  Healthy

@@ -7,6 +7,11 @@ const chromium = process.env.C2N_CHROMIUM_PATH ? { executablePath: process.env.C
 
 export default defineConfig({
   testDir: './e2e',
+  // Run in parallel: each test creates the records it changes (its own booking,
+  // carrier or user, with a unique suffix) instead of consuming shared seed rows,
+  // so workers never collide. Do not drop to one worker to hide shared state.
+  fullyParallel: true,
+  workers: process.env.C2N_E2E_WORKERS ? Number(process.env.C2N_E2E_WORKERS) : '50%',
   outputDir: './test-results',
   // The runner sets C2N_E2E_JSON to map each acceptance scenario to its tests; keep this reporter.
   reporter: process.env.C2N_E2E_JSON ? [['list'], ['json', { outputFile: process.env.C2N_E2E_JSON }]] : [['list']],

@@ -1,0 +1,88 @@
+{
+  "stops": [
+    {
+      "step": "signed in",
+      "url": "http://127.0.0.1:4173/overview",
+      "email": {
+        "tag": "input",
+        "host": "c2-text-field",
+        "ring": "rgb(194, 65, 12)",
+        "label": "Email",
+        "visible": true
+      }
+    },
+    {
+      "step": "nav bookings (arrow keys inside the list)",
+      "focus": {
+        "tag": "c2-list-item",
+        "host": "c2-list-item",
+        "label": "Bookings",
+        "visible": true
+      },
+      "visibleBy": "screenshot keyboard-nav-bookings-focus"
+    },
+    {
+      "step": "grid cell (Tab into grid, ArrowDown twice)",
+      "focus": {
+        "tag": "div",
+        "host": "c2-table",
+        "label": "2026-12-31T21:45:00.000Z",
+        "visible": true
+      }
+    },
+    {
+      "step": "conversation button",
+      "focus": {
+        "tag": "button",
+        "host": "c2-button",
+        "label": "Conversation (1)",
+        "visible": true
+      }
+    },
+    {
+      "step": "composer",
+      "focus": {
+        "tag": "textarea",
+        "host": "c2-chat-input",
+        "ring": "rgb(207, 202, 196)",
+        "label": "Message about BK-351555",
+        "visible": true
+      }
+    }
+  ],
+  "autofocus": {
+    "tag": "input",
+    "host": "c2-text-field",
+    "ring": "rgb(194, 65, 12)",
+    "label": "Email",
+    "visible": true
+  },
+  "enterInPasswordSubmits": false,
+  "signInButton": {
+    "tag": "button",
+    "host": "c2-button",
+    "label": "Sign in",
+    "visible": true
+  },
+  "skipLink": {
+    "tag": "a",
+    "host": "c2-skip-link",
+    "label": "Skip to main content",
+    "visible": true
+  },
+  "navFirstStop": {
+    "tag": "c2-list-item",
+    "host": "c2-list-item",
+    "label": "Overview",
+    "visible": true
+  },
+  "gridEntry": {
+    "tag": "div",
+    "host": "c2-table",
+    "label": "Window (Amsterdam)",
+    "visible": true
+  },
+  "afterRowEnter": "http://127.0.0.1:4173/bookings/5881",
+  "conversationUrl": "http://127.0.0.1:4173/messages/5881",
+  "allVisible": true
+}
