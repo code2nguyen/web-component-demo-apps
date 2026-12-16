@@ -1,0 +1,102 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-dock-booking-v1-claude-docs-20261216043038-00d216@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 14 tests using 1 worker
+
+  ✓   1 [desktop] › perf/bayline.perf.js:10:1 › P1 P2 P3 bookings grid: load, filter, sort (1.1m)
+  ✓   2 [desktop] › perf/bayline.perf.js:41:1 › P4 P6 P11 planner: open sheet, drag, sheet transition (39.9s)
+  ✓   3 [desktop] › perf/bayline.perf.js:84:1 › P5 carrier picker (25.9s)
+  ✓   4 [desktop] › perf/bayline.perf.js:98:1 › P7 navigate between bookings, planner and messages (12.0s)
+  ✓   5 [desktop] › perf/bayline.perf.js:111:1 › P8 P10 conversation: live burst while typing, scrolling older messages (31.7s)
+  ✓   6 [desktop] › perf/bayline.perf.js:138:1 › P9 day sheet refresh while scrolling (13.9s)
+  ✓   7 [desktop] › perf/bayline.perf.js:162:1 › P11 P12 detention: sheet transition, settle forty charges (58.7s)
+  ✓   8 [mobile-375] › perf/bayline.perf.js:10:1 › P1 P2 P3 bookings grid: load, filter, sort (1.2m)
+  ✓   9 [mobile-375] › perf/bayline.perf.js:41:1 › P4 P6 P11 planner: open sheet, drag, sheet transition (46.3s)
+  ✓  10 [mobile-375] › perf/bayline.perf.js:84:1 › P5 carrier picker (26.0s)
+  ✓  11 [mobile-375] › perf/bayline.perf.js:98:1 › P7 navigate between bookings, planner and messages (11.9s)
+  ✓  12 [mobile-375] › perf/bayline.perf.js:111:1 › P8 P10 conversation: live burst while typing, scrolling older messages (31.4s)
+  ✓  13 [mobile-375] › perf/bayline.perf.js:138:1 › P9 day sheet refresh while scrolling (13.8s)
+  ✘  14 [mobile-375] › perf/bayline.perf.js:162:1 › P11 P12 detention: sheet transition, settle forty charges (12.0s)
+
+
+  1) [mobile-375] › perf/bayline.perf.js:162:1 › P11 P12 detention: sheet transition, settle forty charges 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('c2-sheet.charges-sheet').locator('c2-action-bar')
+    Timeout: 5000ms
+    - Expected substring  -  1
+    + Received string     + 18
+
+    - 40 selected
+    + 13 selected · €1,860.00Mark settled
+    +       
+    +         
+    +         
+    +         
+    +       
+    +     13 selected
+    +       
+    +         13 selected
+    +                 
+    +         
+    +           
+    +         
+    +         
+    +                 
+    +                     
+    +               
+    +       
+
+    Call log:
+      - Expect "toContainText" locator('c2-sheet.charges-sheet').locator('c2-action-bar') with timeout 5000ms
+      - waiting for locator('c2-sheet.charges-sheet').locator('c2-action-bar')
+        11 × locator resolved to <c2-action-bar class="bar-open">…</c2-action-bar>
+           - unexpected value "13 selected · €1,860.00Mark settled
+          
+            
+            
+            
+          
+        13 selected
+          
+            13 selected
+                    
+            
+              
+            
+            
+                    
+                        
+                  
+          "
+
+
+      188 |       await expect(sheet.locator('c2-action-bar')).toContainText('selected')
+      189 |       for (let n = 1; await chosen() > 40 && n < 60; n++) await boxes.nth(n).click()
+    > 190 |       await expect(sheet.locator('c2-action-bar')).toContainText('40 selected')
+          |                                                    ^
+      191 |     },
+      192 |     action: () => sheet.locator('c2-action-bar c2-button', { hasText: 'Mark settled' }).click(),
+      193 |     // The line above the table counts the charges left in the list and their total; both change when the forty are gone.
+        at reset (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:190:52)
+        at sampleRuns (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:177:16)
+        at measureInteraction (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:210:16)
+        at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:175:3
+
+    Error Context: test-results/perf/bayline.perf.js-P11-P12-de-6882c-sition-settle-forty-charges-mobile-375/error-context.md
+
+  1 failed
+    [mobile-375] › perf/bayline.perf.js:162:1 › P11 P12 detention: sheet transition, settle forty charges 
+  13 passed (7.8m)
+[WebServer]  Container bayline-dock-booking-postgres-1  Running
+[WebServer]  Container bayline-dock-booking-mailpit-1  Running
+[WebServer]  Container bayline-dock-booking-mailpit-1  Waiting
+[WebServer]  Container bayline-dock-booking-postgres-1  Waiting
+[WebServer]  Container bayline-dock-booking-mailpit-1  Healthy
+[WebServer]  Container bayline-dock-booking-postgres-1  Healthy

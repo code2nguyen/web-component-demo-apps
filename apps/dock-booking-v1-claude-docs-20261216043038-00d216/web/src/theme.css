@@ -1,0 +1,287 @@
+/*
+ * Bayline theme: the one place the design direction (DESIGN.md) is applied to c2n.
+ *
+ * 1. Tokens: the --c2-theme--* tokens of @c2n/theme carry brand color, warm neutrals, danger tone, typeface,
+ *    type sizes, weights, radius, border, focus ring, shadows and both color schemes. Every component inherits.
+ * 2. Gaps: what the direction asks for and no token expresses (density, a second "cold" accent, quiet and
+ *    destructive buttons, squared pills, title sizes) is set here with documented component variables, never
+ *    in page styles. Each block names the missing token; REPORT.md lists them as c2n findings.
+ */
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+@import '@fontsource/ibm-plex-sans/greek-400.css';
+@import '@fontsource/ibm-plex-sans/vietnamese-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
+@import '@c2n/components/theme.css';
+
+/* ---- 1. Tokens ------------------------------------------------------------------------------------------ */
+:root {
+  /* Typography: IBM Plex Sans for the interface; sizes 12 and 14, weights 500 and 600. */
+  --c2-theme--font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --c2-theme--font-size-sm: 12px;
+  --c2-theme--font-size-md: 14px;
+  --c2-theme--font-weight-medium: 500;
+  --c2-theme--font-weight-semibold: 600;
+  /* Shape: squared and flat, hairline borders, shadows only on sheets, dialogs and menus. */
+  --c2-theme--radius-sm: 2px;
+  --c2-theme--radius-md: 2px;
+  --c2-theme--radius-lg: 2px;
+  --c2-theme--radius-xl: 2px;
+  --c2-theme--border-width: 1px;
+  --c2-theme--shadow-sm: none;
+  --c2-theme--motion-scale: 0.7;
+  /* Menus and option lists open fast: this is a tool used all shift long. */
+  --c2-overlay--transition-duration: 80ms;
+
+  /* App-level names for what c2n has no token for (see section 2). */
+  --bay-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --bay-space-1: 4px;
+  --bay-space-2: 8px;
+  --bay-space-3: 12px;
+  --bay-space-4: 16px;
+  --bay-space-5: 24px;
+  --bay-space-6: 32px;
+  --bay-control: 32px;
+}
+
+/* Light scheme: paper-warm off-white surfaces, graphite text, high-visibility orange spent on one action. */
+:root,
+[data-theme='light'] {
+  --c2-theme--color-primary: #c2410c;
+  --c2-theme--color-primary-hover: #a3360a;
+  --c2-theme--color-primary-active: #8a2d08;
+  --c2-theme--color-on-primary: #ffffff;
+  --c2-theme--color-primary-container: #fbe9df;
+  --c2-theme--color-primary-glow: rgba(194, 65, 12, 0.18);
+  --c2-theme--color-surface: #fcfbf9;
+  --c2-theme--color-surface-container-low: #f6f4f0;
+  --c2-theme--color-surface-container: #eeebe6;
+  --c2-theme--color-on-surface: #1c1917;
+  --c2-theme--color-on-surface-variant: #57534e;
+  --c2-theme--color-outline: #cfcac4;
+  --c2-theme--color-outline-variant: #e4e0da;
+  --c2-theme--color-outline-strong: #8a8480;
+  --c2-theme--color-error: #b91c1c;
+  --c2-theme--color-success: #3f6212;
+  --c2-theme--color-warning: #854d0e;
+  --c2-theme--color-scrim: rgba(28, 25, 23, 0.45);
+  --c2-theme--color-inverse-surface: #1c1917;
+  --c2-theme--color-on-inverse-surface: #fafaf9;
+  --c2-theme--focus-ring: 2px solid #1c1917;
+  --c2-theme--shadow-md: 0 8px 24px rgba(28, 25, 23, 0.14);
+  --c2-theme--shadow-lg: 0 20px 48px rgba(28, 25, 23, 0.22);
+  --c2-theme--chart-series-1: #57534e;
+  --c2-theme--chart-series-2: #c2410c;
+  --c2-theme--chart-series-3: #a8a29e;
+  --c2-theme--chart-positive: #3f6212;
+  --c2-theme--chart-negative: #b91c1c;
+
+  --bay-cold: #0e7490;
+  --bay-cold-surface: #dff3f7;
+  --bay-danger-surface: #fbe4e4;
+  /* Planner blocks, one solid tint per status: asked (sand), confirmed (stone), on site (sage), done (paper). */
+  --bay-block-asked: #f3e3b3;
+  --bay-block-live: #d9d2c7;
+  --bay-block-site: #c5dcb6;
+  --bay-block-done: #f1efec;
+  --bay-block-done-text: #6b6661;
+}
+
+/* Dark scheme: warm charcoal for the gatehouse and the night shift; the primary turns light orange with dark text. */
+[data-theme='dark'] {
+  --c2-theme--color-primary: #fb923c;
+  --c2-theme--color-primary-hover: #fdba74;
+  --c2-theme--color-primary-active: #fed7aa;
+  --c2-theme--color-on-primary: #1c1917;
+  --c2-theme--color-primary-container: #47200c;
+  --c2-theme--color-primary-glow: rgba(251, 146, 60, 0.25);
+  --c2-theme--color-surface: #1a1715;
+  --c2-theme--color-surface-container-low: #211e1b;
+  --c2-theme--color-surface-container: #2b2724;
+  --c2-theme--color-on-surface: #f5f5f4;
+  --c2-theme--color-on-surface-variant: #b5aea8;
+  --c2-theme--color-outline: #4a443f;
+  --c2-theme--color-outline-variant: #36312d;
+  --c2-theme--color-outline-strong: #78716c;
+  --c2-theme--color-error: #fca5a5;
+  --c2-theme--color-success: #bef264;
+  --c2-theme--color-warning: #fde047;
+  --c2-theme--color-scrim: rgba(0, 0, 0, 0.62);
+  --c2-theme--color-inverse-surface: #f5f5f4;
+  --c2-theme--color-on-inverse-surface: #1c1917;
+  --c2-theme--focus-ring: 2px solid #f5f5f4;
+  --c2-theme--shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --c2-theme--shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
+  --c2-theme--chart-series-1: #b5aea8;
+  --c2-theme--chart-series-2: #fb923c;
+  --c2-theme--chart-series-3: #78716c;
+  --c2-theme--chart-positive: #bef264;
+  --c2-theme--chart-negative: #fca5a5;
+
+  --bay-cold: #67d5ea;
+  --bay-cold-surface: #0f3640;
+  --bay-danger-surface: #4a1d1d;
+  --bay-block-asked: #5a4a1c;
+  --bay-block-live: #474039;
+  --bay-block-site: #2f4a26;
+  --bay-block-done: #262220;
+  --bay-block-done-text: #a39c96;
+}
+
+html {
+  font-family: var(--c2-theme--font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c2-theme--color-on-surface);
+  background: var(--c2-theme--color-surface);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; }
+
+/* ---- 2. Gaps: no --c2-theme--* token exists for these -------------------------------------------------- */
+
+/* Density (no density token or attribute): compact 32px controls and rows on desktop. */
+:root {
+  --c2-button__container--height: var(--bay-control);
+  --c2-button__container--padding-left: 12px;
+  --c2-button__container--padding-right: 12px;
+  --c2-text-field--min-height: var(--bay-control);
+  --c2-text-field--padding-top: 4px;
+  --c2-text-field--padding-bottom: 4px;
+  --c2-select__button--min-height: var(--bay-control);
+  --c2-select__button--padding: 4px 8px 4px 10px;
+  --c2-list-item--min-height: 32px;
+  --c2-table__row--height: 36px;
+  --c2-table__header--height: 32px;
+  --c2-header--min-height: 48px;
+  --c2-header--padding: 4px 16px;
+  --c2-chip__container--height: 24px;
+  --c2-page-header--padding-top: 16px;
+  --c2-page-header--padding-bottom: 12px;
+  --c2-app-shell__navigation--width: 208px;
+  --c2-autocomplete--min-height: var(--bay-control);
+  --c2-date-time-picker--min-height: var(--bay-control);
+  --c2-duration-input--min-height: var(--bay-control);
+  --c2-mask-input--min-height: var(--bay-control);
+  --c2-number-input--min-height: var(--bay-control);
+  --c2-search-field--min-height: var(--bay-control);
+  --c2-password-field--min-height: var(--bay-control);
+}
+/* Phone screens are for the gate: 48px targets. */
+@media (max-width: 599px) {
+  :root {
+    --bay-control: 48px;
+    --c2-list-item--min-height: 48px;
+    --c2-page-header--padding-left: 16px;
+    --c2-page-header--padding-right: 16px;
+    --c2-header--padding: 4px 8px 4px 4px;
+  }
+}
+
+/* Type scale (tokens carry only 12 and 14): page titles 22 semibold, section titles 15 semibold, figures 20. */
+:root {
+  --c2-page-header__title--font-size: 22px;
+  --c2-page-header__title__narrow--font-size: 20px;
+  --c2-page-header__title--font-weight: 600;
+  --c2-stat__value--font-size: 20px;
+  --c2-stat__value--line-height: 28px;
+  --c2-stat__label--font-size: 12px;
+  --c2-table__header--font-size: 12px;
+}
+
+/* Squared pills (radius-full stays round for avatars, switches and dots): badges, chips, indicators of nav. */
+:root {
+  --c2-badge--border-radius: 2px;
+  --c2-chip__container--border-radius: 2px;
+  --c2-bottom-nav-item__indicator--border-radius: 2px;
+  --c2-icon-button--border-radius: 2px;
+  --c2-status-light--border-radius: 2px;
+  /* These carry their own radius or shadow that no token reaches. */
+  --c2-chat-input__container--border-radius: 2px;
+  --c2-chat-input__send-button--border-radius: 2px;
+  --c2-date-strip__day--border-radius: 2px;
+  --c2-date-time-picker__day--border-radius: 2px;
+  --c2-todo-list__container--box-shadow: none;
+  --c2-avatar--background: var(--c2-theme--color-surface-container);
+  --c2-avatar--color: var(--c2-theme--color-on-surface);
+}
+
+/* Status tones: neutral grey for completed, danger only for lateness; orange is never a status. The "info"
+   tone of c2-badge is the cold cyan accent, used only for Chilled and Frozen (no accent token exists). */
+:root {
+  --c2-badge__neutral--background: var(--c2-theme--color-surface-container);
+  --c2-badge__neutral--color: var(--c2-theme--color-on-surface-variant);
+  --c2-badge__primary--background: var(--c2-theme--color-surface-container);
+  --c2-badge__primary--color: var(--c2-theme--color-on-surface);
+  --c2-badge__success--background: var(--c2-theme--color-surface-container);
+  --c2-badge__success--color: var(--c2-theme--color-on-surface);
+  --c2-badge__warning--background: var(--c2-theme--color-surface-container);
+  --c2-badge__warning--color: var(--c2-theme--color-on-surface);
+  --c2-badge__danger--background: var(--bay-danger-surface);
+  --c2-badge__danger--color: var(--c2-theme--color-error);
+  --c2-badge__info--background: var(--bay-cold-surface);
+  --c2-badge__info--color: var(--bay-cold);
+  --c2-status-light__dot__info--background: var(--bay-cold);
+  --c2-status-light__dot__success--background: var(--c2-theme--color-outline-strong);
+  --c2-status-light__dot__primary--background: var(--c2-theme--color-on-surface);
+}
+
+/* Flat surfaces: cards and stats are hairline tiles without shadow; working surfaces carry no card. */
+:root {
+  --c2-card--box-shadow: none;
+  --c2-card--border: 1px solid var(--c2-theme--color-outline-variant);
+  --c2-card--background: var(--c2-theme--color-surface);
+  --c2-stat--border: 1px solid var(--c2-theme--color-outline-variant);
+  --c2-stat--background: var(--c2-theme--color-surface);
+  --c2-stat--padding: 12px;
+  --c2-app-shell__navigation--background-color: var(--c2-theme--color-surface-container-low);
+  --c2-app-shell__divider--color: var(--c2-theme--color-outline-variant);
+  --c2-table--border-top-left-radius: 0;
+  --c2-table--border-top-right-radius: 0;
+  --c2-table--border-bottom-left-radius: 0;
+  --c2-table--border-bottom-right-radius: 0;
+  --c2-week-planner--border: none;
+  --c2-week-planner--border-radius: 0;
+  --c2-week-planner--padding: 0;
+  --c2-week-planner--background: var(--c2-theme--color-surface);
+  --c2-week-planner__hour--height: 52px;
+  --c2-week-planner__now--color: var(--c2-theme--color-primary);
+  --c2-week-planner__event--background: var(--bay-block-live);
+  --c2-week-planner__event--color: var(--c2-theme--color-on-surface);
+  --c2-week-planner__event--border-radius: 2px;
+  --c2-week-planner__day__today--background: transparent;
+  --c2-week-planner__day-header__today--color: var(--c2-theme--color-primary);
+}
+
+/* Button hierarchy. c2-button has one look (filled primary) and no variant property, so the quiet and the
+   destructive looks are variable sets on a class. One primary per view; everything else is .quiet. */
+c2-button.quiet {
+  --c2-button__container--background-color: transparent;
+  --c2-button__container--color: var(--c2-theme--color-on-surface);
+  --c2-button__container--border: 1px solid var(--c2-theme--color-outline);
+  --c2-button__container__hover--background-color: var(--c2-theme--color-surface-container);
+  --c2-button__container__active--background-color: var(--c2-theme--color-surface-container);
+  --c2-button__container__selected--background-color: var(--c2-theme--color-on-surface);
+  --c2-button__container__selected--color: var(--c2-theme--color-surface);
+}
+c2-button.plain {
+  --c2-button__container--background-color: transparent;
+  --c2-button__container--color: var(--c2-theme--color-on-surface);
+  --c2-button__container__hover--background-color: var(--c2-theme--color-surface-container);
+  --c2-button__container__active--background-color: var(--c2-theme--color-surface-container);
+  --c2-button__container--padding-left: 8px;
+  --c2-button__container--padding-right: 8px;
+}
+c2-button.danger {
+  --c2-button__container--background-color: transparent;
+  --c2-button__container--color: var(--c2-theme--color-error);
+  --c2-button__container--border: 1px solid var(--c2-theme--color-error);
+  --c2-button__container__hover--background-color: var(--bay-danger-surface);
+  --c2-button__container__active--background-color: var(--bay-danger-surface);
+}

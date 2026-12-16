@@ -1,0 +1,19 @@
+# Component coverage (round 2)
+
+Round 1 is archived in `review/rounds/round-1-files/component-coverage.md`; every row that did not change still holds (re-run in round 2: `review/acceptance-results.json`, `review/round2/acceptance-run1.log`, `review/round2/acceptance-run2.log`). This file lists what changed and the reproductions behind each c2n finding.
+
+| Component | Journey | Screenshot | Observed behaviour (round 2) | Result |
+| --- | --- | --- | --- | --- |
+| c2-pagination | S2, E2 (desktop and 375) | screenshots/screens-desktop-bookings.png, screenshots/screens-mobile-375-bookings.png | The pager now sits in a bar below the table (`.grid-footer`). Desktop shows pages 1–5, the jump and 61; at 375 Previous / "Page 1 of 60" / Next. Next goes to page 2 (URL `page=2`), E2 goes to the last page of a filtered set by clicking, and removing a filter returns to page 1 (notes/S2-desktop.json, notes/S2-mobile-375.json, notes/E2.json). | pass |
+| c2-table + c2-pagination (slot) | minimal reproduction | — | Reproduced against @c2n/components 1.0.36 (scratch page, `c2-table` with 25 rows and `<c2-pagination slot="footer" total-items="1500" page-size="25">`): `totalItems` 25, `pageCount` 1, Previous and Next disabled. The table takes over a slotted pager even when the app pages on the server. c2n defect, logged by the developer (high); the app no longer depends on it. | c2n finding, no app impact |
+| c2-aging-table | S7 | screenshots/screens-desktop-detention.png | Not rendered any more: replaced by a c2-table (Carrier, 0–30, 31–60, 61–90, Over 90, Total; a Total row; opens sorted by total, largest first; each amount opens the charges sheet). Fallback reproduced: `<c2-aging-table as-of="2026-12-16" date-field="d" rows='["who"]' data=[B 2026-12-16 900, A 2026-12-01 10]>` renders `who / Current / 1–30 / 31–60 / 61–90 / Over 90 / Total`, B's 900 under Current, rows A then B. The public API (custom-elements.json) has `buckets` (upper bounds only) and no sort property; `sort` exists only as private state. The case's 0–30 first bucket and the order by total cannot be set. | c2n-defect (focus component replaced for a reproducible reason) |
+| c2-theme-select | S9, settings | screenshots/screens-desktop-settings.png | Now the only scheme control (the radio group is gone). The app passes `aria-label="Color scheme"` while the button shows "System"; without the app's aria-label the component names itself "Theme: System" and axe is clean (reproduction). The remaining axe finding on /settings is the app's. | pass with an app-side a11y finding |
+| c2-header / c2-icon-button (account menu) | screens | screenshots/screens-desktop-overview.png | auditHints finds no icon-only control without a name or tooltip on any screen at either width (notes/screens-*.json, `hints: []`). | pass |
+| c2-truncate | detention, overview, grid | screenshots/screens-desktop-detention.png | Long carrier names end in an ellipsis; auditOverflow is clean apart from visually hidden helper texts. | pass |
+| c2-notification-center | screens 375 | screenshots/screens-mobile-375-notifications.png | Bodies wrap at 375. | pass |
+| c2-week-planner | S3, E7 | screenshots/screens-desktop-planner.png | Four status tints with a legend, cold loads named after the reference; keyboard moves are now announced by the app's live region (S3). | pass |
+| c2-sheet | S3, S7, P11 | — | The sheet animates `transform` inside its shadow root (two running animations on `shadowRoot.getAnimations()`, none on `document.getAnimations()`). This is a limitation of the benchmark's perf template, not a c2n defect; the round-2 acceptance perf helper walks shadow roots. | see performance |
+
+Every other component in `ui.components` renders and is exercised as in round 1.
+
+Result: pass apart from the c2-aging-table row, which is a c2n defect: the app uses the documented API and the case's buckets and order cannot be expressed with it.

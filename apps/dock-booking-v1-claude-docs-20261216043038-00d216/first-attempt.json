@@ -1,0 +1,344 @@
+{
+  "trialId": "dock-booking-v1-claude-docs-20261216043038-00d216",
+  "at": "2026-12-16T06:06:07.742Z",
+  "caseSha256": "49cdbc42dae54d28f7bf8b789b78e3625ac0639c4081993e89305ea31e686b76",
+  "promptSha256": "12fd35c5641c82a90eb7520ffb45eb84444c875e7a894b807964c4448eee7538",
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "fail",
+      "firstEvidence": "S1 passes on desktop and fails at 375px (the submit click on the edit form timed out at core.spec.js:67); S14 fails on desktop (form saved, then the navigation list click at journey.spec.js:189 timed out) and passes at 375px; S13 and E5, E9 pass on both. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "pass",
+      "firstEvidence": "S2, E1, E2, E9 pass on desktop and 375px; S14 (shared with R1) fails on desktop after the grid steps were not reached. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "fail",
+      "firstEvidence": "S3, E3, E9, E11 pass on both projects; E8 fails at 375px (Forward did not reopen the booking sheet: URL lost booking=), E6 fails on desktop, E7 fails at 375px. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "fail",
+      "firstEvidence": "S4, S13, E3, E12 pass on both; E4 fails at 375px (composer click timed out in the 2,400-message conversation), E6 fails on desktop (conversation not shown within 15 s under a 2.5 s delay), E7 fails at 375px, S15 fails. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "fail",
+      "firstEvidence": "S5 passes on desktop and fails at 375px (Copy reference button not clickable, core.spec.js:181); E5 and E11 pass. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "fail",
+      "firstEvidence": "S6 passes on desktop and fails at 375px: the row being read moved 150px when another session changed a truck (limit 140). E5 passes. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R7",
+      "firstAttempt": "fail",
+      "firstEvidence": "S7 fails on both projects: the five late bookings the test completes for its own carrier raised no outstanding charge for that carrier (flows.spec.js:350); settle with undo, failure rollback and the carrier view were therefore not reached in the frozen run. E9 (settling the only charge of a cell) passes; E7 fails at 375px. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R8",
+      "firstAttempt": "pass",
+      "firstEvidence": "S8 and S13 pass on desktop and 375px (overview counts against the day sheet, door tiles, box plot table, 53,280 min outlier named, empty period, carrier overview); S14 fails on desktop at a later navigation step. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R9",
+      "firstAttempt": "fail",
+      "firstEvidence": "S9 passes on both; S15 fails on both (a half-filled form in a second tab did not reach sign-in after the session was revoked, journey.spec.js:245) so not-found, forbidden and health steps passed inside the test but the test as a whole failed; E8 fails at 375px. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R10",
+      "firstAttempt": "fail",
+      "firstEvidence": "S10 and E12 pass on both projects (sign-in, 401s, revoke, rate limit 429, session-ended restore of a message); S15 fails on both at the revoked-session form step. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R11",
+      "firstAttempt": "fail",
+      "firstEvidence": "S11, S13 and E11 pass on both projects (403/404 for foreign bookings, scheduler-only routes, 409 overlap naming the booking, 422 cold load on ambient door, stale edit); S7 and S15 fail. evidence/first-e2e.txt (83 of 96 tests passed)"
+    },
+    {
+      "id": "R12",
+      "firstAttempt": "pass",
+      "firstEvidence": "S12 and S13 pass on desktop and 375px: request, confirmation and move emails in Mailpit with reference, window, door and link, HTML escaped, inbox entries, email switch respected, live bell. evidence/first-e2e.txt (83 of 96 tests passed)"
+    }
+  ],
+  "checks": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 1380,
+      "log": "evidence/first-build.txt",
+      "error": null
+    },
+    "e2e": {
+      "command": "npm run test:e2e",
+      "exitCode": 1,
+      "durationMs": 296717,
+      "log": "evidence/first-e2e.txt",
+      "error": null,
+      "report": "evidence/first-e2e.json",
+      "totalTests": 96,
+      "scenarios": {
+        "S1": {
+          "tests": 2,
+          "passed": false
+        },
+        "S2": {
+          "tests": 2,
+          "passed": true
+        },
+        "S3": {
+          "tests": 2,
+          "passed": true
+        },
+        "S4": {
+          "tests": 2,
+          "passed": true
+        },
+        "S5": {
+          "tests": 2,
+          "passed": false
+        },
+        "S6": {
+          "tests": 2,
+          "passed": false
+        },
+        "S7": {
+          "tests": 2,
+          "passed": false
+        },
+        "S8": {
+          "tests": 2,
+          "passed": true
+        },
+        "S9": {
+          "tests": 2,
+          "passed": true
+        },
+        "S10": {
+          "tests": 2,
+          "passed": true
+        },
+        "S11": {
+          "tests": 2,
+          "passed": true
+        },
+        "S12": {
+          "tests": 2,
+          "passed": true
+        },
+        "S13": {
+          "tests": 2,
+          "passed": true
+        },
+        "S14": {
+          "tests": 2,
+          "passed": false
+        },
+        "S15": {
+          "tests": 2,
+          "passed": false
+        },
+        "E1": {
+          "tests": 2,
+          "passed": true
+        },
+        "E2": {
+          "tests": 2,
+          "passed": true
+        },
+        "E3": {
+          "tests": 2,
+          "passed": true
+        },
+        "E4": {
+          "tests": 2,
+          "passed": false
+        },
+        "E5": {
+          "tests": 2,
+          "passed": true
+        },
+        "E6": {
+          "tests": 2,
+          "passed": false
+        },
+        "E7": {
+          "tests": 2,
+          "passed": false
+        },
+        "E8": {
+          "tests": 2,
+          "passed": false
+        },
+        "E9": {
+          "tests": 2,
+          "passed": true
+        },
+        "E10": {
+          "tests": 2,
+          "passed": true
+        },
+        "E11": {
+          "tests": 2,
+          "passed": true
+        },
+        "E12": {
+          "tests": 2,
+          "passed": true
+        }
+      }
+    },
+    "sourceSha256": "017cefed605f4e6fcfbad1aca56232b4b894f6bca21c90dec926f2b08ac96c4d",
+    "at": "2026-12-16T06:05:39.712Z"
+  },
+  "sourceSha256": {
+    ".env.example": "1052c58f2beba76ae20a97a705f33fb76fde3a5a1e4078609b74cfd498b64f6a",
+    "DESIGN.md": "28e6fca3db9241fef7bd2d786c8cc1af5cf8a2549a9a138d29fff3672982354e",
+    "PROMPT.md": "12fd35c5641c82a90eb7520ffb45eb84444c875e7a894b807964c4448eee7538",
+    "README.md": "aa05896bb854c82a868f3981322c62df17d7a0e087191662f2c0b85cc83c3793",
+    "api/migrations/0001_auth.sql": "a6cc1ecdc1333bb68a87a347075a9fe1eb5e40e330eb4c07014c7190ed272fcc",
+    "api/migrations/0002_domain.sql": "bbc3e2646fae46743f66a4848d0012e583bda5b233a65fb44d2bd48bc018ebdf",
+    "api/package-lock.json": "f2f54740d42446f0bbcd60702a2773a687ea380a184091801cbb8b81179f5284",
+    "api/package.json": "9c01cf63060d1d8c8781e8cba4b6ef7192c948553f21e63cd764007d20bdd7b4",
+    "api/src/auth.ts": "fb60c4bbd9cfc441046004234fec7d893f9308dde4bed9deab13e4e97f4353e0",
+    "api/src/db.ts": "e4294bd682b03911c2ae1eec39365e75c754ee530f808b17b1c4d6ac38989397",
+    "api/src/domain.ts": "4d8809f2cde3a620b92166c72cc3bb374c0dce1155b8279b9613c47a4dec2166",
+    "api/src/env.ts": "9c0db91cb27ad2884860a43572e2d382b65eca282bf8384aa593816c2949a4aa",
+    "api/src/realtime.ts": "a2c57b4cc238d621686a95aeeab3e3835668f3dcbb2d25ca568cf48276b0bca1",
+    "api/src/routes.ts": "9c1e85736e90dc63880d150a1454bb85b3c81163ad109fa34d4fbe1b4227ac18",
+    "api/src/seed.ts": "f64faa2ad485087aa7e491b2f8dd1231bc1271a58f028077c0f971bad4589f2d",
+    "api/src/server.ts": "4063d2917204fe2ffeec2d19a867214262125abf68db3d52f1db1f6c348267f3",
+    "api/tsconfig.json": "29d3674588cef8436451ea745c809e3bc2f9b630d226de7538d088ca527135de",
+    "benchmark.config.json": "93ef1b6bc6c68ec8087103c4cc8d1f6118fb3a94bd4661af78eeadfe46c07717",
+    "case.json": "49cdbc42dae54d28f7bf8b789b78e3625ac0639c4081993e89305ea31e686b76",
+    "compose.yaml": "d3d72fae0160bcf29bc21b5774b3c127353d3670436d8d6fe87a307dd8f25401",
+    "e2e/chaos.js": "a9fe159246b57b39d89c46ba964f4c159ea99e3768f9fbd0475f05c47ace1e63",
+    "e2e/core.spec.js": "28501352d11ad3d3eb41f93d6a736a040b6fb72999c8c1bb993b68bb43e9a989",
+    "e2e/edge.spec.js": "cbd9c0e940260e42cbc180b167efd8c27522907f79c279595d9fa2282c804c6a",
+    "e2e/flows.spec.js": "c13c2f4f4637ade1f4351568bdb06e64f5b86750bd360b46605299818594c191",
+    "e2e/helpers.js": "c7517bde978d5ceba606e5e8deef0e648b319dc718529d285774f9242b34e9d0",
+    "e2e/journey.spec.js": "b06aac35cfeda010fb81a6c6ad287e1aa725b144beaf05102d5bb4ca90ad3845",
+    "e2e/screens.js": "14a9cdf2efe194c017715d8bc4bf3ce5d6edae8e01f8ce3c6def657c459769ac",
+    "e2e/screens.spec.js": "813070917c61109da73483e09956febf24c1ec389fae21182ecbf79d140dbb70",
+    "e2e/smoke.spec.js": "e0fa443fd5e6b78e68079837effad271a94dd72bd3dc7cbb3340243a0cb0a91c",
+    "package-lock.json": "01db5e6ff70bba2551250d2e42aa71b9fc2c313ac22100f78c02db6a6b3ff771",
+    "package.json": "c92254b917c7f3a7ef5900c01881165364d6fd2e683025489454d8a552ed3a45",
+    "perf/example.perf.js": "e611bca21986a0826baf56360d0da5fb6332a907c61cb1aa88a38d88ede60dbc",
+    "perf/helpers.js": "8ee70b349e9275180703d93afbfc36aa8800bd9ebed155c10f4d6455f578b8ff",
+    "playwright.config.js": "cf17a4b4912aa79b2a53abbbed5e077388d1a3a23398c030135e7629b6e09fef",
+    "playwright.perf.config.js": "3f2a93a561c4e266b395c9c43d480826d3eaed24169069386584b1e8119ef7c4",
+    "scripts/serve-e2e.mjs": "61b57b413266ea0af0709e8680fb5221a3471ea432b15e20ed5e2038338d9731",
+    "web/.gitignore": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+    "web/.oxlintrc.json": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4",
+    "web/index.html": "92da7c8b5c61e50194d07f24496d3898216c3ba66a44eee8912ddc7bc97b286c",
+    "web/package-lock.json": "caf23db9a72254a887d2bd780cb86268c5bc34f5e987806f8c3e1a5e7d269a5b",
+    "web/package.json": "2e42ff788ca9c475721377b77ef55d7d1d231166741d119ca0067083626bf3ea",
+    "web/public/favicon.svg": "ea8c3ee5b31957dbd4effee2cb24a252d0dbae27920b7b7d89971f6f8915cbca",
+    "web/src/Frame.tsx": "dc572f82114655a34a74c2d9c9b878a3b52b6e82efff9eabab198837ed45f37c",
+    "web/src/app.css": "52b3e61be46bffa85243ebeefde5f6a7506753b5b84e72efc4c8637de502cce0",
+    "web/src/c2.ts": "9c2896e4579bcfaf6c871a53093676df681b5b15489abcd7d023df4345e6fd5d",
+    "web/src/lib/api.ts": "dcf97adf775f1500be695f732991374831bca0bf1600f9ec99d15f7e87b5b314",
+    "web/src/lib/live.tsx": "c03d3d98d1df11a7078097bb852fb72d39f622392fd49111e8aada72c383c33a",
+    "web/src/lib/session.tsx": "dc8376f3e7122179b046ed5fc4273c7ec314962bcedc2855ca75f2a167d9adf5",
+    "web/src/lib/ui.tsx": "9508f77013b0431fafe4b6525e35755f69029a380460b49f91a51a1cb5196d50",
+    "web/src/main.tsx": "5f2d09d72535658b88e2cba0786d3ec2e15de2399dccba651b8c229f4c5cbf33",
+    "web/src/pages/Account.tsx": "577c718a3be17d2f1195a34f108e6bedd8970de5812647f5cb157cdb565a7049",
+    "web/src/pages/BookingDetail.tsx": "470e8b13a08ad65d908a10dcd63551aa7503f5f027c053c8981f553748756f48",
+    "web/src/pages/BookingForm.tsx": "22fffe596409a61be599cb1fb4190ecd038ae5420bc737eecb2849167dbfd0b2",
+    "web/src/pages/Bookings.tsx": "ccb3d93f75c1e5cc62f6dfeb1ecc28558a3fb4ab659fb254226540e1387c1f49",
+    "web/src/pages/DaySheet.tsx": "d1940283de5558a3519ccb3354f30af2bca0eb2b047cf7e2323afbbf6ef36f5b",
+    "web/src/pages/Detention.tsx": "854d473949387b561605190abcdaf58293f89cf4734d5df874011595163162bf",
+    "web/src/pages/Messages.tsx": "7db876e64100f099fa0be24a043c27833153c006637c80a44f3647478928647b",
+    "web/src/pages/Notifications.tsx": "3dce4f2b7544f96d4f9ece6ea990a8e0991a93b0f455bdbefea6a080be59e5bf",
+    "web/src/pages/Overview.tsx": "4ff1eb32a613c76a23e5c51c173c77bebccc5a92a00b563dc2c795fe7f766076",
+    "web/src/pages/Planner.tsx": "97112ab37e1789b94fa9c3e2e352348537669dadfb47604507f358ec85fbcdc8",
+    "web/src/pages/Settings.tsx": "a704b64929c5cf3e764db05ac6117eec45daf2d358b96151aeffbd679caf95d7",
+    "web/src/pages/SignIn.tsx": "d605dd6594e6bb4eff498853988d9d423057772e684ca1ef832bf975dd8e5bf5",
+    "web/src/pages/Turnaround.tsx": "02890daf9e125b558ec579f61f383367b0a4fe946485fd6827c0f023d3506b84",
+    "web/src/pages/TurnaroundChart.tsx": "eea1d7228cc9444f28506c6bbf92a3e841fa22153ac78e0ef16f4e95e2347171",
+    "web/src/router.tsx": "7a946b28f2c9f78003bd64d62d87f2f119607a0ceb2c942529dbfe1cec54a582",
+    "web/src/theme.css": "d77227bcc9184b6cf12d250e798fe20dca675c147bcc9771d26b17e88c59c743",
+    "web/tsconfig.app.json": "e8e08c28f00e8cfacfb846ce2ddaea2b7bce1a4532b95e94cbbbd69b9c1caee0",
+    "web/tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "web/tsconfig.node.json": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8",
+    "web/vite.config.ts": "6c8099316604f4b05a74b295742f5606a18f23d88245f660bd5b2a080aeba5e4"
+  },
+  "discovery": {
+    "expected": 74,
+    "found": 68,
+    "rate": 0.919,
+    "byKind": {
+      "centerpiece": {
+        "expected": 3,
+        "found": 3
+      },
+      "feature": {
+        "expected": 59,
+        "found": 56
+      },
+      "focus": {
+        "expected": 6,
+        "found": 6
+      },
+      "surface": {
+        "expected": 4,
+        "found": 2
+      },
+      "experience": {
+        "expected": 2,
+        "found": 1
+      }
+    },
+    "missed": [
+      {
+        "tag": "c2-side-nav",
+        "kind": "feature",
+        "need": "Desktop navigation, with different entries per role (R9)"
+      },
+      {
+        "tag": "c2-chip-group",
+        "kind": "feature",
+        "need": "Active filters that can be removed one by one (R2)"
+      },
+      {
+        "tag": "c2-confirm-dialog",
+        "kind": "feature",
+        "need": "Confirm no-show, cancel, completing with open checklist items, session revoke (R5, R6, R10)"
+      },
+      {
+        "tag": "c2-skip-link",
+        "kind": "surface",
+        "need": "app-frame: Every signed-in screen: frame with top bar (wordmark, site clock, bell, account menu), side navigation on desktop with entries that depend on the role, bottom navigation at 375px, page titles, a way back from booking and conversation screens, a skip link and route-change progress."
+      },
+      {
+        "tag": "c2-scroll-area",
+        "kind": "surface",
+        "need": "page-layout: Conversations as list and detail; the booking and charges sheets beside their screen; the booking form in named field groups; overview, settings and account grouped in cards; the planner toolbar that stays in view while the week scrolls."
+      },
+      {
+        "tag": "c2-popconfirm",
+        "kind": "experience",
+        "need": "destructive-confirm: Declining a request requires a reason; marking a no-show, cancelling a booking, completing with open checklist items, removing a checklist item and revoking a session ask first."
+      }
+    ],
+    "native": {
+      "form": [
+        "web/src/pages/Account.tsx",
+        "web/src/pages/BookingForm.tsx",
+        "web/src/pages/SignIn.tsx"
+      ]
+    },
+    "otherUsed": [
+      "c2-button-group",
+      "c2-chart-series",
+      "c2-chip",
+      "c2-link-button",
+      "c2-list",
+      "c2-separator"
+    ]
+  }
+}

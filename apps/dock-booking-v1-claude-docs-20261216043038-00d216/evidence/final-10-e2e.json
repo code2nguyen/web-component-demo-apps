@@ -1,0 +1,3531 @@
+{
+  "config": {
+    "argv": [
+      "/Users/thaivinhnguyen/.nvm/versions/node/v24.24.0/bin/node",
+      "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/node_modules/.bin/playwright",
+      "test",
+      "--workers=1"
+    ],
+    "configFile": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/playwright.config.js",
+    "rootDir": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/evidence/final-10-e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run serve:e2e",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true,
+      "timeout": 180000
+    }
+  },
+  "suites": [
+    {
+      "title": "core.spec.js",
+      "file": "core.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1 scheduler creates a booking in the rich form and edits it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:01:26.343Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-996d08e4a445b887e47e",
+          "file": "core.spec.js",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "S2 bookings grid searches, filters, sorts and pages from the URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8909,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:01:30.004Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-ad85707d107e781d76f5",
+          "file": "core.spec.js",
+          "line": 82,
+          "column": 1
+        },
+        {
+          "title": "S5 booking page: confirm, decline, checklist, gate actions, history, stale edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10888,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:01:38.919Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-ea9e4fc7932135c9e20d",
+          "file": "core.spec.js",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "title": "S9 every screen has its URL, frame, settings apply and persist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28124,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:01:49.811Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-04ebf10ee5ba971872ad",
+          "file": "core.spec.js",
+          "line": 215,
+          "column": 1
+        },
+        {
+          "title": "S10 sign-in, session, rate limit, sessions and password change",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3498,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:02:17.939Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-7815982a79e27d676f92",
+          "file": "core.spec.js",
+          "line": 282,
+          "column": 1
+        },
+        {
+          "title": "S11 the server enforces roles and company scope",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4957,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:02:21.442Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-06298ea0af654a4bb834",
+          "file": "core.spec.js",
+          "line": 323,
+          "column": 1
+        },
+        {
+          "title": "S12 emails and inbox entries follow booking events and email choices",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:02:26.404Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-ddec165e67a3230bfb3a",
+          "file": "core.spec.js",
+          "line": 367,
+          "column": 1
+        },
+        {
+          "title": "S1 scheduler creates a booking in the rich form and edits it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3631,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:23.509Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-da04e3bddbde51616a27",
+          "file": "core.spec.js",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "S2 bookings grid searches, filters, sorts and pages from the URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9443,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:27.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-2a25158065fea75af08d",
+          "file": "core.spec.js",
+          "line": 82,
+          "column": 1
+        },
+        {
+          "title": "S5 booking page: confirm, decline, checklist, gate actions, history, stale edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10989,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:36.697Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-df96b6d6d919607df9fc",
+          "file": "core.spec.js",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "title": "S9 every screen has its URL, frame, settings apply and persist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28053,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:47.690Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-839535a3f5a9275d8f59",
+          "file": "core.spec.js",
+          "line": 215,
+          "column": 1
+        },
+        {
+          "title": "S10 sign-in, session, rate limit, sessions and password change",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3271,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:06:15.746Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-546103bb8e0b52e3add1",
+          "file": "core.spec.js",
+          "line": 282,
+          "column": 1
+        },
+        {
+          "title": "S11 the server enforces roles and company scope",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3960,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:06:19.021Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-283573226dad3c4ebebd",
+          "file": "core.spec.js",
+          "line": 323,
+          "column": 1
+        },
+        {
+          "title": "S12 emails and inbox entries follow booking events and email choices",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4411,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:06:22.986Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43b12c68676e60ca47dc-6646e1a6aa257a93c203",
+          "file": "core.spec.js",
+          "line": 367,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "edge.spec.js",
+      "file": "edge.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E1 stale-response: typing over in-flight searches",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4594,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:02:30.803Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-eb6f1cf34aecc8cdb36d",
+          "file": "edge.spec.js",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "E2 filter-churn: the last combination wins before and after reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2076,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:02:35.401Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-faff181508b1086fc6f7",
+          "file": "edge.spec.js",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "E3 switch-during-load: a late answer never lands in another view",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5272,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:02:37.481Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-4d7325eaf108aee05106",
+          "file": "edge.spec.js",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "E4 edit-while-refresh: draft, focus and place survive live updates",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:02:42.760Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-b4a3b6aa4a100fb57080",
+          "file": "edge.spec.js",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "E5 rapid-repeat: double submits write once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3432,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:02:44.922Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-2cc7f9bf1105d1b25dcd",
+          "file": "edge.spec.js",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "E6 slow-network: skeletons at once, optimistic message, nothing jumps",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26418,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:02:48.358Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-48df76d3983ff46765de",
+          "file": "edge.spec.js",
+          "line": 194,
+          "column": 1
+        },
+        {
+          "title": "E7 server-error: move, send and settle fail once, then retry applies once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3757,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:03:14.782Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-fca342a13d057800d5d6",
+          "file": "edge.spec.js",
+          "line": 226,
+          "column": 1
+        },
+        {
+          "title": "E8 back-forward: filters, door, week, sheet and day come back from the URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3891,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:03:18.547Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-49f3826bdfc53a7ee48a",
+          "file": "edge.spec.js",
+          "line": 269,
+          "column": 1
+        },
+        {
+          "title": "E9 empty-and-boundary: nothing found, single result, limits, midnight, last charge",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:03:22.445Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-19ebebc701407c13bf7a",
+          "file": "edge.spec.js",
+          "line": 316,
+          "column": 1
+        },
+        {
+          "title": "E10 resize-overflow: long values stay readable, overlays survive a resize",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4752,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:03:29.858Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-74069d26c671b3394fb5",
+          "file": "edge.spec.js",
+          "line": 373,
+          "column": 1
+        },
+        {
+          "title": "E11 concurrent-edit: the second writer is refused and told who was first",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3761,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:03:34.615Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-63bdcf525d32b069160e",
+          "file": "edge.spec.js",
+          "line": 416,
+          "column": 1
+        },
+        {
+          "title": "E12 session-expired: the message survives signing in again and is sent once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1559,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:03:38.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-a13c3dd6c2c271fad721",
+          "file": "edge.spec.js",
+          "line": 456,
+          "column": 1
+        },
+        {
+          "title": "E1 stale-response: typing over in-flight searches",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4580,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:06:27.416Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-e589ec277a445e68edaf",
+          "file": "edge.spec.js",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "E2 filter-churn: the last combination wins before and after reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2084,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:06:32.002Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-a10fdbcdfd16daf4ef7f",
+          "file": "edge.spec.js",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "E3 switch-during-load: a late answer never lands in another view",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5235,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:06:34.091Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-bb9b9c0c71cc1ba73bb5",
+          "file": "edge.spec.js",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "E4 edit-while-refresh: draft, focus and place survive live updates",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2221,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:06:39.331Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-5fb14a9d3f5df5432f29",
+          "file": "edge.spec.js",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "E5 rapid-repeat: double submits write once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3500,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:06:41.557Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-3b9c6dd954a0eee9df46",
+          "file": "edge.spec.js",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "E6 slow-network: skeletons at once, optimistic message, nothing jumps",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:06:45.061Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-42bdd6f061bb8cdbec2b",
+          "file": "edge.spec.js",
+          "line": 194,
+          "column": 1
+        },
+        {
+          "title": "E7 server-error: move, send and settle fail once, then retry applies once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:07:11.424Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-a8d791ed311911649cd6",
+          "file": "edge.spec.js",
+          "line": 226,
+          "column": 1
+        },
+        {
+          "title": "E8 back-forward: filters, door, week, sheet and day come back from the URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3826,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:07:15.129Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-350ac2dfa9a37e9d9b83",
+          "file": "edge.spec.js",
+          "line": 269,
+          "column": 1
+        },
+        {
+          "title": "E9 empty-and-boundary: nothing found, single result, limits, midnight, last charge",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7226,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:07:18.959Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-6fdca708672daab3b07e",
+          "file": "edge.spec.js",
+          "line": 316,
+          "column": 1
+        },
+        {
+          "title": "E10 resize-overflow: long values stay readable, overlays survive a resize",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4668,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:07:26.189Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-d68070c97ac17c55a877",
+          "file": "edge.spec.js",
+          "line": 373,
+          "column": 1
+        },
+        {
+          "title": "E11 concurrent-edit: the second writer is refused and told who was first",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3744,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:07:30.862Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-2111d54dff7b1409449c",
+          "file": "edge.spec.js",
+          "line": 416,
+          "column": 1
+        },
+        {
+          "title": "E12 session-expired: the message survives signing in again and is sent once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1557,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:07:34.609Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a282b9cd442c0b7559d9-0670891bdd5b79e26ecb",
+          "file": "edge.spec.js",
+          "line": 456,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "flows.spec.js",
+      "file": "flows.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S3 planner: draw, drag, undo, resize, keyboard move, conflicts, sheet, live, phone",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7411,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:03:39.950Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50593df043d465c1094d-eea6a931b8b6c01c8c58",
+          "file": "flows.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "S4 messages: live conversation, paging, retry, lost connection, event line",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15990,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:03:47.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50593df043d465c1094d-fa4e5d5990f9fe8e239e",
+          "file": "flows.spec.js",
+          "line": 133,
+          "column": 1
+        },
+        {
+          "title": "S6 day sheet at the gate: strip, reference, one-tap stages, no-show, live refresh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5722,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:03.361Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50593df043d465c1094d-a325be42c7f522b5a72f",
+          "file": "flows.spec.js",
+          "line": 223,
+          "column": 1
+        },
+        {
+          "title": "S7 detention: totals add up, settle with undo, failure, new charge, carrier view",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16318,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Set {\u001b[39m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m- }\u001b[39m\n\u001b[31m+ Set {}\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Set {\u001b[39m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m- }\u001b[39m\n\u001b[31m+ Set {}\u001b[39m\n    at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js:406:47",
+                    "location": {
+                      "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js",
+                      "column": 47,
+                      "line": 406
+                    },
+                    "snippet": "  404 |   const zofia = await newPerson(browser, testInfo, 'zofia', '/detention')\n  405 |   const hers = (await get(zofia.page, '/detention')).rows\n> 406 |   expect(new Set(hers.map(c => c.carrierId))).toEqual(new Set([1]))\n      |                                               ^\n  407 |   await expect(zofia.page.locator('c2-table.aging').getByText('Kowalczyk Chłodnie Sp. z o.o.').first()).toBeVisible()\n  408 |   await expect(zofia.page.locator('c2-table.aging').getByText('Noordzee').first()).toHaveCount(0)\n  409 |   expect((await post(zofia.page, '/detention/settle', { ids: [hers[0].id] })).status()).toBe(403)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js",
+                        "column": 47,
+                        "line": 406
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Set {\u001b[39m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m- }\u001b[39m\n\u001b[31m+ Set {}\u001b[39m\n\n  404 |   const zofia = await newPerson(browser, testInfo, 'zofia', '/detention')\n  405 |   const hers = (await get(zofia.page, '/detention')).rows\n> 406 |   expect(new Set(hers.map(c => c.carrierId))).toEqual(new Set([1]))\n      |                                               ^\n  407 |   await expect(zofia.page.locator('c2-table.aging').getByText('Kowalczyk Chłodnie Sp. z o.o.').first()).toBeVisible()\n  408 |   await expect(zofia.page.locator('c2-table.aging').getByText('Noordzee').first()).toHaveCount(0)\n  409 |   expect((await post(zofia.page, '/detention/settle', { ids: [hers[0].id] })).status()).toBe(403)\n    at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js:406:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:09.086Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/test-results/flows-S7-detention-totals--7ee9c-ure-new-charge-carrier-view-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js",
+                    "column": 47,
+                    "line": 406
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "50593df043d465c1094d-d8cb67d519e20e207035",
+          "file": "flows.spec.js",
+          "line": 320,
+          "column": 1
+        },
+        {
+          "title": "S8 overview and turnaround: counts, door tiles, box plot, outlier, empty period",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5244,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:25.603Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50593df043d465c1094d-1113eecd1f36247f2971",
+          "file": "flows.spec.js",
+          "line": 417,
+          "column": 1
+        },
+        {
+          "title": "S3 planner: draw, drag, undo, resize, keyboard move, conflicts, sheet, live, phone",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7214,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:07:36.177Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50593df043d465c1094d-466db3a8b1b157bf5e26",
+          "file": "flows.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "S4 messages: live conversation, paging, retry, lost connection, event line",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:07:43.396Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50593df043d465c1094d-3fd8c047ff576fcddfb8",
+          "file": "flows.spec.js",
+          "line": 133,
+          "column": 1
+        },
+        {
+          "title": "S6 day sheet at the gate: strip, reference, one-tap stages, no-show, live refresh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:07:59.409Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50593df043d465c1094d-174f929dbf5b915e9fe2",
+          "file": "flows.spec.js",
+          "line": 223,
+          "column": 1
+        },
+        {
+          "title": "S7 detention: totals add up, settle with undo, failure, new charge, carrier view",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16447,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Set {\u001b[39m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m- }\u001b[39m\n\u001b[31m+ Set {}\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Set {\u001b[39m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m- }\u001b[39m\n\u001b[31m+ Set {}\u001b[39m\n    at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js:406:47",
+                    "location": {
+                      "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js",
+                      "column": 47,
+                      "line": 406
+                    },
+                    "snippet": "  404 |   const zofia = await newPerson(browser, testInfo, 'zofia', '/detention')\n  405 |   const hers = (await get(zofia.page, '/detention')).rows\n> 406 |   expect(new Set(hers.map(c => c.carrierId))).toEqual(new Set([1]))\n      |                                               ^\n  407 |   await expect(zofia.page.locator('c2-table.aging').getByText('Kowalczyk Chłodnie Sp. z o.o.').first()).toBeVisible()\n  408 |   await expect(zofia.page.locator('c2-table.aging').getByText('Noordzee').first()).toHaveCount(0)\n  409 |   expect((await post(zofia.page, '/detention/settle', { ids: [hers[0].id] })).status()).toBe(403)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js",
+                        "column": 47,
+                        "line": 406
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Set {\u001b[39m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m- }\u001b[39m\n\u001b[31m+ Set {}\u001b[39m\n\n  404 |   const zofia = await newPerson(browser, testInfo, 'zofia', '/detention')\n  405 |   const hers = (await get(zofia.page, '/detention')).rows\n> 406 |   expect(new Set(hers.map(c => c.carrierId))).toEqual(new Set([1]))\n      |                                               ^\n  407 |   await expect(zofia.page.locator('c2-table.aging').getByText('Kowalczyk Chłodnie Sp. z o.o.').first()).toBeVisible()\n  408 |   await expect(zofia.page.locator('c2-table.aging').getByText('Noordzee').first()).toHaveCount(0)\n  409 |   expect((await post(zofia.page, '/detention/settle', { ids: [hers[0].id] })).status()).toBe(403)\n    at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js:406:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:05.086Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/test-results/flows-S7-detention-totals--7ee9c-ure-new-charge-carrier-view-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/flows.spec.js",
+                    "column": 47,
+                    "line": 406
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "50593df043d465c1094d-18f30ed7237b3dd80875",
+          "file": "flows.spec.js",
+          "line": 320,
+          "column": 1
+        },
+        {
+          "title": "S8 overview and turnaround: counts, door tiles, box plot, outlier, empty period",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:21.725Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50593df043d465c1094d-03c3453ba17298be345f",
+          "file": "flows.spec.js",
+          "line": 417,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "journey.spec.js",
+      "file": "journey.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S13 a booking travels from request to completed across carrier, scheduler and gate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1364,
+                  "error": {
+                    "message": "TypeError: Cannot read properties of undefined (reading '0')",
+                    "stack": "TypeError: Cannot read properties of undefined (reading '0')\n    at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js:24:85",
+                    "location": {
+                      "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js",
+                      "column": 85,
+                      "line": 24
+                    },
+                    "snippet": "  22 |   let start = new Date(Math.ceil((Date.now() + 2 * 3600000) / 1800000) * 1800000 + (phone ? 4 * 3600000 : 0))\n  23 |   const desk = await newPerson(browser, testInfo, 'kwame', '/overview')\n> 24 |   const frozen = (await get(desk.page, '/bookings?loadType=frozen&pageSize=1')).rows[0]\n     |                                                                                     ^\n  25 |   for (let tries = 0; tries < 16; tries++) {\n  26 |     const from = new Date(start.getTime() + 1800000), to = new Date(start.getTime() + 120 * 60000)\n  27 |     if ((await get(desk.page, `/bookings/${frozen.id}/free-doors?startAt=${from.toISOString()}&endAt=${to.toISOString()}`)).doors.some(d => d <= 4)) break"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js",
+                        "column": 85,
+                        "line": 24
+                      },
+                      "message": "TypeError: Cannot read properties of undefined (reading '0')\n\n  22 |   let start = new Date(Math.ceil((Date.now() + 2 * 3600000) / 1800000) * 1800000 + (phone ? 4 * 3600000 : 0))\n  23 |   const desk = await newPerson(browser, testInfo, 'kwame', '/overview')\n> 24 |   const frozen = (await get(desk.page, '/bookings?loadType=frozen&pageSize=1')).rows[0]\n     |                                                                                     ^\n  25 |   for (let tries = 0; tries < 16; tries++) {\n  26 |     const from = new Date(start.getTime() + 1800000), to = new Date(start.getTime() + 120 * 60000)\n  27 |     if ((await get(desk.page, `/bookings/${frozen.id}/free-doors?startAt=${from.toISOString()}&endAt=${to.toISOString()}`)).doors.some(d => d <= 4)) break\n    at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js:24:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:30.973Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/test-results/journey-S13-a-booking-trav-9361a--carrier-scheduler-and-gate-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js",
+                    "column": 85,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "33c61cd1f2a4400db853-df6ed70ba25a99b6282b",
+          "file": "journey.spec.js",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "S14 a newcomer with no records is guided to the first booking",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10429,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:32.517Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33c61cd1f2a4400db853-fe429a19999fa9934085",
+          "file": "journey.spec.js",
+          "line": 159,
+          "column": 1
+        },
+        {
+          "title": "S15 system pages: not found, forbidden, session ended, server unreachable, health",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8905,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:43.044Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33c61cd1f2a4400db853-605106efd57daa1c76c9",
+          "file": "journey.spec.js",
+          "line": 219,
+          "column": 1
+        },
+        {
+          "title": "S13 a booking travels from request to completed across carrier, scheduler and gate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1392,
+                  "error": {
+                    "message": "TypeError: Cannot read properties of undefined (reading '0')",
+                    "stack": "TypeError: Cannot read properties of undefined (reading '0')\n    at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js:24:85",
+                    "location": {
+                      "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js",
+                      "column": 85,
+                      "line": 24
+                    },
+                    "snippet": "  22 |   let start = new Date(Math.ceil((Date.now() + 2 * 3600000) / 1800000) * 1800000 + (phone ? 4 * 3600000 : 0))\n  23 |   const desk = await newPerson(browser, testInfo, 'kwame', '/overview')\n> 24 |   const frozen = (await get(desk.page, '/bookings?loadType=frozen&pageSize=1')).rows[0]\n     |                                                                                     ^\n  25 |   for (let tries = 0; tries < 16; tries++) {\n  26 |     const from = new Date(start.getTime() + 1800000), to = new Date(start.getTime() + 120 * 60000)\n  27 |     if ((await get(desk.page, `/bookings/${frozen.id}/free-doors?startAt=${from.toISOString()}&endAt=${to.toISOString()}`)).doors.some(d => d <= 4)) break"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js",
+                        "column": 85,
+                        "line": 24
+                      },
+                      "message": "TypeError: Cannot read properties of undefined (reading '0')\n\n  22 |   let start = new Date(Math.ceil((Date.now() + 2 * 3600000) / 1800000) * 1800000 + (phone ? 4 * 3600000 : 0))\n  23 |   const desk = await newPerson(browser, testInfo, 'kwame', '/overview')\n> 24 |   const frozen = (await get(desk.page, '/bookings?loadType=frozen&pageSize=1')).rows[0]\n     |                                                                                     ^\n  25 |   for (let tries = 0; tries < 16; tries++) {\n  26 |     const from = new Date(start.getTime() + 1800000), to = new Date(start.getTime() + 120 * 60000)\n  27 |     if ((await get(desk.page, `/bookings/${frozen.id}/free-doors?startAt=${from.toISOString()}&endAt=${to.toISOString()}`)).doors.some(d => d <= 4)) break\n    at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js:24:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:27.137Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/test-results/journey-S13-a-booking-trav-9361a--carrier-scheduler-and-gate-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/e2e/journey.spec.js",
+                    "column": 85,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "33c61cd1f2a4400db853-bc24c0ddc774edfb8016",
+          "file": "journey.spec.js",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "S14 a newcomer with no records is guided to the first booking",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2059,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:28.717Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33c61cd1f2a4400db853-2a75870514bf7b43334b",
+          "file": "journey.spec.js",
+          "line": 159,
+          "column": 1
+        },
+        {
+          "title": "S15 system pages: not found, forbidden, session ended, server unreachable, health",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9014,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:30.867Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33c61cd1f2a4400db853-5b525712866945cbd1e1",
+          "file": "journey.spec.js",
+          "line": 219,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "screens.spec.js",
+      "file": "screens.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "screen sign-in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:51.959Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-fb7bd489be3777c285c2",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen overview",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1634,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:52.645Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-1c1c16ad8dbae39719f6",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen planner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2257,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:54.283Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-dede5f04ae267554c63d",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen booking-sheet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1555,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:56.544Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-921ad5de03c34ffe254d",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen day-sheet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:58.101Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-0f8b587843578b8b7a49",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen bookings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:04:59.811Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-ff918c678d0fc2538183",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen booking-new",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1647,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:01.511Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-13c620445887972dc6ba",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen booking-detail",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1668,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:03.160Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-a9b484520fba23efb7e2",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen decline-dialog",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1705,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:04.830Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-8f43ad5eb40432ec1fa8",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen booking-edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1684,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:06.537Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-a8df5ea7361a3ccc67f4",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen messages",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1702,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:08.223Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-9cdeb8c077d4e3dbb1a0",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen conversation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1672,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:09.927Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-0bd84c695373210ee3ee",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen detention",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1637,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:11.602Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-1e9ad45f41fecd9c6419",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen charges-sheet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1550,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:13.242Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-970ebc25b2a9c226a367",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen turnaround",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2861,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:14.795Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-e74c16c85475d579ee61",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen notifications",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1664,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:17.659Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-37c4bc8bf68012ade13f",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:19.327Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-29439e37aeaf85293fcf",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen account",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1666,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:20.975Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-61bfc006fe3d5266c9d1",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen sign-in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 669,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:39.894Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-8e458ea48aa9df3fb2a2",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen overview",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1684,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:40.569Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-58bacd3a6489712c1c9b",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen planner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2245,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:42.259Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-861f483653ec7c0f89c5",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen booking-sheet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1538,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:44.508Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-448edfd9deea36a4f325",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen day-sheet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1696,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:46.051Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-58074b31ccb1a00b6bf2",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen bookings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1661,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:47.752Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-12f4a073086780d88df5",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen booking-new",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1636,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:49.416Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-8e64f94c6504f3b1905c",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen booking-detail",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1677,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:51.056Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-565d9f1e7681c8baad08",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen decline-dialog",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1691,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:52.739Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-4a1d0340f850c00c9e53",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen booking-edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1686,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:54.434Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-c93421f0900b77665a62",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen messages",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1669,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:56.126Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-ce5b5f89a82271176489",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen conversation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:57.800Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-e44c834fac7412601d96",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen detention",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1641,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:08:59.478Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-0db8eee1156811f51207",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen charges-sheet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1577,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:09:01.123Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-6bfd75719030f3898d91",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen turnaround",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2848,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:09:02.706Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-a9206ff02442c406308f",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen notifications",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1151,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:09:05.560Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-0f6e9ce416b217b67dc5",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1637,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:09:06.717Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-1ff716f3b5a7540d48c2",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        },
+        {
+          "title": "screen account",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1665,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:09:08.359Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-719ad65d9cc3e8d86927",
+          "file": "screens.spec.js",
+          "line": 53,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.js",
+      "file": "smoke.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:22.674Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-01104440fda7b1c41a1e",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 165,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:23.006Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-79c3413ac81989de3c3a",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 131,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:05:23.174Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-ded8b26ed024309c7763",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 326,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:09:10.062Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-aba406f741f75952fc9a",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 133,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:09:10.391Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-68318f4ba6509bec11d3",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 128,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T15:09:10.528Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-cf7e680c2db0a625eadd",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T15:01:23.124Z",
+    "duration": 467592.843,
+    "expected": 92,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

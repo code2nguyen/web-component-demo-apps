@@ -1,0 +1,17 @@
+import { chromium } from '@playwright/test'
+const b = await chromium.launch(); const page = await b.newPage()
+const out = {}
+await page.goto('http://127.0.0.1:5199/aging.html'); await page.waitForTimeout(2500)
+out.aging = await page.evaluate(() => { const el = document.querySelector('c2-aging-table'); const root = el.shadowRoot; const inner = root.querySelector('c2-pivot-table'); const r = (inner?.shadowRoot ?? root); return { rows: [...r.querySelectorAll('tr,[role=row]')].map(t => t.textContent.replace(/\s+/g, ' ').trim()), hasSortProp: 'sort' in el || 'sortModel' in el } })
+await page.goto('http://127.0.0.1:5199/pager.html'); await page.waitForTimeout(2000)
+out.pager = await page.evaluate(() => { const p = document.querySelector('c2-pagination'); return { totalItemsProp: p.totalItems, attr: p.getAttribute('total-items'), pageCount: p.pageCount, buttons: [...p.shadowRoot.querySelectorAll('button')].map(x => x.getAttribute('aria-label') + (x.disabled ? '(disabled)' : '')) } })
+await page.goto('http://127.0.0.1:5199/submit.html'); await page.waitForTimeout(2000)
+await page.locator('c2-text-field input').click(); await page.keyboard.type('x'); await page.keyboard.press('Enter')
+await page.locator('c2-password-field input').click(); await page.keyboard.type('y'); await page.keyboard.press('Enter')
+await page.locator('#g input').click(); await page.keyboard.press('Enter')
+out.submit = await page.evaluate(() => window.submits)
+await page.goto('http://127.0.0.1:5199/sheet.html'); await page.waitForTimeout(1500)
+await page.click('#o'); await page.waitForTimeout(30)
+out.sheet = await page.evaluate(() => { const all = document.getAnimations({ subtree: true }); const s = document.querySelector('c2-sheet'); const deep = []; const visit = r => { for (const e of r.querySelectorAll('*')) { const cs = getComputedStyle(e); if (cs.transitionDuration !== '0s' || cs.animationName !== 'none') deep.push(`${e.tagName}.${e.className} t=${cs.transitionProperty}/${cs.transitionDuration} a=${cs.animationName}`); if (e.shadowRoot) { deep.push(...[]); visit(e.shadowRoot) } } }; visit(s.shadowRoot ?? s); return { documentAnimations: all.length, shadowAnimations: (s.shadowRoot?.getAnimations?.() ?? []).length, open: s.open, styled: deep.slice(0, 10) } })
+console.log(JSON.stringify(out, null, 1))
+await b.close()

@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 2,
+  "trialId": "dock-booking-v1-claude-docs-20261216043038-00d216",
+  "round": 2,
+  "reviewer": {
+    "agent": "subagent c2n-product-owner",
+    "independent": true
+  },
+  "blind": {
+    "readDeveloperTests": false,
+    "note": "Acceptance tests were written from case.json alone and extended in round 2 for the app changes (footer selector, scheme control, aging table, seed-dependent references). The developer e2e/, perf/, test-results/ and evidence/ folders were not opened. Of REPORT.md the component-selection, skill/MCP and \"Correction round 1\" sections were read; ai.json improvementProposals and componentFallbacks were read to verify the c2n claims."
+  },
+  "cleanCheckout": {
+    "path": "/var/folders/bf/xntcjtqx4bl4cszggmcwz8800000gn/T/c2n-review-dock-booking-v1-claude-docs-20261216043038-00d216-f26550",
+    "commands": [
+      {
+        "command": "npm install",
+        "exitCode": 0,
+        "log": "review/round2/npm-install.log"
+      },
+      {
+        "command": "npm run dev (no .env: services, migrate, seed, API 4173, Vite 5173; /health ok; stopped after the probe)",
+        "exitCode": 0,
+        "log": "review/round2/dev.log"
+      },
+      {
+        "command": "npm run build",
+        "exitCode": 0,
+        "log": "review/round2/build.log"
+      },
+      {
+        "command": "npm run serve:e2e",
+        "exitCode": 0,
+        "log": "review/round2/serve.log"
+      },
+      {
+        "command": "cp .env.example .env && npm run migrate",
+        "exitCode": 0,
+        "log": "review/round2/env-migrate.log"
+      },
+      {
+        "command": "npm run seed:perf",
+        "exitCode": 0,
+        "log": "review/round2/seed-perf.log"
+      },
+      {
+        "command": "npm run serve:e2e (fresh standard seed for the final run)",
+        "exitCode": 0,
+        "log": "review/round2/serve-2.log"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log",
+        "review/notes/S2-desktop.json",
+        "review/notes/S2-mobile-375.json",
+        "review/screenshots/screens-desktop-bookings.png",
+        "review/screenshots/screens-mobile-375-bookings.png"
+      ],
+      "notes": "Round 2: the pager below the grid pages by clicking at desktop (numbered) and 375 (Previous/Next); the sort check now compares the grid with the API order."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R7",
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log",
+        "review/notes/S7.json",
+        "review/screenshots/screens-desktop-detention.png"
+      ],
+      "notes": "Round 2: a c2-table with 0–30 / 31–60 / 61–90 / Over 90 / Total, opening sorted by total (1,204,875.50 first), totals consistent, cell opens the charges sheet."
+    },
+    {
+      "id": "S8",
+      "requirementIds": [
+        "R8"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S9",
+      "requirementIds": [
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S10",
+      "requirementIds": [
+        "R10"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S11",
+      "requirementIds": [
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S12",
+      "requirementIds": [
+        "R12"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S13",
+      "requirementIds": [
+        "R1",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R8",
+        "R11",
+        "R12"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S14",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R4",
+        "R8",
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S15",
+      "requirementIds": [
+        "R9",
+        "R10",
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E1",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E2",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log",
+        "review/notes/E2.json"
+      ],
+      "notes": "Round 2: with today's seed confirmed + frozen + door 4 has 2 pages, so the spec clicks Next as far as the pager allows (page 2) and asserts the reset to page 1 and the final state before and after reload."
+    },
+    {
+      "id": "E3",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E4",
+      "requirementIds": [
+        "R4",
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E5",
+      "requirementIds": [
+        "R1",
+        "R5",
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E6",
+      "requirementIds": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E7",
+      "requirementIds": [
+        "R3",
+        "R4",
+        "R7"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E8",
+      "requirementIds": [
+        "R2",
+        "R3",
+        "R6",
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E9",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R3",
+        "R7"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E10",
+      "requirementIds": [
+        "R3",
+        "R4",
+        "R9"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E11",
+      "requirementIds": [
+        "R3",
+        "R5",
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E12",
+      "requirementIds": [
+        "R4",
+        "R10"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/acceptance-run.log"
+      ],
+      "notes": ""
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R2",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": "Paging, search, filters, sort and URL state pass (S2, E1, E2)."
+    },
+    {
+      "id": "R3",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R4",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R5",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R6",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R7",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": "Age columns 0–30 / 31–60 / 61–90 / over 90 and the default order by total now match the case (S7)."
+    },
+    {
+      "id": "R8",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R9",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R10",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R11",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R12",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": ""
+    }
+  ],
+  "baseline": [
+    {
+      "item": "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "result": "pass",
+      "evidence": [
+        "review/round2/serve.log",
+        "review/round2/dev.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "result": "pass",
+      "evidence": [
+        "review/round2/serve.log",
+        "review/round2/seed-perf.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Configuration from environment variables, with every variable and its local default in .env.example",
+      "result": "pass",
+      "evidence": [
+        "review/round2/env-migrate.log",
+        "review/round2/dev.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "result": "pass",
+      "evidence": [
+        "review/round2/dev.log"
+      ],
+      "notes": "Fixed: npm run dev on a fresh copy without .env starts PostgreSQL and Mailpit, migrates, seeds and runs the API and Vite."
+    },
+    {
+      "item": "A health endpoint reporting database and service connectivity",
+      "result": "pass",
+      "evidence": [
+        "review/round2/health-db-paused.txt"
+      ],
+      "notes": "Fixed: with PostgreSQL paused /health answers 503 database:down in 2.0 s."
+    },
+    {
+      "item": "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "result": "pass",
+      "evidence": [
+        "review/round2/serve.log",
+        "review/screenshots/S2-desktop-error.png"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Server-side input validation, security headers and rate limiting on sign-in",
+      "result": "pass",
+      "evidence": [
+        "review/round2/health-db-paused.txt",
+        "review/notes/S10.json"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "result": "pass",
+      "evidence": [
+        "review/round2/dev.log"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md"
+      ],
+      "notes": ""
+    }
+  ],
+  "checks": [
+    {
+      "id": "clean-checkout",
+      "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone",
+      "result": "pass",
+      "evidence": [
+        "review/round2/npm-install.log",
+        "review/round2/dev.log",
+        "review/round2/build.log",
+        "review/round2/serve.log",
+        "review/round2/env-migrate.log"
+      ],
+      "notes": "README alone works: npm install, npm run dev with and without .env, build and serve:e2e."
+    },
+    {
+      "id": "library-use",
+      "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "component-selection",
+      "text": "Suitable specialized c2n controls are used and exercised. The reviewer verifies and documents exceptions against the pinned component catalog.",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "component-coverage",
+      "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md. Each ui.surfaces entry exists as described and uses its declared components; the application frame and page layouts are c2n layout and navigation components, not hand-written header, nav, aside or div grids, and each ai.json nativeElements justification reproduces",
+      "result": "c2n-defect",
+      "evidence": [
+        "review/component-coverage.md",
+        "review/round2/c2n-repro/aging.html",
+        "review/round2/c2n-repro/README.txt",
+        "review/screenshots/screens-desktop-detention.png"
+      ],
+      "notes": "Every declared component renders and is exercised; c2-pagination now pages. The focus component c2-aging-table is replaced by c2-table because, as used through its documented API, it cannot show the case's 0–30 first bucket (always Current then 1–30) nor open sorted by total (no public sort property). Reproduced against 1.0.36.",
+      "c2nDefect": {
+        "tag": "c2-aging-table",
+        "reproduction": "<c2-aging-table as-of=\"2026-12-16\" date-field=\"d\" rows='[\"who\"]' data='[{\"who\":\"B\",\"d\":\"2026-12-16\",\"amount\":900},{\"who\":\"A\",\"d\":\"2026-12-01\",\"amount\":10}]'></c2-aging-table> renders \"who / Current / 1–30 / 31–60 / 61–90 / Over 90 / Total\", B 900 under Current, rows A then B; buckets only moves upper bounds and custom-elements.json has no sort property (review/round2/c2n-repro/aging.html)."
+      }
+    },
+    {
+      "id": "centerpieces",
+      "text": "Each centerpiece screen is built around its component and its signature interactions work end to end with the keyboard, touch and at 375px: create, edit, move or connect, undo where offered, and the result persists after reload through the backend. A centerpiece reduced to a read-only or decorative widget fails. Record each with the journey and screenshots in review/centerpieces.md",
+      "result": "pass",
+      "evidence": [
+        "review/centerpieces.md",
+        "review/notes/S3-desktop.json",
+        "review/notes/S4-desktop.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "experience-moments",
+      "text": "Every moment in case ui.experience is reproduced in the running app, at desktop and 375px, with the chaos helpers where it needs a slow, empty or failing response (loading, empty and failed views, a destructive action, unsaved edits, an icon-only control, truncated text…), and shows its declared c2n component with the expected behaviour; auditHints finds no unnamed icon-only control. Record one row per moment with a screenshot in review/experience-moments.md",
+      "result": "pass",
+      "evidence": [
+        "review/experience-moments.md",
+        "review/notes/screens-desktop.json",
+        "review/notes/screens-mobile-375.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ui-patterns",
+      "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence",
+      "result": "pass",
+      "evidence": [
+        "review/component-coverage.md",
+        "review/screenshots/screens-desktop-bookings.png",
+        "review/screenshots/screens-mobile-375-bookings.png"
+      ],
+      "notes": "Data-grid paging now works at both widths; the other patterns pass as in round 1."
+    },
+    {
+      "id": "ux-heuristics",
+      "text": "A heuristic UX review of every screen (feedback, consistency, error prevention and recovery, recognition over recall, efficiency, focus management) finds no major issue",
+      "result": "pass",
+      "evidence": [
+        "review/ux-heuristics.md"
+      ],
+      "notes": "No major issue; minor ones listed."
+    },
+    {
+      "id": "screens",
+      "text": "Every routed screen in case ui.screens opens directly from its own URL after sign-in, survives a reload, works with back and forward and is reachable from the navigation; every overlay opens within its screen. One page holding several declared screens as tabs or sections fails. Record one row per screen with the URL visited and desktop and 375px screenshots in review/screens.md",
+      "result": "pass",
+      "evidence": [
+        "review/screens.md",
+        "review/notes/screens-desktop.json",
+        "review/notes/screens-mobile-375.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "visual-design",
+      "text": "Every screen is scored from its desktop and 375px screenshots, opened and looked at, against the design rubric in benchmark.config.json (hierarchy, spacing, typography, color, content, fidelity to the frozen design direction, responsive). A score below the pass mark on any screen fails, and so does an unexplained design detector finding. Record the scores, the reason for each low score and the detector findings in review/visual-design.md",
+      "result": "pass",
+      "evidence": [
+        "review/visual-design.md",
+        "review/screenshots/screens-desktop-planner.png",
+        "review/screenshots/screens-mobile-375-bookings.png"
+      ],
+      "notes": "No score below 3 (planner color 3, bookings content 3, form fidelity 3); detector 0 findings."
+    },
+    {
+      "id": "api-unauthenticated",
+      "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S10.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "api-forbidden",
+      "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S11-desktop.json",
+        "review/notes/S13.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "keyboard",
+      "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs",
+      "result": "c2n-defect",
+      "evidence": [
+        "review/notes/keyboard.json",
+        "review/screenshots/keyboard-desktop-enter-in-password-did-not-submit.png",
+        "review/round2/c2n-repro/submit.html"
+      ],
+      "notes": "The keyboard journey (skip link, navigation, grid by arrows, Enter opens the row, detail, conversation, send) completes with visible focus. Only Enter in the sign-in password field does not submit: c2-text-field and c2-password-field do not perform implicit form submission, reproduced in a plain form where a native input does submit.",
+      "c2nDefect": {
+        "tag": "c2-text-field",
+        "reproduction": "<form id=\"f\"><c2-text-field name=\"a\"></c2-text-field><c2-password-field name=\"p\"></c2-password-field><c2-button type=\"submit\">Go</c2-button></form> next to <form id=\"g\"><input name=\"x\"><button type=\"submit\">Native</button></form>; press Enter in each field: only form g submits (review/round2/c2n-repro/submit.html)."
+      }
+    },
+    {
+      "id": "mobile-375",
+      "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S2-mobile-375.json",
+        "review/screenshots/screens-mobile-375-bookings.png",
+        "review/notes/screens-mobile-375.json"
+      ],
+      "notes": "Paging works at 375; the grid shows stacked cells with reference and status in view; no horizontal page scroll."
+    },
+    {
+      "id": "accessibility",
+      "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests",
+      "result": "fail",
+      "evidence": [
+        "review/notes/screens-desktop.json",
+        "review/notes/screens-mobile-375.json",
+        "review/round2/conversation-contrast.png",
+        "review/round2/c2n-repro/README.txt"
+      ],
+      "notes": "App-side serious violations remain: (1) color-contrast 4.39:1 on the current conversation row in /messages/:id (#c2410c on #fbe9df, 12–14px; the same fix as the navigation entry in round 1 was not applied here); (2) label-content-name-mismatch on /settings because the app sets aria-label=\"Color scheme\" on c2-theme-select while it shows \"System\" (without the app aria-label the component is named \"Theme: System\" and axe passes). The other label-content-name-mismatch findings (c2-select in a c2-form-field, c2-date-strip days, c2-week-planner blocks) are c2n defects, reproduced in review/round2/c2n-repro/a11y.html and wp.html and logged by the developer."
+    },
+    {
+      "id": "local-services",
+      "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
+      "result": "pass",
+      "evidence": [
+        "review/notes/S12.json",
+        "review/notes/S13.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "lived-in-data",
+      "text": "Signed in as each persona in case product.personas, the seeded product looks in use: the heavy persona has full lists, totals and history, the new persona has none and is guided to a first record, people appear by name, timestamps span the declared history, every declared workflow state has records in about its share, relations and totals are coherent, and no screen shows filler text (lorem ipsum, numbered placeholders, role names used as people). Record what each persona sees, with screenshots and the counts per state, in review/lived-in-data.md",
+      "result": "pass",
+      "evidence": [
+        "review/lived-in-data.md",
+        "review/screenshots/screens-desktop-overview.png",
+        "review/screenshots/S14-desktop-empty-overview.png"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "system-pages",
+      "text": "Every page in case product.systemPages is triggered in the running app at desktop and 375px (an unknown URL and a missing record, a URL the role may not open, an expired or deleted session mid-task, the API or database stopped) and behaves as declared: a designed page inside the product, the right status from the server, a way forward, and typed input kept where declared. Record one row per page with how it was triggered and a screenshot in review/system-pages.md",
+      "result": "pass",
+      "evidence": [
+        "review/system-pages.md",
+        "review/screenshots/S15-desktop-not-found-booking.png",
+        "review/screenshots/S15-desktop-unreachable-conversation.png"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "data-variance",
+      "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
+      "result": "fail",
+      "evidence": [
+        "review/notes/traits-desktop.json",
+        "review/notes/traits-mobile-375.json",
+        "review/round2/bookings-oldest-first.png",
+        "review/round2/future-booking-detail.png",
+        "review/acceptance-run.log"
+      ],
+      "notes": "date-edges: dates outside the current year are shown without a year. The booking mistyped 14 months ahead (16 Feb 2028) reads \"Wed 16 Feb 09:00–10:00\" in the grid and on its detail page, and the two-years-old booking (16 Dec 2024) reads \"Mon 16 Dec\" in the grid, so oldest-first starts \"Mon 16 Dec\", then \"Thu 1 Jan\", which looks mis-sorted and hides the mistyped date the trait exists to expose (web/src/pages/Bookings.tsx line 50 fmt.dayWindow). Everything else passes: markup literal, unicode and emoji, extreme numbers, DST and New Year edges, 60 attributes, 120 checklist items, 46 history entries, near-duplicates in the picker, ellipsis on long names, no overflow."
+    },
+    {
+      "id": "edge-cases",
+      "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/notes/E2.json",
+        "review/notes/E1-desktop.json"
+      ],
+      "notes": "E1–E12 pass at the widths they declare."
+    },
+    {
+      "id": "performance",
+      "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
+      "result": "fail",
+      "evidence": [
+        "review/perf-results.json",
+        "review/round2/perf-final.jsonl",
+        "review/round2/perf-check.txt",
+        "review/round2/perf-run.log",
+        "review/round2/perf-run-p2.log"
+      ],
+      "notes": "perf-check on seed:perf (6,012 bookings, 43,131 messages): P1, P3–P10, P12 pass. P2 fails: choosing door 4 after status confirmed takes 369.7 ms p95 until rows and count reflect both filters (budget 300; the round-2 spec waits for the count line, as the case describes, rather than the chip; layout shift after done is 0). P11 fails: opening the booking sheet runs a width transition on c2-navigation-progress's indicator (the round-2 acceptance helper also walks shadow roots, so the sheet's transform/opacity transition is now seen; the developer's c2-sheet claim is a harness gap, not a c2n defect). The width animation comes from c2n, but c2-navigation-progress is not logged in ai.json, and the app starts a navigation progress for a search-param change that opens a sheet; stays fail until logged or avoided."
+    }
+  ],
+  "verdict": "rejected",
+  "summary": "Round 2: rejected. The developer fixed every scenario and requirement from round 1: the clean checkout works from the README (npm run dev with or without .env), the bookings grid pages from its pager at desktop and 375, detention shows 0–30 / 31–60 / 61–90 / over 90 sorted by total, the account button has a tooltip, notifications and long names no longer clip, the planner has distinct tints, a legend and announced moves, and /health reports a paused database in 2 s. All 27 scenario and edge-case journeys pass. Three checks still fail on the app side: accessibility (current conversation row contrast 4.39:1; aria-label on the theme select hides its visible value), data-variance (dates in other years shown without a year, so the 2028 and 2024 trait bookings read as this year in the grid and detail), performance (P2 filter 369.7 ms p95 > 300; P11 a width transition from c2-navigation-progress while the sheet opens, not logged as a c2n defect). c2n defects accepted: c2-aging-table (no 0–30 bucket, no sort property; app fell back to c2-table) on component-coverage, and c2-text-field / c2-password-field (Enter does not submit the form) on keyboard. Further c2n findings reproduced but not deciding a result: c2-table takes over a slotted c2-pagination; label-content-name-mismatch inside c2-select, c2-date-strip and c2-week-planner; c2-date-time-picker shows the browser format.",
+  "failedCriteria": [
+    "accessibility",
+    "data-variance",
+    "performance"
+  ],
+  "reviewedAt": "2026-12-16T16:56:28.818Z",
+  "sourceSha256": "19cd4e29ac2d18388290e95bb0743fdabf86d5a5a3db45bac5599b90fd9bd556"
+}

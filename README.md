@@ -49,6 +49,14 @@ Early trials passed every functional check and still looked like demos: the defa
 - **A visual review.** The Product Owner scores each screen from screenshots, 1 to 5 on hierarchy, spacing, typography, color, content, fidelity to the direction and responsive layout (`benchmark.config.json` → `design.rubric`); a score below 3 on any screen rejects the app (`visual-design` check).
 - **A detector as a signal.** `node tools/trial.mjs design <trial-id> [--url URL]` runs the pinned [Impeccable](https://impeccable.style) anti-pattern detector on the source and, with `--url`, on rendered pages, and records the findings in `ai.metrics.designDetector`. It never fails a trial: on 16 December 2026 its source scan found nothing in four earlier, plain-looking apps, so it catches generated-looking patterns, not plainness.
 
+A case also describes the product in use (`product`), so the app is seeded and tested like something people already work in:
+
+- **Personas.** Named users with seed accounts and a workload: at least one heavy user whose screens are full and one newcomer with no records.
+- **Lived-in data.** Months of history (simple 1, medium 3, complex 12), workflow states with their share of the seed, and example record titles that set the domain vocabulary; filler such as lorem ipsum or "Item 12" is rejected. The Product Owner signs in as every persona (`lived-in-data` check).
+- **A lifecycle.** At least one scenario follows a single record from creation to its final state across roles and screens, each hand-over reachable through a notification or an email link.
+- **A first run.** One scenario signs in as the newcomer: empty screens guide the first action.
+- **System pages.** Not found, forbidden, session expired and server unavailable are designed and triggered in tests and in review (`system-pages` check).
+
 The design direction follows the `DESIGN.md` format used by tools such as designmd.ai. Cases in `design.legacyCases` predate these rules and keep their original prompt for paired comparisons.
 
 ## Smooth with large data
@@ -133,7 +141,7 @@ The Product Owner agent does not accept an app by reading the developer's logs. 
 5. The reviewer audits specialized controls and fallback decisions against the installed package and the running UI, recording evidence for `component-selection`. An unjustified generic substitute fails the check.
 6. `trial.mjs review` checks that every item has a result and existing evidence, derives the verdict (`accepted` only if everything passes), binds it to the hash of the source from the developer's last final check, and records per-requirement `acceptance` in `ai.json`.
 
-`validate` fails without a recorded review, if the source changed after it, or if the review covers code other than the last final check. A rejection counts as a correction cycle and needs a new round. Each trial therefore reports two success rates: the developer's tests (**Final**) and the Product Owner's blind run (**PO acceptance**). The gap shows misunderstood or untested requirements. In Claude Code the Product Owner is a subagent in the same workspace, so blindness relies on its instructions; run it in a separate session for stronger isolation.
+`validate` fails without a recorded review, if the source changed after it, or if the review covers code other than the last final check. A rejection counts as a correction cycle and needs a new round. Rounds are paced: while fixing, the developer runs only the affected tests and `perf --only … --quick`, and runs the full final check and perf once per round (the `rounds` section of `benchmark.config.json`, with a 90-minute time box). From round 2 on, the Product Owner re-checks what failed and what the changed source files touch, carries the other passed audits over (`carriedFrom`), and still runs the clean checkout and the full blind suite. A criterion that fails only because of a reproduced c2n defect, logged by the developer, is recorded as `c2n-defect` and does not reject the app; c2n defects are reported, never worked around. After three correction rounds that still end in rejection, the trial stops with `trial.mjs finish ID --rejected` and the remaining failures are reported as app or c2n defects. Each trial therefore reports two success rates: the developer's tests (**Final**) and the Product Owner's blind run (**PO acceptance**). The gap shows misunderstood or untested requirements. In Claude Code the Product Owner is a subagent in the same workspace, so blindness relies on its instructions; run it in a separate session for stronger isolation.
 
 ## Choosing the technical stack
 
@@ -159,7 +167,7 @@ Non-vanilla apps keep a small root `package.json` contract (`build`, `test`, `te
 
 ## Trial catalog
 
-Completed, blocked and rejected trials, newest last. Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
+Completed, blocked, rejected and unfinished trials, newest last. An unfinished trial was accepted by the Product Owner but misses a recorded performance budget (`trial.mjs finish ID --unfinished`). Add a row when a trial finishes; `node tools/results.mjs` gives the full comparison table.
 
 | Trial | Case | Complexity | Stack (frontend / backend / db) | Mode | Agent / model | c2n | First attempt | Final | PO acceptance | Verdict | App lines (custom) | UI share |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -167,6 +175,7 @@ Completed, blocked and rejected trials, newest last. Add a row when a trial fini
 | [Repair Desk](apps/repair-desk-v1-codex-docs-20261212162020-821fbf/SUMMARY.md) | repair-desk-v1 | medium | SvelteKit / SvelteKit server / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/8 (untested) | 8/8 | 8/8 | accepted | 1255 (2) | 89% |
 | [Permit routing studio](apps/permit-routing-v1-claude-docs-20261212213510-79be97/SUMMARY.md) | permit-routing-v1 | medium | Vanilla / Fastify / PostgreSQL | docs | Claude Code / see ai.json | 1.0.36 | 10/11 | 11/11 | [7/11](apps/permit-routing-v1-claude-docs-20261212213510-79be97/REPORT.md#product-owner-review) | rejected (stopped after 2 rounds) | 3730 (7) | 77% |
 | [Folio](apps/folio-v1-codex-docs-20261212195644-017ef2/SUMMARY.md) | folio-v1 | complex | SvelteKit / SvelteKit server + PostgREST / PostgreSQL | docs | Codex / GPT-6 | 1.0.36 | 0/13 (untested) | 13/13 | 13/13 | accepted | 2071 (1) | 84% |
+| [Bayline](apps/dock-booking-v1-claude-docs-20261216043038-00d216/SUMMARY.md) | dock-booking-v1 | medium | React / Hono / PostgreSQL | docs | Claude Code / claude-fable-5-2 | 1.0.36 | 3/12 | 12/12 | [12/12](apps/dock-booking-v1-claude-docs-20261216043038-00d216/REPORT.md#product-owner-review) | accepted in round 4; unfinished: [P8 missed](apps/dock-booking-v1-claude-docs-20261216043038-00d216/REPORT.md#trial-outcome-unfinished) (c2-chat-message-list) | 4300 (1) | 70% |
 
 ## Repository layout
 

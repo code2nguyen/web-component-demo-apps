@@ -1,0 +1,88 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-dock-booking-v1-claude-docs-20261216043038-00d216@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 14 tests using 1 worker
+
+  ✓   1 [desktop] › perf/bayline.perf.js:10:1 › P1 P2 P3 bookings grid: load, filter, sort (1.1m)
+  ✓   2 [desktop] › perf/bayline.perf.js:41:1 › P4 P6 P11 planner: open sheet, drag, sheet transition (39.6s)
+  ✓   3 [desktop] › perf/bayline.perf.js:84:1 › P5 carrier picker (25.8s)
+  ✓   4 [desktop] › perf/bayline.perf.js:98:1 › P7 navigate between bookings, planner and messages (11.8s)
+  ✓   5 [desktop] › perf/bayline.perf.js:111:1 › P8 P10 conversation: live burst while typing, scrolling older messages (31.5s)
+  -   6 [desktop] › perf/bayline.perf.js:138:1 › P9 day sheet refresh while scrolling
+  ✘   7 [desktop] › perf/bayline.perf.js:161:1 › P11 P12 detention: sheet transition, settle forty charges (15.0m)
+  ✓   8 [mobile-375] › perf/bayline.perf.js:10:1 › P1 P2 P3 bookings grid: load, filter, sort (1.2m)
+  ✓   9 [mobile-375] › perf/bayline.perf.js:41:1 › P4 P6 P11 planner: open sheet, drag, sheet transition (46.0s)
+  ✓  10 [mobile-375] › perf/bayline.perf.js:84:1 › P5 carrier picker (26.0s)
+  ✓  11 [mobile-375] › perf/bayline.perf.js:98:1 › P7 navigate between bookings, planner and messages (11.8s)
+  ✓  12 [mobile-375] › perf/bayline.perf.js:111:1 › P8 P10 conversation: live burst while typing, scrolling older messages (31.9s)
+  ✓  13 [mobile-375] › perf/bayline.perf.js:138:1 › P9 day sheet refresh while scrolling (11.0s)
+  ✘  14 [mobile-375] › perf/bayline.perf.js:161:1 › P11 P12 detention: sheet transition, settle forty charges (15.0m)
+
+
+  1) [desktop] › perf/bayline.perf.js:161:1 › P11 P12 detention: sheet transition, settle forty charges 
+
+    Test timeout of 900000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 900000ms exceeded.
+    Call log:
+      - waiting for locator('c2-sheet.charges-sheet').locator('c2-action-bar').filter({ hasText: 'selected' }) to be visible
+        1769 × locator resolved to hidden <c2-action-bar class="bar-open">…</c2-action-bar>
+
+
+      185 |       const chosen = async () => Number((await sheet.locator('c2-action-bar').innerText().catch(() => '0')).match(/(\d+) selected/)?.[1] ?? 0)
+      186 |       await boxes.nth(0).click()
+    > 187 |       await sheet.locator('c2-action-bar', { hasText: 'selected' }).waitFor()
+          |                                                                     ^
+      188 |       for (let n = 1; await chosen() > 40 && n < 60; n++) await boxes.nth(n).click()
+      189 |       await sheet.locator('c2-action-bar', { hasText: '40 selected' }).waitFor()
+      190 |     },
+        at reset (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:187:69)
+        at sampleRuns (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:177:16)
+        at measureInteraction (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:210:16)
+        at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:174:3
+
+    Error Context: test-results/perf/bayline.perf.js-P11-P12-de-6882c-sition-settle-forty-charges-desktop/error-context.md
+
+  2) [mobile-375] › perf/bayline.perf.js:161:1 › P11 P12 detention: sheet transition, settle forty charges 
+
+    Test timeout of 900000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 900000ms exceeded.
+    Call log:
+      - waiting for locator('c2-sheet.charges-sheet').locator('c2-action-bar').filter({ hasText: 'selected' }) to be visible
+        1762 × locator resolved to hidden <c2-action-bar class="bar-open">…</c2-action-bar>
+
+
+      185 |       const chosen = async () => Number((await sheet.locator('c2-action-bar').innerText().catch(() => '0')).match(/(\d+) selected/)?.[1] ?? 0)
+      186 |       await boxes.nth(0).click()
+    > 187 |       await sheet.locator('c2-action-bar', { hasText: 'selected' }).waitFor()
+          |                                                                     ^
+      188 |       for (let n = 1; await chosen() > 40 && n < 60; n++) await boxes.nth(n).click()
+      189 |       await sheet.locator('c2-action-bar', { hasText: '40 selected' }).waitFor()
+      190 |     },
+        at reset (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:187:69)
+        at sampleRuns (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:177:16)
+        at measureInteraction (/Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/helpers.js:210:16)
+        at /Users/thaivinhnguyen/code/web-component-demo-apps/.claude/worktrees/heuristic-wing-0e3369/apps/dock-booking-v1-claude-docs-20261216043038-00d216/perf/bayline.perf.js:174:3
+
+    Error Context: test-results/perf/bayline.perf.js-P11-P12-de-6882c-sition-settle-forty-charges-mobile-375/error-context.md
+
+  Slow test file: [mobile-375] › perf/bayline.perf.js (18.3m)
+  Slow test file: [desktop] › perf/bayline.perf.js (17.9m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 failed
+    [desktop] › perf/bayline.perf.js:161:1 › P11 P12 detention: sheet transition, settle forty charges 
+    [mobile-375] › perf/bayline.perf.js:161:1 › P11 P12 detention: sheet transition, settle forty charges 
+  1 skipped
+  11 passed (36.3m)
+[WebServer]  Container bayline-dock-booking-postgres-1  Running
+[WebServer]  Container bayline-dock-booking-mailpit-1  Running
+[WebServer]  Container bayline-dock-booking-mailpit-1  Waiting
+[WebServer]  Container bayline-dock-booking-postgres-1  Waiting
+[WebServer]  Container bayline-dock-booking-mailpit-1  Healthy
+[WebServer]  Container bayline-dock-booking-postgres-1  Healthy

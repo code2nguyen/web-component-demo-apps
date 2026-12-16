@@ -1,0 +1,20 @@
+$ docker pause bayline-dock-booking-postgres-1
+bayline-dock-booking-postgres-1
+$ curl -s -w ' HTTP %{http_code} in %{time_total}s' http://127.0.0.1:4173/health
+{"status":"degraded","database":"down","mailbox":"up","time":"2026-12-16T16:31:08.741Z"} HTTP 503 in 2.002874s
+$ docker unpause bayline-dock-booking-postgres-1
+bayline-dock-booking-postgres-1
+{"status":"ok","database":"up","mailbox":"up","time":"2026-12-16T16:31:10.790Z"} HTTP 200
+$ curl -sI http://127.0.0.1:4173/overview
+HTTP/1.1 200 OK
+cache-control: no-store
+content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; worker-src 'self' blob:
+content-type: text/html; charset=UTF-8
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=15552000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
