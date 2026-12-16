@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { sourceDigest } from './review.mjs'
+import { roundPace } from './rounds.mjs'
 
 const source = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -18,6 +19,17 @@ const fixtureExperience = { loading: 'c2-skeleton', 'empty-state': 'c2-status-pa
 // The simple level's standard surfaces.
 const fixtureSurfaces = { 'app-frame': ['c2-app-shell', 'c2-header', 'c2-side-nav', 'c2-bottom-nav', 'c2-page-header'], 'page-layout': ['c2-card', 'c2-fieldset', 'c2-tabs', 'c2-separator'], settings: ['c2-form', 'c2-switch', 'c2-select', 'c2-save-bar'] }
 const fixtureUsed = [...new Set([...fixtureComponents, ...Object.values(fixtureExperience), ...Object.values(fixtureSurfaces).flat()])].sort()
+
+// A product in use: personas, history, states, a lifecycle, a first run and system pages.
+const fixtureProduct = {
+  personas: [{ name: 'Ada Park', role: 'tester', login: 'tester@example.test', workload: 'heavy', about: 'Checks items all day.' }, { name: 'Noor Haddad', role: 'tester', login: 'new@example.test', workload: 'new', about: 'Joined today.' }],
+  history: { months: 1, description: 'A month of items, busiest last week.' },
+  states: [{ state: 'open', share: 50 }, { state: 'doing', share: 30 }, { state: 'done', share: 20 }],
+  examples: ['Calibrate the north scale', 'Order sealing tape', 'Review the Tuesday batch', 'Label shelf C', 'Archive the spring samples'],
+  lifecycle: [{ scenarioId: 'S2', roles: ['tester'], screens: ['home', 'item', 'settings'] }],
+  firstRun: { scenarioId: 'S3', persona: 'Noor Haddad' },
+  systemPages: [{ page: 'not-found', behaviour: 'A link back to the board.' }, { page: 'session-expired', behaviour: 'Returns to the board after sign-in.' }, { page: 'server-unavailable', behaviour: 'Keeps the board and offers a retry.' }]
+}
 
 // A complete design direction, as every new case freezes one.
 const fixtureDesign = {
@@ -39,7 +51,7 @@ async function fillReview(app, overrides = {}) {
     await writeFile(join(app, 'review', 'component-selection.md'), 'Checked task-specific controls against the catalog.\n')
     selection.evidence = ['review/component-selection.md']
   }
-  for (const [check, file] of [['screens', 'review/screens.md'], ['visual-design', 'review/visual-design.md']]) {
+  for (const [check, file] of [['screens', 'review/screens.md'], ['visual-design', 'review/visual-design.md'], ['lived-in-data', 'review/lived-in-data.md'], ['system-pages', 'review/system-pages.md']]) {
     const item = review.checks.find(c => c.id === check)
     if (!item) continue
     await writeFile(join(app, file), 'One row per screen with screenshots.\n')
@@ -69,6 +81,8 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
     await cp(join(source, 'tools', 'components.mjs'), join(root, 'tools', 'components.mjs'))
     await cp(join(source, 'tools', 'design.mjs'), join(root, 'tools', 'design.mjs'))
+    await cp(join(source, 'tools', 'product.mjs'), join(root, 'tools', 'product.mjs'))
+    await cp(join(source, 'tools', 'rounds.mjs'), join(root, 'tools', 'rounds.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
@@ -77,14 +91,15 @@ test('a trial keeps its case and first attempt frozen through final review', asy
       title: 'Fixture app', domain: 'testing', problem: 'Test the trial runner.',
       architecture: { rationale: 'A single static page needs no server.' },
       stack: { frontend: { choice: 'vanilla', source: 'ai', rationale: 'Plain page.' }, backend: { choice: 'node-http', source: 'ai', rationale: 'Tiny API.' }, database: { choice: 'sqlite', source: 'ai', rationale: 'One file.' }, auth: { choice: 'custom-session', source: 'ai', rationale: 'Cookie session.' } },
-      auth: { methods: ['email-password'], session: 'cookie session', seedAccounts: [{ role: 'tester', login: 'tester@example.test' }] },
+      auth: { methods: ['email-password'], session: 'cookie session', seedAccounts: [{ role: 'tester', login: 'tester@example.test' }, { role: 'tester', login: 'new@example.test' }] },
+      product: fixtureProduct,
       services: [],
       realApp: JSON.parse(await readFile(join(source, 'benchmark.config.json'), 'utf8')).realApp,
       users: { roles: ['tester'], expectedUsers: 2, concurrentUsers: 1 }, data: { seedRecords: 20, traits: ['long-text', 'unicode', 'missing-optional', 'markup-like'].map(trait => ({ trait, where: 'item names in the list' })) },
       edgeCases: ['rapid-repeat', 'server-error', 'empty-and-boundary', 'slow-network'].map((kind, i) => ({ id: `E${i + 1}`, kind, requirementIds: ['R2'], steps: ['Submit the form.'], expected: 'One record, clear feedback.' })),
       constraints: ['Use @c2n/components'],
       requirements: [{ id: 'R1', text: 'Sign in to see the page.', priority: 'must', focus: 'backend', areas: ['authentication'] }, { id: 'R2', text: 'Fill a validated form.', priority: 'must', focus: 'ui' }, { id: 'R3', text: 'See loading and empty states.', priority: 'must', focus: 'ui' }, { id: 'R4', text: 'Navigate at 375px.', priority: 'must', focus: 'ui' }],
-      testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3', 'R4'], steps: ['Open the page.'], expected: 'The page is visible.' }],
+      testScenarios: [{ id: 'S1', requirementIds: ['R1', 'R2', 'R3', 'R4'], steps: ['Open the page.'], expected: 'The page is visible.' }, { id: 'S2', requirementIds: ['R2', 'R3', 'R4'], steps: ['Sign in.', 'Add an item.', 'Move it.', 'Open it.', 'Change a setting.', 'Reload.'], expected: 'The item kept its place.' }, { id: 'S3', requirementIds: ['R3'], steps: ['Sign in with no items.'], expected: 'The empty page offers the first action.' }],
       design: fixtureDesign,
       ui: { screens: [{ id: 'sign-in', purpose: 'Sign in', route: '/sign-in' }, { id: 'home', purpose: 'Form and a board of items', centerpiece: 'kanban', route: '/' }, { id: 'item', purpose: 'One item in a drawer', within: 'home' }, { id: 'settings', purpose: 'Preferences', route: '/settings' }, { id: 'account', purpose: 'Profile and password', route: '/account' }], patterns: ['complex-form', 'loading-empty-error-states', 'responsive-navigation', 'toasts-notifications', 'theming-dark-mode'].map(pattern => ({ pattern, requirementIds: ['R2'] })), components: fixtureComponents.map(tag => ({ tag, use: 'Part of the fixture page.', requirementIds: ['R2'], ...(fixtureFocus.includes(tag) ? { source: 'rotation' } : {}) })), experience: Object.entries(fixtureExperience).map(([moment, tag]) => ({ moment, where: 'The fixture list.', components: [tag] })), surfaces: Object.entries(fixtureSurfaces).map(([surface, components]) => ({ surface, where: 'The fixture page.', components, requirementIds: ['R4'] })) },
       acceptance: { testKinds: ['workflow', 'integration', 'accessibility', 'build'] }
@@ -167,7 +182,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     after.toolingReview.mcp.evidence = 'case.json'
     assert.match(checked, /No workflow test names scenario S1/)
     assert.match(checked, /No workflow test names edge case E2/)
-    after.checks.final.e2e.scenarios = { S1: { tests: 2, passed: true }, E1: { tests: 2, passed: true }, E2: { tests: 2, passed: true }, E3: { tests: 2, passed: true }, E4: { tests: 2, passed: true } }
+    after.checks.final.e2e.scenarios = { S1: { tests: 2, passed: true }, S2: { tests: 2, passed: true }, S3: { tests: 2, passed: true }, E1: { tests: 2, passed: true }, E2: { tests: 2, passed: true }, E3: { tests: 2, passed: true }, E4: { tests: 2, passed: true } }
     await writeFile(aiPath, `${JSON.stringify(after, null, 2)}\n`)
     assert.match(checked, /No open-source library found for logging \(for example pino/)
     assert.doesNotMatch(checked, /library found for (validation|migrations|rate-limiting|security-headers|csrf)/)
@@ -234,6 +249,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     assert.match(run('validate', id).stderr, /Frozen developer prompt changed/)
     await writeFile(join(app, 'PROMPT.md'), prompt)
     assert.match(prompt, /## Screens and navigation[\s\S]*\*\*settings\*\* at `\/settings`[\s\S]*Overlays:\n- \*\*item\*\* opens within home/)
+    assert.match(prompt, /## A product in use[\s\S]*\*\*Ada Park\*\* \(tester, tester@example\.test\)[\s\S]*- open: about 50% of records[\s\S]*### Lifecycle[\s\S]*- S2: roles tester; screens home, item, settings[\s\S]*### First run[\s\S]*Scenario S3, as Noor Haddad\.[\s\S]*\*\*not-found\*\*/)
     assert.match(prompt, /## Design direction[\s\S]*\*\*Fixture\*\* — Plain and exact\.[\s\S]*Primary: #1F5F8B[\s\S]*### Craft rules for every screen/)
     const designFile = await readFile(join(app, 'DESIGN.md'), 'utf8')
     assert.match(designFile, /^# Fixture design direction[\s\S]*## Colors\n\n- Primary: #1F5F8B/)
@@ -245,11 +261,13 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     assert.match(run('validate', id).stderr, /Frozen case changed/)
     await writeFile(join(app, 'case.json'), `${JSON.stringify(spec)}\n`)
     assert.match(run('finish', id, '--rejected').stderr, /--rejected applies only to a trial whose last Product Owner round was rejected/)
+    assert.match(run('finish', id, '--unfinished').stderr, /The trial is valid; finish it without --unfinished/)
     const accepted = await readFile(aiPath, 'utf8')
     const rejectedAi = JSON.parse(accepted)
     rejectedAi.reviewer = { ...rejectedAi.reviewer, verdict: 'rejected', round: 1 }
     await writeFile(aiPath, JSON.stringify(rejectedAi))
     assert.match(run('finish', id, '--rejected').stderr, /needs at least one correction round/)
+    assert.match(run('finish', id, '--unfinished').stderr, /--unfinished applies only to a trial whose last Product Owner round was accepted/)
     assert.match(run('finish', id).stderr, /Product Owner rejected the app/)
     await writeFile(aiPath, accepted)
     assert.equal(run('finish', id).status, 0)
@@ -288,13 +306,15 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
     await cp(join(source, 'tools', 'components.mjs'), join(root, 'tools', 'components.mjs'))
     await cp(join(source, 'tools', 'design.mjs'), join(root, 'tools', 'design.mjs'))
+    await cp(join(source, 'tools', 'product.mjs'), join(root, 'tools', 'product.mjs'))
+    await cp(join(source, 'tools', 'rounds.mjs'), join(root, 'tools', 'rounds.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const spec = JSON.parse(await readFile(join(root, 'cases', 'expense-v1.json'), 'utf8'))
     const extra = { id: 'R13', text: 'One requirement too many.', priority: 'must', focus: 'ui', areas: [] }
-    const tooSmall = { ...spec, id: 'too-small', requirements: [...spec.requirements, extra], testScenarios: [...spec.testScenarios, { id: 'S13', requirementIds: ['R13'], steps: ['Do it.'], expected: 'Done.' }] }
+    const tooSmall = { ...spec, id: 'too-small', requirements: [...spec.requirements, extra], testScenarios: [...spec.testScenarios, { id: 'S99', requirementIds: ['R13'], steps: ['Do it.'], expected: 'Done.' }] }
     await writeFile(join(root, 'cases', 'too-small.json'), JSON.stringify(tooSmall))
     assert.match(run('start', '--case', 'too-small', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stderr, /medium case needs 8-12 requirements; it has 13/)
     const noBrowser = { ...spec, id: 'no-browser', acceptance: { testKinds: ['unit', 'build'] } }
@@ -310,6 +330,18 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await attemptCase('one-page', v => { for (const screen of v.ui.screens.slice(2)) { delete screen.route; screen.within = 'expenses' } }, /medium case needs at least 7 screens with their own route; it has 2/)
     await attemptCase('shared-route', v => { v.ui.screens[2].route = '/expenses' }, /Screens share the route \/expenses/)
     await attemptCase('no-route', v => { delete v.ui.screens[1].route }, /Screen expenses needs route/)
+    await attemptCase('no-product', v => { delete v.product }, /Case needs product/)
+    await attemptCase('no-newcomer', v => { v.product.personas.find(p => p.workload === 'new').workload = 'typical' }, /needs a persona with workload new/)
+    await attemptCase('unseeded-persona', v => { v.product.personas[0].login = 'nobody@example.test' }, /Persona Mai Tran needs a login listed in auth.seedAccounts/)
+    await attemptCase('no-reviewer-persona', v => { v.product.personas = v.product.personas.filter(p => p.role !== 'reviewer') }, /needs a persona for role reviewer/)
+    await attemptCase('short-history', v => { v.product.history.months = 1 }, /medium case seeds at least 3 month\(s\) of history/)
+    await attemptCase('uneven-states', v => { v.product.states[0].share = 50 }, /shares must add up to 100/)
+    await attemptCase('filler-examples', v => { v.product.examples[0] = 'Lorem ipsum dolor' }, /reads like placeholder text/)
+    await attemptCase('numbered-examples', v => { v.product.examples[1] = 'Expense 12' }, /"Expense 12" reads like placeholder text/)
+    await attemptCase('short-lifecycle', v => { v.product.lifecycle[0].scenarioId = 'S5' }, /Lifecycle scenario S5 needs at least 8 steps/)
+    await attemptCase('one-role-lifecycle', v => { v.product.lifecycle[0].roles = ['employee'] }, /needs roles naming at least 2 role/)
+    await attemptCase('first-run-veteran', v => { v.product.firstRun.persona = 'Mai Tran' }, /must have workload new/)
+    await attemptCase('no-forbidden-page', v => { v.product.systemPages = v.product.systemPages.filter(p => p.page !== 'forbidden') }, /product.systemPages needs forbidden/)
     await attemptCase('undesigned', v => { delete v.design }, /Case needs design/)
     await attemptCase('bad-color', v => { v.design.color.primary = 'blue' }, /design.color.primary must be a hex color/)
     await attemptCase('few-principles', v => { v.design.principles = ['Be nice.'] }, /design.principles needs at least 3/)
@@ -335,7 +367,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await writeFile(join(app, 'package.json'), JSON.stringify(pkg))
     const checkedRun = run('check', started.stdout.trim(), '--phase', 'first')
     assert.equal(checkedRun.status, 0, checkedRun.stderr)
-    assert.match(checkedRun.stderr, /no workflow test names S3, S4, .*S12, E1, E2, .*E10/)
+    assert.match(checkedRun.stderr, /no workflow test names S3, S4, .*S14, E1, E2, .*E10/)
     const recorded = JSON.parse(await readFile(join(app, 'ai.json'), 'utf8')).checks.first
     assert.equal(recorded.test, undefined)
     assert.equal(recorded.e2e.exitCode, 1)
@@ -354,7 +386,7 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs', 'product.mjs', 'rounds.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -421,7 +453,7 @@ test('every case is a real app with server-side data and authentication', async 
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs', 'product.mjs', 'rounds.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -483,7 +515,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs', 'product.mjs', 'rounds.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
@@ -501,8 +533,8 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     assert.equal(run('review-start', id).status, 0)
     await readFile(join(app, 'acceptance', 'tests', 'helpers.js'))
     const opened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
-    assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10'])
-    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'component-selection', 'component-coverage', 'centerpieces', 'experience-moments', 'ui-patterns', 'ux-heuristics', 'screens', 'visual-design', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'data-variance', 'edge-cases', 'performance'])
+    assert.deepEqual(opened.scenarios.map(s => s.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'S13', 'S14', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10'])
+    assert.deepEqual(opened.checks.map(c => c.id), ['clean-checkout', 'library-use', 'component-selection', 'component-coverage', 'centerpieces', 'experience-moments', 'ui-patterns', 'ux-heuristics', 'screens', 'visual-design', 'api-unauthenticated', 'api-forbidden', 'keyboard', 'mobile-375', 'accessibility', 'local-services', 'lived-in-data', 'system-pages', 'data-variance', 'edge-cases', 'performance'])
     assert.equal(opened.baseline.length, 9)
     assert.match(run('review-start', id).stderr, /review\.json is open/)
     assert.match(run('review', id).stderr, /Run check --phase final/)
@@ -550,10 +582,61 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     const reopened = JSON.parse(await readFile(join(app, 'review.json'), 'utf8'))
     assert.equal(reopened.round, 2)
     assert.equal(reopened.checks.filter(c => c.id === 'component-selection').length, 1)
-    await fillReview(app)
+    // A criterion that fails only on a c2n defect does not reject the app, but
+    // needs the tag, a reproduction and the developer's log of the same tag.
+    const c2nDefect = { tag: 'c2-pagination', reproduction: 'Set totalItems=1500 after first render; Next stays disabled.' }
+    const defectReview = extra => review => {
+      Object.assign(review.scenarios.find(s => s.id === 'S7'), { result: 'c2n-defect', notes: 'Pager stuck on page 1.', c2nDefect: extra })
+      Object.assign(review.requirements.find(r => r.id === 'R7'), { result: 'c2n-defect', notes: 'Only the pager defect.', c2nDefect: extra })
+    }
+    await fillReview(app, { change: defectReview({ tag: 'pagination' }) })
+    assert.match(run('review', id).stderr, /S7: a c2n-defect result needs c2nDefect \{ tag, reproduction \}/)
+    await fillReview(app, { change: defectReview(c2nDefect) })
+    assert.match(run('review', id).stderr, /c2n defect c2-pagination is not logged in ai.json/)
+    ai = JSON.parse(await readFile(aiPath, 'utf8'))
+    ai.improvementProposals = [...(ai.improvementProposals ?? []), { priority: 'high', summary: 'c2-pagination ignores totalItems set after render', evidence: 'REPORT.md' }]
+    await writeFile(aiPath, JSON.stringify(ai, null, 2))
     assert.equal(run('review', id).status, 0)
     ai = JSON.parse(await readFile(aiPath, 'utf8'))
     assert.deepEqual(ai.reviewRounds.map(r => [r.round, r.verdict]), [[1, 'rejected'], [2, 'accepted']])
+    assert.deepEqual(ai.reviewer.c2nDefects.map(d => [d.criterion, d.tag]), [['S7', 'c2-pagination'], ['R7', 'c2-pagination']])
+    assert.equal(ai.requirements.find(r => r.id === 'R7').acceptance, 'c2n-defect')
+
+    // Round 3 re-reviews what changed: review-start reports the changed files and
+    // what may be carried; a carried audit must match the previous round.
+    await readFile(join(app, 'review', 'rounds', 'round-2-files.json'))
+    await writeFile(join(app, 'src', 'fix.js'), 'export const fixed = 2\n')
+    await finalCheck()
+    const opened3 = run('review-start', id)
+    assert.equal(opened3.status, 0, opened3.stderr)
+    assert.match(opened3.stdout, /Since round 2 \(accepted\)/)
+    assert.match(opened3.stdout, /1 changed, 0 added, 0 removed/)
+    const scope = JSON.parse(await readFile(join(app, 'review', 'scope.json'), 'utf8'))
+    assert.deepEqual(scope.files.changed, ['src/fix.js'])
+    assert.ok(scope.carryable.length && !scope.carryable.includes('clean-checkout'))
+    const carriedCheck = scope.carryable.find(item => !item.includes(' '))
+    await fillReview(app, { change: review => {
+      defectReview(c2nDefect)(review)
+      Object.assign(review.checks.find(c => c.id === carriedCheck), { carriedFrom: 2 })
+      Object.assign(review.scenarios.find(s => s.id === 'S1'), { carriedFrom: 2 })
+      Object.assign(review.checks.find(c => c.id === 'clean-checkout'), { carriedFrom: 1 })
+    } })
+    const carried = run('review', id).stderr
+    assert.match(carried, /S1: scenarios, requirements and clean-checkout are re-checked every round/)
+    assert.match(carried, /clean-checkout: scenarios, requirements and clean-checkout are re-checked every round/)
+    assert.doesNotMatch(carried, new RegExp(`${carriedCheck}: `))
+    await fillReview(app, { change: review => {
+      defectReview(c2nDefect)(review)
+      delete review.scenarios.find(s => s.id === 'S1').carriedFrom
+      delete review.checks.find(c => c.id === 'clean-checkout').carriedFrom
+      Object.assign(review.checks.find(c => c.id === carriedCheck), { carriedFrom: 1 })
+    } })
+    assert.match(run('review', id).stderr, new RegExp(`${carriedCheck}: carriedFrom must name the previous round, 2`))
+    await fillReview(app, { change: review => {
+      defectReview(c2nDefect)(review)
+      Object.assign(review.checks.find(c => c.id === carriedCheck), { carriedFrom: 2 })
+    } })
+    { const last = run("review", id); assert.equal(last.status, 0, last.stderr) }
 
     await mkdir(join(app, 'node_modules', 'x'), { recursive: true })
     await writeFile(join(app, '.env'), 'SECRET=1\n')
@@ -572,7 +655,7 @@ test('performance budgets are declared, measured on the reviewed source and enfo
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs', 'product.mjs', 'rounds.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -648,7 +731,8 @@ test('performance budgets are declared, measured on the reviewed source and enfo
     await writeFile(join(app, 'ai.json'), JSON.stringify(ai))
     const checked = run('validate', id).stderr
     assert.match(checked, /measured on different source than the last final check/)
-    assert.match(checked, /must meet every performance budget: P7 inpP95Ms 260 > 200, completeP95Ms 480 > 300; P9 maxFrameP95Ms 400/)
+    assert.match(checked, /must meet every performance budget not blocked by an accepted c2n defect: P7 inpP95Ms 260 > 200, completeP95Ms 480 > 300; P9 maxFrameP95Ms 400/)
+    assert.match(run('finish', id, '--unfinished').stderr, /finish as unfinished only when every remaining error is a missed performance budget/)
 
     await writeFile(join(app, 'fake-perf.mjs'), `import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.C2N_PERF_JSON, ${JSON.stringify(lines.split('\n').slice(0, 6).join('\n') + '\n')})\n`)
     assert.equal(run('perf', id).status, 0)
@@ -673,7 +757,7 @@ test('cases declare messy data and edge cases, and every edge case gets a workfl
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs', 'product.mjs', 'rounds.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -764,7 +848,7 @@ test('cases are specified around the c2n catalog, rotate in untested components 
   try {
     await mkdir(join(root, 'tools'))
     await mkdir(join(root, 'cases'))
-    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
+    for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs', 'design.mjs', 'product.mjs', 'rounds.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
     await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
@@ -906,4 +990,24 @@ test('cases are specified around the c2n catalog, rotate in untested components 
     assert.ok(result.errors.some(e => /The app uses 1 distinct c2n components; the level needs at least 30/.test(e)))
     await rm(app, { recursive: true, force: true })
   } finally { await rm(root, { recursive: true, force: true }) }
+})
+
+test('each round runs the full checks once and keeps to its time box', () => {
+  const at = minutes => new Date(Date.UTC(2026, 0, 1, 10, minutes)).toISOString()
+  const ai = {
+    revealedAt: at(0),
+    reviewer: null,
+    checks: { finalHistory: [{ at: at(10) }, { at: at(20) }], final: { at: at(30) } },
+    metrics: { performanceHistory: [{ at: at(25) }], performance: { at: at(35) } }
+  }
+  const pace = roundPace(ai, {}, new Date(at(40)))
+  assert.equal(pace.checks, 3)
+  assert.equal(pace.perfRuns, 2)
+  assert.match(pace.warnings.join('\n'), /3 full final checks this round \(target 2\)/)
+  assert.match(pace.warnings.join('\n'), /2 full perf runs this round \(target 1\); iterate with trial.mjs perf ID --only/)
+  assert.doesNotMatch(pace.warnings.join('\n'), /time box/)
+  // A stamped review starts a new round; the time box comes from the config.
+  const next = roundPace({ ...ai, reviewer: { reviewedAt: at(32) } }, { rounds: { timeboxMinutes: 5 } }, new Date(at(40)))
+  assert.deepEqual([next.checks, next.perfRuns], [0, 1])
+  assert.match(next.warnings.join('\n'), /this round has run 8 min \(time box 5\)/)
 })

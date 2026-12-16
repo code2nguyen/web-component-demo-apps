@@ -32,6 +32,10 @@ TODO: Describe sign-in methods, session handling, password hashing, CSRF protect
 
 TODO: List every requirement and its scenarios with first-attempt and final result, the workflow tests that cover each scenario (from checks.*.e2e.scenarios), exact commands, observed outcome, viewport and accessibility checks. Justify any unit test. Link evidence files.
 
+## A product in use
+
+TODO: For each persona, give the seed account and what they see when signed in. Say how the seed produces the declared history, state shares and domain vocabulary (library, fixed seed, hand-written word lists) and give the actual counts per state. For each lifecycle scenario, name the workflow test and how each hand-over reaches the next person. Describe the first run and each system page with a screenshot, and name any c2n component that made an empty, forbidden or unavailable state hard to design.
+
 ## Messy data and edge cases
 
 TODO: For each data trait, say how the seed produces it (library, fixed seed, hand-picked records) and how each screen and c2n component handled it, with screenshots. For each edge case E1, E2…, give the workflow test, how the race or failure was reproduced with chaos.js, the fix (cancellation, URL state, idempotent writes, preserved input) and any remaining problem. Name every c2n component that overflowed, truncated without a way to read the full text, or misbehaved with long, unicode, RTL or empty values.

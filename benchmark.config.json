@@ -19,7 +19,7 @@
         "accessibility",
         "build"
       ],
-      "guidance": "One or two roles and one rich workflow behind sign-in; 4-7 requirements, mostly UI; at least five UI patterns; a thin API and database. Build it from at least 15 distinct c2n components across 7 families, including 3 advanced ones. One screen is built around a centerpiece component (an editor, planner, board or chat) rotated in by the plan. At least 4 screens have a URL of their own, and the product follows the frozen design direction.",
+      "guidance": "One or two roles and one rich workflow behind sign-in; 4-7 requirements, mostly UI; at least five UI patterns; a thin API and database. Build it from at least 15 distinct c2n components across 7 families, including 3 advanced ones. One screen is built around a centerpiece component (an editor, planner, board or chat) rotated in by the plan. At least 4 screens have a URL of their own, and the product follows the frozen design direction. The seed shows a product in use (named personas, history, workflow states), one scenario follows a record through its whole lifecycle, one is a first run with an empty account, and the system pages are designed.",
       "requiredAreas": [
         "authentication"
       ],
@@ -75,7 +75,7 @@
         "performance",
         "build"
       ],
-      "guidance": "Two or more roles with a role-dependent workflow; 8-12 requirements, at least 75% UI-focused (data grid, forms, dialogs, dashboards, bulk actions, optimistic updates, keyboard flows); backend limited to auth, authorization, validation and persistence through libraries; supporting services only when they serve the UX; hundreds of records; keyboard and 375px journeys. Build it from at least 30 distinct c2n components across 10 families, including 10 advanced ones and the 6 focus components the plan rotates in. Two screens are built around centerpiece components rotated in by the plan. At least 7 screens have a URL of their own, and the product follows the frozen design direction.",
+      "guidance": "Two or more roles with a role-dependent workflow; 8-12 requirements, at least 75% UI-focused (data grid, forms, dialogs, dashboards, bulk actions, optimistic updates, keyboard flows); backend limited to auth, authorization, validation and persistence through libraries; supporting services only when they serve the UX; hundreds of records; keyboard and 375px journeys. Build it from at least 30 distinct c2n components across 10 families, including 10 advanced ones and the 6 focus components the plan rotates in. Two screens are built around centerpiece components rotated in by the plan. At least 7 screens have a URL of their own, and the product follows the frozen design direction. The seed shows a product in use (named personas, history, workflow states), one scenario follows a record through its whole lifecycle, one is a first run with an empty account, and the system pages are designed.",
       "requiredAreas": [
         "authentication",
         "authorization"
@@ -162,7 +162,7 @@
         "build",
         "performance"
       ],
-      "guidance": "Three or more roles with a permission matrix; 12-18 requirements, at least 75% UI-focused, across several screens including account lifecycle; at least 100,000 records with virtualized grids and lists that stay smooth; real-time or collaborative UI; at least one supporting service; explicit p95 interaction targets measured with a repeatable workload. Build it from at least 50 distinct c2n components across 13 families, including 22 advanced ones (grids, boards and planners, charts, date-time, structured and specialized inputs) and the 10 focus components the plan rotates in; standard fields, buttons and a plain table are not enough. Three screens are built around centerpiece components (flow, page editor, planner, scheduler, gantt, kanban, chat, spreadsheet…) rotated in by the plan; the product is chosen to need them. At least 12 screens have a URL of their own, and the product follows the frozen design direction.",
+      "guidance": "Three or more roles with a permission matrix; 12-18 requirements, at least 75% UI-focused, across several screens including account lifecycle; at least 100,000 records with virtualized grids and lists that stay smooth; real-time or collaborative UI; at least one supporting service; explicit p95 interaction targets measured with a repeatable workload. Build it from at least 50 distinct c2n components across 13 families, including 22 advanced ones (grids, boards and planners, charts, date-time, structured and specialized inputs) and the 10 focus components the plan rotates in; standard fields, buttons and a plain table are not enough. Three screens are built around centerpiece components (flow, page editor, planner, scheduler, gantt, kanban, chat, spreadsheet…) rotated in by the plan; the product is chosen to need them. At least 12 screens have a URL of their own, and the product follows the frozen design direction. The seed shows a product in use (named personas, history, workflow states), one scenario follows a record through its whole lifecycle, one is a first run with an empty account, and the system pages are designed.",
       "requiredAreas": [
         "authentication",
         "authorization",
@@ -875,6 +875,13 @@
     "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
     "effort": "Spend about 80% of the effort on a complex, polished UI and user experience and about 20% on the backend. Keep the backend thin: framework server routes or a small API, an ORM, an auth library and the libraries in the policy below; add no server feature the requirements do not need."
   },
+  "rounds": {
+    "rule": "Each round (development, or a correction round after a Product Owner rejection) iterates on targeted tests and runs the full final check and perf run once, at its end. When the time box runs out, what is unfixed is recorded as a failure or a logged c2n defect and the round goes to review. At most three correction rounds.",
+    "maxFullChecks": 2,
+    "maxFullPerfRuns": 1,
+    "timeboxMinutes": 90,
+    "maxCorrectionRounds": 3
+  },
   "review": {
     "checks": [
       {
@@ -947,6 +954,16 @@
         "id": "local-services",
         "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
         "when": "services"
+      },
+      {
+        "id": "lived-in-data",
+        "text": "Signed in as each persona in case product.personas, the seeded product looks in use: the heavy persona has full lists, totals and history, the new persona has none and is guided to a first record, people appear by name, timestamps span the declared history, every declared workflow state has records in about its share, relations and totals are coherent, and no screen shows filler text (lorem ipsum, numbered placeholders, role names used as people). Record what each persona sees, with screenshots and the counts per state, in review/lived-in-data.md",
+        "when": "product"
+      },
+      {
+        "id": "system-pages",
+        "text": "Every page in case product.systemPages is triggered in the running app at desktop and 375px (an unknown URL and a missing record, a URL the role may not open, an expired or deleted session mid-task, the API or database stopped) and behaves as declared: a designed page inside the product, the right status from the server, a way forward, and typed input kept where declared. Record one row per page with how it was triggered and a screenshot in review/system-pages.md",
+        "when": "product"
       },
       {
         "id": "data-variance",
@@ -2896,5 +2913,58 @@
       "repair-desk-v1",
       "seedbank-v1"
     ]
+  },
+  "product": {
+    "rule": "A real product is in use: named people with different amounts of work, months of history, records at every stage of the workflow, a newcomer who has nothing yet, and pages for when things go wrong. Build and seed the app so that anyone who signs in sees a product that has been lived in, not a demo that was just generated.",
+    "seedGuidance": "Generate the seed from a fixed seed with Faker or a similar library, but write the domain vocabulary yourself: titles, categories, notes and names must read like this domain, in the wording of the examples below, never Latin filler or \"Item 12\". Spread timestamps over the whole history with realistic rhythm (working days, busier recent weeks). Keep relations coherent: every record belongs to a seeded person, later states follow earlier ones in the activity history, totals add up. The declared data traits and edge records are mixed into this data, not kept in a separate tidy set.",
+    "workloads": {
+      "heavy": "Owns or handles a large share of the records, so lists, totals and history are full.",
+      "typical": "Has an ordinary amount of work in several states.",
+      "new": "Signed up and has no records yet: every list is empty and the product must guide the first step."
+    },
+    "requiredWorkloads": [
+      "heavy",
+      "new"
+    ],
+    "minStates": 3,
+    "minExamples": 5,
+    "placeholderPattern": "lorem|ipsum|dolor sit|\\b(foo|bar|baz|test|sample|example|dummy|placeholder)\\b|\\b(item|record|entry|title|name)\\s*\\d+\\b|^[a-z]+ ?#?\\d+$",
+    "lifecycle": {
+      "minRoles": 2,
+      "minRequirements": 3,
+      "minScreens": 3,
+      "rule": "These acceptance scenarios follow one record through the product from creation to its final state, across roles and screens: each hand-over is visible to the next person (a list, a notification or an email with a link that opens the record), the record keeps its history, and the result shows up in totals, dashboards and activity. Test each as one continuous workflow test that signs in as each persona in turn."
+    },
+    "firstRun": "A newcomer signs in to an account with no records. Every screen must be useful when empty: say what belongs here and offer the first action, guide the first record through to success, and then show the populated state without a reload.",
+    "systemPagesRule": "Design these pages with the same care as the rest, inside the application frame where the user is signed in, each saying what happened and offering a way forward. Reach each one in a workflow test.",
+    "systemPages": {
+      "not-found": {
+        "text": "An unknown URL, or a record that does not exist or was deleted, shows a designed not-found page with a way back, and the server answers 404."
+      },
+      "forbidden": {
+        "text": "A signed-in user who opens the URL of a screen or record their role may not see gets a designed explanation, not a blank page or a broken screen, and the server refuses the data.",
+        "when": "authorization"
+      },
+      "session-expired": {
+        "text": "When the session ends while the user works, the next action leads to sign-in with an explanation, and after signing in the user returns to where they were without losing typed input where possible."
+      },
+      "server-unavailable": {
+        "text": "When the API or database cannot be reached, the screen says so, keeps what is already shown and what the user typed, and recovers with a retry instead of a blank or frozen page."
+      }
+    },
+    "levels": {
+      "simple": {
+        "minHistoryMonths": 1,
+        "minLifecycleSteps": 6
+      },
+      "medium": {
+        "minHistoryMonths": 3,
+        "minLifecycleSteps": 8
+      },
+      "complex": {
+        "minHistoryMonths": 12,
+        "minLifecycleSteps": 10
+      }
+    }
   }
 }

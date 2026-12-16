@@ -15,7 +15,8 @@ export async function listReports(dir = apps) {
     if (!entry.isDirectory()) continue
     const folder = join(dir, entry.name)
     const ai = await readJson(join(folder, 'ai.json'))
-    if (ai.status !== 'completed') continue
+    // Unfinished trials (accepted, one recorded budget missed) carry the same c2n evidence.
+    if (!['completed', 'unfinished'].includes(ai.status)) continue
     if (ai.trialId !== entry.name) throw new Error(`Trial ID mismatch in ${entry.name}`)
     const { title } = await readJson(join(folder, 'case.json'))
     reports.push({ trialId: ai.trialId, caseId: ai.caseId, title, finishedAt: ai.finishedAt,
@@ -30,7 +31,7 @@ function fetchPull(number) {
 
 export async function linkPull(trialId, url, scope, dir = apps, fetch = fetchPull) {
   const target = (await listReports(dir)).find(report => report.trialId === trialId)
-  if (!target) throw new Error('Choose an exact completed trial ID from list')
+  if (!target) throw new Error('Choose an exact completed or unfinished trial ID from list')
   const number = url?.startsWith(prefix) && url.slice(prefix.length)
   if (!/^[1-9]\d*$/.test(number)) throw new Error(`Expected ${prefix}<number>`)
   if (!scope?.trim() || /[\r\n]/.test(scope)) throw new Error('Provide a one-line description of the findings addressed')

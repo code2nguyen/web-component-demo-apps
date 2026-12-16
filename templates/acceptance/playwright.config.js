@@ -7,7 +7,10 @@ const chromium = process.env.C2N_CHROMIUM_PATH ? { executablePath: process.env.C
 export default defineConfig({
   testDir: './tests',
   outputDir: './test-results',
-  workers: 1,
+  // Each acceptance test creates the data it changes, so tests run in parallel.
+  // Set ACCEPTANCE_WORKERS=1 only to debug one failure.
+  fullyParallel: true,
+  workers: Number(process.env.ACCEPTANCE_WORKERS ?? 3),
   reporter: [['list'], ['json', { outputFile: '../review/acceptance-results.json' }]],
   use: { baseURL: process.env.ACCEPTANCE_BASE_URL ?? 'http://127.0.0.1:4173', trace: 'off', screenshot: 'only-on-failure', launchOptions: chromium },
   projects: [

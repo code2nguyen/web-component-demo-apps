@@ -74,6 +74,10 @@
       {
         "role": "reviewer",
         "login": "reviewer@example.test"
+      },
+      {
+        "role": "employee",
+        "login": "newhire@example.test"
       }
     ],
     "notes": "There is no self-registration; accounts are seeded."
@@ -1162,6 +1166,44 @@
         "Discard the restored draft; start another and submit it, then reopen the form."
       ],
       "expected": "After reload the draft is restored with a notice; discarding clears it; after submission the form opens empty."
+    },
+    {
+      "id": "S13",
+      "requirementIds": [
+        "R1",
+        "R3",
+        "R7",
+        "R8",
+        "R11"
+      ],
+      "steps": [
+        "Clear the local mailbox, then sign in as Mai Tran (employee@example.test) and submit a new expense: 186.40 EUR, category Travel, note \"Train to Lyon for the Q3 supplier review\".",
+        "Sign in as Amara Okafor (reviewer@example.test); the notification inbox shows one new unread entry naming Mai and the amount.",
+        "Read the submission email in the local mailbox and open the link it contains; the expense opens in its detail drawer over the grid.",
+        "In the review discussion, ask Mai by mention whether the return ticket is included.",
+        "Sign in as Mai; open the expense from her notification inbox and reply in the thread that the return is included.",
+        "Sign in as Amara, resolve the thread and approve the expense; its status changes at once.",
+        "As Mai, read the approval email and open the expense; the activity history lists the submission, both comments, the resolution and the approval, each with the person’s name and time.",
+        "As Amara, open the dashboard; the Travel bar for the current month includes the 186.40 EUR, and selecting it filters the grid to a list that contains the expense.",
+        "Sign in as Jonas Weber (employee2@example.test) and open the expense’s URL directly.",
+        "Reload as Mai and open the expense once more."
+      ],
+      "expected": "One expense travels from submission to approval across both roles: each hand-over is announced by email and in the inbox with a link that opens the expense, the discussion and history persist with names and times, the dashboard and grid totals include it, Jonas is refused by the server and sees the forbidden page, and after a reload everything is still there."
+    },
+    {
+      "id": "S14",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R5"
+      ],
+      "steps": [
+        "Sign in as Léa Fontaine (newhire@example.test), who has no expenses.",
+        "Open the expenses screen, the dashboard and the notification inbox, at desktop and at 375px.",
+        "Start the first expense from the empty expenses screen and submit it.",
+        "Return to the expenses screen and the dashboard without reloading."
+      ],
+      "expected": "Every empty screen says what belongs there and offers the first action instead of a blank grid, chart or list; after the first submission the grid shows one row, the totals and dashboard show its amount, and the empty guidance is gone."
     }
   ],
   "performance": {
@@ -1397,5 +1439,104 @@
       ],
       "expected": "Long values truncate or wrap with the full text readable, nothing overflows the viewport (auditOverflow finds nothing), and the drawer and combobox stay positioned and usable."
     }
-  ]
+  ],
+  "product": {
+    "personas": [
+      {
+        "name": "Mai Tran",
+        "role": "employee",
+        "login": "employee@example.test",
+        "workload": "heavy",
+        "about": "Account manager who travels weekly and files most of the team’s expenses, usually from her phone."
+      },
+      {
+        "name": "Jonas Weber",
+        "role": "employee",
+        "login": "employee2@example.test",
+        "workload": "typical",
+        "about": "Office-based designer with a few software and equipment expenses a month."
+      },
+      {
+        "name": "Léa Fontaine",
+        "role": "employee",
+        "login": "newhire@example.test",
+        "workload": "new",
+        "about": "Joined this week and has not filed anything yet."
+      },
+      {
+        "name": "Amara Okafor",
+        "role": "reviewer",
+        "login": "reviewer@example.test",
+        "workload": "heavy",
+        "about": "Finance lead who clears the review queue every morning and watches monthly spend."
+      }
+    ],
+    "history": {
+      "months": 6,
+      "description": "Six months of expenses with a quiet summer month, a busy quarter end and most pending items in the last two weeks; every decided expense has its review history."
+    },
+    "states": [
+      {
+        "state": "draft",
+        "share": 5
+      },
+      {
+        "state": "pending",
+        "share": 20
+      },
+      {
+        "state": "approved",
+        "share": 65
+      },
+      {
+        "state": "rejected",
+        "share": 10
+      }
+    ],
+    "examples": [
+      "Train to Lyon for the Q3 supplier review",
+      "Team lunch after the Hartmann onboarding",
+      "Figma annual seats, design team",
+      "Taxi from Schiphol, late arrival",
+      "Replacement laptop charger",
+      "Hotel Am Markt, two nights, trade fair"
+    ],
+    "lifecycle": [
+      {
+        "scenarioId": "S13",
+        "roles": [
+          "employee",
+          "reviewer"
+        ],
+        "screens": [
+          "new-expense",
+          "expenses",
+          "expense-detail",
+          "dashboard"
+        ]
+      }
+    ],
+    "firstRun": {
+      "scenarioId": "S14",
+      "persona": "Léa Fontaine"
+    },
+    "systemPages": [
+      {
+        "page": "not-found",
+        "behaviour": "An unknown path or the URL of a deleted expense shows a not-found page inside the frame with a link back to the expenses grid."
+      },
+      {
+        "page": "forbidden",
+        "behaviour": "An employee who opens another employee’s expense URL sees that it belongs to someone else, with a link to their own expenses."
+      },
+      {
+        "page": "session-expired",
+        "behaviour": "After expiry the next action leads to sign-in with a short explanation; signing in returns to the same screen, and a new-expense draft is restored from autosave."
+      },
+      {
+        "page": "server-unavailable",
+        "behaviour": "The grid keeps its current rows and shows a notice with a retry; the new-expense form keeps every typed value."
+      }
+    ]
+  }
 }
