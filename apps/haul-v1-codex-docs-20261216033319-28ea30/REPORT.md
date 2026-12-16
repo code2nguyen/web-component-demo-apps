@@ -121,6 +121,20 @@ The [first review](review/rounds/round-1.json) rejected the build for accent sea
 
 **Specification limitation.** Space splitting fragmented several location hints in the frozen experience list. The moment IDs, descriptions and scenarios remained intact. The original prompt is preserved, and comparisons of discovery scores should account for this ambiguity. See [the review of experience moments](review/experience-moments.md).
 
+## Code review of the round two build
+
+A maintainer-requested code review by Claude Opus 5.5 found the app defects below. They are not c2n defects. They are left unfixed because a correction by a different agent would change the trial's model. The source is the build the Product Owner reviewed in round two. If a third round runs, it should fix them. The workflow tests did not catch them because every route edit types a note first.
+
+| Defect | Where | Reproduction | Suggested fix |
+| --- | --- | --- | --- |
+| A route can't be saved without a driver note | `web/src/routes/Loads.svelte` `save()`, `edit` schema in `web/src/routes/api/[...path]/+server.js` | Open any seeded load, change only the destination and save. The seed stores `note` as null, `z.string()` rejects it and the drawer shows "Check the required values". | Accept a nullable note on the server or send `note ?? ''`. |
+| Shared shifts and capacity cells are overwritten | `web/src/routes/Desk.svelte` `shift()` and `change()` | Two dispatchers open Shifts and each adds a shift. The second save posts its stale list and removes the first shift. | Version the setting and return 409 on a stale write, or store shifts as rows. |
+| A like can't be removed | `like` handler in `web/src/routes/api/[...path]/+server.js` | Like the last handover, then click the reaction again. The count stays at 1 because `array_append(array_remove(...))` always keeps the user. | Remove the user when already present. |
+| Search misses names with non-Latin combining marks | `web/migrations/002.cjs` and the `loads` query | The query strips every `\p{M}` mark but the column strips only U+0300–U+036F. "ガス" becomes "カス" while the column keeps the dakuten, so nothing matches. | Strip the same mark set on both sides. |
+| A malformed sign-in body returns 500 | `auth/sign-in/email` branch of the API route | POST `null` as JSON. The email destructure throws before the rate limiter, and the user sees "Service unavailable". | Parse inside a try and return 400. |
+| A failed checklist save is silent | `ontasks-change` in `Loads.svelte` | After the session expires, ticking a duty keeps the tick on screen with no error, and it is gone after a reload. | Catch the error, notify and restore the previous tasks. |
+| Shifts opens on the UTC date | `date` default in `Desk.svelte` | At 06:00 in UTC+7 the strip opens on the previous day. | Use the local calendar date. |
+
 ## Workflow changes
 
 - Inspect every package export declaration header alongside the manifest before choosing an import. Verify registration of each nested entry on a clean page.
