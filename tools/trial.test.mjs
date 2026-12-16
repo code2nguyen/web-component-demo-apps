@@ -9,6 +9,44 @@ import { sourceDigest } from './review.mjs'
 
 const source = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
+// Keep unrelated runner tests offline and independent of release dates.
+async function writePinnedConfig(root) {
+  const config = JSON.parse(await readFile(join(source, 'benchmark.config.json'), 'utf8'))
+  await writeFile(join(root, 'benchmark.config.json'), JSON.stringify({ ...config, c2nVersion: '1.0.36' }))
+}
+
+test('start resolves latest before creating a trial and freezes the exact version', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'c2n-version-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  for (const dir of ['tools', 'templates', 'cases']) await cp(join(source, dir), join(root, dir), { recursive: true })
+  await rm(join(root, 'tools', 'trial-lock.json'), { force: true })
+  await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+  await writeFile(join(root, 'npm'), `#!/usr/bin/env node
+if (process.argv.slice(2, 5).join(' ') !== 'view @c2n/components@latest version') process.exit(2)
+if (!process.env.TEST_RELEASE) process.exit(1)
+console.log(process.env.TEST_RELEASE)
+`, { mode: 0o755 })
+  const start = (release, ...options) => spawnSync(process.execPath, [
+    'tools/trial.mjs', 'start', '--case', 'expense-v1', '--mode', 'docs', '--agent', 'codex', '--model', 'test', ...options
+  ], { cwd: root, encoding: 'utf8', env: { ...process.env, PATH: `${root}:${process.env.PATH}`, TEST_RELEASE: release } })
+
+  for (const release of ['', '^1.2.3']) {
+    assert.match(start(release).stderr, /Cannot resolve @c2n\/components@latest/)
+    await assert.rejects(readFile(join(root, 'tools', 'trial-lock.json')), { code: 'ENOENT' })
+  }
+  assert.match(start('', '--c2n-version', '^1.0.0').stderr, /exact version/)
+  for (const [release, expected] of [['1.2.3', '1.2.3'], ['1.2.4', '1.2.4'], ['', '1.0.36']]) {
+    const result = start(release, ...(release ? [] : ['--c2n-version', expected]))
+    assert.equal(result.status, 0, result.stderr)
+    const app = join(root, 'apps', result.stdout.trim())
+    const read = async file => JSON.parse(await readFile(join(app, file), 'utf8'))
+    assert.equal((await read('ai.json')).c2nVersion, expected)
+    assert.equal((await read('benchmark.config.json')).c2nVersion, expected)
+    assert.equal((await read('package.json')).dependencies['@c2n/components'], expected)
+    await rm(join(root, 'tools', 'trial-lock.json'))
+  }
+})
+
 // A simple case's component minimums: 15 components, 8 families, 3 advanced.
 const fixtureComponents = ['c2-app-shell', 'c2-header', 'c2-page-header', 'c2-side-nav', 'c2-bottom-nav', 'c2-form', 'c2-text-field', 'c2-password-field', 'c2-button', 'c2-toast', 'c2-skeleton', 'c2-badge', 'c2-money-input', 'c2-tag-input', 'c2-date-fields', 'c2-kanban']
 const fixtureFocus = ['c2-money-input', 'c2-tag-input', 'c2-date-fields']
@@ -53,7 +91,7 @@ test('a trial keeps its case and first attempt frozen through final review', asy
     await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
     await cp(join(source, 'tools', 'components.mjs'), join(root, 'tools', 'components.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
-    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await writePinnedConfig(root)
     await writeFile(join(root, 'package.json'), '{"type":"module"}\n')
     const spec = {
       schemaVersion: 1, id: 'fixture', complexity: 'simple', origin: { request: 'Create a simple test app.', componentFocus: fixtureFocus, centerpieceFocus: ['kanban'] },
@@ -244,7 +282,7 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await cp(join(source, 'tools', 'patterns.mjs'), join(root, 'tools', 'patterns.mjs'))
     await cp(join(source, 'tools', 'components.mjs'), join(root, 'tools', 'components.mjs'))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
-    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await writePinnedConfig(root)
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const spec = JSON.parse(await readFile(join(root, 'cases', 'expense-v1.json'), 'utf8'))
@@ -297,7 +335,7 @@ test('user stack pins are kept, the frontend rotates, and the real stack is dete
     await mkdir(join(root, 'cases'))
     for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
-    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await writePinnedConfig(root)
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
 
     const planned = JSON.parse(run('plan', '--complexity', 'medium', '--stack', 'Next.js + Postgres, orm=drizzle').stdout)
@@ -364,7 +402,7 @@ test('every case is a real app with server-side data and authentication', async 
     await mkdir(join(root, 'cases'))
     for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
-    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await writePinnedConfig(root)
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const base = JSON.parse(await readFile(join(source, 'cases', 'expense-v1.json'), 'utf8'))
     const attempt = async (change, pattern) => {
@@ -426,7 +464,7 @@ test('the Product Owner review is complete, derived from results, bound to sourc
     await mkdir(join(root, 'cases'))
     for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
-    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await writePinnedConfig(root)
     await cp(join(source, 'cases', 'expense-v1.json'), join(root, 'cases', 'expense-v1.json'))
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const id = run('start', '--case', 'expense-v1', '--mode', 'docs', '--agent', 'claude', '--model', 'm').stdout.trim()
@@ -515,7 +553,7 @@ test('performance budgets are declared, measured on the reviewed source and enfo
     await mkdir(join(root, 'cases'))
     for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
-    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await writePinnedConfig(root)
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const base = JSON.parse(await readFile(join(source, 'cases', 'expense-v1.json'), 'utf8'))
     const attempt = async (change, pattern) => {
@@ -616,7 +654,7 @@ test('cases declare messy data and edge cases, and every edge case gets a workfl
     await mkdir(join(root, 'cases'))
     for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
-    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await writePinnedConfig(root)
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const base = JSON.parse(await readFile(join(source, 'cases', 'expense-v1.json'), 'utf8'))
     const attempt = async (name, change) => {
@@ -707,7 +745,7 @@ test('cases are specified around the c2n catalog, rotate in untested components 
     await mkdir(join(root, 'cases'))
     for (const file of ['trial.mjs', 'stack.mjs', 'review.mjs', 'perf.mjs', 'realism.mjs', 'patterns.mjs', 'components.mjs']) await cp(join(source, 'tools', file), join(root, 'tools', file))
     await cp(join(source, 'templates'), join(root, 'templates'), { recursive: true })
-    await cp(join(source, 'benchmark.config.json'), join(root, 'benchmark.config.json'))
+    await writePinnedConfig(root)
     const run = (...args) => spawnSync(process.execPath, [join(root, 'tools', 'trial.mjs'), ...args], { cwd: root, encoding: 'utf8' })
     const config = JSON.parse(await readFile(join(root, 'benchmark.config.json'), 'utf8'))
     const base = JSON.parse(await readFile(join(source, 'cases', 'expense-v1.json'), 'utf8'))
