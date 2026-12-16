@@ -1,0 +1,103 @@
+$ npm run test:e2e
+exit: 1
+
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 test:e2e
+> playwright test
+
+
+Running 54 tests using 1 worker
+
+  ✘   1 [desktop] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe (16.7s)
+  ✓   2 [desktop] › e2e/dispatch.spec.js:52:1 › S2 freight search, sort, list and retry (20.4s)
+  ✓   3 [desktop] › e2e/dispatch.spec.js:69:1 › S3 required destination, discard, save and reload (14.8s)
+  ✓   4 [desktop] › e2e/dispatch.spec.js:91:1 › S4 flag, undo and checklist (7.7s)
+  ✓   5 [desktop] › e2e/dispatch.spec.js:109:1 › S5 create and move shift (15.9s)
+  ✓   6 [desktop] › e2e/dispatch.spec.js:145:1 › S6 message and reaction across sessions (12.2s)
+  ✓   7 [desktop] › e2e/dispatch.spec.js:176:1 › S7 range paste and formula persistence (7.2s)
+  ✓   8 [desktop] › e2e/dispatch.spec.js:202:1 › S8 overview export (4.6s)
+  ✓   9 [desktop] › e2e/dispatch.spec.js:214:1 › S9 preferences and audit (4.3s)
+  ✓  10 [desktop] › e2e/dispatch.spec.js:236:1 › S10 admin integration (5.9s)
+  ✓  11 [desktop] › e2e/dispatch.spec.js:252:1 › S11 role boundaries and revocation (8.4s)
+  ✓  12 [desktop] › e2e/dispatch.spec.js:278:1 › S12 register and recover (6.7s)
+  ✓  13 [desktop] › e2e/dispatch.spec.js:327:3 › E1 race (4.4s)
+  ✓  14 [desktop] › e2e/dispatch.spec.js:327:3 › E2 filter churn (4.9s)
+  ✓  15 [desktop] › e2e/dispatch.spec.js:327:3 › E3 switch (4.6s)
+  ✓  16 [desktop] › e2e/dispatch.spec.js:327:3 › E4 refresh (4.2s)
+  ✓  17 [desktop] › e2e/dispatch.spec.js:327:3 › E5 repeat (3.9s)
+  ✓  18 [desktop] › e2e/dispatch.spec.js:327:3 › E6 delay (1.5s)
+  ✓  19 [desktop] › e2e/dispatch.spec.js:327:3 › E7 failure (4.2s)
+  ✓  20 [desktop] › e2e/dispatch.spec.js:327:3 › E8 history (4.9s)
+  ✓  21 [desktop] › e2e/dispatch.spec.js:327:3 › E9 empty (4.4s)
+  ✓  22 [desktop] › e2e/dispatch.spec.js:327:3 › E10 overflow (3.6s)
+  ✓  23 [desktop] › e2e/dispatch.spec.js:327:3 › E11 conflict (3.7s)
+  ✓  24 [desktop] › e2e/dispatch.spec.js:327:3 › E12 expiry (3.4s)
+  ✓  25 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (3.0s)
+  ✓  26 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (1.6s)
+  ✓  27 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (2.6s)
+  ✓  28 [mobile-375] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe (14.2s)
+  ✓  29 [mobile-375] › e2e/dispatch.spec.js:52:1 › S2 freight search, sort, list and retry (9.1s)
+  ✓  30 [mobile-375] › e2e/dispatch.spec.js:69:1 › S3 required destination, discard, save and reload (6.1s)
+  ✓  31 [mobile-375] › e2e/dispatch.spec.js:91:1 › S4 flag, undo and checklist (6.6s)
+  ✓  32 [mobile-375] › e2e/dispatch.spec.js:109:1 › S5 create and move shift (7.2s)
+  ✓  33 [mobile-375] › e2e/dispatch.spec.js:145:1 › S6 message and reaction across sessions (10.2s)
+  ✓  34 [mobile-375] › e2e/dispatch.spec.js:176:1 › S7 range paste and formula persistence (4.8s)
+  ✓  35 [mobile-375] › e2e/dispatch.spec.js:202:1 › S8 overview export (4.6s)
+  ✓  36 [mobile-375] › e2e/dispatch.spec.js:214:1 › S9 preferences and audit (6.2s)
+  ✓  37 [mobile-375] › e2e/dispatch.spec.js:236:1 › S10 admin integration (5.8s)
+  ✓  38 [mobile-375] › e2e/dispatch.spec.js:252:1 › S11 role boundaries and revocation (6.6s)
+  ✓  39 [mobile-375] › e2e/dispatch.spec.js:278:1 › S12 register and recover (5.9s)
+  ✓  40 [mobile-375] › e2e/dispatch.spec.js:327:3 › E1 race (4.7s)
+  ✓  41 [mobile-375] › e2e/dispatch.spec.js:327:3 › E2 filter churn (4.1s)
+  ✓  42 [mobile-375] › e2e/dispatch.spec.js:327:3 › E3 switch (3.5s)
+  ✓  43 [mobile-375] › e2e/dispatch.spec.js:327:3 › E4 refresh (3.0s)
+  ✓  44 [mobile-375] › e2e/dispatch.spec.js:327:3 › E5 repeat (4.0s)
+  ✓  45 [mobile-375] › e2e/dispatch.spec.js:327:3 › E6 delay (2.9s)
+  ✓  46 [mobile-375] › e2e/dispatch.spec.js:327:3 › E7 failure (4.8s)
+  ✓  47 [mobile-375] › e2e/dispatch.spec.js:327:3 › E8 history (4.8s)
+  ✓  48 [mobile-375] › e2e/dispatch.spec.js:327:3 › E9 empty (4.7s)
+  ✓  49 [mobile-375] › e2e/dispatch.spec.js:327:3 › E10 overflow (3.6s)
+  ✓  50 [mobile-375] › e2e/dispatch.spec.js:327:3 › E11 conflict (4.8s)
+  ✓  51 [mobile-375] › e2e/dispatch.spec.js:327:3 › E12 expiry (4.9s)
+  ✓  52 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (4.5s)
+  ✓  53 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (3.1s)
+  ✓  54 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (1.8s)
+
+
+  1) [desktop] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe ───────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    + ]
+
+      48 |       .filter((v) => ['serious', 'critical'].includes(v.impact))
+      49 |       .map((v) => v.id),
+    > 50 |   ).toEqual([])
+         |     ^
+      51 | })
+      52 | test('S2 freight search, sort, list and retry', async ({ page: p }) => {
+      53 |   await login(p)
+        at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/e2e/dispatch.spec.js:50:5
+
+    Error Context: test-results/dispatch-S1-guide-shortcuts-navigation-and-axe-desktop/error-context.md
+
+  1 failed
+    [desktop] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe ────────────────
+  53 passed (5.7m)
+[WebServer] (node:12440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:12474) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-16T03:52:58.439Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+(node:12828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-16T03:54:51.072Z WARN [Better Auth]: Invalid password
+(node:16501) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-16T03:57:20.626Z WARN [Better Auth]: Invalid password

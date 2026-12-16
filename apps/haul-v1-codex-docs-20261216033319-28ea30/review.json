@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 2,
+  "trialId": "haul-v1-codex-docs-20261216033319-28ea30",
+  "round": 1,
+  "reviewer": {
+    "agent": "Codex Product Owner subagent",
+    "independent": true
+  },
+  "blind": {
+    "readDeveloperTests": false,
+    "note": "Acceptance tests were written from case.json without reading the developer tests"
+  },
+  "cleanCheckout": {
+    "path": "/tmp/c2n-review-haul-v1-codex-docs-20261216033319-28ea30-db68a8",
+    "commands": [
+      {
+        "command": "npm ci",
+        "exitCode": 0,
+        "log": "review/ci.txt"
+      },
+      {
+        "command": "npm ci --prefix web",
+        "exitCode": 0,
+        "log": "review/web.txt"
+      },
+      {
+        "command": "npm run seed:perf",
+        "exitCode": 0,
+        "log": "review/seed.txt"
+      },
+      {
+        "command": "npm run dev",
+        "exitCode": 130,
+        "log": "review/dev.txt"
+      },
+      {
+        "command": "curl -i http://127.0.0.1:4173/api/health",
+        "exitCode": 0,
+        "log": "review/health.txt"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Shortcut opened commands. Selection locator intercepted by overlay."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Hà Nội is seeded at id 6. Both exact and unaccented query returned zero. Selection lost on Refresh."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Discard dialog opened. Host visibility assertion stopped the save sequence."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Flag and undo recorded. Checklist assertion did not confirm completion."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Desktop move appears in PostgreSQL at 10:30. Mobile shift saved but mobile adjustment not verified."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Mobile handover reached viewer. Reaction button opened a picker and no emoji choice was recorded. Desktop peer setup timed out."
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R7"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Verified 2, 3 and =A1+B1 in PostgreSQL after reload. Bulk paste and exact displayed formula result not independently confirmed."
+    },
+    {
+      "id": "S8",
+      "requirementIds": [
+        "R8"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Export and busy indicator exercised, no independent aggregate reconciliation."
+    },
+    {
+      "id": "S9",
+      "requirementIds": [
+        "R9"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Theme control cycles. Text locator for dark option missed."
+    },
+    {
+      "id": "S10",
+      "requirementIds": [
+        "R10"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Admin route walk succeeded but journey matched the role badge before the button."
+    },
+    {
+      "id": "S11",
+      "requirementIds": [
+        "R11"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "All roles, wrong password, forbidden write, anonymous access and session revocation checked."
+    },
+    {
+      "id": "S12",
+      "requirementIds": [
+        "R12"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Mailbox recovery and server expiry confirmed. Browser reset did not complete."
+    },
+    {
+      "id": "E1",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Data assertion reached on desktop. Initial anonymous requests failed the error watcher, and the precise race was not confirmed at both widths."
+    },
+    {
+      "id": "E2",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "State and URL matched after cycling."
+    },
+    {
+      "id": "E3",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Data assertion reached on desktop. Initial anonymous requests failed the error watcher, and the precise race was not confirmed at both widths."
+    },
+    {
+      "id": "E4",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Draft retained across refresh."
+    },
+    {
+      "id": "E5",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Single edit request recorded."
+    },
+    {
+      "id": "E6",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Data assertion reached on desktop. Initial anonymous requests failed the error watcher, and the precise race was not confirmed at both widths."
+    },
+    {
+      "id": "E7",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Review paragraph retained the note after failed save, editable textarea is on previous step."
+    },
+    {
+      "id": "E8",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Supplemental search and history check passed after waiting for results."
+    },
+    {
+      "id": "E9",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Empty search cleared and rows returned."
+    },
+    {
+      "id": "E10",
+      "requirementIds": [
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Drawer fit at 375px."
+    },
+    {
+      "id": "E11",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Other writer did not finish in the allotted run."
+    },
+    {
+      "id": "E12",
+      "requirementIds": [
+        "R12"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Session removal prompted login when submitting."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Shortcut opened commands. Selection locator intercepted by overlay."
+    },
+    {
+      "id": "R2",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Hà Nội is seeded at id 6. Both exact and unaccented query returned zero. Selection lost on Refresh."
+    },
+    {
+      "id": "R3",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Discard dialog opened. Host visibility assertion stopped the save sequence."
+    },
+    {
+      "id": "R4",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Flag and undo recorded. Checklist assertion did not confirm completion."
+    },
+    {
+      "id": "R5",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Desktop move appears in PostgreSQL at 10:30. Mobile shift saved but mobile adjustment not verified."
+    },
+    {
+      "id": "R6",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Mobile handover reached viewer. Reaction button opened a picker and no emoji choice was recorded. Desktop peer setup timed out."
+    },
+    {
+      "id": "R7",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Verified 2, 3 and =A1+B1 in PostgreSQL after reload. Bulk paste and exact displayed formula result not independently confirmed."
+    },
+    {
+      "id": "R8",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Export and busy indicator exercised, no independent aggregate reconciliation."
+    },
+    {
+      "id": "R9",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Theme control cycles. Text locator for dark option missed."
+    },
+    {
+      "id": "R10",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Admin route walk succeeded but journey matched the role badge before the button."
+    },
+    {
+      "id": "R11",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "All roles, wrong password, forbidden write, anonymous access and session revocation checked."
+    },
+    {
+      "id": "R12",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json",
+        "review/roles.txt",
+        "review/verification.txt",
+        "review/dev.txt",
+        "review/expiry.txt"
+      ],
+      "notes": "Mailbox recovery and server expiry confirmed. Browser reset did not complete."
+    }
+  ],
+  "baseline": [
+    {
+      "item": "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt",
+        "review/dev.txt",
+        "review/stack.txt"
+      ],
+      "notes": "See source and setup notes."
+    },
+    {
+      "item": "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt",
+        "review/dev.txt",
+        "review/stack.txt"
+      ],
+      "notes": "See source and setup notes."
+    },
+    {
+      "item": "Configuration from environment variables, with every variable and its local default in .env.example",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt",
+        "review/dev.txt",
+        "review/stack.txt"
+      ],
+      "notes": "See source and setup notes."
+    },
+    {
+      "item": "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt",
+        "review/dev.txt",
+        "review/stack.txt"
+      ],
+      "notes": "See source and setup notes."
+    },
+    {
+      "item": "A health endpoint reporting database and service connectivity",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt",
+        "review/dev.txt",
+        "review/stack.txt"
+      ],
+      "notes": "See source and setup notes."
+    },
+    {
+      "item": "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt",
+        "review/dev.txt",
+        "review/stack.txt"
+      ],
+      "notes": "See source and setup notes."
+    },
+    {
+      "item": "Server-side input validation, security headers and rate limiting on sign-in",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt",
+        "review/dev.txt",
+        "review/stack.txt"
+      ],
+      "notes": "See source and setup notes."
+    },
+    {
+      "item": "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt",
+        "review/dev.txt",
+        "review/stack.txt"
+      ],
+      "notes": "See source and setup notes."
+    },
+    {
+      "item": "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt",
+        "review/dev.txt",
+        "review/stack.txt"
+      ],
+      "notes": "See source and setup notes."
+    }
+  ],
+  "checks": [
+    {
+      "id": "clean-checkout",
+      "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/health.txt"
+      ],
+      "notes": "Setup succeeded."
+    },
+    {
+      "id": "library-use",
+      "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/stack.txt"
+      ],
+      "notes": "Source inspected."
+    },
+    {
+      "id": "component-selection",
+      "text": "Suitable specialized c2n controls are used and exercised. The reviewer verifies and documents exceptions against the pinned component catalog.",
+      "result": "fail",
+      "evidence": [
+        "review/component-selection.md"
+      ],
+      "notes": "Use time input for shift start or document the limitation."
+    },
+    {
+      "id": "component-coverage",
+      "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md. Each ui.surfaces entry exists as described and uses its declared components; the application frame and page layouts are c2n layout and navigation components, not hand-written header, nav, aside or div grids, and each ai.json nativeElements justification reproduces",
+      "result": "fail",
+      "evidence": [
+        "review/component-coverage.md"
+      ],
+      "notes": "Badge only labels role. Integration lacks structured viewer."
+    },
+    {
+      "id": "centerpieces",
+      "text": "Each centerpiece screen is built around its component and its signature interactions work end to end with the keyboard, touch and at 375px: create, edit, move or connect, undo where offered, and the result persists after reload through the backend. A centerpiece reduced to a read-only or decorative widget fails. Record each with the journey and screenshots in review/centerpieces.md",
+      "result": "blocked",
+      "evidence": [
+        "review/centerpieces.md"
+      ],
+      "notes": "Not all persistence and touch actions independently confirmed."
+    },
+    {
+      "id": "experience-moments",
+      "text": "Every moment in case ui.experience is reproduced in the running app, at desktop and 375px, with the chaos helpers where it needs a slow, empty or failing response (loading, empty and failed views, a destructive action, unsaved edits, an icon-only control, truncated text…), and shows its declared c2n component with the expected behaviour; auditHints finds no unnamed icon-only control. Record one row per moment with a screenshot in review/experience-moments.md",
+      "result": "fail",
+      "evidence": [
+        "review/experience-moments.md"
+      ],
+      "notes": "Load states lack the specified badge."
+    },
+    {
+      "id": "ui-patterns",
+      "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence",
+      "result": "fail",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/roles.txt"
+      ],
+      "notes": "Search does not find the seeded Vietnamese record."
+    },
+    {
+      "id": "ux-heuristics",
+      "text": "A heuristic UX review of every screen (feedback, consistency, error prevention and recovery, recognition over recall, efficiency, focus management) finds no major issue",
+      "result": "fail",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/verification.txt"
+      ],
+      "notes": "Search hides matching loads and refresh loses selection."
+    },
+    {
+      "id": "api-unauthenticated",
+      "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing",
+      "result": "pass",
+      "evidence": [
+        "review/roles.txt"
+      ],
+      "notes": "Anonymous and revoked sessions returned 401."
+    },
+    {
+      "id": "api-forbidden",
+      "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
+      "result": "pass",
+      "evidence": [
+        "review/roles.txt"
+      ],
+      "notes": "Viewer cannot flag. Dispatcher cannot read admin config."
+    },
+    {
+      "id": "keyboard",
+      "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs",
+      "result": "blocked",
+      "evidence": [
+        "review/verification.txt"
+      ],
+      "notes": "Palette keyboard navigation could not be completed."
+    },
+    {
+      "id": "mobile-375",
+      "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions",
+      "result": "blocked",
+      "evidence": [
+        "review/probe.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "Screen walk fits. Several full journeys remain unverified."
+    },
+    {
+      "id": "accessibility",
+      "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests",
+      "result": "blocked",
+      "evidence": [
+        "review/probe.txt"
+      ],
+      "notes": "Admin axe passed at both widths. Other screens not fully confirmed."
+    },
+    {
+      "id": "local-services",
+      "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
+      "result": "pass",
+      "evidence": [
+        "review/roles.txt"
+      ],
+      "notes": "Outbox code changed credentials."
+    },
+    {
+      "id": "data-variance",
+      "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
+      "result": "fail",
+      "evidence": [
+        "review/roles.txt",
+        "review/screenshots/audit-mobile-375-Loads.png",
+        "review/screenshots/verify-desktop-hanoi.png"
+      ],
+      "notes": "Exact Hà Nội returns 0 despite row 6."
+    },
+    {
+      "id": "edge-cases",
+      "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
+      "result": "blocked",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": "Conflict probe timed out. Initial anonymous requests produced resource errors in watchErrors."
+    },
+    {
+      "id": "performance",
+      "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
+      "result": "fail",
+      "evidence": [
+        "review/budgets.txt",
+        "review/perf.jsonl"
+      ],
+      "notes": "See measured interactions and sample counts."
+    }
+  ],
+  "verdict": "rejected",
+  "summary": "Independent clean-copy review rejected. The seeded Hà Nội record cannot be found, refresh clears selection and the shift editor bypasses the time control. Authentication and local password recovery worked through the API. Browser assertions also recorded expected anonymous HTTP errors and selector failures. See the review notes for partial evidence and unresolved checks.",
+  "failedCriteria": [
+    "component-selection Use time input for shift start or document the limitation.",
+    "component-coverage Badge only labels role. Integration lacks structured viewer.",
+    "experience-moments Load states lack the specified badge.",
+    "ui-patterns Search does not find the seeded Vietnamese record.",
+    "ux-heuristics Search hides matching loads and refresh loses selection.",
+    "data-variance Exact Hà Nội returns 0 despite row 6.",
+    "performance See measured interactions and sample counts.",
+    "R2 Hà Nội is seeded at id 6. Both exact and unaccented query returned zero. Selection lost on Refresh."
+  ],
+  "reviewedAt": "2026-12-16T04:27:28.532Z",
+  "sourceSha256": "9bead12188df9c3c3bdf1287a0f844eb9abc331b5d573616ca6857046a27ed33"
+}

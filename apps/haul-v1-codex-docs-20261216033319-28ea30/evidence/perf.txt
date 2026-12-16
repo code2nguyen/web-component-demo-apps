@@ -1,0 +1,68 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 24 tests using 1 worker
+
+  ✓   1 [desktop] › perf/example.perf.js:24:3 › P1 (41.5s)
+  ✓   2 [desktop] › perf/example.perf.js:24:3 › P2 (35.6s)
+  ✓   3 [desktop] › perf/example.perf.js:24:3 › P3 (25.3s)
+  ✓   4 [desktop] › perf/example.perf.js:24:3 › P4 (56.3s)
+  ✓   5 [desktop] › perf/example.perf.js:24:3 › P5 (25.7s)
+  ✓   6 [desktop] › perf/example.perf.js:24:3 › P6 (35.4s)
+  ✓   7 [desktop] › perf/example.perf.js:24:3 › P7 (33.1s)
+  ✓   8 [desktop] › perf/example.perf.js:24:3 › P8 (21.2s)
+  ✓   9 [desktop] › perf/example.perf.js:24:3 › P9 (28.0s)
+  ✓  10 [desktop] › perf/example.perf.js:24:3 › P10 (56.9s)
+  ✓  11 [desktop] › perf/example.perf.js:24:3 › P11 (20.1s)
+  ✓  12 [desktop] › perf/example.perf.js:24:3 › P12 (30.9s)
+  ✓  13 [mobile-375] › perf/example.perf.js:24:3 › P1 (40.1s)
+  ✓  14 [mobile-375] › perf/example.perf.js:24:3 › P2 (34.2s)
+  ✓  15 [mobile-375] › perf/example.perf.js:24:3 › P3 (29.9s)
+  ✓  16 [mobile-375] › perf/example.perf.js:24:3 › P4 (54.1s)
+  ✓  17 [mobile-375] › perf/example.perf.js:24:3 › P5 (18.9s)
+  ✓  18 [mobile-375] › perf/example.perf.js:24:3 › P6 (32.3s)
+  ✓  19 [mobile-375] › perf/example.perf.js:24:3 › P7 (25.9s)
+  ✓  20 [mobile-375] › perf/example.perf.js:24:3 › P8 (18.3s)
+  ✘  21 [mobile-375] › perf/example.perf.js:24:3 › P9 (27.3s)
+  ✓  22 [mobile-375] › perf/example.perf.js:24:3 › P10 (1.0m)
+  ✓  23 [mobile-375] › perf/example.perf.js:24:3 › P11 (17.9s)
+  ✓  24 [mobile-375] › perf/example.perf.js:24:3 › P12 (31.6s)
+
+
+  1) [mobile-375] › perf/example.perf.js:24:3 › P9 ─────────────────────────────────────────────────
+
+    TimeoutError: locator.evaluate: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('c2-virtual-list [part~="viewport"]')
+
+
+      114 |         await p
+      115 |           .locator('c2-virtual-list [part~="viewport"]')
+    > 116 |           .evaluate((el) => (el.dataset.scroller = 'loads'))
+          |            ^
+      117 |         return measureScroll(p, info, id, '[data-scroller=loads]', {
+      118 |           durationMs: 2600,
+      119 |         })
+        at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/perf/example.perf.js:116:12
+
+    Error Context: test-results/perf/example.perf.js-P9-mobile-375/error-context.md
+
+  Slow test file: [desktop] › perf/example.perf.js (6.8m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [mobile-375] › perf/example.perf.js:24:3 › P9 ──────────────────────────────────────────────────
+  23 passed (13.6m)
+[WebServer] (node:18385) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:18408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-16T03:58:54.841Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+(node:19472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

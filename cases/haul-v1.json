@@ -1,0 +1,1443 @@
+{
+  "schemaVersion": 1,
+  "id": "haul-v1",
+  "complexity": "complex",
+  "origin": {
+    "stackRequest": "sveltekit postgresql auth=better-auth",
+    "stackPins": {
+      "frontend": "sveltekit",
+      "database": "postgresql",
+      "auth": "better-auth"
+    },
+    "request": "Checkout web component demo app, and run skill benchmark for complex level with sveltkit and postgresql and authentication stack",
+    "specificationMethod": "Independent Product Owner",
+    "componentFocus": [
+      "c2-mask-input",
+      "c2-key-value-editor",
+      "c2-date-strip",
+      "c2-aging-table",
+      "c2-todo-list",
+      "c2-boxplot-chart",
+      "c2-image-uploader",
+      "c2-code-viewer",
+      "c2-reaction-bar",
+      "c2-otp-input"
+    ],
+    "centerpieceFocus": [
+      "week-planner",
+      "chat",
+      "spreadsheet"
+    ]
+  },
+  "title": "Haul • Freight dispatch",
+  "domain": "Depot logistics",
+  "problem": "Coordinate overdue freight pickups, shift coverage and shared capacity across a depot.",
+  "architecture": {
+    "rationale": "One server with shared PostgreSQL state and polling keeps ten concurrent operators in sync."
+  },
+  "stack": {
+    "frontend": {
+      "choice": "sveltekit",
+      "source": "user",
+      "rationale": "Requested layer for local dispatch. Better Auth selected for email and password flows."
+    },
+    "database": {
+      "choice": "postgresql",
+      "source": "user",
+      "rationale": "Requested layer for local dispatch. Better Auth selected for email and password flows."
+    },
+    "auth": {
+      "choice": "better-auth",
+      "source": "user",
+      "rationale": "Requested layer for local dispatch. Better Auth selected for email and password flows."
+    },
+    "backend": {
+      "choice": "sveltekit-server",
+      "source": "ai",
+      "rationale": "One local origin serves dispatch and session APIs."
+    }
+  },
+  "services": [
+    {
+      "kind": "email",
+      "purpose": "Password reset codes",
+      "local": "local-outbox",
+      "runsWith": "in-process",
+      "rationale": "Capture locally generated mail in a test mailbox on disk without network dependencies.",
+      "requirementIds": [
+        "R12"
+      ]
+    }
+  ],
+  "auth": {
+    "methods": [
+      "email-password"
+    ],
+    "session": "HttpOnly cookie with server session expiring after 8 hours, revoked on logout.",
+    "seedAccounts": [
+      {
+        "role": "viewer",
+        "login": "viewer@example.test"
+      },
+      {
+        "role": "dispatcher",
+        "login": "dispatcher@example.test"
+      },
+      {
+        "role": "admin",
+        "login": "admin@example.test"
+      }
+    ]
+  },
+  "realApp": {
+    "rule": "Build a real application: complex UI on a thin but real backend. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "baseline": [
+      "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "Configuration from environment variables, with every variable and its local default in .env.example",
+      "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "A health endpoint reporting database and service connectivity",
+      "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "Server-side input validation, security headers and rate limiting on sign-in",
+      "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
+    ],
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "effort": "Spend about 80% of the effort on a complex, polished UI and user experience and about 20% on the backend. Keep the backend thin: framework server routes or a small API, an ORM, an auth library and the libraries in the policy below; add no server feature the requirements do not need."
+  },
+  "users": {
+    "roles": [
+      "viewer",
+      "dispatcher",
+      "admin"
+    ],
+    "expectedUsers": 80,
+    "concurrentUsers": 10
+  },
+  "constraints": [
+    "Use @c2n/components throughout, support keyboard and touch at 375px, persist shared data on server."
+  ],
+  "acceptance": {
+    "testKinds": [
+      "workflow",
+      "integration",
+      "accessibility",
+      "build",
+      "performance"
+    ],
+    "notes": "Desktop and phone workflows, axe, API negatives, offline services and production build."
+  },
+  "data": {
+    "seedRecords": 100000,
+    "growthRecordsPerMonth": 2500,
+    "traits": [
+      {
+        "trait": "long-text",
+        "where": "160 character consignee names in freight grid"
+      },
+      {
+        "trait": "unicode",
+        "where": "café and kanji consignees"
+      },
+      {
+        "trait": "rtl",
+        "where": "Arabic consignee"
+      },
+      {
+        "trait": "missing-optional",
+        "where": "absent notes in detail"
+      },
+      {
+        "trait": "extreme-numbers",
+        "where": "weights 0 to 999999 kg"
+      },
+      {
+        "trait": "large-option-lists",
+        "where": "300 destination options in detail"
+      },
+      {
+        "trait": "near-duplicates",
+        "where": "consignee names one digit apart"
+      },
+      {
+        "trait": "many-related",
+        "where": "500 loads for one destination"
+      },
+      {
+        "trait": "date-edges",
+        "where": "pickups on leap day and midnight"
+      },
+      {
+        "trait": "markup-like",
+        "where": "literal HTML in consignee names"
+      }
+    ]
+  },
+  "ui": {
+    "screens": [
+      {
+        "id": "loads",
+        "purpose": "Freight register and edit drawer"
+      },
+      {
+        "id": "week-planner",
+        "purpose": "Weekly shift board",
+        "centerpiece": "week-planner"
+      },
+      {
+        "id": "chat",
+        "purpose": "Live depot handover",
+        "centerpiece": "chat"
+      },
+      {
+        "id": "spreadsheet",
+        "purpose": "Capacity calculations",
+        "centerpiece": "spreadsheet"
+      },
+      {
+        "id": "insights",
+        "purpose": "Delay dashboard and exports"
+      },
+      {
+        "id": "account",
+        "purpose": "Preferences and security"
+      },
+      {
+        "id": "admin",
+        "purpose": "Integration settings"
+      },
+      {
+        "id": "access",
+        "purpose": "Sign in and recovery"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "data-grid",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "pattern": "virtualized-list",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "pattern": "complex-form",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "multi-step-wizard",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "drag-and-drop",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "dialog-drawer",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "dashboard-charts",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "pattern": "optimistic-undo",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "pattern": "command-palette",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "pattern": "loading-empty-error-states",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "pattern": "responsive-navigation",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "pattern": "bulk-actions",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "pattern": "real-time-updates",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "pattern": "settings-preferences",
+        "requirementIds": [
+          "R9"
+        ]
+      }
+    ],
+    "components": [
+      {
+        "tag": "c2-app-shell",
+        "use": "Signed-in application shell",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-header",
+        "use": "Top bar",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-page-header",
+        "use": "Current screen heading",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-side-nav",
+        "use": "Collapsible side navigation",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-command",
+        "use": "Keyboard navigation palette",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-kbd",
+        "use": "Palette key hint",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-shortcut-sheet",
+        "use": "Shortcut reference",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-tour",
+        "use": "Dismissible first-run tour",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-search-field",
+        "use": "Freight search with clear",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-select",
+        "use": "State filter",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-table",
+        "use": "Sortable freight grid",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-virtual-list",
+        "use": "Windowed load list",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-truncate",
+        "use": "Reveal clipped consignee",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-badge",
+        "use": "Load state",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-format-number",
+        "use": "Localized record count",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-skeleton",
+        "use": "Pending results placeholders",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-status-panel",
+        "use": "Empty and failed searches with actions",
+        "requirementIds": [
+          "R2"
+        ]
+      },
+      {
+        "tag": "c2-sheet",
+        "use": "Animated detail drawer",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-steps",
+        "use": "Edit and review progress",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-autocomplete",
+        "use": "Destination typeahead",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-textarea",
+        "use": "Optional driver note",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-confirm-dialog",
+        "use": "Confirm discarding edits",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-banner",
+        "use": "Persistent stale version warning",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-button",
+        "use": "Save revised load",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-toast",
+        "use": "Undo flag feedback",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-todo-list",
+        "use": "Checkable dispatch duties",
+        "requirementIds": [
+          "R4"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-card",
+        "use": "Dispatch checklist container",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-date-strip",
+        "use": "Pick active shift day",
+        "requirementIds": [
+          "R5"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-week-planner",
+        "use": "Drag shifts between weekday slots",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-chat-message-list",
+        "use": "Handover message history",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-chat-input",
+        "use": "Message composer",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-reaction-bar",
+        "use": "Emoji reactions on latest message",
+        "requirementIds": [
+          "R6"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-notification-center",
+        "use": "Inbox of recent messages",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-relative-time",
+        "use": "Message age",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-spreadsheet",
+        "use": "Editable cell ranges and calculated totals",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-aging-table",
+        "use": "Overdue pickups by age bucket",
+        "requirementIds": [
+          "R8"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-boxplot-chart",
+        "use": "Delay quartiles and whiskers",
+        "requirementIds": [
+          "R8"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-toggletip",
+        "use": "Explain delay units",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-working-indicator",
+        "use": "Busy export label",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-progress",
+        "use": "Export completion meter",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-details",
+        "use": "Expand metric definitions",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-form",
+        "use": "Account preferences form",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-theme-select",
+        "use": "Color theme picker",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-fieldset",
+        "use": "Group profile fields",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-save-bar",
+        "use": "Pending changes save and discard",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-image-uploader",
+        "use": "Profile image upload",
+        "requirementIds": [
+          "R9"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-timeline",
+        "use": "Load audit chronology",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-json-viewer",
+        "use": "Structured audit data and export preview",
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "tag": "c2-json-form",
+        "use": "Schema-generated depot form",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-mask-input",
+        "use": "Four digit site mask",
+        "requirementIds": [
+          "R10"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-key-value-editor",
+        "use": "Export metadata pairs",
+        "requirementIds": [
+          "R10"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-json-field",
+        "use": "Editable JSON preview for metadata validation",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-secret-field",
+        "use": "Concealed demo token",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-copy-button",
+        "use": "Copy token",
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "tag": "c2-code-viewer",
+        "use": "Sample export code",
+        "requirementIds": [
+          "R10"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-text-field",
+        "use": "Login email",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-password-field",
+        "use": "Password with visibility toggle",
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "tag": "c2-otp-input",
+        "use": "Reset code digits",
+        "requirementIds": [
+          "R12"
+        ],
+        "source": "rotation"
+      }
+    ],
+    "surfaces": [
+      {
+        "surface": "app-frame",
+        "where": "Responsive navigation, command palette, onboarding and help.",
+        "components": [
+          "c2-app-shell",
+          "c2-header",
+          "c2-page-header",
+          "c2-side-nav"
+        ],
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "surface": "page-layout",
+        "where": "Two-step load edit in animated drawer with required destination and optional note. Check optimistic version on save.",
+        "components": [
+          "c2-card",
+          "c2-details",
+          "c2-fieldset",
+          "c2-sheet"
+        ],
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "surface": "settings",
+        "where": "Account preferences and load edit history.",
+        "components": [
+          "c2-form",
+          "c2-theme-select",
+          "c2-fieldset",
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "surface": "account-security",
+        "where": "Register viewer accounts, reset password by email code and enforce expiry.",
+        "components": [
+          "c2-password-field",
+          "c2-otp-input",
+          "c2-image-uploader"
+        ],
+        "requirementIds": [
+          "R12"
+        ]
+      },
+      {
+        "surface": "activity-audit",
+        "where": "Account preferences and load edit history.",
+        "components": [
+          "c2-timeline",
+          "c2-json-viewer",
+          "c2-relative-time"
+        ],
+        "requirementIds": [
+          "R9"
+        ]
+      },
+      {
+        "surface": "notifications",
+        "where": "Live depot chat and recent message notifications.",
+        "components": [
+          "c2-notification-center",
+          "c2-relative-time"
+        ],
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "surface": "admin-config",
+        "where": "Administrator configures export metadata and previews integration.",
+        "components": [
+          "c2-json-form",
+          "c2-json-field",
+          "c2-key-value-editor"
+        ],
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "surface": "integrations",
+        "where": "Administrator configures export metadata and previews integration.",
+        "components": [
+          "c2-json-viewer",
+          "c2-secret-field",
+          "c2-code-viewer"
+        ],
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "surface": "help",
+        "where": "Responsive navigation, command palette, onboarding and help.",
+        "components": [
+          "c2-kbd",
+          "c2-shortcut-sheet"
+        ],
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "surface": "import-export",
+        "where": "Analyze delays and export current overview.",
+        "components": [
+          "c2-working-indicator",
+          "c2-progress"
+        ],
+        "requirementIds": [
+          "R8"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "moment": "loading",
+        "where": "Searching",
+        "components": [
+          "c2-skeleton"
+        ]
+      },
+      {
+        "moment": "empty-state",
+        "where": "loads|No",
+        "components": [
+          "c2-status-panel"
+        ]
+      },
+      {
+        "moment": "error-recovery",
+        "where": "matches|Failed",
+        "components": [
+          "c2-status-panel"
+        ]
+      },
+      {
+        "moment": "action-feedback",
+        "where": "search|Bulk",
+        "components": [
+          "c2-toast"
+        ]
+      },
+      {
+        "moment": "destructive-confirm",
+        "where": "undo|Discard",
+        "components": [
+          "c2-confirm-dialog"
+        ]
+      },
+      {
+        "moment": "icon-labels",
+        "where": "edit|Hover",
+        "components": [
+          "c2-tooltip"
+        ]
+      },
+      {
+        "moment": "time-display",
+        "where": "or",
+        "components": [
+          "c2-relative-time"
+        ]
+      },
+      {
+        "moment": "page-notice",
+        "where": "focus",
+        "components": [
+          "c2-banner"
+        ]
+      },
+      {
+        "moment": "unsaved-changes",
+        "where": "icon-only",
+        "components": [
+          "c2-save-bar"
+        ]
+      },
+      {
+        "moment": "contextual-help",
+        "where": "palette",
+        "components": [
+          "c2-toggletip"
+        ]
+      },
+      {
+        "moment": "truncated-text",
+        "where": "trigger|Message",
+        "components": [
+          "c2-truncate"
+        ]
+      },
+      {
+        "moment": "status-at-a-glance",
+        "where": "age|Version",
+        "components": [
+          "c2-badge"
+        ]
+      },
+      {
+        "moment": "number-display",
+        "where": "conflict|Account",
+        "components": [
+          "c2-format-number"
+        ]
+      },
+      {
+        "moment": "copy-value",
+        "where": "preferences|Delay",
+        "components": [
+          "c2-copy-button"
+        ]
+      },
+      {
+        "moment": "long-task",
+        "where": "units|Long",
+        "components": [
+          "c2-working-indicator"
+        ]
+      },
+      {
+        "moment": "shortcut-hints",
+        "where": "consignee|Load",
+        "components": [
+          "c2-kbd"
+        ]
+      },
+      {
+        "moment": "onboarding",
+        "where": "state|Load",
+        "components": [
+          "c2-tour"
+        ]
+      },
+      {
+        "moment": "live-activity",
+        "where": "totals|Demo",
+        "components": [
+          "c2-notification-center"
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Responsive navigation, command palette, onboarding and help.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": []
+    },
+    {
+      "id": "R2",
+      "text": "Search, filter by state and sort loads by weight server-side with URL history, grid and virtual list mode.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": []
+    },
+    {
+      "id": "R3",
+      "text": "Two-step load edit in animated drawer with required destination and optional note. Check optimistic version on save.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": []
+    },
+    {
+      "id": "R4",
+      "text": "Bulk flag loads for inspection with optimistic undo and personal dispatch checklist.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": []
+    },
+    {
+      "id": "R5",
+      "text": "Plan coverage by creating and moving weekly time blocks.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": []
+    },
+    {
+      "id": "R6",
+      "text": "Live depot chat and recent message notifications.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": []
+    },
+    {
+      "id": "R7",
+      "text": "Shared pallet capacity worksheet with formulas.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": []
+    },
+    {
+      "id": "R8",
+      "text": "Analyze delays and export current overview.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": []
+    },
+    {
+      "id": "R9",
+      "text": "Account preferences and load edit history.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": []
+    },
+    {
+      "id": "R10",
+      "text": "Administrator configures export metadata and previews integration.",
+      "priority": "must",
+      "focus": "backend",
+      "areas": []
+    },
+    {
+      "id": "R11",
+      "text": "Server sign-in and role matrix. Viewer reads operational screens only, dispatcher also writes operations, admin also configures integration. Everyone manages own account.",
+      "priority": "must",
+      "focus": "backend",
+      "areas": [
+        "authentication",
+        "authorization"
+      ]
+    },
+    {
+      "id": "R12",
+      "text": "Register viewer accounts, reset password by email code and enforce expiry.",
+      "priority": "must",
+      "focus": "backend",
+      "areas": [
+        "account-lifecycle"
+      ]
+    }
+  ],
+  "testScenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1"
+      ],
+      "steps": [
+        "Dismiss first-use guide, reload and inspect shortcut help.",
+        "Use keyboard palette to reach Loads, then phone navigation to Insights. Run axe.",
+        "Hover or focus palette icon to see its label."
+      ],
+      "expected": "Dismissal sticks, routes work with visible focus and no serious axe issues."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Search café, filter open loads and sort by weight.",
+        "Inspect long names, totals and state, scroll list, clear and search impossible name.",
+        "Delay and fail search then retry."
+      ],
+      "expected": "Matching ordered loads, readable full names, stable placeholders, actionable empty and retry views."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R3"
+      ],
+      "steps": [
+        "Open load, search destination and clear required choice. Correct, add note and review.",
+        "Discard via confirmation, reopen and save a new destination. Reload."
+      ],
+      "expected": "Invalid step blocked, discard preserves original, save persists once."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R4"
+      ],
+      "steps": [
+        "Select two loads, flag and undo via feedback, reload.",
+        "Complete first checklist item and reload."
+      ],
+      "expected": "Both flags revert, checklist completion persists."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Select day on date strip. Create a named one-hour shift.",
+        "Drag to a new slot and adjust via keyboard or touch controls. Reload."
+      ],
+      "expected": "New title and final day/time persist."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Post a message by keyboard, observe from second account without reload.",
+        "React by tap and reload. Inspect recent notification and time."
+      ],
+      "expected": "Within 10 seconds another session sees the message, reaction persists."
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R7"
+      ],
+      "steps": [
+        "Paste two adjacent numbers, enter a sum formula.",
+        "Edit one cell by keyboard or tap and reload."
+      ],
+      "expected": "Formula and values persist, total recalculates."
+    },
+    {
+      "id": "S8",
+      "requirementIds": [
+        "R8"
+      ],
+      "steps": [
+        "Inspect age buckets and distribution, expand metric help.",
+        "Export summary JSON and inspect download and busy state."
+      ],
+      "expected": "Counts reconcile with database and file, export reports progress."
+    },
+    {
+      "id": "S9",
+      "requirementIds": [
+        "R9"
+      ],
+      "steps": [
+        "Change theme and upload small PNG portrait. Save and reload.",
+        "Inspect last load edit actor, time and structured change."
+      ],
+      "expected": "Preferences apply, portrait retained and history matches edit."
+    },
+    {
+      "id": "S10",
+      "requirementIds": [
+        "R10"
+      ],
+      "steps": [
+        "Edit schema-driven depot name, masked numeric four-digit site and key/value export labels. Save and reload.",
+        "Reveal and copy local demo token, inspect JSON and sample code."
+      ],
+      "expected": "Settings persist and populate preview, token concealed initially and copy confirmed."
+    },
+    {
+      "id": "S11",
+      "requirementIds": [
+        "R11"
+      ],
+      "steps": [
+        "Try protected read anonymously. Fail login then sign in for each role.",
+        "Check hidden actions and direct writes to operations and config. Sign out and reuse session."
+      ],
+      "expected": "401 anonymous or revoked, 403 forbidden, permitted actions succeed."
+    },
+    {
+      "id": "S12",
+      "requirementIds": [
+        "R12"
+      ],
+      "steps": [
+        "Register and request reset, inspect local mailbox.",
+        "Try wrong then correct code and sign in with new password. Expire session and request protected data."
+      ],
+      "expected": "Only valid code changes password. Expiry returns 401 and prompts login."
+    }
+  ],
+  "edgeCases": [
+    {
+      "id": "E1",
+      "kind": "stale-response",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Reverse search responses while typing café"
+      ],
+      "expected": "Latest query wins"
+    },
+    {
+      "id": "E2",
+      "kind": "filter-churn",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Toggle state quickly"
+      ],
+      "expected": "URL and rows agree"
+    },
+    {
+      "id": "E3",
+      "kind": "switch-during-load",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Leave pending search for Chat"
+      ],
+      "expected": "No late view replacement"
+    },
+    {
+      "id": "E4",
+      "kind": "edit-while-refresh",
+      "requirementIds": [
+        "R3"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Edit note during refresh"
+      ],
+      "expected": "Draft remains"
+    },
+    {
+      "id": "E5",
+      "kind": "rapid-repeat",
+      "requirementIds": [
+        "R3"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Double submit load"
+      ],
+      "expected": "One audit event"
+    },
+    {
+      "id": "E6",
+      "kind": "slow-network",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Delay grid load"
+      ],
+      "expected": "Stable placeholders"
+    },
+    {
+      "id": "E7",
+      "kind": "server-error",
+      "requirementIds": [
+        "R3"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Fail load save"
+      ],
+      "expected": "Draft retained for retry"
+    },
+    {
+      "id": "E8",
+      "kind": "back-forward",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Navigate back then forward across filters"
+      ],
+      "expected": "Rows match URL"
+    },
+    {
+      "id": "E9",
+      "kind": "empty-and-boundary",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Search nonsense then clear"
+      ],
+      "expected": "Empty state then rows"
+    },
+    {
+      "id": "E10",
+      "kind": "resize-overflow",
+      "requirementIds": [
+        "R2"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Resize long names to 375px"
+      ],
+      "expected": "No document overflow"
+    },
+    {
+      "id": "E11",
+      "kind": "concurrent-edit",
+      "requirementIds": [
+        "R3"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Save competing load edits"
+      ],
+      "expected": "Stale write blocked with warning"
+    },
+    {
+      "id": "E12",
+      "kind": "session-expired",
+      "requirementIds": [
+        "R12"
+      ],
+      "steps": [
+        "Open relevant screen as dispatcher",
+        "Expire session before write"
+      ],
+      "expected": "Login required and no write"
+    }
+  ],
+  "performance": {
+    "datasetRecords": 100000,
+    "interactions": [
+      {
+        "id": "P1",
+        "kind": "load",
+        "description": "Cold Loads to visible rows",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P2",
+        "kind": "filter",
+        "description": "State choice to matching rows",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P3",
+        "kind": "sort",
+        "description": "Weight click to ordered rows",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P4",
+        "kind": "open",
+        "description": "Load click to visible drawer",
+        "scenarioIds": [
+          "S3"
+        ]
+      },
+      {
+        "id": "P5",
+        "kind": "input",
+        "description": "Search key to painted character",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P6",
+        "kind": "navigate",
+        "description": "Loads to visible chat history",
+        "scenarioIds": [
+          "S6"
+        ]
+      },
+      {
+        "id": "P7",
+        "kind": "refresh",
+        "description": "Refresh loads to updated rows while typing",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P8",
+        "kind": "animation",
+        "description": "Detail drawer entrance to rest",
+        "scenarioIds": [
+          "S3"
+        ]
+      },
+      {
+        "id": "P9",
+        "kind": "scroll",
+        "description": "Continuous scrolling through virtual loads",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P10",
+        "kind": "bulk",
+        "description": "Flag two rows to visible flags",
+        "scenarioIds": [
+          "S4"
+        ]
+      },
+      {
+        "id": "P11",
+        "kind": "input",
+        "description": "Note key to painted text",
+        "scenarioIds": [
+          "S3"
+        ]
+      },
+      {
+        "id": "P12",
+        "kind": "open",
+        "description": "Palette shortcut to commands",
+        "scenarioIds": [
+          "S1"
+        ]
+      }
+    ]
+  }
+}
