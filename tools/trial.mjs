@@ -247,6 +247,24 @@ async function writeStarter(app, trialId, caseData, c2nVersion, config) {
   await cp(join(root, 'templates', 'REPORT.md'), join(app, 'REPORT.md'))
 }
 
+function resolveC2nVersion(requested) {
+  const exact = /^\d+\.\d+\.\d+$/
+  if (requested !== 'latest') {
+    if (typeof requested !== 'string' || !exact.test(requested)) fail('c2n version must be latest or an exact version such as 1.0.36')
+    return requested
+  }
+
+  const result = spawnSync('npm', ['view', '@c2n/components@latest', 'version', '--prefer-online', '--fetch-retries=1'], {
+    encoding: 'utf8', timeout: 30000
+  })
+  const version = result.stdout?.trim()
+  if (result.status !== 0 || !exact.test(version)) {
+    const reason = result.error?.message || result.stderr?.trim() || 'npm did not return an exact version'
+    fail(`Cannot resolve @c2n/components@latest. Check npm registry access or pass --c2n-version X.Y.Z. ${reason}`)
+  }
+  return version
+}
+
 async function start(options) {
   const { agent, case: caseId, mode, model } = options
   assertId(caseId)
@@ -258,8 +276,7 @@ async function start(options) {
   validateCase(caseData, config)
   if (caseData.id !== caseId) fail('Case filename and ID differ')
   if (JSON.stringify(caseData.realApp) !== JSON.stringify(config.realApp)) fail('Case realApp differs from benchmark.config.json; copy the current realApp from trial.mjs plan')
-  const c2nVersion = options['c2n-version'] ?? config.c2nVersion
-  if (!/^\d+\.\d+\.\d+$/.test(c2nVersion)) fail('c2n version must be exact, such as 1.0.36')
+  const c2nVersion = resolveC2nVersion(options['c2n-version'] ?? config.c2nVersion)
   const id = `${caseId}-${agent}-${mode}-${new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}-${randomBytes(3).toString('hex')}`
   const app = join(apps, id)
   await mkdir(apps, { recursive: true })
@@ -817,7 +834,7 @@ async function main() {
   else if (command === 'finish') await finish(id, { rejected: rest.includes('--rejected'), unfinished: rest.includes('--unfinished') })
   else if (command === 'validate-all') {
     for (const entry of await readdir(apps, { withFileTypes: true }).catch(() => [])) if (entry.isDirectory()) await validate(entry.name)
-  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | components ID | patterns ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | reveal ID | measure ID | summary ID | perf ID [--only P1,P2] [--quick] [--timeout SECONDS] | design ID [--url URL[,URL]] [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-scope ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID [--rejected|--unfinished] | validate-all')
+  } else fail('Usage: trial.mjs plan --complexity simple|medium|complex [--stack "nextjs, postgresql, orm=drizzle"] | validate-case CASE | stack ID | components ID | patterns ID | start --case ID --mode docs|assisted --agent codex|claude --model MODEL [--c2n-version latest|X.Y.Z] | check ID --phase first|final [--timeout SECONDS] | checkpoint ID | reveal ID | measure ID | summary ID | perf ID [--only P1,P2] [--quick] [--timeout SECONDS] | design ID [--url URL[,URL]] [--timeout SECONDS] | perf-check ID --file FILE [--out FILE] | review-start ID | review-scope ID | review-copy ID [--to DIR] | review ID | validate ID | finish ID [--rejected|--unfinished] | validate-all')
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1 })
