@@ -1,0 +1,71 @@
+$ npm run test:e2e
+exit: 0
+
+
+> c2n-trial-foil-v1-codex-docs-20261217053706-c68257@0.1.0 test:e2e
+> playwright test
+
+
+Running 40 tests using 3 workers
+
+  ✓   3 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (1.7s)
+  ✓   4 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (807ms)
+  ✓   1 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (3.0s)
+  ✓   6 [desktop] › e2e/workflows.spec.js:78:1 › S2 first run (3.1s)
+  ✓   7 [desktop] › e2e/workflows.spec.js:88:1 › S3 permissions and replay (3.1s)
+  ✓   2 [desktop] › e2e/screens.spec.js:4:1 › Seeded views (10.7s)
+  ✓   5 [desktop] › e2e/workflows.spec.js:46:1 › S1 inspect and release (8.2s)
+  ✓   9 [desktop] › e2e/workflows.spec.js:133:1 › S5 proof and trace (4.7s)
+  ✓   8 [desktop] › e2e/workflows.spec.js:108:1 › S4 grid and validation (6.4s)
+  ✓  10 [desktop] › e2e/workflows.spec.js:151:1 › S6 undo handover (8.1s)
+  ✓  12 [desktop] › e2e/workflows.spec.js:218:3 › Press queue › E1 search race (4.3s)
+  ✓  13 [desktop] › e2e/workflows.spec.js:226:3 › Press queue › E2 change presses (2.9s)
+  ✓  14 [desktop] › e2e/workflows.spec.js:233:3 › Press queue › E3 switch during load (2.4s)
+  ✓  15 [desktop] › e2e/workflows.spec.js:241:3 › Press queue › E4 preserve input (3.0s)
+  ✓  16 [desktop] › e2e/workflows.spec.js:250:3 › Press queue › E5 double submit (3.9s)
+  ✓  11 [desktop] › e2e/workflows.spec.js:177:1 › S7 routes preferences and recovery (12.5s)
+  ✓  17 [desktop] › e2e/workflows.spec.js:258:3 › Press queue › E6 loading (4.2s)
+  ✓  18 [desktop] › e2e/workflows.spec.js:265:3 › Press queue › E7 retry (3.9s)
+  ✓  19 [desktop] › e2e/workflows.spec.js:275:3 › Press queue › E8 history (2.7s)
+  ✓  20 [desktop] › e2e/workflows.spec.js:285:3 › Press queue › E9 maximum (3.5s)
+  ✓  22 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (2.4s)
+  ✓  23 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (1.7s)
+  ✓  24 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (1.2s)
+  ✓  26 [mobile-375] › e2e/workflows.spec.js:78:1 › S2 first run (2.9s)
+  ✓  21 [mobile-375] › e2e/screens.spec.js:4:1 › Seeded views (8.1s)
+  ✓  27 [mobile-375] › e2e/workflows.spec.js:88:1 › S3 permissions and replay (2.9s)
+  ✓  25 [mobile-375] › e2e/workflows.spec.js:46:1 › S1 inspect and release (7.4s)
+  ✓  28 [mobile-375] › e2e/workflows.spec.js:108:1 › S4 grid and validation (4.9s)
+  ✓  29 [mobile-375] › e2e/workflows.spec.js:133:1 › S5 proof and trace (3.8s)
+  ✓  30 [mobile-375] › e2e/workflows.spec.js:151:1 › S6 undo handover (6.3s)
+  ✓  32 [mobile-375] › e2e/workflows.spec.js:218:3 › Press queue › E1 search race (3.8s)
+  ✓  34 [mobile-375] › e2e/workflows.spec.js:233:3 › Press queue › E3 switch during load (2.3s)
+  ✓  33 [mobile-375] › e2e/workflows.spec.js:226:3 › Press queue › E2 change presses (2.9s)
+  ✓  31 [mobile-375] › e2e/workflows.spec.js:177:1 › S7 routes preferences and recovery (8.8s)
+  ✓  35 [mobile-375] › e2e/workflows.spec.js:241:3 › Press queue › E4 preserve input (2.2s)
+  ✓  36 [mobile-375] › e2e/workflows.spec.js:250:3 › Press queue › E5 double submit (2.6s)
+  ✓  37 [mobile-375] › e2e/workflows.spec.js:258:3 › Press queue › E6 loading (2.6s)
+  ✓  38 [mobile-375] › e2e/workflows.spec.js:265:3 › Press queue › E7 retry (2.7s)
+  ✓  39 [mobile-375] › e2e/workflows.spec.js:275:3 › Press queue › E8 history (2.0s)
+  ✓  40 [mobile-375] › e2e/workflows.spec.js:285:3 › Press queue › E9 maximum (2.5s)
+
+  40 passed (1.1m)
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Running
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Waiting
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Healthy
+[WebServer] (node:25908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25934) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:25999) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25998) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25997) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29489) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29574) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30030) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

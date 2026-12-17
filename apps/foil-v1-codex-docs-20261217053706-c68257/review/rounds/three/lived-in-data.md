@@ -1,0 +1,3 @@
+# lived in data
+
+Noor Park starts with all 200. Jo Wells sees operator handovers and can decide. Ana Dias starts empty on fresh seed per viewport, then sees the new hold. PostgreSQL counts on the initial 200 IDs are 40 Open, 110 Released, 20 Rejected and 30 Archived, spanning September 16 to December 17. See counts.txt. [desktop](screenshots/screens-desktop-holds.png) [mobile-375](screenshots/screens-mobile-375-holds.png) [desktop](screenshots/S6-desktop-undo.png) [mobile-375](screenshots/S6-mobile-375-undo.png) [desktop](screenshots/S2-desktop-empty.png) [mobile-375](screenshots/S2-mobile-375-empty.png)

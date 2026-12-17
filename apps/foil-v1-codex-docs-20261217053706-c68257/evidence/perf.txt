@@ -1,0 +1,37 @@
+$ npm run test:perf
+exit: 0
+
+
+> c2n-trial-foil-v1-codex-docs-20261217053706-c68257@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 14 tests using 1 worker
+
+  ✓   1 [desktop] › perf/example.perf.js:23:1 › P1 cold load (13.1s)
+  ✓   2 [desktop] › perf/example.perf.js:24:1 › P2 press (42.5s)
+  ✓   3 [desktop] › perf/example.perf.js:37:1 › P3 sheet (40.2s)
+  ✓   4 [desktop] › perf/example.perf.js:43:1 › P4 type (27.0s)
+  ✓   5 [desktop] › perf/example.perf.js:51:1 › P5 navigate (28.6s)
+  ✓   6 [desktop] › perf/example.perf.js:69:1 › P6 refresh (17.6s)
+  ✓   7 [desktop] › perf/example.perf.js:71:1 › P7 motion (9.8s)
+  ✓   8 [mobile-375] › perf/example.perf.js:23:1 › P1 cold load (11.9s)
+  ✓   9 [mobile-375] › perf/example.perf.js:24:1 › P2 press (40.6s)
+  ✓  10 [mobile-375] › perf/example.perf.js:37:1 › P3 sheet (40.3s)
+  ✓  11 [mobile-375] › perf/example.perf.js:43:1 › P4 type (27.0s)
+  ✓  12 [mobile-375] › perf/example.perf.js:51:1 › P5 navigate (36.0s)
+  ✓  13 [mobile-375] › perf/example.perf.js:69:1 › P6 refresh (17.4s)
+  ✓  14 [mobile-375] › perf/example.perf.js:71:1 › P7 motion (9.2s)
+
+  14 passed (6.1m)
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Running
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Waiting
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Healthy
+[WebServer] (node:32265) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32290) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:32376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36134) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

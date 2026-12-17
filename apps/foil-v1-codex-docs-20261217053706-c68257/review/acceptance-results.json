@@ -1,0 +1,2181 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/node_modules/.bin/playwright",
+      "test",
+      "--grep-invert",
+      "Independent holds performance|Pinned |Switch between|Standalone"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../review/acceptance-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 3,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "audit.spec.js",
+      "file": "audit.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "screens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26032,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "login [ \u001b[32m'c2-button'\u001b[39m, \u001b[32m'c2-form'\u001b[39m, \u001b[32m'c2-password-field'\u001b[39m, \u001b[32m'c2-text-field'\u001b[39m ] [] []\n"
+                    },
+                    {
+                      "text": "holds [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "<c2-tree id=\"tree\" aria-label=\"All presses · Press filter\" selection=\"single\" selection-propagation=\"both\" expand-on-click=\"\" value=\"\">\n          <!--?lit$778951796$-->\n        </c2-tree>\n"
+                    },
+                    {
+                      "text": "tree [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "drawer [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "proof [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "trace [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "inbox [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-notification-center'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.panel > div.header > div.heading > span.visually-hidden'\u001b[39m,\n    text: \u001b[32m'100 unread'\u001b[39m,\n    px: \u001b[33m70\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "settings [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-confirm-dialog'\u001b[39m,\n  \u001b[32m'c2-fieldset'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-modal'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-save-bar'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "- main:\n  - banner:\n    - heading \"Settings\" [level=1]\n  - text: Display · Noor Park\n  - group \"Holds overview\":\n    - text: Holds overview Personal display options\n    - switch \"Show run exposure chart\"\n    - text: Show run exposure chart\n  - heading \"Table only\" [level=2]\n  - paragraph: Hide the chart to keep the focus on print runs and decisions.\n  - status: Unsaved changes\n  - text: Unsaved changes\n  - button \"Discard\"\n  - button \"Save\"\n"
+                    },
+                    {
+                      "text": "- main:\n  - banner:\n    - heading \"Settings\" [level=1]\n  - text: Display · Noor Park\n  - group \"Holds overview\":\n    - text: Holds overview Personal display options\n    - switch \"Show run exposure chart\"\n    - text: Show run exposure chart\n  - heading \"Table only\" [level=2]\n  - paragraph: Hide the chart to keep the focus on print runs and decisions.\n  - status: Unsaved changes\n  - text: Unsaved changes\n  - button \"Discard\"\n  - button \"Save\"\n"
+                    },
+                    {
+                      "text": "discard [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-confirm-dialog'\u001b[39m,\n  \u001b[32m'c2-fieldset'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-modal'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-save-bar'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.workspace > div.panel.narrow > c2-save-bar > span.announcer'\u001b[39m,\n    text: \u001b[32m'Unsaved changes'\u001b[39m,\n    px: \u001b[33m119\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "account [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-card'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-light'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-card'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-light'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:40.352Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb3620ddbaaaeb17db70-3daa861c49652bea0eee",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "system",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7861,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "http://127.0.0.1:4173/unknown \u001b[33m404\u001b[39m\n"
+                    },
+                    {
+                      "text": "unknown [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/proof?id=999999 \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/api/detail?id=999999 \u001b[33m404\u001b[39m\n"
+                    },
+                    {
+                      "text": "proof [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/holds \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/api/holds? \u001b[33m503\u001b[39m\n"
+                    },
+                    {
+                      "text": "unavailable [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/account \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/api/me \u001b[33m401\u001b[39m\n"
+                    },
+                    {
+                      "text": "expired [\n  \u001b[32m'c2-banner'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-password-field'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Sign in · Foil'\u001b[39m,\n    px: \u001b[33m82\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/login \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/proof?id=1 \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/api/detail?id=1 \u001b[33m403\u001b[39m\n"
+                    },
+                    {
+                      "text": "denied [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:40.429Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb3620ddbaaaeb17db70-eeacd5c185f318d02c65",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "screens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 24459,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "login [ \u001b[32m'c2-button'\u001b[39m, \u001b[32m'c2-form'\u001b[39m, \u001b[32m'c2-password-field'\u001b[39m, \u001b[32m'c2-text-field'\u001b[39m ] [] []\n"
+                    },
+                    {
+                      "text": "holds [\n  \u001b[32m'c2-app-shell'\u001b[39m,   \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,       \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,      \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,      \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m, \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,     \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,    \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,     \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,   \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "<c2-tree id=\"tree\" aria-label=\"All presses · Press filter\" selection=\"single\" selection-propagation=\"both\" expand-on-click=\"\" value=\"\">\n          <!--?lit$729317686$-->\n        </c2-tree>\n"
+                    },
+                    {
+                      "text": "tree [\n  \u001b[32m'c2-app-shell'\u001b[39m,   \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,       \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,      \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,      \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m, \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,     \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,    \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,     \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,   \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "drawer [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,        \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,   \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,      \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,    \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "proof [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "trace [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,   \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,    \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m, \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,        \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m, \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "inbox [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-notification-center'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.panel > div.header > div.heading > span.visually-hidden'\u001b[39m,\n    text: \u001b[32m'99 unread'\u001b[39m,\n    px: \u001b[33m62\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "settings [\n  \u001b[32m'c2-app-shell'\u001b[39m,   \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,      \u001b[32m'c2-confirm-dialog'\u001b[39m,\n  \u001b[32m'c2-fieldset'\u001b[39m,    \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,      \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m, \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-modal'\u001b[39m,       \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m, \u001b[32m'c2-save-bar'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,    \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "- main:\n  - banner:\n    - heading \"Settings\" [level=1]\n  - text: Display · Noor Park\n  - group \"Holds overview\":\n    - text: Holds overview Personal display options\n    - switch \"Show run exposure chart\"\n    - text: Show run exposure chart\n  - heading \"Table only\" [level=2]\n  - paragraph: Hide the chart to keep the focus on print runs and decisions.\n  - status: Unsaved changes\n  - text: Unsaved changes\n  - button \"Discard\"\n  - button \"Save\"\n"
+                    },
+                    {
+                      "text": "- main:\n  - banner:\n    - heading \"Settings\" [level=1]\n  - text: Display · Noor Park\n  - group \"Holds overview\":\n    - text: Holds overview Personal display options\n    - switch \"Show run exposure chart\"\n    - text: Show run exposure chart\n  - heading \"Table only\" [level=2]\n  - paragraph: Hide the chart to keep the focus on print runs and decisions.\n  - status: Unsaved changes\n  - text: Unsaved changes\n  - button \"Discard\"\n  - button \"Save\"\n"
+                    },
+                    {
+                      "text": "discard [\n  \u001b[32m'c2-app-shell'\u001b[39m,   \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,      \u001b[32m'c2-confirm-dialog'\u001b[39m,\n  \u001b[32m'c2-fieldset'\u001b[39m,    \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,      \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m, \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-modal'\u001b[39m,       \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m, \u001b[32m'c2-save-bar'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,    \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.workspace > div.panel.narrow > c2-save-bar > span.announcer'\u001b[39m,\n    text: \u001b[32m'Unsaved changes'\u001b[39m,\n    px: \u001b[33m119\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "account [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-card'\u001b[39m,          \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,     \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-light'\u001b[39m,  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-card'\u001b[39m,          \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,     \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-light'\u001b[39m,  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:18.104Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb3620ddbaaaeb17db70-c51eddd7ead97409bb20",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "system",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7293,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "http://127.0.0.1:4173/unknown \u001b[33m404\u001b[39m\n"
+                    },
+                    {
+                      "text": "unknown [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/proof?id=999999 \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/api/detail?id=999999 \u001b[33m404\u001b[39m\n"
+                    },
+                    {
+                      "text": "proof [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/holds \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/api/holds? \u001b[33m503\u001b[39m\n"
+                    },
+                    {
+                      "text": "unavailable [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/account \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/api/me \u001b[33m401\u001b[39m\n"
+                    },
+                    {
+                      "text": "expired [\n  \u001b[32m'c2-banner'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-password-field'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Sign in · Foil'\u001b[39m,\n    px: \u001b[33m82\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/login \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/proof?id=1 \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "http://127.0.0.1:4173/api/detail?id=1 \u001b[33m403\u001b[39m\n"
+                    },
+                    {
+                      "text": "denied [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:22.107Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb3620ddbaaaeb17db70-c593e6125f36d32ea9f3",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E1.spec.js",
+      "file": "E1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4877,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:40.453Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-85a0547db27ba19e4d53",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "E1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4001,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:24.227Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-b65c5a859e33ca0f6103",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E2.spec.js",
+      "file": "E2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 5583,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "churn [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-skeleton'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:45.891Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-57b828f47f87b178791c",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "E2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5119,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "churn [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-skeleton'\u001b[39m,      \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,   \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:28.491Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-37e11df461446dce5882",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E3.spec.js",
+      "file": "E3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2222,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-card'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-light'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:48.881Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-c3aea02b7d6d12b9c3c1",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "E3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2284,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-card'\u001b[39m,          \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,     \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-light'\u001b[39m,  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:29.972Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-3a2ceb50d16df0774fd5",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E4.spec.js",
+      "file": "E4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2593,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:51.125Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-dadc6bf951d503ecf119",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "E4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2416,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,        \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,           \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,           \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,           \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m, \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,             \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,     \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,          \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,       \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,            \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,            \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,        \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,             \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,      \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:32.271Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-1b65b3d70de42132deb5",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E5.spec.js",
+      "file": "E5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 3002,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Proof · Foil'\u001b[39m,\n    px: \u001b[33m72\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:51.518Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-48ae7c51f5ff97f6e964",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "E5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2558,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Proof · Foil'\u001b[39m,\n    px: \u001b[33m72\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:33.638Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-2e04f3ccbe5c3dddc914",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E6.spec.js",
+      "file": "E6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3188,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "loading [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-skeleton'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:53.756Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-386c3158e90f8656663b",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "E6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2930,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "loading [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-skeleton'\u001b[39m,      \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,   \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:34.707Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-42470afd5edd05ff796c",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E7.spec.js",
+      "file": "E7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 3442,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "failed [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-banner'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-list-item'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Proof · Foil'\u001b[39m,\n    px: \u001b[33m72\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:54.583Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-6ceac57884d759609196",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "E7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3154,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "failed [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,        \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-banner'\u001b[39m,        \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,   \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-list-item'\u001b[39m,     \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,       \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,    \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,         \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,     \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,   \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Proof · Foil'\u001b[39m,\n    px: \u001b[33m72\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:36.219Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-8c54a23b702f7074d021",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E8.spec.js",
+      "file": "E8.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3342,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:56.969Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-0c410e757668a31fd031",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "E8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3458,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,   \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:37.664Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-402bccbac2ed4d1c7190",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E9.spec.js",
+      "file": "E9.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 3978,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "empty [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Proof · Foil'\u001b[39m,\n    px: \u001b[33m72\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:51:58.051Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-d9d29331dcab692ade87",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "E9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3480,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "empty [\n  \u001b[32m'c2-app-shell'\u001b[39m,    \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,       \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,       \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,      \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m, \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m, \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,         \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Proof · Foil'\u001b[39m,\n    px: \u001b[33m72\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:39.430Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-12727431da3a05075aea",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "round2-chart.spec.js",
+      "file": "round2-chart.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "exposure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3011,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "visible [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "chart points \u001b[33m10\u001b[39m\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:00.336Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "11e394c57308842be588-b08b266391ffd8f7d040",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "exposure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2966,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "visible [\n  \u001b[32m'c2-app-shell'\u001b[39m,   \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,       \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,      \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,      \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m, \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,     \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,    \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,     \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,   \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "chart points \u001b[33m10\u001b[39m\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,   \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,       \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,      \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,      \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m, \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,     \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,    \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,     \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,   \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:41.144Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "11e394c57308842be588-afc5e37ca75cb65ab217",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "round2.spec.js",
+      "file": "round2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "search",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 5232,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Search cafe \u001b[33m16\u001b[39m\n"
+                    },
+                    {
+                      "text": "plain [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "Search café \u001b[33m16\u001b[39m\n"
+                    },
+                    {
+                      "text": "accent [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "copy [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-card'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-light'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.stack > div.row > c2-copy-button > span.c2-copy-button-status'\u001b[39m,\n    text: \u001b[32m'Copied'\u001b[39m,\n    px: \u001b[33m47\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "menu [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:02.043Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f7192139887b90b22b4b-e59cda25f480f4afc6d9",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "search",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 5314,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Search cafe \u001b[33m16\u001b[39m\n"
+                    },
+                    {
+                      "text": "plain [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,   \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "Search café \u001b[33m16\u001b[39m\n"
+                    },
+                    {
+                      "text": "accent [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,   \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "copy [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-card'\u001b[39m,          \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,     \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-light'\u001b[39m,  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.stack > div.row > c2-copy-button > span.c2-copy-button-status'\u001b[39m,\n    text: \u001b[32m'Copied'\u001b[39m,\n    px: \u001b[33m47\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "menu [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,      \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,      \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:42.856Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f7192139887b90b22b4b-9eb137d0e6cbedbf1aa1",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S0-example.spec.js",
+      "file": "S0-example.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "S0 example — replace me",
+          "file": "S0-example.spec.js",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "anonymous visitor is sent to sign-in and the health endpoint answers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1182,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T06:52:03.374Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da1a63ca118a01a61e77-ec51bd42b5fb9951f731",
+              "file": "S0-example.spec.js",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "anonymous visitor is sent to sign-in and the health endpoint answers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1710,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T06:52:42.931Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da1a63ca118a01a61e77-76f0cbdf0ab3b8edcdad",
+              "file": "S0-example.spec.js",
+              "line": 8,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "S1.spec.js",
+      "file": "S1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8894,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "proof [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.row.between > div.row > c2-copy-button > span.c2-copy-button-status'\u001b[39m,\n    text: \u001b[32m'Copied'\u001b[39m,\n    px: \u001b[33m47\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "audit [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Trace · Foil'\u001b[39m,\n    px: \u001b[33m74\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:04.578Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-d971e63f0372868bda37",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "S1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8030,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "proof [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.row.between > div.row > c2-copy-button > span.c2-copy-button-status'\u001b[39m,\n    text: \u001b[32m'Copied'\u001b[39m,\n    px: \u001b[33m47\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "audit [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,   \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,    \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m, \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,        \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m, \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Trace · Foil'\u001b[39m,\n    px: \u001b[33m74\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:44.187Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-77c1b46244ef881b93d5",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S2.spec.js",
+      "file": "S2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3456,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "empty [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:06.752Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-f8518290869c50d4b2a6",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "S2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "First-run persona consumed by desktop. Run this project separately after fresh seed.",
+                  "location": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/S2.spec.js",
+                    "line": 5,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 515,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "end [] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:44.665Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "First-run persona consumed by desktop. Run this project separately after fresh seed.",
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/S2.spec.js",
+                        "line": 5,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-2ea5f418f5b749c92a85",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S3.spec.js",
+      "file": "S3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4929,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "bad [\n  \u001b[32m'c2-banner'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-password-field'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "denied [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:07.293Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-636e3d3bd03d3d529c79",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "S3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4714,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "bad [\n  \u001b[32m'c2-banner'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-password-field'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "denied [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:45.196Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-0b694401523596446b99",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S4.spec.js",
+      "file": "S4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6582,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "hint [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "filtered [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "help [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "invalid [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-banner'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Proof · Foil'\u001b[39m,\n    px: \u001b[33m72\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:10.244Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-531589d61188a87a6026",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "S4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 6034,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "hint [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "filtered [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,         \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "help [\n  \u001b[32m'c2-app-shell'\u001b[39m,        \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,           \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,           \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,           \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m, \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,             \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,     \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,          \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,       \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,            \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,            \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,        \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,             \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "invalid [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,        \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-banner'\u001b[39m,        \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,   \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,      \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,    \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Proof · Foil'\u001b[39m,\n    px: \u001b[33m72\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:48.192Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-eb4ae2aa99abb96836f3",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S5.spec.js",
+      "file": "S5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4623,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "search [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Trace · Foil'\u001b[39m,\n    px: \u001b[33m74\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:12.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-8c59841c4500937fe7fc",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "S5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4402,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "search [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,   \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,    \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m, \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,        \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m, \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Trace · Foil'\u001b[39m,\n    px: \u001b[33m74\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,   \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,    \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m, \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,        \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m, \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:49.924Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-13556f2273b12b618cf9",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S6.spec.js",
+      "file": "S6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10198,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "undo [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-notification-center'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-toast'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.panel > div.header > div.heading > span.visually-hidden'\u001b[39m,\n    text: \u001b[32m'98 unread'\u001b[39m,\n    px: \u001b[33m62\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-notification-center'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.panel > div.header > div.heading > span.visually-hidden'\u001b[39m,\n    text: \u001b[32m'98 unread'\u001b[39m,\n    px: \u001b[33m62\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:13.490Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-2fcb631d4fd1f72ce917",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "S6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9652,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "undo [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-notification-center'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-toast'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.panel > div.header > div.heading > span.visually-hidden'\u001b[39m,\n    text: \u001b[32m'96 unread'\u001b[39m,\n    px: \u001b[33m62\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-notification-center'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.panel > div.header > div.heading > span.visually-hidden'\u001b[39m,\n    text: \u001b[32m'96 unread'\u001b[39m,\n    px: \u001b[33m62\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:52.251Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-7af104385e665934b4de",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S7.spec.js",
+      "file": "S7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4714,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "edits [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-confirm-dialog'\u001b[39m,\n  \u001b[32m'c2-fieldset'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-modal'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-save-bar'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.workspace > div.panel.narrow > c2-save-bar > span.announcer'\u001b[39m,\n    text: \u001b[32m'Unsaved changes'\u001b[39m,\n    px: \u001b[33m119\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-confirm-dialog'\u001b[39m,\n  \u001b[32m'c2-fieldset'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-modal'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-save-bar'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-toast'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:16.849Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-754b762adb02c0ead62f",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "S7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4089,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "edits [\n  \u001b[32m'c2-app-shell'\u001b[39m,   \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,      \u001b[32m'c2-confirm-dialog'\u001b[39m,\n  \u001b[32m'c2-fieldset'\u001b[39m,    \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,      \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m, \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-modal'\u001b[39m,       \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m, \u001b[32m'c2-save-bar'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,    \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.workspace > div.panel.narrow > c2-save-bar > span.announcer'\u001b[39m,\n    text: \u001b[32m'Unsaved changes'\u001b[39m,\n    px: \u001b[33m119\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,   \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,      \u001b[32m'c2-confirm-dialog'\u001b[39m,\n  \u001b[32m'c2-fieldset'\u001b[39m,    \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,      \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m, \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-modal'\u001b[39m,       \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m, \u001b[32m'c2-save-bar'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,    \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-toast'\u001b[39m,       \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:52:54.244Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-2caff75e6d2ea9df1f42",
+          "file": "desk.js",
+          "line": 99,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T06:51:39.097Z",
+    "duration": 82912.94,
+    "expected": 41,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

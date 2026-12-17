@@ -1,0 +1,20 @@
+{
+  "name": "c2n-trial-foil-v1-codex-docs-20261217053706-c68257",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run db && node web/seed.js && npm --prefix web run dev",
+    "build": "npm --prefix web run build && node -e \"const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('web/.svelte-kit/output/client','dist',{recursive:true})\"",
+    "seed": "npm run db && node web/seed.js 200",
+    "seed:perf": "npm run db && node web/seed.js 5000",
+    "test:perf": "playwright test -c playwright.perf.config.js",
+    "test:e2e": "playwright test",
+    "serve:e2e": "npm run db && node web/seed.js && npm --prefix web run preview -- --host 127.0.0.1 --port 4173 --strictPort --bypass-lock",
+    "db": "if [ -z \"$DATABASE_URL\" ]; then docker compose up -d --wait; fi"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@axe-core/playwright": "4.14.1"
+  }
+}

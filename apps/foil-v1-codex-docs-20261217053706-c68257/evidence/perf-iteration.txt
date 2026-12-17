@@ -1,0 +1,26 @@
+$ npm run test:perf -- --project desktop --grep \bP2\b|\bP3\b|\bP5\b|\bP6\b|\bP7\b
+exit: 0
+
+
+> c2n-trial-foil-v1-codex-docs-20261217053706-c68257@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js --project desktop --grep \bP2\b|\bP3\b|\bP5\b|\bP6\b|\bP7\b
+
+
+Running 5 tests using 1 worker
+
+  ✓  1 [desktop] › perf/example.perf.js:24:1 › P2 press (12.6s)
+  ✓  2 [desktop] › perf/example.perf.js:37:1 › P3 sheet (12.1s)
+  ✓  3 [desktop] › perf/example.perf.js:51:1 › P5 navigate (9.1s)
+  ✓  4 [desktop] › perf/example.perf.js:69:1 › P6 refresh (6.8s)
+  ✓  5 [desktop] › perf/example.perf.js:71:1 › P7 motion (4.6s)
+
+  5 passed (49.1s)
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Running
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Waiting
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Healthy
+[WebServer] (node:95709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:95753) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:95796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,1239 @@
+{
+  "schemaVersion": 1,
+  "id": "foil-v1",
+  "complexity": "medium",
+  "origin": {
+    "stackRequest": "sveltekit postgresql",
+    "stackPins": {
+      "frontend": "sveltekit",
+      "database": "postgresql"
+    },
+    "request": "Checkout web-components-demo-apps then run benchmark for level medium using sveltekit and postgresql",
+    "componentFocus": [
+      "c2-totp-code",
+      "c2-tier-editor",
+      "c2-month-picker",
+      "c2-tree",
+      "c2-document-checklist",
+      "c2-bubble-chart"
+    ],
+    "centerpieceFocus": [
+      "image-annotator",
+      "log-viewer"
+    ],
+    "componentFocusSwaps": [
+      {
+        "from": "c2-totp-code",
+        "to": "c2-autocomplete",
+        "rationale": "Press lookup is essential and the shop uses password sessions without an authenticator."
+      },
+      {
+        "from": "c2-tier-editor",
+        "to": "c2-key-value-editor",
+        "rationale": "Press readings are named values without numeric bands."
+      }
+    ]
+  },
+  "title": "Foil print holds",
+  "domain": "Packaging quality control",
+  "problem": "Print teams need visual evidence and machine traces to release quarantined runs.",
+  "architecture": {
+    "rationale": "A single server and relational store keep decisions and annotations consistent at shop scale."
+  },
+  "stack": {
+    "frontend": {
+      "choice": "sveltekit",
+      "source": "user",
+      "rationale": "User requested SvelteKit for the press workspace."
+    },
+    "database": {
+      "choice": "postgresql",
+      "source": "user",
+      "rationale": "User requested PostgreSQL for inspection records."
+    },
+    "backend": {
+      "choice": "sveltekit-server",
+      "source": "ai",
+      "rationale": "Colocate shop routes and actions."
+    },
+    "auth": {
+      "choice": "jose",
+      "source": "ai",
+      "rationale": "Sign session identifiers for local password accounts."
+    }
+  },
+  "services": [],
+  "auth": {
+    "methods": [
+      "email-password"
+    ],
+    "session": "Signed HTTP-only SameSite cookie with database session expiring after eight hours and revoked at logout",
+    "seedAccounts": [
+      {
+        "role": "operator",
+        "login": "noor@foil.test"
+      },
+      {
+        "role": "lead",
+        "login": "jo@foil.test"
+      },
+      {
+        "role": "operator",
+        "login": "ana@foil.test"
+      }
+    ]
+  },
+  "realApp": {
+    "rule": "Build a real application: complex UI on a thin but real backend. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "baseline": [
+      "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "Configuration from environment variables, with every variable and its local default in .env.example",
+      "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "A health endpoint reporting database and service connectivity",
+      "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "Server-side input validation, security headers and rate limiting on sign-in",
+      "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
+    ],
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "effort": "Spend about 80% of the effort on a complex, polished UI and user experience and about 20% on the backend. Keep the backend thin: framework server routes or a small API, an ORM, an auth library and the libraries in the policy below; add no server feature the requirements do not need."
+  },
+  "users": {
+    "roles": [
+      "operator",
+      "lead"
+    ],
+    "expectedUsers": 10,
+    "concurrentUsers": 3
+  },
+  "data": {
+    "seedRecords": 200,
+    "growthRecordsPerMonth": 65,
+    "traits": [
+      {
+        "trait": "long-text",
+        "where": "160 character grid titles"
+      },
+      {
+        "trait": "unicode",
+        "where": "Japanese label names in titles"
+      },
+      {
+        "trait": "missing-optional",
+        "where": "Absent readings"
+      },
+      {
+        "trait": "extreme-numbers",
+        "where": "One and one million sheets"
+      },
+      {
+        "trait": "large-option-lists",
+        "where": "200 press choices"
+      },
+      {
+        "trait": "date-edges",
+        "where": "December and January batch months"
+      },
+      {
+        "trait": "markup-like",
+        "where": "Literal <foil> titles"
+      }
+    ]
+  },
+  "constraints": [
+    "Use @c2n/components for visible UI controls",
+    "Exercise keyboard and touch at desktop and 375px"
+  ],
+  "ui": {
+    "screens": [
+      {
+        "id": "login",
+        "purpose": "Sign in",
+        "route": "/login"
+      },
+      {
+        "id": "holds",
+        "purpose": "Inspect runs and create a hold",
+        "route": "/holds"
+      },
+      {
+        "id": "proof",
+        "purpose": "Mark defects and decide a hold",
+        "route": "/proof",
+        "centerpiece": "image-annotator"
+      },
+      {
+        "id": "trace",
+        "purpose": "Investigate machine events and audit changes",
+        "route": "/trace",
+        "centerpiece": "log-viewer"
+      },
+      {
+        "id": "inbox",
+        "purpose": "Follow handovers",
+        "route": "/inbox"
+      },
+      {
+        "id": "settings",
+        "purpose": "Adjust chart visibility",
+        "route": "/settings"
+      },
+      {
+        "id": "account",
+        "purpose": "Verify identity and sign out",
+        "route": "/account"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "data-grid",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "complex-form",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "pattern": "dialog-drawer",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "pattern": "optimistic-undo",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "pattern": "loading-empty-error-states",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "responsive-navigation",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "pattern": "combobox-typeahead",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "pattern": "toasts-notifications",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "pattern": "dashboard-charts",
+        "requirementIds": [
+          "R3"
+        ]
+      }
+    ],
+    "components": [
+      {
+        "tag": "c2-password-field",
+        "use": "reveal password",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-button",
+        "use": "sign in",
+        "requirementIds": [
+          "R1"
+        ]
+      },
+      {
+        "tag": "c2-table",
+        "use": "holds grid",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-search-field",
+        "use": "title query",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-tree",
+        "use": "plant press branches",
+        "requirementIds": [
+          "R3"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-bubble-chart",
+        "use": "risk plot",
+        "requirementIds": [
+          "R3"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-pagination",
+        "use": "pages",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-skeleton",
+        "use": "loading rows",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-status-panel",
+        "use": "retry and empty",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-tooltip",
+        "use": "refresh hint",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-icon-button",
+        "use": "refresh",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-format-number",
+        "use": "sheet counts",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-truncate",
+        "use": "expand long titles",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-badge",
+        "use": "state",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "tag": "c2-sheet",
+        "use": "new hold",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-month-picker",
+        "use": "batch month",
+        "requirementIds": [
+          "R4"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-autocomplete",
+        "use": "press search",
+        "requirementIds": [
+          "R4"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-key-value-editor",
+        "use": "machine readings",
+        "requirementIds": [
+          "R4"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-text-field",
+        "use": "title",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-number-input",
+        "use": "sheets",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-banner",
+        "use": "error summary",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-toggletip",
+        "use": "sheet limit help",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "tag": "c2-image-annotator",
+        "use": "mark proof",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-document-checklist",
+        "use": "evidence availability",
+        "requirementIds": [
+          "R5"
+        ],
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-copy-button",
+        "use": "hold ID",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "tag": "c2-log-viewer",
+        "use": "inspect stream",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-timeline",
+        "use": "change history",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-relative-time",
+        "use": "change age",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "tag": "c2-notification-center",
+        "use": "handovers",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-toast",
+        "use": "read feedback and undo",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "tag": "c2-app-shell",
+        "use": "frame",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-page-header",
+        "use": "page title",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-header",
+        "use": "top bar",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-side-nav",
+        "use": "primary routes",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-fieldset",
+        "use": "preference grouping",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-card",
+        "use": "identity panel",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-separator",
+        "use": "section rule",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-switch",
+        "use": "chart visibility",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-form",
+        "use": "settings submission",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-save-bar",
+        "use": "preference edits",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-confirm-dialog",
+        "use": "discard edits",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "tag": "c2-avatar",
+        "use": "identity",
+        "requirementIds": [
+          "R8"
+        ]
+      }
+    ],
+    "surfaces": [
+      {
+        "surface": "app-frame",
+        "where": "All signed-in routes",
+        "components": [
+          "c2-app-shell",
+          "c2-header",
+          "c2-page-header",
+          "c2-side-nav"
+        ],
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "surface": "page-layout",
+        "where": "Hold creation, profile and chart preference",
+        "components": [
+          "c2-sheet",
+          "c2-card",
+          "c2-fieldset",
+          "c2-separator"
+        ],
+        "requirementIds": [
+          "R4",
+          "R8"
+        ]
+      },
+      {
+        "surface": "settings",
+        "where": "Chart preference",
+        "components": [
+          "c2-form",
+          "c2-fieldset",
+          "c2-switch",
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "surface": "account-security",
+        "where": "Sign in and profile with copyable account ID",
+        "components": [
+          "c2-avatar",
+          "c2-password-field",
+          "c2-copy-button"
+        ],
+        "requirementIds": [
+          "R1",
+          "R8"
+        ]
+      },
+      {
+        "surface": "activity-audit",
+        "where": "Trace history",
+        "components": [
+          "c2-timeline",
+          "c2-log-viewer",
+          "c2-relative-time"
+        ],
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "surface": "notifications",
+        "where": "Handover inbox",
+        "components": [
+          "c2-notification-center",
+          "c2-toast"
+        ],
+        "requirementIds": [
+          "R7"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "moment": "loading",
+        "where": "Grid fetch",
+        "components": [
+          "c2-skeleton"
+        ]
+      },
+      {
+        "moment": "empty-state",
+        "where": "No matching holds",
+        "components": [
+          "c2-status-panel"
+        ]
+      },
+      {
+        "moment": "error-recovery",
+        "where": "Failed grid retry",
+        "components": [
+          "c2-status-panel"
+        ]
+      },
+      {
+        "moment": "action-feedback",
+        "where": "Read undo",
+        "components": [
+          "c2-toast"
+        ]
+      },
+      {
+        "moment": "destructive-confirm",
+        "where": "Discard preferences",
+        "components": [
+          "c2-confirm-dialog"
+        ]
+      },
+      {
+        "moment": "icon-labels",
+        "where": "Refresh icon",
+        "components": [
+          "c2-tooltip"
+        ]
+      },
+      {
+        "moment": "time-display",
+        "where": "Trace timestamps",
+        "components": [
+          "c2-relative-time"
+        ]
+      },
+      {
+        "moment": "page-notice",
+        "where": "Invalid hold summary",
+        "components": [
+          "c2-banner"
+        ]
+      },
+      {
+        "moment": "unsaved-changes",
+        "where": "Chart edits",
+        "components": [
+          "c2-save-bar"
+        ]
+      },
+      {
+        "moment": "contextual-help",
+        "where": "Sheet limit",
+        "components": [
+          "c2-toggletip"
+        ]
+      },
+      {
+        "moment": "truncated-text",
+        "where": "Long titles",
+        "components": [
+          "c2-truncate"
+        ]
+      },
+      {
+        "moment": "status-at-a-glance",
+        "where": "Hold state",
+        "components": [
+          "c2-badge"
+        ]
+      },
+      {
+        "moment": "number-display",
+        "where": "Sheet counts",
+        "components": [
+          "c2-format-number"
+        ]
+      },
+      {
+        "moment": "copy-value",
+        "where": "Proof reference",
+        "components": [
+          "c2-copy-button"
+        ]
+      }
+    ]
+  },
+  "design": {
+    "brand": {
+      "name": "Foil",
+      "personality": "Quiet and precise like a print registration gauge."
+    },
+    "references": [
+      {
+        "product": "Linear",
+        "take": "Compact issue rows with small status marks."
+      }
+    ],
+    "color": {
+      "primary": "#116562",
+      "neutral": "#303643",
+      "status": [
+        {
+          "state": "Open",
+          "color": "#956000"
+        },
+        {
+          "state": "Released",
+          "color": "#18763B"
+        },
+        {
+          "state": "Rejected",
+          "color": "#BF2633"
+        },
+        {
+          "state": "Archived",
+          "color": "#445FC1"
+        }
+      ],
+      "scheme": "light",
+      "usage": "Adapt DocuForge https://designmd.ai/chef/docuforge (MIT) white stock on #FAFAFA with amber warning, green success, red failure and blue for historical archives. Teal guides actions."
+    },
+    "typography": {
+      "ui": "Arial, sans-serif",
+      "scale": "24px bold headings, 15px regular body, 14px medium tabular data"
+    },
+    "density": "compact",
+    "shape": "6px radius, fine gray rules and elevation only on overlays",
+    "voice": "Direct shop language, e.g. Release batch",
+    "principles": [
+      "Align sheet counts right",
+      "Keep proof marks clear of controls",
+      "Pair every decision color with a verb or state"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Use email and password with reveal, errors and sign out. Return 401 for anonymous protected calls.",
+      "focus": "backend",
+      "areas": [
+        "authentication"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Operators create and annotate only their own Open holds. Only leads see all and decide Open → Released or Rejected. Deny other access with 403 and reject invalid writes.",
+      "focus": "backend",
+      "areas": [
+        "authorization"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Holds grid with server title search, pagination, result count and expandable plant → press filter tree. Refresh in place without losing input. Show loading, empty and retry states. Plot visible holds by sheets vs age with bubble size for defects.",
+      "focus": "ui",
+      "areas": [
+        "data-views"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Animated new hold drawer. Require title (1–160), press by typeahead among 200, batch month, sheets (1–1000000), defects (1–100) and optional machine key/value readings. Retain invalid input.",
+      "focus": "ui",
+      "areas": [
+        "validation"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Proof workspace on a bundled sample label image per hold. Mark a defect region, edit its label, remove and save annotations. Show a proof and press log document checklist of available evidence. Lead decides here.",
+      "focus": "ui",
+      "areas": [
+        "workflow"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Trace workspace for each hold with searchable, severity-filtered, followable machine logs. Save the preferred severity per user. Include a named timeline of changes.",
+      "focus": "ui",
+      "areas": [
+        "workflow"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Inbox links leads to new holds and owners to decisions. Mark read optimistically with undo and persistence.",
+      "focus": "ui",
+      "areas": [
+        "notifications"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "text": "Responsive navigation, account identity and persistent preference to show or hide grid chart. Save or discard edits with confirmation and warn on exit. Provide system pages with recovery.",
+      "focus": "ui",
+      "areas": [
+        "responsive"
+      ],
+      "priority": "must"
+    }
+  ],
+  "testScenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R4",
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "steps": [
+        "Noor Park signs in and opens new hold",
+        "Choose a press and month and submit a unique title with 800 sheets and two defects",
+        "Draw a region on Proof and label it",
+        "Edit the label and save then reload",
+        "Check evidence and copy the ID",
+        "Jo Wells signs in and follows the inbox link",
+        "Inspect Trace and release from Proof",
+        "Noor follows the decision notification",
+        "Check timeline and search the unique title then attempt to decide"
+      ],
+      "expected": "Edited mark persists, evidence matches, timeline names both people, one Released result and operator cannot decide."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "steps": [
+        "Sign in as Ana Dias",
+        "Follow the empty grid action",
+        "Enter valid details and submit",
+        "Return to holds"
+      ],
+      "expected": "No inherited records and first hold appears Open."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R8"
+      ],
+      "steps": [
+        "Try anonymous protected API then bad password and reveal",
+        "Sign in as Noor, copy account ID and attempt decision API",
+        "Try another owner’s hold as Ana",
+        "Sign out and replay session"
+      ],
+      "expected": "401, useful login error, correct identity, both forbidden calls 403 and replay 401."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ],
+      "steps": [
+        "Focus and hover refresh icon, refresh then search and filter by press",
+        "Page results, inspect chart and reveal long title",
+        "Open drawer with keyboard, inspect help, submit empty then correct with machine readings",
+        "Try invalid counts directly"
+      ],
+      "expected": "Named refresh, matching rows and bubbles, accessible full text, summary before successful save, invalid API writes rejected."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5",
+        "R6"
+      ],
+      "steps": [
+        "Create hold, add and remove a test mark then save and reload",
+        "Open Trace and search a known line",
+        "Change severity, toggle follow and reload",
+        "Inspect change times"
+      ],
+      "expected": "Deleted mark stays absent, matching logs filter and follow, severity persists and audit is dated."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R7"
+      ],
+      "steps": [
+        "Create a hold then open its lead notification",
+        "Mark read during delayed response and undo",
+        "Reload then mark read and reload"
+      ],
+      "expected": "Immediate feedback, unread restored then read persisted."
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R8"
+      ],
+      "steps": [
+        "Open every route directly and reload, use back and forward",
+        "Change chart setting, try leaving, cancel then confirm discard",
+        "Save opposite choice and reload grid",
+        "Trigger unknown path, denied hold, expired session and unavailable server"
+      ],
+      "expected": "Navigation works by keyboard and touch, only saved preference applies and every system page offers recovery."
+    }
+  ],
+  "performance": {
+    "datasetRecords": 5000,
+    "interactions": [
+      {
+        "id": "P1",
+        "kind": "load",
+        "scenarioIds": [
+          "S4"
+        ],
+        "description": "Cold holds to visible rows"
+      },
+      {
+        "id": "P2",
+        "kind": "filter",
+        "scenarioIds": [
+          "S4"
+        ],
+        "description": "Press selection to matching rows"
+      },
+      {
+        "id": "P3",
+        "kind": "open",
+        "scenarioIds": [
+          "S4"
+        ],
+        "description": "New hold to visible drawer"
+      },
+      {
+        "id": "P4",
+        "kind": "input",
+        "scenarioIds": [
+          "S4"
+        ],
+        "description": "Title keystroke to visible text"
+      },
+      {
+        "id": "P5",
+        "kind": "navigate",
+        "scenarioIds": [
+          "S4"
+        ],
+        "description": "Account to populated holds"
+      },
+      {
+        "id": "P6",
+        "kind": "refresh",
+        "scenarioIds": [
+          "S4"
+        ],
+        "description": "Refresh grid until count updated while typing"
+      },
+      {
+        "id": "P7",
+        "kind": "animation",
+        "scenarioIds": [
+          "S4"
+        ],
+        "description": "New hold drawer opening through settled frame"
+      }
+    ]
+  },
+  "acceptance": {
+    "testKinds": [
+      "workflow",
+      "integration",
+      "accessibility",
+      "performance",
+      "build"
+    ],
+    "notes": "Exercise each workflow at both widths with API checks and accessibility scans."
+  },
+  "edgeCases": [
+    {
+      "id": "E1",
+      "kind": "stale-response",
+      "steps": [
+        "Sign in and open holds",
+        "Reverse search replies",
+        "Type foil then ink"
+      ],
+      "expected": "Only ink results",
+      "requirementIds": [
+        "R3"
+      ]
+    },
+    {
+      "id": "E2",
+      "kind": "filter-churn",
+      "steps": [
+        "Sign in and open holds",
+        "Switch presses quickly",
+        "Clear filter"
+      ],
+      "expected": "All presses represented",
+      "requirementIds": [
+        "R3"
+      ]
+    },
+    {
+      "id": "E3",
+      "kind": "switch-during-load",
+      "steps": [
+        "Sign in and open holds",
+        "Hold grid response",
+        "Navigate to account then release"
+      ],
+      "expected": "Account stays visible",
+      "requirementIds": [
+        "R3",
+        "R8"
+      ]
+    },
+    {
+      "id": "E4",
+      "kind": "edit-while-refresh",
+      "steps": [
+        "Sign in and open holds",
+        "Start grid refresh",
+        "Type in new drawer during refresh"
+      ],
+      "expected": "Draft survives",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "E5",
+      "kind": "rapid-repeat",
+      "steps": [
+        "Sign in and open holds",
+        "Fill valid hold",
+        "Double submit"
+      ],
+      "expected": "One hold",
+      "requirementIds": [
+        "R4"
+      ]
+    },
+    {
+      "id": "E6",
+      "kind": "slow-network",
+      "steps": [
+        "Sign in and open holds",
+        "Delay grid",
+        "Observe loading then release"
+      ],
+      "expected": "Stable placeholders then rows",
+      "requirementIds": [
+        "R3"
+      ]
+    },
+    {
+      "id": "E7",
+      "kind": "server-error",
+      "steps": [
+        "Sign in and open holds",
+        "Fail create",
+        "Retry same input"
+      ],
+      "expected": "Draft retained and saved once",
+      "requirementIds": [
+        "R4"
+      ]
+    },
+    {
+      "id": "E8",
+      "kind": "back-forward",
+      "steps": [
+        "Sign in and open holds",
+        "Search and clear",
+        "Go back then forward"
+      ],
+      "expected": "URL and results agree",
+      "requirementIds": [
+        "R3"
+      ]
+    },
+    {
+      "id": "E9",
+      "kind": "empty-and-boundary",
+      "steps": [
+        "Sign in and open holds",
+        "Search absent term then clear",
+        "Submit maximum sheets"
+      ],
+      "expected": "Empty guidance and accepted maximum",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ]
+    }
+  ],
+  "product": {
+    "personas": [
+      {
+        "name": "Noor Park",
+        "role": "operator",
+        "login": "noor@foil.test",
+        "workload": "heavy",
+        "about": "Runs daily press inspections on a phone."
+      },
+      {
+        "name": "Jo Wells",
+        "role": "lead",
+        "login": "jo@foil.test",
+        "workload": "typical",
+        "about": "Decides holds on desktop across all presses."
+      },
+      {
+        "name": "Ana Dias",
+        "role": "operator",
+        "login": "ana@foil.test",
+        "workload": "new",
+        "about": "Starts training with a phone."
+      }
+    ],
+    "history": {
+      "months": 3,
+      "description": "Weekday production with most open holds this week. Archived rows are historical and read-only."
+    },
+    "states": [
+      {
+        "state": "Open",
+        "share": 20
+      },
+      {
+        "state": "Released",
+        "share": 55
+      },
+      {
+        "state": "Rejected",
+        "share": 10
+      },
+      {
+        "state": "Archived",
+        "share": 15
+      }
+    ],
+    "examples": [
+      "Amber foil creep on tea sleeve",
+      "Cobalt ink bleed at seam",
+      "Varnish skip on mint wrap",
+      "Pear carton die offset",
+      "Silver seal pinholes"
+    ],
+    "lifecycle": [
+      {
+        "scenarioId": "S1",
+        "roles": [
+          "operator",
+          "lead"
+        ],
+        "screens": [
+          "holds",
+          "proof",
+          "trace",
+          "inbox"
+        ]
+      }
+    ],
+    "firstRun": {
+      "scenarioId": "S2",
+      "persona": "Ana Dias"
+    },
+    "systemPages": [
+      {
+        "page": "not-found",
+        "behaviour": "Unknown route links to holds"
+      },
+      {
+        "page": "forbidden",
+        "behaviour": "Private hold hides details and links home"
+      },
+      {
+        "page": "session-expired",
+        "behaviour": "Explain timeout and offer sign in"
+      },
+      {
+        "page": "server-unavailable",
+        "behaviour": "Press desk offline with retry"
+      }
+    ]
+  }
+}

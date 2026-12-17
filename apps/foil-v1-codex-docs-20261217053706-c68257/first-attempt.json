@@ -1,0 +1,228 @@
+{
+  "trialId": "foil-v1-codex-docs-20261217053706-c68257",
+  "at": "2026-12-17T05:44:52.357Z",
+  "caseSha256": "ae9ab7c0ddb1224a2194eac59ca78ec681b9f9df239c2b133d32cf8ea470ea50",
+  "promptSha256": "76790e72490335c194234a32e744e88ec74056c3b9469eb8a1cf7c7f8cf9383d",
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.txt — S3"
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.txt — S3, S1 desktop"
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S4 and E2"
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.txt — S1 desktop and E4–E7, E9"
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S1 mobile and checklist overflow"
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.txt — S5"
+    },
+    {
+      "id": "R7",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S1 mobile handover incomplete"
+    },
+    {
+      "id": "R8",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S7 and mobile navigation clipping"
+    }
+  ],
+  "checks": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 4326,
+      "log": "evidence/first-build.txt",
+      "error": null
+    },
+    "e2e": {
+      "command": "npm run test:e2e",
+      "exitCode": 1,
+      "durationMs": 52421,
+      "log": "evidence/first-e2e.txt",
+      "error": null,
+      "report": "evidence/first-e2e.json",
+      "totalTests": 40,
+      "scenarios": {
+        "S1": {
+          "tests": 2,
+          "passed": false
+        },
+        "S2": {
+          "tests": 2,
+          "passed": false
+        },
+        "S3": {
+          "tests": 2,
+          "passed": true
+        },
+        "S4": {
+          "tests": 2,
+          "passed": false
+        },
+        "S5": {
+          "tests": 2,
+          "passed": true
+        },
+        "S6": {
+          "tests": 2,
+          "passed": true
+        },
+        "S7": {
+          "tests": 2,
+          "passed": false
+        },
+        "E1": {
+          "tests": 2,
+          "passed": true
+        },
+        "E2": {
+          "tests": 2,
+          "passed": false
+        },
+        "E3": {
+          "tests": 2,
+          "passed": true
+        },
+        "E4": {
+          "tests": 2,
+          "passed": true
+        },
+        "E5": {
+          "tests": 2,
+          "passed": true
+        },
+        "E6": {
+          "tests": 2,
+          "passed": true
+        },
+        "E7": {
+          "tests": 2,
+          "passed": true
+        },
+        "E8": {
+          "tests": 2,
+          "passed": true
+        },
+        "E9": {
+          "tests": 2,
+          "passed": true
+        }
+      }
+    },
+    "sourceSha256": "2569dcd62fbbbf6a8c23dd2e0a92aead1035ea2ffecded4b040a92e548c866e3",
+    "at": "2026-12-17T05:44:42.017Z"
+  },
+  "sourceSha256": {
+    ".env.example": "94c96055f18c5f7841f67f27533684f4701a6cf125c1830be86d1d14a7d57e54",
+    "DESIGN.md": "4e2a023e7c691121476c96da7c01e8a4e7cb2333355e1bcb0848e0d904fae7af",
+    "PROMPT.md": "76790e72490335c194234a32e744e88ec74056c3b9469eb8a1cf7c7f8cf9383d",
+    "README.md": "8fb0ecc405ea4f6a8122ce726115e6c1dff12b17e30c78d7a7452676ef4dace0",
+    "benchmark.config.json": "2af10f971d8bb4737563ecdf8c17b405c1a291e037eabac71bbb0d6ffe1b18eb",
+    "case.json": "ae9ab7c0ddb1224a2194eac59ca78ec681b9f9df239c2b133d32cf8ea470ea50",
+    "compose.yaml": "62e4e79cc5d329ce05ff3aa96d38793613afb7dd7dcefbbd3dd49a7db4c48de7",
+    "e2e/chaos.js": "a9fe159246b57b39d89c46ba964f4c159ea99e3768f9fbd0475f05c47ace1e63",
+    "e2e/login.js": "e1413ff4c59682d3d492b67772e48aa9a601c314fbcd1df6d5937ca16761993b",
+    "e2e/screens.js": "14a9cdf2efe194c017715d8bc4bf3ce5d6edae8e01f8ce3c6def657c459769ac",
+    "e2e/screens.spec.js": "23672f6d890b1ef457488557804582a7daea47730459356d9ef01473f3f5ff64",
+    "e2e/smoke.spec.js": "e0fa443fd5e6b78e68079837effad271a94dd72bd3dc7cbb3340243a0cb0a91c",
+    "e2e/workflows.spec.js": "f73d56cba3b638f1982db8490bb8dd855451bc75836cce62b24a60b058e1f414",
+    "package-lock.json": "bdf2d2fe64aa83664d0649e829532c70d45ccfe7f401d25354e72678fbe388d6",
+    "package.json": "e6160693fe3c1b798253f4d8b16bfc3e2c4b3cd54e9fe781cc9da76f7d1dff51",
+    "perf/example.perf.js": "e21329d4410f4d229cd67f6a55c4c59ad41b9d926e290ec64eaff0a17c391b41",
+    "perf/helpers.js": "b51241cc5fb8e11a9d36d7fb149e2cc10369aba19e08e9e6b19b69fbb694b815",
+    "playwright.config.js": "4e2dd333a2f9257b1d0b0be5465824e659006524b8ed8d0e0299e1fbe7f3cab6",
+    "playwright.perf.config.js": "3f2a93a561c4e266b395c9c43d480826d3eaed24169069386584b1e8119ef7c4",
+    "web/.gitignore": "23d0c730fa2321f7613729953d51dc04df8d9277ef28e867c9cb2f266203ac14",
+    "web/.npmrc": "7151cf397def0c2cb0ab65643701d27d335a72c90f775675b5f826bc7005818a",
+    "web/.vscode/extensions.json": "613d3fbe180f7d0ef4381a7c5cd15e7ff5a7f35313cfe4d96b82c2215c3c796a",
+    "web/README.md": "f840ce44ffa12d7aec6498b5a2a4cf635e64097dee721cd71f57e3080b1e8dfc",
+    "web/jsconfig.json": "6209b86185ddea344e7480c7455db74779887815d18289553bdf8a7b3543f4f9",
+    "web/migrations/001_print.js": "412823d6ee441659c5b9653d88ab3bf8777af5d2b5b36434dcee27ba9bf55cbe",
+    "web/package-lock.json": "edf14bc3309c3078ed464d5ee086554a22012c7662573c45c0f64890bb7b31c6",
+    "web/package.json": "88a25a2360c55f6e0db715c6e31bee14d38b21710340938958bb7c23ddf678fc",
+    "web/seed.js": "b48a9fd329526f6d0060e1ecb5be28330551f8ac4560fb079565468f54b37c7f",
+    "web/src/app.html": "e406d3aa05370ea26b3f02cf6581d3d22034ea844b0f01c4ab23969fc1264445",
+    "web/src/hooks.server.js": "e3fa1319ad6a1308ffd3226e4bd867a994b36f4b27b1fb4121a25e5d50fdc9c9",
+    "web/src/lib/Proof.svelte": "58773c11709fb08cdd0f2a1fd30b3a386d39df00fc3480aa778844d69c92bc62",
+    "web/src/lib/Trace.svelte": "59701092530c61f7e63fc382408f096ac4024e1dede0788669261c24f8afe39d",
+    "web/src/lib/assets/favicon.svg": "d7d9227f0fe5bfb4189fb6ba4dd9e2d524f6a1dfd02bd901c65330987675c0b3",
+    "web/src/lib/client.js": "3d89c29b863bcd541e56dd484e156769363f0e37473a2c7710483552b43e4ccd",
+    "web/src/lib/index.js": "78c1e80903c1207997c9a4384727c08717561f5d615fedd714a4f91807d80862",
+    "web/src/lib/press.js": "761ca9f7e989460daab5436891c4846634bd131dd61428407b1dfc8b01c73157",
+    "web/src/lib/register.js": "257922dd08c9575b66cbe5fb55a53f3d0409c310c11fc159229cc27ea3c521b2",
+    "web/src/lib/server/db.js": "3c4afb52eb24d990811ba4d2f40eb3c7bbfc8a701fcce45d1a45656d6e092c82",
+    "web/src/routes/+layout.js": "e162395b4aa715ed65fe0fd017cf03d068254ffcead39505bdf917f237274f6e",
+    "web/src/routes/+layout.svelte": "ab573366c585d1251c12a0be69ae1c02dd1767464e629f09ceea264765aca0b2",
+    "web/src/routes/[...screen]/+page.svelte": "6d6ffd744fb2bb3aeea57e113f4177c3066ddf9ce7d45b85bc4c88913bb54620",
+    "web/src/routes/api/[action]/+server.js": "83c76a6a01be86d9c1bf1f714f446f64b4a31c138a1ddf6119ada882061477ce",
+    "web/src/routes/health/+server.js": "67e6d552f480d58b871b516ea3b7e7cd137844f870231b7310438c2783554022",
+    "web/src/style.css": "2c170962b64f1f55d560a838067d9f3be0878fe11fac876ecfe67e6eeb44e8a4",
+    "web/static/proof.svg": "64ea712d25421470dc3a858ad62479e1a71227ad85e8d73ec2f1f7aff2e50bd5",
+    "web/static/robots.txt": "b033243267bcbdab84cb01e940811d6d77a894d78f0470faaf0eb43f8e4efcc9",
+    "web/vite.config.js": "8f489600e36ef36af5b82d1e7733b5026f9d41a49a94302cbb76833033a9254a"
+  },
+  "discovery": {
+    "expected": 42,
+    "found": 39,
+    "rate": 0.929,
+    "byKind": {
+      "centerpiece": {
+        "expected": 2,
+        "found": 2
+      },
+      "feature": {
+        "expected": 34,
+        "found": 32
+      },
+      "focus": {
+        "expected": 6,
+        "found": 5
+      }
+    },
+    "missed": [
+      {
+        "tag": "c2-tree",
+        "kind": "focus",
+        "need": "plant press branches (R3)"
+      },
+      {
+        "tag": "c2-badge",
+        "kind": "feature",
+        "need": "state (R3)"
+      },
+      {
+        "tag": "c2-side-nav",
+        "kind": "feature",
+        "need": "primary routes (R8)"
+      }
+    ],
+    "native": {},
+    "otherUsed": [
+      "c2-format-date",
+      "c2-link-button",
+      "c2-native-select",
+      "c2-navigation-menu",
+      "c2-status-light",
+      "c2-tree-select"
+    ]
+  }
+}

@@ -1,0 +1,1822 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/evidence/first-e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 3,
+    "webServer": {
+      "command": "npm run serve:e2e",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true,
+      "timeout": 180000
+    }
+  },
+  "suites": [
+    {
+      "title": "screens.spec.js",
+      "file": "screens.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Seeded views",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:43:53.768Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-4d5e1cf4d2b2bad6d94b",
+          "file": "screens.spec.js",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "Seeded views",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 7099,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:17.144Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-363075f625b488027354",
+          "file": "screens.spec.js",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.js",
+      "file": "smoke.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:43:53.899Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-01104440fda7b1c41a1e",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1579,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:43:53.948Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-79c3413ac81989de3c3a",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 741,
+                  "error": {
+                    "message": "Error: [\n  {\n    \"issue\": \"text-clipped-without-ellipsis\",\n    \"element\": \"html > body > div > div#svelte-announcer\",\n    \"text\": \"Sign in · Foil\",\n    \"px\": 82\n  }\n]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"html > body > div > div#svelte-announcer\",\u001b[39m\n\u001b[31m+     \"issue\": \"text-clipped-without-ellipsis\",\u001b[39m\n\u001b[31m+     \"px\": 82,\u001b[39m\n\u001b[31m+     \"text\": \"Sign in · Foil\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: [\n  {\n    \"issue\": \"text-clipped-without-ellipsis\",\n    \"element\": \"html > body > div > div#svelte-announcer\",\n    \"text\": \"Sign in · Foil\",\n    \"px\": 82\n  }\n]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"html > body > div > div#svelte-announcer\",\u001b[39m\n\u001b[31m+     \"issue\": \"text-clipped-without-ellipsis\",\u001b[39m\n\u001b[31m+     \"px\": 82,\u001b[39m\n\u001b[31m+     \"text\": \"Sign in · Foil\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectNoOverflow (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js:152:55)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/smoke.spec.js:37:3",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js",
+                      "column": 55,
+                      "line": 152
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:152\n\n  150 | export async function expectNoOverflow(page, options) {\n  151 |   const problems = await auditOverflow(page, options)\n> 152 |   expect(problems, JSON.stringify(problems, null, 2)).toEqual([])\n      |                                                       ^\n  153 | }\n  154 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js",
+                        "column": 55,
+                        "line": 152
+                      },
+                      "message": "Error: [\n  {\n    \"issue\": \"text-clipped-without-ellipsis\",\n    \"element\": \"html > body > div > div#svelte-announcer\",\n    \"text\": \"Sign in · Foil\",\n    \"px\": 82\n  }\n]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"html > body > div > div#svelte-announcer\",\u001b[39m\n\u001b[31m+     \"issue\": \"text-clipped-without-ellipsis\",\u001b[39m\n\u001b[31m+     \"px\": 82,\u001b[39m\n\u001b[31m+     \"text\": \"Sign in · Foil\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:152\n\n  150 | export async function expectNoOverflow(page, options) {\n  151 |   const problems = await auditOverflow(page, options)\n> 152 |   expect(problems, JSON.stringify(problems, null, 2)).toEqual([])\n      |                                                       ^\n  153 | }\n  154 |\n    at expectNoOverflow (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js:152:55)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/smoke.spec.js:37:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:43:56.081Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/smoke-no-text-overflows-or-2a402-ed-without-a-way-to-read-it-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js",
+                    "column": 55,
+                    "line": 152
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-ded8b26ed024309c7763",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:18.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-aba406f741f75952fc9a",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 642,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:20.871Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-68318f4ba6509bec11d3",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 614,
+                  "error": {
+                    "message": "Error: [\n  {\n    \"issue\": \"text-clipped-without-ellipsis\",\n    \"element\": \"html > body > div > div#svelte-announcer\",\n    \"text\": \"Sign in · Foil\",\n    \"px\": 82\n  }\n]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"html > body > div > div#svelte-announcer\",\u001b[39m\n\u001b[31m+     \"issue\": \"text-clipped-without-ellipsis\",\u001b[39m\n\u001b[31m+     \"px\": 82,\u001b[39m\n\u001b[31m+     \"text\": \"Sign in · Foil\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: [\n  {\n    \"issue\": \"text-clipped-without-ellipsis\",\n    \"element\": \"html > body > div > div#svelte-announcer\",\n    \"text\": \"Sign in · Foil\",\n    \"px\": 82\n  }\n]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"html > body > div > div#svelte-announcer\",\u001b[39m\n\u001b[31m+     \"issue\": \"text-clipped-without-ellipsis\",\u001b[39m\n\u001b[31m+     \"px\": 82,\u001b[39m\n\u001b[31m+     \"text\": \"Sign in · Foil\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectNoOverflow (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js:152:55)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/smoke.spec.js:37:3",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js",
+                      "column": 55,
+                      "line": 152
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:152\n\n  150 | export async function expectNoOverflow(page, options) {\n  151 |   const problems = await auditOverflow(page, options)\n> 152 |   expect(problems, JSON.stringify(problems, null, 2)).toEqual([])\n      |                                                       ^\n  153 | }\n  154 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js",
+                        "column": 55,
+                        "line": 152
+                      },
+                      "message": "Error: [\n  {\n    \"issue\": \"text-clipped-without-ellipsis\",\n    \"element\": \"html > body > div > div#svelte-announcer\",\n    \"text\": \"Sign in · Foil\",\n    \"px\": 82\n  }\n]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"element\": \"html > body > div > div#svelte-announcer\",\u001b[39m\n\u001b[31m+     \"issue\": \"text-clipped-without-ellipsis\",\u001b[39m\n\u001b[31m+     \"px\": 82,\u001b[39m\n\u001b[31m+     \"text\": \"Sign in · Foil\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:152\n\n  150 | export async function expectNoOverflow(page, options) {\n  151 |   const problems = await auditOverflow(page, options)\n> 152 |   expect(problems, JSON.stringify(problems, null, 2)).toEqual([])\n      |                                                       ^\n  153 | }\n  154 |\n    at expectNoOverflow (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js:152:55)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/smoke.spec.js:37:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:20.268Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/smoke-no-text-overflows-or-2a402-ed-without-a-way-to-read-it-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js",
+                    "column": 55,
+                    "line": 152
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-cf7e680c2db0a625eadd",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "workflows.spec.js",
+      "file": "workflows.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1 inspect and release",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5044,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:43:56.612Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-08bc0f43980916cf842c",
+          "file": "workflows.spec.js",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "S2 first run",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 2076,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' })\nExpected substring: \u001b[32m\"Open\"\u001b[39m\nError: strict mode violation: getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' }) resolved to 2 elements:\n    1) <div role=\"row\" part=\"row\" aria-rowindex=\"2\" data-row-key=\"202\" class=\" row row--body \">…</div> aka getByRole('row', { name: 'Copper smudge 6a7cf931 Open' })\n    2) <tr>…</tr> aka getByRole('row', { name: 'Copper smudge 6a7cf931 800' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' })\nExpected substring: \u001b[32m\"Open\"\u001b[39m\nError: strict mode violation: getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' }) resolved to 2 elements:\n    1) <div role=\"row\" part=\"row\" aria-rowindex=\"2\" data-row-key=\"202\" class=\" row row--body \">…</div> aka getByRole('row', { name: 'Copper smudge 6a7cf931 Open' })\n    2) <tr>…</tr> aka getByRole('row', { name: 'Copper smudge 6a7cf931 800' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' })\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:54:81",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                      "column": 81,
+                      "line": 54
+                    },
+                    "snippet": "  52 |  else await btn(p,'New hold').click()\n  53 |  const text=await fill(p);await btn(p,'Create hold').click();await p.waitForURL('**/proof*')\n> 54 |  await p.goto('/holds');await expect(p.getByRole('row').filter({hasText:text})).toContainText('Open')\n     |                                                                                 ^\n  55 | })\n  56 | test('S3 permissions and replay',async({page:p})=>{\n  57 |  const r=p.request"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                        "column": 81,
+                        "line": 54
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' })\nExpected substring: \u001b[32m\"Open\"\u001b[39m\nError: strict mode violation: getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' }) resolved to 2 elements:\n    1) <div role=\"row\" part=\"row\" aria-rowindex=\"2\" data-row-key=\"202\" class=\" row row--body \">…</div> aka getByRole('row', { name: 'Copper smudge 6a7cf931 Open' })\n    2) <tr>…</tr> aka getByRole('row', { name: 'Copper smudge 6a7cf931 800' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' })\u001b[22m\n\n\n  52 |  else await btn(p,'New hold').click()\n  53 |  const text=await fill(p);await btn(p,'Create hold').click();await p.waitForURL('**/proof*')\n> 54 |  await p.goto('/holds');await expect(p.getByRole('row').filter({hasText:text})).toContainText('Open')\n     |                                                                                 ^\n  55 | })\n  56 | test('S3 permissions and replay',async({page:p})=>{\n  57 |  const r=p.request\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:54:81"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:43:57.623Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/workflows-S2-first-run-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                    "column": 81,
+                    "line": 54
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-320886524ef33af0c35a",
+          "file": "workflows.spec.js",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "S3 permissions and replay",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 2771,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:00.438Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-4f16fdd6a410172a0b75",
+          "file": "workflows.spec.js",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "S4 grid and validation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 6035,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Humber 01', { exact: true }).last()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\" cell-content \" part=\"cell-content cell-content-press\">…</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Humber 01', { exact: true }).last()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\" cell-content \" part=\"cell-content cell-content-press\">…</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:29:53)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:72:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                      "column": 53,
+                      "line": 29
+                    },
+                    "snippet": "  27 |  await p.locator('c2-tree-select').click()\n  28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)\n> 29 |  await p.getByText('Humber '+n,{exact:true}).last().click()\n     |                                                     ^\n  30 | }\n  31 | test('S1 inspect and release',async({page:p})=>{\n  32 |  await login(p);const text=await create(p)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                        "column": 53,
+                        "line": 29
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Humber 01', { exact: true }).last()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\" cell-content \" part=\"cell-content cell-content-press\">…</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n\n  27 |  await p.locator('c2-tree-select').click()\n  28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)\n> 29 |  await p.getByText('Humber '+n,{exact:true}).last().click()\n     |                                                     ^\n  30 | }\n  31 | test('S1 inspect and release',async({page:p})=>{\n  32 |  await login(p);const text=await create(p)\n    at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:29:53)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:72:2"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:01.718Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/workflows-S4-grid-and-validation-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                    "column": 53,
+                    "line": 29
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-7ae5060f6c7067b57c70",
+          "file": "workflows.spec.js",
+          "line": 67,
+          "column": 1
+        },
+        {
+          "title": "S5 proof and trace",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3278,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:02.309Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-80f0df09390789fe4f54",
+          "file": "workflows.spec.js",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "S6 undo handover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 5516,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:03.449Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-62ca99fcce38334c3361",
+          "file": "workflows.spec.js",
+          "line": 88,
+          "column": 1
+        },
+        {
+          "title": "S7 routes preferences and recovery",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2821,
+                  "error": {
+                    "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Discard', exact: true }) resolved to 2 elements:\n    1) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-save-bar').getByRole('button', { name: 'Discard' })\n    2) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-modal').getByRole('button', { name: 'Discard' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Discard', exact: true })\u001b[22m\n",
+                    "stack": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Discard', exact: true }) resolved to 2 elements:\n    1) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-save-bar').getByRole('button', { name: 'Discard' })\n    2) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-modal').getByRole('button', { name: 'Discard' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Discard', exact: true })\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:103:123",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                      "column": 123,
+                      "line": 103
+                    },
+                    "snippet": "  101 |  }\n  102 |  await p.goBack();await p.goForward()\n> 103 |  await p.locator('c2-switch').click();await btn(p,'Discard').click();await btn(p,'Cancel').click();await btn(p,'Discard').click();await p.locator('c2-confirm-dialog').getByText('Discard',{exact:true}).click()\n      |                                                                                                                           ^\n  104 |  await p.locator('c2-switch').click();await btn(p,'Save').click();await expect(p.locator('c2-toast')).toBeVisible()\n  105 |  await p.goto('/holds');await p.locator('c2-table').waitFor();await expect(p.locator('c2-bubble-chart')).toHaveCount(0)\n  106 |  expect((await p.goto('/unknown')).status()).toBe(404);await expect(p.locator('c2-status-panel')).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                        "column": 123,
+                        "line": 103
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Discard', exact: true }) resolved to 2 elements:\n    1) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-save-bar').getByRole('button', { name: 'Discard' })\n    2) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-modal').getByRole('button', { name: 'Discard' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Discard', exact: true })\u001b[22m\n\n\n  101 |  }\n  102 |  await p.goBack();await p.goForward()\n> 103 |  await p.locator('c2-switch').click();await btn(p,'Discard').click();await btn(p,'Cancel').click();await btn(p,'Discard').click();await p.locator('c2-confirm-dialog').getByText('Discard',{exact:true}).click()\n      |                                                                                                                           ^\n  104 |  await p.locator('c2-switch').click();await btn(p,'Save').click();await expect(p.locator('c2-toast')).toBeVisible()\n  105 |  await p.goto('/holds');await p.locator('c2-table').waitFor();await expect(p.locator('c2-bubble-chart')).toHaveCount(0)\n  106 |  expect((await p.goto('/unknown')).status()).toBe(404);await expect(p.locator('c2-status-panel')).toBeVisible()\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:103:123"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:05.603Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/workflows-S7-routes-preferences-and-recovery-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                    "column": 123,
+                    "line": 103
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-79a3ad6c478790f0a369",
+          "file": "workflows.spec.js",
+          "line": 97,
+          "column": 1
+        },
+        {
+          "title": "S1 inspect and release",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 5726,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save proof', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button part=\"button\" type=\"button\" class=\"c2-button\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <p class=\"muted\">Draw on the proof or add a box, then label the de…</p> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <c2-image-annotator></c2-image-annotator> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"kicker\">Humber 01 / #209</span> from <div class=\"row between\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <p class=\"muted\">Draw on the proof or add a box, then label the de…</p> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <c2-image-annotator></c2-image-annotator> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"kicker\">Humber 01 / #209</span> from <div class=\"row between\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <p class=\"muted\">Draw on the proof or add a box, then label the de…</p> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save proof', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button part=\"button\" type=\"button\" class=\"c2-button\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <p class=\"muted\">Draw on the proof or add a box, then label the de…</p> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <c2-image-annotator></c2-image-annotator> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"kicker\">Humber 01 / #209</span> from <div class=\"row between\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <p class=\"muted\">Draw on the proof or add a box, then label the de…</p> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <c2-image-annotator></c2-image-annotator> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"kicker\">Humber 01 / #209</span> from <div class=\"row between\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <p class=\"muted\">Draw on the proof or add a box, then label the de…</p> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:36:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                      "column": 28,
+                      "line": 36
+                    },
+                    "snippet": "  34 |  const label=p.locator('c2-text-field input')\n  35 |  await label.fill('Fold');await label.fill('Fold offset')\n> 36 |  await btn(p,'Save proof').click();await expect(p.locator('c2-toast')).toBeVisible()\n     |                            ^\n  37 |  await p.reload();await expect(label).toHaveValue('Fold offset')\n  38 |  await expect(p.locator('c2-document-checklist')).toBeVisible();await p.locator('c2-copy-button').click()\n  39 |  await login(p,'jo');await p.goto('/inbox');await p.getByText(text,{exact:true}).first().click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                        "column": 28,
+                        "line": 36
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save proof', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button part=\"button\" type=\"button\" class=\"c2-button\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <p class=\"muted\">Draw on the proof or add a box, then label the de…</p> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <c2-image-annotator></c2-image-annotator> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"kicker\">Humber 01 / #209</span> from <div class=\"row between\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <p class=\"muted\">Draw on the proof or add a box, then label the de…</p> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <c2-image-annotator></c2-image-annotator> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"kicker\">Humber 01 / #209</span> from <div class=\"row between\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <p class=\"muted\">Draw on the proof or add a box, then label the de…</p> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n\n  34 |  const label=p.locator('c2-text-field input')\n  35 |  await label.fill('Fold');await label.fill('Fold offset')\n> 36 |  await btn(p,'Save proof').click();await expect(p.locator('c2-toast')).toBeVisible()\n     |                            ^\n  37 |  await p.reload();await expect(label).toHaveValue('Fold offset')\n  38 |  await expect(p.locator('c2-document-checklist')).toBeVisible();await p.locator('c2-copy-button').click()\n  39 |  await login(p,'jo');await p.goto('/inbox');await p.getByText(text,{exact:true}).first().click()\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:36:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:21.775Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/workflows-S1-inspect-and-release-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                    "column": 28,
+                    "line": 36
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-7357166f454cbb337abf",
+          "file": "workflows.spec.js",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "S2 first run",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2416,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: 'Copper smudge 875b812a' })\nExpected substring: \u001b[32m\"Open\"\u001b[39m\nError: strict mode violation: getByRole('row').filter({ hasText: 'Copper smudge 875b812a' }) resolved to 2 elements:\n    1) <div role=\"row\" part=\"row\" aria-rowindex=\"2\" data-row-key=\"208\" class=\" row row--body \">…</div> aka getByRole('row', { name: 'Copper smudge 875b812a Open' })\n    2) <tr>…</tr> aka getByRole('row', { name: 'Copper smudge 875b812a 800' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: 'Copper smudge 875b812a' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: 'Copper smudge 875b812a' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: 'Copper smudge 875b812a' })\nExpected substring: \u001b[32m\"Open\"\u001b[39m\nError: strict mode violation: getByRole('row').filter({ hasText: 'Copper smudge 875b812a' }) resolved to 2 elements:\n    1) <div role=\"row\" part=\"row\" aria-rowindex=\"2\" data-row-key=\"208\" class=\" row row--body \">…</div> aka getByRole('row', { name: 'Copper smudge 875b812a Open' })\n    2) <tr>…</tr> aka getByRole('row', { name: 'Copper smudge 875b812a 800' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: 'Copper smudge 875b812a' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: 'Copper smudge 875b812a' })\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:54:81",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                      "column": 81,
+                      "line": 54
+                    },
+                    "snippet": "  52 |  else await btn(p,'New hold').click()\n  53 |  const text=await fill(p);await btn(p,'Create hold').click();await p.waitForURL('**/proof*')\n> 54 |  await p.goto('/holds');await expect(p.getByRole('row').filter({hasText:text})).toContainText('Open')\n     |                                                                                 ^\n  55 | })\n  56 | test('S3 permissions and replay',async({page:p})=>{\n  57 |  const r=p.request"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                        "column": 81,
+                        "line": 54
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: 'Copper smudge 875b812a' })\nExpected substring: \u001b[32m\"Open\"\u001b[39m\nError: strict mode violation: getByRole('row').filter({ hasText: 'Copper smudge 875b812a' }) resolved to 2 elements:\n    1) <div role=\"row\" part=\"row\" aria-rowindex=\"2\" data-row-key=\"208\" class=\" row row--body \">…</div> aka getByRole('row', { name: 'Copper smudge 875b812a Open' })\n    2) <tr>…</tr> aka getByRole('row', { name: 'Copper smudge 875b812a 800' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: 'Copper smudge 875b812a' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: 'Copper smudge 875b812a' })\u001b[22m\n\n\n  52 |  else await btn(p,'New hold').click()\n  53 |  const text=await fill(p);await btn(p,'Create hold').click();await p.waitForURL('**/proof*')\n> 54 |  await p.goto('/holds');await expect(p.getByRole('row').filter({hasText:text})).toContainText('Open')\n     |                                                                                 ^\n  55 | })\n  56 | test('S3 permissions and replay',async({page:p})=>{\n  57 |  const r=p.request\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:54:81"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:21.817Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/workflows-S2-first-run-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                    "column": 81,
+                    "line": 54
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-059d763d0e13cb30d34e",
+          "file": "workflows.spec.js",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "S3 permissions and replay",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2222,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:24.725Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-da70dbaa06fd6c372996",
+          "file": "workflows.spec.js",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "S4 grid and validation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 5395,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Humber 01', { exact: true }).last()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\" cell-content \" part=\"cell-content cell-content-press\">…</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Humber 01', { exact: true }).last()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\" cell-content \" part=\"cell-content cell-content-press\">…</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:29:53)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:72:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                      "column": 53,
+                      "line": 29
+                    },
+                    "snippet": "  27 |  await p.locator('c2-tree-select').click()\n  28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)\n> 29 |  await p.getByText('Humber '+n,{exact:true}).last().click()\n     |                                                     ^\n  30 | }\n  31 | test('S1 inspect and release',async({page:p})=>{\n  32 |  await login(p);const text=await create(p)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                        "column": 53,
+                        "line": 29
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Humber 01', { exact: true }).last()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\" cell-content \" part=\"cell-content cell-content-press\">…</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-tree-select open=\"\" value=\"\" class=\"grow\" leaf-only=\"true\" aria-label=\"Press filter\"></c2-tree-select> from <div class=\"row\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n\n  27 |  await p.locator('c2-tree-select').click()\n  28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)\n> 29 |  await p.getByText('Humber '+n,{exact:true}).last().click()\n     |                                                     ^\n  30 | }\n  31 | test('S1 inspect and release',async({page:p})=>{\n  32 |  await login(p);const text=await create(p)\n    at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:29:53)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:72:2"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:24.894Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/workflows-S4-grid-and-validation-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                    "column": 53,
+                    "line": 29
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-887440ab5bcb30693571",
+          "file": "workflows.spec.js",
+          "line": 67,
+          "column": 1
+        },
+        {
+          "title": "S5 proof and trace",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2638,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:27.160Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-5878002ce0ef844d8695",
+          "file": "workflows.spec.js",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "S6 undo handover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5779,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:28.313Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-c851355503b9ab82d525",
+          "file": "workflows.spec.js",
+          "line": 88,
+          "column": 1
+        },
+        {
+          "title": "S7 routes preferences and recovery",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3675,
+                  "error": {
+                    "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Discard', exact: true }) resolved to 2 elements:\n    1) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-save-bar').getByRole('button', { name: 'Discard' })\n    2) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-modal').getByRole('button', { name: 'Discard' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Discard', exact: true })\u001b[22m\n",
+                    "stack": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Discard', exact: true }) resolved to 2 elements:\n    1) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-save-bar').getByRole('button', { name: 'Discard' })\n    2) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-modal').getByRole('button', { name: 'Discard' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Discard', exact: true })\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:103:123",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                      "column": 123,
+                      "line": 103
+                    },
+                    "snippet": "  101 |  }\n  102 |  await p.goBack();await p.goForward()\n> 103 |  await p.locator('c2-switch').click();await btn(p,'Discard').click();await btn(p,'Cancel').click();await btn(p,'Discard').click();await p.locator('c2-confirm-dialog').getByText('Discard',{exact:true}).click()\n      |                                                                                                                           ^\n  104 |  await p.locator('c2-switch').click();await btn(p,'Save').click();await expect(p.locator('c2-toast')).toBeVisible()\n  105 |  await p.goto('/holds');await p.locator('c2-table').waitFor();await expect(p.locator('c2-bubble-chart')).toHaveCount(0)\n  106 |  expect((await p.goto('/unknown')).status()).toBe(404);await expect(p.locator('c2-status-panel')).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                        "column": 123,
+                        "line": 103
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Discard', exact: true }) resolved to 2 elements:\n    1) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-save-bar').getByRole('button', { name: 'Discard' })\n    2) <button part=\"button\" type=\"button\" class=\"c2-button\">…</button> aka locator('c2-modal').getByRole('button', { name: 'Discard' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Discard', exact: true })\u001b[22m\n\n\n  101 |  }\n  102 |  await p.goBack();await p.goForward()\n> 103 |  await p.locator('c2-switch').click();await btn(p,'Discard').click();await btn(p,'Cancel').click();await btn(p,'Discard').click();await p.locator('c2-confirm-dialog').getByText('Discard',{exact:true}).click()\n      |                                                                                                                           ^\n  104 |  await p.locator('c2-switch').click();await btn(p,'Save').click();await expect(p.locator('c2-toast')).toBeVisible()\n  105 |  await p.goto('/holds');await p.locator('c2-table').waitFor();await expect(p.locator('c2-bubble-chart')).toHaveCount(0)\n  106 |  expect((await p.goto('/unknown')).status()).toBe(404);await expect(p.locator('c2-status-panel')).toBeVisible()\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:103:123"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:44:29.816Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/workflows-S7-routes-preferences-and-recovery-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                    "column": 123,
+                    "line": 103
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-3f024adfbcdbf5253e48",
+          "file": "workflows.spec.js",
+          "line": 97,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "Press queue",
+          "file": "workflows.spec.js",
+          "line": 112,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E1 search race",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4464,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:08.587Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-f5945e3268344852ac4a",
+              "file": "workflows.spec.js",
+              "line": 114,
+              "column": 1
+            },
+            {
+              "title": "E2 change presses",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5384,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-tree-select')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-tree-select')\u001b[22m\n\n    at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:27:36)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:115:96",
+                        "location": {
+                          "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                          "column": 36,
+                          "line": 27
+                        },
+                        "snippet": "  25 | }\n  26 | async function choose(p,n){\n> 27 |  await p.locator('c2-tree-select').click()\n     |                                    ^\n  28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)\n  29 |  await p.getByText('Humber '+n,{exact:true}).last().click()\n  30 | }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                            "column": 36,
+                            "line": 27
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-tree-select')\u001b[22m\n\n\n  25 | }\n  26 | async function choose(p,n){\n> 27 |  await p.locator('c2-tree-select').click()\n     |                                    ^\n  28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)\n  29 |  await p.getByText('Humber '+n,{exact:true}).last().click()\n  30 | }\n    at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:27:36)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:115:96"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:09.814Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/workflows-Press-queue-E2-change-presses-desktop/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                        "column": 36,
+                        "line": 27
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-b3a62cd19399c6b24e8f",
+              "file": "workflows.spec.js",
+              "line": 115,
+              "column": 1
+            },
+            {
+              "title": "E3 switch during load",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2442,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:09.003Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-9580923b8d650478d0ee",
+              "file": "workflows.spec.js",
+              "line": 116,
+              "column": 1
+            },
+            {
+              "title": "E4 preserve input",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1186,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:11.488Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-2686517c452047d04205",
+              "file": "workflows.spec.js",
+              "line": 117,
+              "column": 1
+            },
+            {
+              "title": "E5 double submit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1647,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:12.709Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-21e3f90d671580153e02",
+              "file": "workflows.spec.js",
+              "line": 118,
+              "column": 1
+            },
+            {
+              "title": "E6 loading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1896,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:13.318Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-53478958322077d09b1d",
+              "file": "workflows.spec.js",
+              "line": 119,
+              "column": 1
+            },
+            {
+              "title": "E7 retry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1670,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:14.375Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-5c5debab19c77e78c233",
+              "file": "workflows.spec.js",
+              "line": 120,
+              "column": 1
+            },
+            {
+              "title": "E8 history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2258,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:15.231Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-c31b81611e5bb39c1505",
+              "file": "workflows.spec.js",
+              "line": 121,
+              "column": 1
+            },
+            {
+              "title": "E9 maximum",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3292,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:16.307Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-eaa7085a6ae0de267275",
+              "file": "workflows.spec.js",
+              "line": 122,
+              "column": 1
+            },
+            {
+              "title": "E1 search race",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3479,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:31.083Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-79a8e620f385a1644f9f",
+              "file": "workflows.spec.js",
+              "line": 114,
+              "column": 1
+            },
+            {
+              "title": "E2 change presses",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5561,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-tree-select')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-tree-select')\u001b[22m\n\n    at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:27:36)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:115:96",
+                        "location": {
+                          "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                          "column": 36,
+                          "line": 27
+                        },
+                        "snippet": "  25 | }\n  26 | async function choose(p,n){\n> 27 |  await p.locator('c2-tree-select').click()\n     |                                    ^\n  28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)\n  29 |  await p.getByText('Humber '+n,{exact:true}).last().click()\n  30 | }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                            "column": 36,
+                            "line": 27
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 3500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-tree-select')\u001b[22m\n\n\n  25 | }\n  26 | async function choose(p,n){\n> 27 |  await p.locator('c2-tree-select').click()\n     |                                    ^\n  28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)\n  29 |  await p.getByText('Humber '+n,{exact:true}).last().click()\n  30 | }\n    at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:27:36)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:115:96"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:33.955Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/test-results/workflows-Press-queue-E2-change-presses-mobile-375/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js",
+                        "column": 36,
+                        "line": 27
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-a0e995f332afb2df80ae",
+              "file": "workflows.spec.js",
+              "line": 115,
+              "column": 1
+            },
+            {
+              "title": "E3 switch during load",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1960,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:34.294Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-efe56b5b2d0667233405",
+              "file": "workflows.spec.js",
+              "line": 116,
+              "column": 1
+            },
+            {
+              "title": "E4 preserve input",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1691,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:35.018Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-6b8fc7e575a6773cb9fb",
+              "file": "workflows.spec.js",
+              "line": 117,
+              "column": 1
+            },
+            {
+              "title": "E5 double submit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1725,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:36.285Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-54adc88cb13f8a41cf8a",
+              "file": "workflows.spec.js",
+              "line": 118,
+              "column": 1
+            },
+            {
+              "title": "E6 loading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1838,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:36.735Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-3b185b2f5ef0bf8dd426",
+              "file": "workflows.spec.js",
+              "line": 119,
+              "column": 1
+            },
+            {
+              "title": "E7 retry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1746,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:38.030Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-68a6eedc80291ea2a537",
+              "file": "workflows.spec.js",
+              "line": 120,
+              "column": 1
+            },
+            {
+              "title": "E8 history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1746,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:38.595Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-964c5654f23908cd8363",
+              "file": "workflows.spec.js",
+              "line": 121,
+              "column": 1
+            },
+            {
+              "title": "E9 maximum",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-375",
+                  "projectName": "mobile-375",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1778,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:44:39.813Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "500e814c046e2132c6e8-65a3425c3549c633b0ad",
+              "file": "workflows.spec.js",
+              "line": 122,
+              "column": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T05:43:50.115Z",
+    "duration": 51595.802,
+    "expected": 29,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}

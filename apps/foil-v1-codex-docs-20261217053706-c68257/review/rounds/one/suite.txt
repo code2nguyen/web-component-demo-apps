@@ -1,0 +1,3098 @@
+
+> test
+> playwright test
+
+
+Running 38 tests using 3 workers
+
+(node:49598) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49597) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+login [ 'c2-button', 'c2-form', 'c2-password-field', 'c2-text-field' ] [] []
+http://127.0.0.1:4173/unknown 404
+unknown [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+http://127.0.0.1:4173/proof?id=999999 200
+http://127.0.0.1:4173/api/detail?id=999999 404
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+holds [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+http://127.0.0.1:4173/holds 200
+http://127.0.0.1:4173/api/holds? 503
+end [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+unavailable [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+  ✘   1 [desktop] › tests/desk.js:9:27 › E1 (5.5s)
+http://127.0.0.1:4173/account 200
+http://127.0.0.1:4173/api/me 401
+(node:50185) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+expired [
+  'c2-banner',
+  'c2-button',
+  'c2-form',
+  'c2-password-field',
+  'c2-text-field'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Sign in · Foil',
+    px: 82
+  }
+]
+http://127.0.0.1:4173/login 200
+AXE holds [
+  {
+    "id": "label-content-name-mismatch",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "nodes": [
+      [
+        [
+          "c2-tree-select",
+          "#button"
+        ]
+      ]
+    ]
+  }
+]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 45
+
+- Array []
++ Array [
++   Object {
++     "description": "
+http://127.0.0.1:4173/proof?id=1 200
+http://127.0.0.1:4173/api/detail?id=1 403
+<c2-tree id="tree" aria-label="Press filter" selection="single" selection-propagation="both" expand-on-click="" value="">
+          <!--?lit$381191326$-->
+        </c2-tree>
+tree [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+denied [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+  ✓   2 [desktop] › tests/desk.js:9:27 › system (8.8s)
+drawer [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+churn [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-skeleton',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+AXE proof?id=1 [
+  {
+    "id": "color-contrast",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      [
+        [
+          "c2-document-checklist",
+          ".summary-text"
+        ]
+      ],
+      [
+        [
+          "c2-document-checklist",
+          "li[data-id=\"proof\"] > .content > .label"
+        ]
+      ],
+      [
+        [
+          "c2-document-checklist",
+          "li[data-id=\"proof\"] > .side[part=\"row-actions\"] > .status[part=\"status\"]"
+        ]
+  ✘   4 [desktop] › tests/desk.js:9:27 › E2 (6.2s)
+(node:50589) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+trace [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-format-date',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-log-viewer',
+  'c2-menu',
+  'c2-native-select',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-timeline',
+  'c2-timeline-item',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-skeleton',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+inbox [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '100 unread',
+    px: 70
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✘   5 [desktop] › tests/desk.js:9:27 › E3 (7.1s)
+  ✘   6 [desktop] › tests/desk.js:9:27 › E4 (3.0s)
+(node:50854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50863) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+loading [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-skeleton',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✘   7 [desktop] › tests/desk.js:9:27 › E5 (3.4s)
+settings [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-confirm-dialog',
+  'c2-fieldset',
+  'c2-form',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-modal',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-save-bar',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+(node:51245) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   8 [desktop] › tests/desk.js:9:27 › E6 (3.8s)
+(node:51426) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+- main:
+  - banner:
+    - heading "Settings" [level=1]
+  - group "Holds overview":
+    - text: Holds overview Personal display options
+    - switch "Show run exposure chart"
+    - text: Show run exposure chart
+  - status: Unsaved changes
+  - text: Unsaved changes
+  - button "Discard"
+  - button "Save"
+- main:
+  - banner:
+    - heading "Settings" [level=1]
+  - group "Holds overview":
+    - text: Holds overview Personal display options
+    - switch "Show run exposure chart"
+    - text: Show run exposure chart
+  - status: Unsaved changes
+  - text: Unsaved changes
+  - button "Discard"
+  - button "Save"
+discard [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-confirm-dialog',
+  'c2-fieldset',
+  'c2-form',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-modal',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-save-bar',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.workspace > div.panel.narrow > c2-save-bar > span.announcer',
+    text: 'Unsaved changes',
+    px: 119
+  }
+]
+account [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-card',
+  'c2-copy-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] []
+failed [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-banner',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-list-item',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-card',
+  'c2-copy-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] []
+  ✓   3 [desktop] › tests/desk.js:9:27 › screens (25.4s)
+  ✘   9 [desktop] › tests/desk.js:9:27 › E7 (4.0s)
+(node:51721) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+end [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✘  10 [desktop] › tests/desk.js:9:27 › E8 (4.7s)
+empty [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+(node:51924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [desktop] › tests/S0-example.spec.js:8:3 › S0 example — replace me › anonymous visitor is sent to sign-in and the health endpoint answers (2.0s)
+empty [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+  ✓  14 [desktop] › tests/desk.js:9:27 › S2 (3.4s)
+bad [
+  'c2-banner',
+  'c2-button',
+  'c2-form',
+  'c2-password-field',
+  'c2-text-field'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✘  11 [desktop] › tests/desk.js:9:27 › E9 (9.2s)
+(node:52335) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-text-field',
+  'c2-tooltip'
+] [] []
+  ✘  13 [desktop] › tests/desk.js:9:27 › S1 (8.3s)
+hint [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+(node:52547) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-card',
+  'c2-copy-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] []
+  ✘  15 [desktop] › tests/desk.js:9:27 › S3 (6.8s)
+filtered [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+(node:52739) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+help [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+invalid [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-banner',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+search [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-format-date',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-log-viewer',
+  'c2-menu',
+  'c2-native-select',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-timeline',
+  'c2-timeline-item',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Trace · Foil',
+    px: 74
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-format-date',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-log-viewer',
+  'c2-menu',
+  'c2-native-select',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-timeline',
+  'c2-timeline-item',
+  'c2-tooltip'
+] [] []
+  ✓  16 [desktop] › tests/desk.js:9:27 › S4 (6.5s)
+  ✓  17 [desktop] › tests/desk.js:9:27 › S5 (4.5s)
+(node:53031) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+edits [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-confirm-dialog',
+  'c2-fieldset',
+  'c2-form',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-modal',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-save-bar',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.workspace > div.panel.narrow > c2-save-bar > span.announcer',
+    text: 'Unsaved changes',
+    px: 119
+  }
+]
+login [ 'c2-button', 'c2-form', 'c2-password-field', 'c2-text-field' ] [] []
+undo [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-toast',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '99 unread',
+    px: 62
+  }
+]
+holds [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-confirm-dialog',
+  'c2-fieldset',
+  'c2-form',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-modal',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-save-bar',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-toast',
+  'c2-tooltip'
+] [] []
+  ✓  19 [desktop] › tests/desk.js:9:27 › S7 (4.6s)
+(node:53285) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+AXE holds [
+  {
+    "id": "label-content-name-mismatch",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "nodes": [
+      [
+        [
+          "c2-tree-select",
+          "#button"
+        ]
+      ]
+    ]
+  }
+]
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 45
+
+- Array []
++ Array [
++   Object {
++     "description": "
+http://127.0.0.1:4173/unknown 404
+<c2-tree id="tree" aria-label="Press filter" selection="single" selection-propagation="both" expand-on-click="" value="">
+          <!--?lit$416300886$-->
+        </c2-tree>
+tree [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] []
+unknown [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+http://127.0.0.1:4173/proof?id=999999 200
+http://127.0.0.1:4173/api/detail?id=999999 404
+drawer [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '99 unread',
+    px: 62
+  }
+]
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+http://127.0.0.1:4173/holds 200
+  ✓  18 [desktop] › tests/desk.js:9:27 › S6 (10.8s)
+http://127.0.0.1:4173/api/holds? 503
+(node:53573) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+unavailable [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-status-panel',  'c2-table',
+  'c2-text-field',    'c2-toggletip',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select',
+  'c2-truncate'
+] [] []
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] []
+http://127.0.0.1:4173/account 200
+http://127.0.0.1:4173/api/me 401
+expired [
+  'c2-banner',
+  'c2-button',
+  'c2-form',
+  'c2-password-field',
+  'c2-text-field'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Sign in · Foil',
+    px: 82
+  }
+]
+http://127.0.0.1:4173/login 200
+AXE proof?id=1 [
+  {
+    "id": "color-contrast",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      [
+        [
+          "c2-document-checklist",
+          ".summary-text"
+        ]
+      ],
+      [
+        [
+          "c2-document-checklist",
+          "li[data-id=\"proof\"] > .content > .label"
+        ]
+      ],
+      [
+        [
+          "c2-document-checklist",
+          "li[data-id=\"proof\"] > .side[part=\"row-actions\"] > .status[part=\"status\"]"
+        ]
+http://127.0.0.1:4173/proof?id=1 200
+http://127.0.0.1:4173/api/detail?id=1 403
+trace [
+  'c2-app-shell',     'c2-avatar',
+  'c2-format-date',   'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-log-viewer',    'c2-menu',
+  'c2-native-select', 'c2-overlay',
+  'c2-page-header',   'c2-relative-time',
+  'c2-search-field',  'c2-side-nav',
+  'c2-switch',        'c2-timeline',
+  'c2-timeline-item', 'c2-tooltip'
+] [] []
+denied [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+  ✓  21 [mobile-375] › tests/desk.js:9:27 › system (7.0s)
+end [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-format-date',   'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-log-viewer',    'c2-menu',
+  'c2-native-select', 'c2-overlay',
+  'c2-page-header',   'c2-relative-time',
+  'c2-search-field',  'c2-side-nav',
+  'c2-switch',        'c2-timeline',
+  'c2-timeline-item', 'c2-tooltip'
+] [] []
+  ✘  20 [mobile-375] › tests/desk.js:9:27 › screens (12.2s)
+  ✘  22 [mobile-375] › tests/desk.js:9:27 › E1 (4.2s)
+(node:53891) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53897) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+churn [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-skeleton',      'c2-table',
+  'c2-text-field',    'c2-toggletip',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✘  24 [mobile-375] › tests/desk.js:9:27 › E4 (3.1s)
+end [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  23 [mobile-375] › tests/desk.js:9:27 › E2 (5.4s)
+(node:54263) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+loading [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-skeleton',      'c2-table',
+  'c2-text-field',    'c2-toggletip',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+end [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✘  27 [mobile-375] › tests/desk.js:9:27 › E5 (3.0s)
+  ✓  26 [mobile-375] › tests/desk.js:9:27 › E6 (3.6s)
+(node:54565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+end [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✘  25 [mobile-375] › tests/desk.js:9:27 › E3 (8.4s)
+(node:54790) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+end [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  28 [mobile-375] › tests/desk.js:9:27 › E8 (4.4s)
+failed [
+  'c2-app-shell',        'c2-autocomplete',
+  'c2-avatar',           'c2-badge',
+  'c2-banner',           'c2-bubble-chart',
+  'c2-button',           'c2-format-number',
+  'c2-header',           'c2-icon-button',
+  'c2-key-value-editor', 'c2-link-button',
+  'c2-list',             'c2-list-item',
+  'c2-menu',             'c2-month-picker',
+  'c2-number-input',     'c2-overlay',
+  'c2-page-header',      'c2-pagination',
+  'c2-search-field',     'c2-separator',
+  'c2-sheet',            'c2-side-nav',
+  'c2-table',            'c2-text-field',
+  'c2-toggletip',        'c2-tooltip',
+  'c2-tree',             'c2-tree-item',
+  'c2-tree-select',      'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+empty [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-search-field',
+  'c2-separator',     'c2-sheet',
+  'c2-side-nav',      'c2-status-panel',
+  'c2-text-field',    'c2-toggletip',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✘  29 [mobile-375] › tests/desk.js:9:27 › E7 (5.3s)
+  ✓  31 [mobile-375] › tests/S0-example.spec.js:8:3 › S0 example — replace me › anonymous visitor is sent to sign-in and the health endpoint answers (2.4s)
+(node:55239) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+empty [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-text-field',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.row.between > div.row > c2-copy-button > span.c2-copy-button-status',
+    text: 'Copied',
+    px: 47
+  }
+]
+audit [
+  'c2-app-shell',     'c2-avatar',
+  'c2-format-date',   'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-log-viewer',    'c2-menu',
+  'c2-native-select', 'c2-overlay',
+  'c2-page-header',   'c2-relative-time',
+  'c2-search-field',  'c2-side-nav',
+  'c2-switch',        'c2-timeline',
+  'c2-timeline-item', 'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Trace · Foil',
+    px: 74
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✘  30 [mobile-375] › tests/desk.js:9:27 › E9 (10.2s)
+(node:55565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+end [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✘  32 [mobile-375] › tests/desk.js:9:27 › S2 (7.8s)
+(node:55734) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+bad [
+  'c2-banner',
+  'c2-button',
+  'c2-form',
+  'c2-password-field',
+  'c2-text-field'
+] [] []
+end [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-skeleton',      'c2-table',
+  'c2-text-field',    'c2-toggletip',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  33 [mobile-375] › tests/desk.js:9:27 › S1 (8.4s)
+hint [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+denied [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+search [
+  'c2-app-shell',     'c2-avatar',
+  'c2-format-date',   'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-log-viewer',    'c2-menu',
+  'c2-native-select', 'c2-overlay',
+  'c2-page-header',   'c2-relative-time',
+  'c2-search-field',  'c2-side-nav',
+  'c2-switch',        'c2-timeline',
+  'c2-timeline-item', 'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Trace · Foil',
+    px: 74
+  }
+]
+  ✓  34 [mobile-375] › tests/desk.js:9:27 › S3 (5.7s)
+filtered [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-format-date',   'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-log-viewer',    'c2-menu',
+  'c2-native-select', 'c2-overlay',
+  'c2-page-header',   'c2-relative-time',
+  'c2-search-field',  'c2-side-nav',
+  'c2-switch',        'c2-timeline',
+  'c2-timeline-item', 'c2-tooltip'
+] [] []
+  ✓  36 [mobile-375] › tests/desk.js:9:27 › S5 (4.4s)
+help [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+invalid [
+  'c2-app-shell',        'c2-autocomplete',
+  'c2-avatar',           'c2-badge',
+  'c2-banner',           'c2-bubble-chart',
+  'c2-button',           'c2-format-number',
+  'c2-header',           'c2-icon-button',
+  'c2-key-value-editor', 'c2-link-button',
+  'c2-list',             'c2-menu',
+  'c2-month-picker',     'c2-number-input',
+  'c2-overlay',          'c2-page-header',
+  'c2-pagination',       'c2-search-field',
+  'c2-separator',        'c2-sheet',
+  'c2-side-nav',         'c2-table',
+  'c2-text-field',       'c2-toggletip',
+  'c2-tooltip',          'c2-tree',
+  'c2-tree-item',        'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+edits [
+  'c2-app-shell',   'c2-avatar',
+  'c2-button',      'c2-confirm-dialog',
+  'c2-fieldset',    'c2-form',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-modal',       'c2-overlay',
+  'c2-page-header', 'c2-save-bar',
+  'c2-side-nav',    'c2-switch',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.workspace > div.panel.narrow > c2-save-bar > span.announcer',
+    text: 'Unsaved changes',
+    px: 119
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✓  35 [mobile-375] › tests/desk.js:9:27 › S4 (7.4s)
+undo [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-toast',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '97 unread',
+    px: 62
+  }
+]
+end [
+  'c2-app-shell',   'c2-avatar',
+  'c2-button',      'c2-confirm-dialog',
+  'c2-fieldset',    'c2-form',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-modal',       'c2-overlay',
+  'c2-page-header', 'c2-save-bar',
+  'c2-side-nav',    'c2-switch',
+  'c2-toast',       'c2-tooltip'
+] [] []
+  ✓  38 [mobile-375] › tests/desk.js:9:27 › S7 (3.8s)
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '97 unread',
+    px: 62
+  }
+]
+  ✓  37 [mobile-375] › tests/desk.js:9:27 › S6 (9.5s)
+
+
+  1) [desktop] › tests/desk.js:9:27 › E1 ───────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E1-E1-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E1-E1-desktop/error-context.md
+
+  2) [desktop] › tests/desk.js:9:27 › E2 ───────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E2-E2-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E2-E2-desktop/error-context.md
+
+  3) [desktop] › tests/desk.js:9:27 › E3 ───────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 4500ms exceeded.
+    Call log:
+      - waiting for getByText('Account', { exact: true }).visible().last()
+        - locator resolved to <c2-navigation-menu-item value="item-6">Account</c2-navigation-menu-item>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-side-nav opened="" desktop-mode="over">…</c2-side-nav> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-side-nav opened="" desktop-mode="over">…</c2-side-nav> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        8 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-side-nav opened="" desktop-mode="over">…</c2-side-nav> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+
+
+       at E3.spec.js:3
+
+      1 | import {run} from './desk.js'; run('E3',async({go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests})=>{
+      2 | await login();const pattern='**/api/holds**'
+    > 3 | const h=await holdResponses(p,pattern);await click('Refresh holds');await wait(100);await click('Menu');await p.getByText('Account',{exact:true}).filter({visible:true}).last().click();h.release();await wait();expect(h.held).toBeTruthy();await expect(p.getByRole('heading',{name:'Noor Park'})).toBeVisible()
+        |                                                                                                                                                                                 ^
+      4 | })
+      5 |
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js:3:177
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E3-E3-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E3-E3-desktop/error-context.md
+
+  4) [desktop] › tests/desk.js:9:27 › E4 ───────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E4-E4-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E4-E4-desktop/error-context.md
+
+  5) [desktop] › tests/desk.js:9:27 › E5 ───────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E5-E5-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E5-E5-desktop/error-context.md
+
+  6) [desktop] › tests/desk.js:9:27 › E6 ───────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E6-E6-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E6-E6-desktop/error-context.md
+
+  7) [desktop] › tests/desk.js:9:27 › E7 ───────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E7-E7-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E7-E7-desktop/error-context.md
+
+  8) [desktop] › tests/desk.js:9:27 › E8 ───────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E8-E8-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E8-E8-desktop/error-context.md
+
+  9) [desktop] › tests/desk.js:9:27 › E9 ───────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main')
+    Expected substring: "1,000,000"
+    Received string:    ""
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('main') with timeout 5000ms
+      - waiting for locator('main')
+        14 × locator resolved to <main part="main" class="main" tabindex="-1" data-region="main">…</main>
+           - unexpected value ""
+
+
+       at E9.spec.js:3
+
+      1 | import {run} from './desk.js'; run('E9',async({go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests})=>{
+      2 | await login();const pattern='**/api/holds**'
+    > 3 | await delayResponses(p,pattern,100);await q.fill(title);await expect(p.locator('c2-status-panel:visible').first()).toBeVisible();await photo('empty');await q.clear();await click('New hold');await fill(1000000);await click('Create hold');await btn('Add box').waitFor();await expect(p.locator('main')).toContainText('1,000,000')
+        |                                                                                                                                                                                                                                                                                                             ^
+      4 | })
+      5 |
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E9.spec.js:3:301
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E9-E9-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E9-E9-desktop/error-context.md
+
+  10) [desktop] › tests/desk.js:9:27 › S1 ──────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 4500ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Copy hold ID', exact: true }).first()
+        - locator resolved to <button part="button" type="button" class=" c2-copy-button " aria-label="Copy hold ID">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-copy-button></c2-copy-button> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <c2-copy-button></c2-copy-button> intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-navigation-menu-item current="" value="item-2">Proof</c2-navigation-menu-item> from <div class="c2-app-shell measured mode-over bp-desktop ready">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-copy-button></c2-copy-button> intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-navigation-menu-item current="" value="item-2">Proof</c2-navigation-menu-item> from <div class="c2-app-shell measured mode-over bp-desktop ready">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-copy-button></c2-copy-button> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <c2-navigation-menu-item current="" value="item-2">Proof</c2-navigation-menu-item> from <div class="c2-app-shell measured mode-over bp-desktop ready">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      4 | export function desk(p,i,id){
+      5 |  p.setDefaultTimeout(4500)
+    > 6 |  let go=x=>p.goto('/'+x),field=(r,name)=>p.getByRole(r,{name,exact:true}).first(),btn=n=>field('button',n),click=n=>btn(n).click(),link=n=>field('link',n).click(),txt=n=>field('textbox',n),q=p.getByRole('searchbox'),title='Seal '+crypto.randomUUID().slice(0,10),wait=(n=350)=>p.waitForTimeout(n),photo=async n=>{await wait(150);console.log(n,await renderedComponents(p),await auditHints(p),await auditOverflow(p));await snap(p,i,id,n)},login=async(user='noor')=>{await go('login');await txt('Email').fill(user+'@foil.test');await txt('Password').fill(passwordFor(user==='jo'?'lead':'operator'));await click('Show password');await p.locator('c2-password-field').getByRole('button').first().click();await click('Sign in');await btn('Menu').waitFor();await wait()},fill=async(n=800)=>{await txt('Title').fill(title);await field('combobox','Press').fill('Humber 01');await field('option','Humber 01').click();await p.getByRole('gridcell',{name:/^January/}).click();await field('spinbutton','Sheets').fill(String(n));await field('spinbutton','Defects').fill('2')},create=async()=>{await click('New hold');await fill();await click('Create hold');await btn('Add box').waitFor()},tree=async(n='01')=>{await click('Press filter');let tree=p.locator('c2-tree');await txt('Search').fill('Humber '+n);await wait();await p.locator('c2-tree:visible c2-tree-item[value="Humber '+n+'"]').first().click()},logout=async()=>{await go('account');await click('Sign out');await txt('Email').waitFor()}
+        |                                                                                                                            ^
+      7 |  return {go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout}
+      8 | }
+      9 | export const run=(id,fn)=>test(id,async({page:p,request},i)=>{test.setTimeout(80000);const d=desk(p,i,id);let errors=watchErrors(p);try{await fn({...d,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests,expectNoHorizontalScroll,expectNoSeriousAxe})}finally{if(!p.isClosed())await d.photo('end').catch(()=>{})}if(id.startsWith('E'))errors.expectNone()})
+        at click (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:6:124)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/S1.spec.js:2:315
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S1-S1-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S1-S1-desktop/error-context.md
+
+  11) [desktop] › tests/desk.js:9:27 › S3 ──────────────────────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 4500ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Copy account ID', exact: true }).first()
+        - locator resolved to <button part="button" type="button" class=" c2-copy-button " aria-label="Copy account ID">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-copy-button></c2-copy-button> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-copy-button></c2-copy-button> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        8 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-copy-button></c2-copy-button> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+
+
+      4 | export function desk(p,i,id){
+      5 |  p.setDefaultTimeout(4500)
+    > 6 |  let go=x=>p.goto('/'+x),field=(r,name)=>p.getByRole(r,{name,exact:true}).first(),btn=n=>field('button',n),click=n=>btn(n).click(),link=n=>field('link',n).click(),txt=n=>field('textbox',n),q=p.getByRole('searchbox'),title='Seal '+crypto.randomUUID().slice(0,10),wait=(n=350)=>p.waitForTimeout(n),photo=async n=>{await wait(150);console.log(n,await renderedComponents(p),await auditHints(p),await auditOverflow(p));await snap(p,i,id,n)},login=async(user='noor')=>{await go('login');await txt('Email').fill(user+'@foil.test');await txt('Password').fill(passwordFor(user==='jo'?'lead':'operator'));await click('Show password');await p.locator('c2-password-field').getByRole('button').first().click();await click('Sign in');await btn('Menu').waitFor();await wait()},fill=async(n=800)=>{await txt('Title').fill(title);await field('combobox','Press').fill('Humber 01');await field('option','Humber 01').click();await p.getByRole('gridcell',{name:/^January/}).click();await field('spinbutton','Sheets').fill(String(n));await field('spinbutton','Defects').fill('2')},create=async()=>{await click('New hold');await fill();await click('Create hold');await btn('Add box').waitFor()},tree=async(n='01')=>{await click('Press filter');let tree=p.locator('c2-tree');await txt('Search').fill('Humber '+n);await wait();await p.locator('c2-tree:visible c2-tree-item[value="Humber '+n+'"]').first().click()},logout=async()=>{await go('account');await click('Sign out');await txt('Email').waitFor()}
+        |                                                                                                                            ^
+      7 |  return {go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout}
+      8 | }
+      9 | export const run=(id,fn)=>test(id,async({page:p,request},i)=>{test.setTimeout(80000);const d=desk(p,i,id);let errors=watchErrors(p);try{await fn({...d,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests,expectNoHorizontalScroll,expectNoSeriousAxe})}finally{if(!p.isClosed())await d.photo('end').catch(()=>{})}if(id.startsWith('E'))errors.expectNone()})
+        at click (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:6:124)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/S3.spec.js:2:282
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S3-S3-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S3-S3-desktop/error-context.md
+
+  12) [mobile-375] › tests/desk.js:9:27 › screens ──────────────────────────────────────────────────
+
+    Error: page.goForward: Protocol error (Page.getNavigationHistory): Not attached to an active page
+    Call log:
+      - waiting for navigation until "load"
+
+
+       at audit.spec.js:5
+
+      3 | await go('login');await wait();await photo('login');await login()
+      4 | for(let x of ['holds','proof?id=1','trace?id=1','inbox','settings','account']){
+    > 5 |  await go(x);await p.reload();await p.goBack();await p.goForward();await wait(650);await photo(x.split('?')[0]);await expectNoHorizontalScroll(p);try{await expectNoSeriousAxe(p)}catch(e){console.log('AXE',x,e.message.slice(0,500))}
+        |                                                        ^
+      6 |  if(x==='holds'){await click('Press filter');await wait();console.log((await p.locator('c2-tree:visible').first().evaluate(t=>t.outerHTML)).slice(0,600));await photo('tree');await click('Press filter');await click('New hold');await wait();await photo('drawer')}
+      7 |  if(x==='settings'){await p.getByRole('switch').click();await wait();console.log(await p.locator('main').ariaSnapshot());await click('Discard');await wait();console.log(await p.locator('main').ariaSnapshot());await photo('discard')}
+      8 | }
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/audit.spec.js:5:56
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/audit-screens-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/audit-screens-mobile-375/error-context.md
+
+  13) [mobile-375] › tests/desk.js:9:27 › E1 ───────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E1-E1-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E1-E1-mobile-375/error-context.md
+
+  14) [mobile-375] › tests/desk.js:9:27 › E3 ───────────────────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Noor Park' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Noor Park' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Noor Park' })
+
+
+       at E3.spec.js:3
+
+      1 | import {run} from './desk.js'; run('E3',async({go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests})=>{
+      2 | await login();const pattern='**/api/holds**'
+    > 3 | const h=await holdResponses(p,pattern);await click('Refresh holds');await wait(100);await click('Menu');await p.getByText('Account',{exact:true}).filter({visible:true}).last().click();h.release();await wait();expect(h.held).toBeTruthy();await expect(p.getByRole('heading',{name:'Noor Park'})).toBeVisible()
+        |                                                                                                                                                                                                                                                                                                      ^
+      4 | })
+      5 |
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js:3:294
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E3-E3-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E3-E3-mobile-375/error-context.md
+
+  15) [mobile-375] › tests/desk.js:9:27 › E4 ───────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E4-E4-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E4-E4-mobile-375/error-context.md
+
+  16) [mobile-375] › tests/desk.js:9:27 › E5 ───────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E5-E5-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E5-E5-mobile-375/error-context.md
+
+  17) [mobile-375] › tests/desk.js:9:27 › E7 ───────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E7-E7-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E7-E7-mobile-375/error-context.md
+
+  18) [mobile-375] › tests/desk.js:9:27 › E9 ───────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main')
+    Expected substring: "1,000,000"
+    Received string:    ""
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('main') with timeout 5000ms
+      - waiting for locator('main')
+        14 × locator resolved to <main part="main" class="main" tabindex="-1" data-region="main">…</main>
+           - unexpected value ""
+
+
+       at E9.spec.js:3
+
+      1 | import {run} from './desk.js'; run('E9',async({go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests})=>{
+      2 | await login();const pattern='**/api/holds**'
+    > 3 | await delayResponses(p,pattern,100);await q.fill(title);await expect(p.locator('c2-status-panel:visible').first()).toBeVisible();await photo('empty');await q.clear();await click('New hold');await fill(1000000);await click('Create hold');await btn('Add box').waitFor();await expect(p.locator('main')).toContainText('1,000,000')
+        |                                                                                                                                                                                                                                                                                                             ^
+      4 | })
+      5 |
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E9.spec.js:3:301
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E9-E9-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E9-E9-mobile-375/error-context.md
+
+  19) [mobile-375] › tests/desk.js:9:27 › S2 ───────────────────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('c2-status-panel:visible').first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('c2-status-panel:visible').first() with timeout 5000ms
+      - waiting for locator('c2-status-panel:visible').first()
+
+
+       at S2.spec.js:2
+
+      1 | import {run} from './desk.js'; run('S2',async({go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests})=>{
+    > 2 | await login('ana');await photo('empty');await expect(p.locator('c2-status-panel:visible').first()).toBeVisible();await create();await go('holds');await expect(p.getByRole('link',{name:title})).toBeVisible()
+        |                                                                                                    ^
+      3 | })
+      4 |
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/S2.spec.js:2:100
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/S2-S2-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/S2-S2-mobile-375/error-context.md
+
+  19 failed
+    [desktop] › tests/desk.js:9:27 › E1 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › E2 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › E3 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › E4 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › E5 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › E6 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › E7 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › E8 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › E9 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › S1 ────────────────────────────────────────────────────────────
+    [desktop] › tests/desk.js:9:27 › S3 ────────────────────────────────────────────────────────────
+    [mobile-375] › tests/desk.js:9:27 › screens ────────────────────────────────────────────────────
+    [mobile-375] › tests/desk.js:9:27 › E1 ─────────────────────────────────────────────────────────
+    [mobile-375] › tests/desk.js:9:27 › E3 ─────────────────────────────────────────────────────────
+    [mobile-375] › tests/desk.js:9:27 › E4 ─────────────────────────────────────────────────────────
+    [mobile-375] › tests/desk.js:9:27 › E5 ─────────────────────────────────────────────────────────
+    [mobile-375] › tests/desk.js:9:27 › E7 ─────────────────────────────────────────────────────────
+    [mobile-375] › tests/desk.js:9:27 › E9 ─────────────────────────────────────────────────────────
+    [mobile-375] › tests/desk.js:9:27 › S2 ─────────────────────────────────────────────────────────
+  19 passed (1.6m)

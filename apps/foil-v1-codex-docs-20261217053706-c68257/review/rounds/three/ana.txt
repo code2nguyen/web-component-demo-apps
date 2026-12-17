@@ -1,0 +1,42 @@
+
+> test
+> playwright test --project=mobile-375 S2.spec
+
+
+Running 1 test using 1 worker
+
+(node:124730) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+empty [
+  'c2-app-shell',    'c2-avatar',
+  'c2-button',       'c2-format-number',
+  'c2-header',       'c2-icon-button',
+  'c2-link-button',  'c2-menu',
+  'c2-overlay',      'c2-page-header',
+  'c2-search-field', 'c2-side-nav',
+  'c2-status-panel', 'c2-tooltip',
+  'c2-tree',         'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select'
+] [] []
+  ✓  1 [mobile-375] › tests/desk.js:9:27 › S2 (2.7s)
+
+  1 passed (3.6s)
