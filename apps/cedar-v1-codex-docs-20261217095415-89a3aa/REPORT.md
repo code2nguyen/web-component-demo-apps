@@ -121,3 +121,37 @@ Two additional application failures appeared in the independent run.
 
 - **P10 · c2-table and bulk controls** — Select two requests on each of multiple pages using keyboard pagination and pin them. Completion took 431.3 ms at p95 against 300 ms. Interaction latency reached 504 ms against 200 ms. Profile style recalculation when updating selection and pin state, then batch row updates and avoid synchronous layout reads.
 - **P11 · title input** — Type into the request title and measure until the visible value matches. Completion took 56.2 ms at p95 against 50 ms. Trace the field update and defer unrelated form validation until after paint.
+
+## Follow-up
+
+| Finding IDs | Outcome | Change or reason and evidence |
+| --- | --- | --- |
+| improvementProposals1, requirement-R3, requirement-R5 | proposed | The table kept the header as its active cell after direct focus. The new virtual checkbox grid test focused Grace and observed no activation on 1.0.41. The focus handler now synchronizes the body coordinates. The test verifies both the selected key and one activation. Existing pointer, embedded control and editing cases also passed. See the table test and keyboard example in the library. |
+| improvementProposals2 | proposed | The duration input docs now compare typing 30 with unit m to setting value 1800. Public storage remains seconds. |
+| improvementProposals3 | proposed | The ordered-list SVG exposed two text nodes. Its new paths retain the numbered icon and the localized button name. The explicit axe rule failed at 1280px before the change and passed at 1280px and 375px afterward. |
+| improvementProposals4 | proposed | The default upload drop zone now takes its name from the visible prompt and hint. Explicit and field labels retain precedence. The axe label rule failed before and passed after at both widths. |
+| improvementProposals5 | proposed | Event titles and room labels were already present. The lane also contained the event buttons and the visible compact times differed from the spoken range. Scheduler now separates the focusable time cursor from the buttons inside each grid cell and presents the abbreviated time from CSS while retaining the localized range. Both axe checks now pass. |
+| workflowImprovements1 | proposed | The starter config, prompt, both benchmark skills and owner role partition identities and booking windows. The performance helper now accepts optional cleanup after warmups, failures and the last sample. Two regression tests preserve pre-existing pins while removing new ones. See the initial S3/S4 collisions and missing mobile P10 in round two. |
+| workflowImprovements2, componentFallbacks2, discoveryReview6 | proposed | The shared plan now recommends action-bar for bulk actions and selection-toolbar for selected text. The plan regression checks both lists. The owner checks the selection source before freezing the case. |
+| discoveryReview1, componentFallbacks1 | app | Shell navigation already owns this drawer. The owner guide now calls for a complementary navigation control inside it. A second drawer remains a valid choice on a separate surface. |
+| discoveryReview2, discoveryReview5 | app | The original native select and unrestricted time choices were author decisions. The final implementation uses the revealed select and time-slot picker. |
+| discoveryReview3, discoveryReview4, skill | proposed | The dashboard recipe separates rankings, multi-series comparisons and goals. It shows an actual of 78 against 85 with a series, goal field and bands. The MCP smoke test checks the recipe. |
+| mcp | proposed | The original search put table first for “pin selected table rows” and already ranked action-bar first for “bulk row selection”. Updated component descriptions and intents distinguish record keys from text ranges. Smoke tests cover both phrases, text actions and column pinning. |
+| measurementNotes1 | unsupported | This session supplies no token counts. The browser test listing cannot establish a workflow pass. The scored checks use the separate execution logs. |
+| review1, budget-P1, budget-P5, budget-P10, budget-P11 | deferred | Run-dependent misses. Developer and owner measured three and five cold loads respectively, then 15 samples per input and bulk operation. Each passed two different budgets. Repeat using identical reset state, marker and sample counts before assigning component cost. |
+| budget-P2, budget-P3, budget-P7, budget-P9 | deferred | Both scripts missed the grid budgets. Compare a static data page with the same range backed by the loader, then vary only checkbox rendering. The desktop scroll traces contain 307 and 455 frames. They do not isolate database, rendering and scheduling cost. |
+| budget-P4, budget-P6, budget-P8, budget-P12 | deferred | Both scripts missed overlay or navigation limits. Compare an idle frame trace with the same sheet and command content outside the grid and time the first dashboard total separately from chart initialization. See the timings and reproductions above. |
+
+The initial check missed export data, conflict handling, seeded reservations, a favicon and a query race. The second review confirmed those app fixes. The third confirmed the first-use guide. The last review still failed performance. The developer's partial gesture, live-update and formatting coverage and the 375px clipped titles do not establish additional library defects. The detail sheet exposed the long value. The owner guidance now records the input method and all axe targets even when an alternate path completes a workflow. No new component was justified by repeated patterns.
+
+The two suites used independent scripts. No benchmark thresholds, source, frozen checkpoints, recommendations, reviews or scores were changed. The new guidance scopes reset locators to the active surface, checks Compose identity, and keeps diagnostic samples separate from scored evidence.
+
+### Verification against the library branch
+
+In a disposable copy using PostgreSQL 17, MailDev, the 5,000-request seed and system Chromium, run `npm run test:e2e -- --grep 'S2 queue|S4 lesson' --timeout=120000`. The pinned 1.0.41 client failed both S2 assertions at workflows.spec.js line 121. S4 passed at both widths. A first packaging attempt still contained the old table chunk because two builds overlapped. Rebuilding the umbrella package separately and verifying the new cell focus handler in the SvelteKit client yielded four passes. This was a targeted retest, not a rescore.
+
+The library tests separately covered drag, resize, keyboard moves and cancellation. The scorecard test rendered a target and the duration parser test checked bare values. The viewport scaling tests held from 1,000 to 250,000 rows. They check DOM work, not the latency budgets above. The live MCP smoke test and the reachability check for 268 components passed. Browser downloads for Firefox and WebKit returned HTTP 403, leaving those engines unverified locally.
+
+## Upstream pull requests
+
+- [web-components#646](https://github.com/code2nguyen/web-components/pull/646) — Table focus and Enter activation, scheduler, editor and upload accessible labels, duration and goal examples, and bulk selection discovery.
