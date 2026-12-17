@@ -109,3 +109,7 @@ Excluded by docs mode. Docs-only hypothesis. Primary routes led to a horizontal 
 The independent Product Owner rejected round 4 solely on performance. All eight requirements, seven business scenarios and nine edge journeys passed. Both sets of measurements passed one of seven budgets, initial load. In the [independent run](review/score.txt), filtering took 313.7 ms, drawer opening forced 61.2 ms of layout, typing took 65.4 ms, navigation delayed input by 122.8 ms and refresh delayed it by 99 ms. Drawer frames reached 33.4 ms at p95 with 6.4% dropped. The [raw independent records](review/round4.jsonl) cover the review copy. The scored developer measurements above cover the submitted source. The repeated misses prevent acceptance even though individual timings vary.
 
 The fourth review exhausted the repository’s correction rounds. No library change was made. The measurements and isolated reproductions support investigating the tree and sheet components, while the app remains responsible for the six unresolved end-to-end budgets.
+
+## Upstream pull requests
+
+- [web-components#642](https://github.com/code2nguyen/web-components/pull/642) — Proposes responsive, read-only evidence review, deferred tree rows, sheet scroll locking before focus, and navigation and status guidance. Performance budgets remain unresolved.
