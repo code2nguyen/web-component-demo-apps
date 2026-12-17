@@ -10,6 +10,8 @@ The [skill](.agents/skills/c2n-fix/SKILL.md) checks every trial output. It opens
 
 Run `node tools/c2n-fix.mjs inspect "<trial-id>"` for the full structured inventory, including recommendations omitted from the short summary. Read the narrative and evidence too. Record each outcome in the report’s **Follow-up** table and run `node tools/c2n-fix.mjs check "<trial-id>"` to catch missing or duplicate IDs. Existing links do not skip this review. Keep frozen measurements and verdicts unchanged.
 
+For untested or blocked issues, the skill investigates whether c2n caused the problem. It checks the pinned version and current develop in isolation, records evidence and keeps inconclusive findings open. When a new c2n defect is confirmed this way, the skill asks whether to fix it and waits for your decision on that defect. The `inspect` command flags structured coverage gaps under `investigate`, and `check` rejects generic outcomes for those IDs and flags pending decisions.
+
 Use `node tools/c2n-fix.mjs list` to find trial IDs. To resume just the link step after a PR exists, use `node tools/c2n-fix.mjs link "<trial-id>" "<pr-url>" "<findings addressed>"` with authenticated GitHub CLI access. The helper edits the local report. The skill validates the report, pushes a feature branch and opens or updates the report PR. Neither repository receives a direct push to `develop`.
 
 ## Run a trial

@@ -46,6 +46,8 @@ export async function inspectTrial(trialId, dir = apps) {
   const review = await optionalJson(join(folder, 'review.json'))
   const independent = await optionalJson(join(folder, 'review', 'perf-results.json'))
   const findings = Object.create(null)
+  const investigate = new Set()
+  const untested = result => ['untested', 'blocked', 'skipped', 'unverified', 'not-run'].includes(result)
   const add = (name, items) => {
     if (items == null) return
     if (!Array.isArray(items)) throw new Error('Expected a list for ' + name)
@@ -59,40 +61,79 @@ export async function inspectTrial(trialId, dir = apps) {
   for (const [tool, entry] of Object.entries(ai.toolingReview ?? {})) {
     if (entry?.finding || entry?.proposal) findings[tool] = entry
   }
+  for (const [id, item] of Object.entries(findings)) {
+    if (item?.tested === false || untested(item?.status) || untested(item?.result)) investigate.add(id)
+  }
   if (ai.status !== 'discovery-only') {
-    for (const item of ai.requirements ?? []) if (item.final !== 'pass') findings['requirement-' + item.id] = item
+    // A passing developer check cannot fill a gap in independent coverage.
+    // Ignore historical first-attempt gaps that were tested by the final round.
+    for (const item of ai.requirements ?? []) {
+      const key = 'requirement-' + item.id
+      if (!item.final || untested(item.final) || untested(item.acceptance)) investigate.add(key)
+      if (item.final !== 'pass' || investigate.has(key)) findings[key] = item
+    }
+    for (const group of ['requirements', 'scenarios', 'baseline', 'checks']) {
+      for (const [index, item] of (review?.[group] ?? []).entries()) {
+        if (item.result && !untested(item.result)) continue
+        const key = group === 'requirements' ? 'requirement-' + item.id : 'review-' + group + '-' + (item.id ?? index + 1)
+        findings[key] = { ...findings[key], independent: item }
+        investigate.add(key)
+      }
+    }
+    for (const [id, item] of Object.entries(ai.checks?.final?.e2e?.scenarios ?? {})) {
+      if (item.tests === 0 || untested(item.result)) {
+        findings['scenario-' + id] = item
+        investigate.add('scenario-' + id)
+      }
+    }
     for (const { id } of spec.performance?.interactions ?? []) {
       if (!ai.metrics?.performance?.results?.some(result => result.id === id)) {
         findings['budget-' + id] = { developer: 'Measurement missing' }
+        investigate.add('budget-' + id)
       }
     }
     for (const [source, results] of [['developer', ai.metrics?.performance?.results], ['reviewer', independent?.results]]) {
       for (const result of results ?? []) {
-        if (!result.pass) (findings['budget-' + result.id] ??= {})[source] = result
+        const key = 'budget-' + result.id
+        const missing = result.samples === 0 || untested(result.result) ||
+          Object.keys(result.budget ?? {}).some(metric => result.measured?.[metric] == null)
+        if (missing) investigate.add(key)
+        if (!result.pass || missing) (findings[key] ??= {})[source] = result
       }
     }
   }
   const report = await readFile(target.report, 'utf8')
   return { ...target, sections: report.match(/^##+ .+$/gm) ?? [], artifacts: await readdir(folder),
-    statusNote: ai.statusNote, componentProposalsNote: ai.componentProposalsNote, reviewRounds: ai.reviewRounds, findings }
+    statusNote: ai.statusNote, componentProposalsNote: ai.componentProposalsNote, reviewRounds: ai.reviewRounds, investigate: [...investigate], findings }
 }
 
 export async function checkFollowUp(trialId, dir = apps) {
-  const { report, findings } = await inspectTrial(trialId, dir)
+  const { report, findings, investigate } = await inspectTrial(trialId, dir)
   const sections = (await readFile(report, 'utf8')).split(/^## Follow-up\s*$/m)
   if (sections.length !== 2) throw new Error('Expected one Follow-up section in REPORT.md')
   const rows = sections[1].split(/^## /m)[0].split('\n')
   const remaining = new Set(Object.keys(findings))
+  const pending = []
+  const triage = ['not-c2n', 'inconclusive', 'already-fixed', 'c2n-pending', 'c2n-approved', 'c2n-declined']
   for (const row of rows) {
-    const match = row.match(/^\|\s*([^|]+)\|\s*(proposed|resolved|app|deferred|unsupported)\s*\|\s*(\S.*)\|\s*$/)
+    const match = row.match(/^\|\s*([^|]+)\|\s*([a-z][a-z0-9-]*)\s*\|\s*(\S.*)\|\s*$/)
     if (!match) {
       if (/^\|/.test(row) && !/^\|\s*(Finding IDs\s*\||[-:])/.test(row)) throw new Error('Invalid follow-up row: ' + row)
       continue
     }
+    const outcome = match[2]
+    if (![...triage, 'proposed', 'resolved', 'app', 'deferred', 'unsupported'].includes(outcome)) {
+      throw new Error('Invalid follow-up row: ' + row)
+    }
     for (const id of match[1].split(',').map(s => s.trim())) {
+      if (investigate.includes(id) && !triage.includes(outcome)) {
+        throw new Error('Investigate c2n attribution before closing ' + id)
+      }
+      if (outcome === 'c2n-pending') pending.push(id)
       if (!remaining.delete(id)) throw new Error('Unknown or duplicate finding: ' + id)
     }
   }
+  if (pending.length) throw new Error('Ask the user whether to fix confirmed c2n issues: ' + pending.join(', '))
   if (remaining.size) throw new Error('Missing follow-up: ' + [...remaining].join(', '))
   return Object.keys(findings).length
 }

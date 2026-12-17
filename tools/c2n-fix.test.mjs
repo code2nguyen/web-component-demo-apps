@@ -90,7 +90,7 @@ test('follow-up covers the full workflow list, review-only failures and both sou
   assert.equal(findings['budget-P4'].developer, 'Measurement missing')
   await assert.rejects(checkFollowUp('old', dir), /Follow-up/)
   const start = original + '\n## Follow-up\n\n| workflowImprovements1, workflowImprovements2, workflowImprovements3 | proposed | Updated the skill. |\n'
-  const rest = '| budget-P2, budget-P3, budget-P4, review1 | deferred | See the rejected performance review. |\n'
+  const rest = '| budget-P2, budget-P3, review1 | deferred | See the rejected performance review. |\n| budget-P4 | inconclusive | No trace available. Repeat the load check. |\n'
   const last = '| workflowImprovements4 | app | App-specific routing assumption. |\n'
   await writeFile(report, start + rest + '## Other\n' + last)
   await assert.rejects(checkFollowUp('old', dir), /Missing follow-up: workflowImprovements4/)
@@ -108,4 +108,54 @@ test('Codex and Claude share both the benchmark and fix workflows', async () => 
     const load = folder => readFile(new URL('../' + folder + '/skills/' + skill + '/SKILL.md', import.meta.url), 'utf8')
     assert.equal(await load('.agents'), await load('.claude'))
   }
+})
+
+test('untested final and independent results require attribution and a decision on confirmed c2n defects', async t => {
+  const dir = await fixture(t)
+  const folder = join(dir, 'old')
+  const path = join(folder, 'ai.json')
+  const ai = JSON.parse(await readFile(path, 'utf8'))
+  ai.requirements = [
+    { id: 'R1', firstAttempt: 'untested', final: 'pass', acceptance: 'pass' },
+    { id: 'R2', final: 'untested' },
+    { id: 'R3', final: 'pass', acceptance: 'blocked' },
+    { id: 'R4', final: 'pass', acceptance: 'untested' }
+  ]
+  ai.checks = { final: { e2e: { scenarios: { S1: { tests: 0 } } } } }
+  ai.metrics = { performance: { results: [{ id: 'P1', samples: 0, pass: false }] } }
+  await writeFile(path, JSON.stringify(ai))
+  await writeFile(join(folder, 'review.json'), JSON.stringify({
+    requirements: [{ id: 'R3', result: 'blocked', notes: 'Browser missing' }],
+    scenarios: [{ id: 'S2', result: 'blocked' }],
+    baseline: [{ item: 'Keyboard', result: 'untested' }],
+    checks: [{ id: 'layout', result: 'skipped' }]
+  }))
+  const { findings, investigate, report } = await inspectTrial('old', dir)
+  assert.equal(findings['requirement-R3'].independent.notes, 'Browser missing')
+  assert.deepEqual(investigate, ['requirement-R2', 'requirement-R3', 'requirement-R4',
+    'review-scenarios-S2', 'review-baseline-1', 'review-checks-layout', 'scenario-S1', 'budget-P1'])
+  const record = outcome => writeFile(report, original + '\n## Follow-up\n\n| Finding IDs | Outcome | Evidence |\n| --- | --- | --- |\n' +
+    '| requirement-R2 | ' + outcome + ' | See isolated keyboard reproduction and decision. |\n' +
+    '| ' + investigate.slice(1).join(', ') + ' | inconclusive | Browser missing. Retry in Chromium. |\n')
+  for (const outcome of ['app', 'unsupported', 'deferred', 'resolved', 'proposed']) {
+    await record(outcome)
+    await assert.rejects(checkFollowUp('old', dir), /Investigate c2n attribution/)
+  }
+  await record('c2n-pending')
+  await assert.rejects(checkFollowUp('old', dir), /Ask the user.*requirement-R2/)
+  for (const outcome of ['not-c2n', 'already-fixed', 'c2n-approved', 'c2n-declined']) {
+    await record(outcome)
+    assert.equal(await checkFollowUp('old', dir), 8)
+  }
+  await writeFile(path, JSON.stringify({ ...ai, status: 'discovery-only' }))
+  assert.deepEqual((await inspectTrial('old', dir)).investigate, [])
+})
+
+test('explicitly untested proposals need investigation even without a failed requirement', async t => {
+  const dir = await fixture(t)
+  const path = join(dir, 'old', 'ai.json')
+  const ai = JSON.parse(await readFile(path, 'utf8'))
+  ai.improvementProposals = [{ status: 'untested' }, { tested: false }, { tested: true }]
+  await writeFile(path, JSON.stringify(ai))
+  assert.deepEqual((await inspectTrial('old', dir)).investigate, ['improvementProposals1', 'improvementProposals2'])
 })
