@@ -1,0 +1,25 @@
+import { run } from './desk.js'
+run('S3', async ({ go, btn, click, txt, wait, photo, login, fill, logout, p, request, expect }) => {
+  expect((await request.get('/api/holds')).status()).toBe(401)
+  await go('login')
+  await txt('Email').fill('noor@foil.test')
+  await txt('Password').fill('wrong')
+  await click('Show password')
+  await click('Sign in')
+  await wait()
+  await photo('bad')
+  await login()
+  await go('account')
+  await btn('Copy account ID').press('Enter')
+  let cookie = (await p.context().cookies()).map((x) => x.name + '=' + x.value).join('; ')
+  expect(
+    (await p.request.post('/api/decide', { data: { id: 1, state: 'Released' } })).status(),
+  ).toBe(403)
+  await logout()
+  expect((await request.get('/api/holds', { headers: { cookie } })).status()).toBe(401)
+  await login('ana')
+  expect((await p.request.get('/api/detail?id=1')).status()).toBe(403)
+  await go('proof?id=1')
+  await wait()
+  await photo('denied')
+})

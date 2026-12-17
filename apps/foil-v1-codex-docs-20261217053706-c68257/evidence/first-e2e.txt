@@ -1,0 +1,467 @@
+$ npm run test:e2e
+exit: 1
+
+
+> c2n-trial-foil-v1-codex-docs-20261217053706-c68257@0.1.0 test:e2e
+> playwright test
+
+
+Running 40 tests using 3 workers
+
+  ✓   3 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (1.6s)
+  ✓   2 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (2.3s)
+  ✘   4 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (741ms)
+  ✘   6 [desktop] › e2e/workflows.spec.js:49:1 › S2 first run (2.1s)
+  ✓   5 [desktop] › e2e/workflows.spec.js:31:1 › S1 inspect and release (5.0s)
+  ✓   1 [desktop] › e2e/screens.spec.js:4:1 › Seeded views (8.0s)
+  ✓   7 [desktop] › e2e/workflows.spec.js:56:1 › S3 permissions and replay (2.8s)
+  ✓   9 [desktop] › e2e/workflows.spec.js:80:1 › S5 proof and trace (3.3s)
+  ✘   8 [desktop] › e2e/workflows.spec.js:67:1 › S4 grid and validation (6.0s)
+  ✘  11 [desktop] › e2e/workflows.spec.js:97:1 › S7 routes preferences and recovery (2.8s)
+  ✓  10 [desktop] › e2e/workflows.spec.js:88:1 › S6 undo handover (5.5s)
+  ✓  13 [desktop] › e2e/workflows.spec.js:116:1 › Press queue › E3 switch during load (2.4s)
+  ✓  15 [desktop] › e2e/workflows.spec.js:117:1 › Press queue › E4 preserve input (1.2s)
+  ✓  12 [desktop] › e2e/workflows.spec.js:114:1 › Press queue › E1 search race (4.5s)
+  ✓  16 [desktop] › e2e/workflows.spec.js:118:1 › Press queue › E5 double submit (1.6s)
+  ✓  17 [desktop] › e2e/workflows.spec.js:119:1 › Press queue › E6 loading (1.9s)
+  ✘  14 [desktop] › e2e/workflows.spec.js:115:1 › Press queue › E2 change presses (5.4s)
+  ✓  18 [desktop] › e2e/workflows.spec.js:120:1 › Press queue › E7 retry (1.7s)
+  ✓  19 [desktop] › e2e/workflows.spec.js:121:1 › Press queue › E8 history (2.3s)
+  ✓  20 [desktop] › e2e/workflows.spec.js:122:1 › Press queue › E9 maximum (3.3s)
+  ✓  22 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (1.7s)
+  ✘  23 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (614ms)
+  ✓  24 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (642ms)
+  ✘  26 [mobile-375] › e2e/workflows.spec.js:49:1 › S2 first run (2.4s)
+  ✓  21 [mobile-375] › e2e/screens.spec.js:4:1 › Seeded views (7.1s)
+  ✓  27 [mobile-375] › e2e/workflows.spec.js:56:1 › S3 permissions and replay (2.2s)
+  ✘  25 [mobile-375] › e2e/workflows.spec.js:31:1 › S1 inspect and release (5.7s)
+  ✓  29 [mobile-375] › e2e/workflows.spec.js:80:1 › S5 proof and trace (2.6s)
+  ✘  28 [mobile-375] › e2e/workflows.spec.js:67:1 › S4 grid and validation (5.4s)
+  ✘  31 [mobile-375] › e2e/workflows.spec.js:97:1 › S7 routes preferences and recovery (3.7s)
+  ✓  30 [mobile-375] › e2e/workflows.spec.js:88:1 › S6 undo handover (5.8s)
+  ✓  32 [mobile-375] › e2e/workflows.spec.js:114:1 › Press queue › E1 search race (3.5s)
+  ✓  34 [mobile-375] › e2e/workflows.spec.js:116:1 › Press queue › E3 switch during load (2.0s)
+  ✓  35 [mobile-375] › e2e/workflows.spec.js:117:1 › Press queue › E4 preserve input (1.7s)
+  ✓  36 [mobile-375] › e2e/workflows.spec.js:118:1 › Press queue › E5 double submit (1.7s)
+  ✓  37 [mobile-375] › e2e/workflows.spec.js:119:1 › Press queue › E6 loading (1.8s)
+  ✓  38 [mobile-375] › e2e/workflows.spec.js:120:1 › Press queue › E7 retry (1.7s)
+  ✘  33 [mobile-375] › e2e/workflows.spec.js:115:1 › Press queue › E2 change presses (5.6s)
+  ✓  39 [mobile-375] › e2e/workflows.spec.js:121:1 › Press queue › E8 history (1.7s)
+  ✓  40 [mobile-375] › e2e/workflows.spec.js:122:1 › Press queue › E9 maximum (1.8s)
+
+
+  1) [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it ─
+
+    Error: [
+      {
+        "issue": "text-clipped-without-ellipsis",
+        "element": "html > body > div > div#svelte-announcer",
+        "text": "Sign in · Foil",
+        "px": 82
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "element": "html > body > div > div#svelte-announcer",
+    +     "issue": "text-clipped-without-ellipsis",
+    +     "px": 82,
+    +     "text": "Sign in · Foil",
+    +   },
+    + ]
+
+       at chaos.js:152
+
+      150 | export async function expectNoOverflow(page, options) {
+      151 |   const problems = await auditOverflow(page, options)
+    > 152 |   expect(problems, JSON.stringify(problems, null, 2)).toEqual([])
+          |                                                       ^
+      153 | }
+      154 |
+        at expectNoOverflow (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js:152:55)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/smoke.spec.js:37:3
+
+    Error Context: test-results/smoke-no-text-overflows-or-2a402-ed-without-a-way-to-read-it-desktop/error-context.md
+
+  2) [desktop] › e2e/workflows.spec.js:49:1 › S2 first run ─────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' })
+    Expected substring: "Open"
+    Error: strict mode violation: getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' }) resolved to 2 elements:
+        1) <div role="row" part="row" aria-rowindex="2" data-row-key="202" class=" row row--body ">…</div> aka getByRole('row', { name: 'Copper smudge 6a7cf931 Open' })
+        2) <tr>…</tr> aka getByRole('row', { name: 'Copper smudge 6a7cf931 800' })
+
+    Call log:
+      - Expect "toContainText" getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' }) with timeout 5000ms
+      - waiting for getByRole('row').filter({ hasText: 'Copper smudge 6a7cf931' })
+
+
+      52 |  else await btn(p,'New hold').click()
+      53 |  const text=await fill(p);await btn(p,'Create hold').click();await p.waitForURL('**/proof*')
+    > 54 |  await p.goto('/holds');await expect(p.getByRole('row').filter({hasText:text})).toContainText('Open')
+         |                                                                                 ^
+      55 | })
+      56 | test('S3 permissions and replay',async({page:p})=>{
+      57 |  const r=p.request
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:54:81
+
+    Error Context: test-results/workflows-S2-first-run-desktop/error-context.md
+
+  3) [desktop] › e2e/workflows.spec.js:67:1 › S4 grid and validation ───────────────────────────────
+
+    TimeoutError: locator.click: Timeout 3500ms exceeded.
+    Call log:
+      - waiting for getByText('Humber 01', { exact: true }).last()
+        - locator resolved to <span class=" cell-content " part="cell-content cell-content-press">…</span>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-tree-select open="" value="" class="grow" leaf-only="true" aria-label="Press filter"></c2-tree-select> from <div class="row">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-tree-select open="" value="" class="grow" leaf-only="true" aria-label="Press filter"></c2-tree-select> from <div class="row">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        6 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-tree-select open="" value="" class="grow" leaf-only="true" aria-label="Press filter"></c2-tree-select> from <div class="row">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+
+
+      27 |  await p.locator('c2-tree-select').click()
+      28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)
+    > 29 |  await p.getByText('Humber '+n,{exact:true}).last().click()
+         |                                                     ^
+      30 | }
+      31 | test('S1 inspect and release',async({page:p})=>{
+      32 |  await login(p);const text=await create(p)
+        at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:29:53)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:72:2
+
+    Error Context: test-results/workflows-S4-grid-and-validation-desktop/error-context.md
+
+  4) [desktop] › e2e/workflows.spec.js:97:1 › S7 routes preferences and recovery ───────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Discard', exact: true }) resolved to 2 elements:
+        1) <button part="button" type="button" class="c2-button">…</button> aka locator('c2-save-bar').getByRole('button', { name: 'Discard' })
+        2) <button part="button" type="button" class="c2-button">…</button> aka locator('c2-modal').getByRole('button', { name: 'Discard' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Discard', exact: true })
+
+
+      101 |  }
+      102 |  await p.goBack();await p.goForward()
+    > 103 |  await p.locator('c2-switch').click();await btn(p,'Discard').click();await btn(p,'Cancel').click();await btn(p,'Discard').click();await p.locator('c2-confirm-dialog').getByText('Discard',{exact:true}).click()
+          |                                                                                                                           ^
+      104 |  await p.locator('c2-switch').click();await btn(p,'Save').click();await expect(p.locator('c2-toast')).toBeVisible()
+      105 |  await p.goto('/holds');await p.locator('c2-table').waitFor();await expect(p.locator('c2-bubble-chart')).toHaveCount(0)
+      106 |  expect((await p.goto('/unknown')).status()).toBe(404);await expect(p.locator('c2-status-panel')).toBeVisible()
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:103:123
+
+    Error Context: test-results/workflows-S7-routes-preferences-and-recovery-desktop/error-context.md
+
+  5) [desktop] › e2e/workflows.spec.js:115:1 › Press queue › E2 change presses ─────────────────────
+
+    TimeoutError: locator.click: Timeout 3500ms exceeded.
+    Call log:
+      - waiting for locator('c2-tree-select')
+
+
+      25 | }
+      26 | async function choose(p,n){
+    > 27 |  await p.locator('c2-tree-select').click()
+         |                                    ^
+      28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)
+      29 |  await p.getByText('Humber '+n,{exact:true}).last().click()
+      30 | }
+        at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:27:36)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:115:96
+
+    Error Context: test-results/workflows-Press-queue-E2-change-presses-desktop/error-context.md
+
+  6) [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it 
+
+    Error: [
+      {
+        "issue": "text-clipped-without-ellipsis",
+        "element": "html > body > div > div#svelte-announcer",
+        "text": "Sign in · Foil",
+        "px": 82
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "element": "html > body > div > div#svelte-announcer",
+    +     "issue": "text-clipped-without-ellipsis",
+    +     "px": 82,
+    +     "text": "Sign in · Foil",
+    +   },
+    + ]
+
+       at chaos.js:152
+
+      150 | export async function expectNoOverflow(page, options) {
+      151 |   const problems = await auditOverflow(page, options)
+    > 152 |   expect(problems, JSON.stringify(problems, null, 2)).toEqual([])
+          |                                                       ^
+      153 | }
+      154 |
+        at expectNoOverflow (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/chaos.js:152:55)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/smoke.spec.js:37:3
+
+    Error Context: test-results/smoke-no-text-overflows-or-2a402-ed-without-a-way-to-read-it-mobile-375/error-context.md
+
+  7) [mobile-375] › e2e/workflows.spec.js:31:1 › S1 inspect and release ────────────────────────────
+
+    TimeoutError: locator.click: Timeout 3500ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Save proof', exact: true })
+        - locator resolved to <button part="button" type="button" class="c2-button">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <p class="muted">Draw on the proof or add a box, then label the de…</p> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <c2-image-annotator></c2-image-annotator> intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="kicker">Humber 01 / #209</span> from <div class="row between">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <p class="muted">Draw on the proof or add a box, then label the de…</p> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <c2-image-annotator></c2-image-annotator> intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="kicker">Humber 01 / #209</span> from <div class="row between">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <p class="muted">Draw on the proof or add a box, then label the de…</p> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      34 |  const label=p.locator('c2-text-field input')
+      35 |  await label.fill('Fold');await label.fill('Fold offset')
+    > 36 |  await btn(p,'Save proof').click();await expect(p.locator('c2-toast')).toBeVisible()
+         |                            ^
+      37 |  await p.reload();await expect(label).toHaveValue('Fold offset')
+      38 |  await expect(p.locator('c2-document-checklist')).toBeVisible();await p.locator('c2-copy-button').click()
+      39 |  await login(p,'jo');await p.goto('/inbox');await p.getByText(text,{exact:true}).first().click()
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:36:28
+
+    Error Context: test-results/workflows-S1-inspect-and-release-mobile-375/error-context.md
+
+  8) [mobile-375] › e2e/workflows.spec.js:49:1 › S2 first run ──────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('row').filter({ hasText: 'Copper smudge 875b812a' })
+    Expected substring: "Open"
+    Error: strict mode violation: getByRole('row').filter({ hasText: 'Copper smudge 875b812a' }) resolved to 2 elements:
+        1) <div role="row" part="row" aria-rowindex="2" data-row-key="208" class=" row row--body ">…</div> aka getByRole('row', { name: 'Copper smudge 875b812a Open' })
+        2) <tr>…</tr> aka getByRole('row', { name: 'Copper smudge 875b812a 800' })
+
+    Call log:
+      - Expect "toContainText" getByRole('row').filter({ hasText: 'Copper smudge 875b812a' }) with timeout 5000ms
+      - waiting for getByRole('row').filter({ hasText: 'Copper smudge 875b812a' })
+
+
+      52 |  else await btn(p,'New hold').click()
+      53 |  const text=await fill(p);await btn(p,'Create hold').click();await p.waitForURL('**/proof*')
+    > 54 |  await p.goto('/holds');await expect(p.getByRole('row').filter({hasText:text})).toContainText('Open')
+         |                                                                                 ^
+      55 | })
+      56 | test('S3 permissions and replay',async({page:p})=>{
+      57 |  const r=p.request
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:54:81
+
+    Error Context: test-results/workflows-S2-first-run-mobile-375/error-context.md
+
+  9) [mobile-375] › e2e/workflows.spec.js:67:1 › S4 grid and validation ────────────────────────────
+
+    TimeoutError: locator.click: Timeout 3500ms exceeded.
+    Call log:
+      - waiting for getByText('Humber 01', { exact: true }).last()
+        - locator resolved to <span class=" cell-content " part="cell-content cell-content-press">…</span>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-tree-select open="" value="" class="grow" leaf-only="true" aria-label="Press filter"></c2-tree-select> from <div class="row">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-tree-select open="" value="" class="grow" leaf-only="true" aria-label="Press filter"></c2-tree-select> from <div class="row">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        6 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-tree-select open="" value="" class="grow" leaf-only="true" aria-label="Press filter"></c2-tree-select> from <div class="row">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+
+
+      27 |  await p.locator('c2-tree-select').click()
+      28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)
+    > 29 |  await p.getByText('Humber '+n,{exact:true}).last().click()
+         |                                                     ^
+      30 | }
+      31 | test('S1 inspect and release',async({page:p})=>{
+      32 |  await login(p);const text=await create(p)
+        at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:29:53)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:72:2
+
+    Error Context: test-results/workflows-S4-grid-and-validation-mobile-375/error-context.md
+
+  10) [mobile-375] › e2e/workflows.spec.js:97:1 › S7 routes preferences and recovery ───────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Discard', exact: true }) resolved to 2 elements:
+        1) <button part="button" type="button" class="c2-button">…</button> aka locator('c2-save-bar').getByRole('button', { name: 'Discard' })
+        2) <button part="button" type="button" class="c2-button">…</button> aka locator('c2-modal').getByRole('button', { name: 'Discard' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Discard', exact: true })
+
+
+      101 |  }
+      102 |  await p.goBack();await p.goForward()
+    > 103 |  await p.locator('c2-switch').click();await btn(p,'Discard').click();await btn(p,'Cancel').click();await btn(p,'Discard').click();await p.locator('c2-confirm-dialog').getByText('Discard',{exact:true}).click()
+          |                                                                                                                           ^
+      104 |  await p.locator('c2-switch').click();await btn(p,'Save').click();await expect(p.locator('c2-toast')).toBeVisible()
+      105 |  await p.goto('/holds');await p.locator('c2-table').waitFor();await expect(p.locator('c2-bubble-chart')).toHaveCount(0)
+      106 |  expect((await p.goto('/unknown')).status()).toBe(404);await expect(p.locator('c2-status-panel')).toBeVisible()
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:103:123
+
+    Error Context: test-results/workflows-S7-routes-preferences-and-recovery-mobile-375/error-context.md
+
+  11) [mobile-375] › e2e/workflows.spec.js:115:1 › Press queue › E2 change presses ─────────────────
+
+    TimeoutError: locator.click: Timeout 3500ms exceeded.
+    Call log:
+      - waiting for locator('c2-tree-select')
+
+
+      25 | }
+      26 | async function choose(p,n){
+    > 27 |  await p.locator('c2-tree-select').click()
+         |                                    ^
+      28 |  await p.locator('c2-tree-select input').first().fill('Humber '+n)
+      29 |  await p.getByText('Humber '+n,{exact:true}).last().click()
+      30 | }
+        at choose (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:27:36)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/e2e/workflows.spec.js:115:96
+
+    Error Context: test-results/workflows-Press-queue-E2-change-presses-mobile-375/error-context.md
+
+  11 failed
+    [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it ──
+    [desktop] › e2e/workflows.spec.js:49:1 › S2 first run ──────────────────────────────────────────
+    [desktop] › e2e/workflows.spec.js:67:1 › S4 grid and validation ────────────────────────────────
+    [desktop] › e2e/workflows.spec.js:97:1 › S7 routes preferences and recovery ────────────────────
+    [desktop] › e2e/workflows.spec.js:115:1 › Press queue › E2 change presses ──────────────────────
+    [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it 
+    [mobile-375] › e2e/workflows.spec.js:31:1 › S1 inspect and release ─────────────────────────────
+    [mobile-375] › e2e/workflows.spec.js:49:1 › S2 first run ───────────────────────────────────────
+    [mobile-375] › e2e/workflows.spec.js:67:1 › S4 grid and validation ─────────────────────────────
+    [mobile-375] › e2e/workflows.spec.js:97:1 › S7 routes preferences and recovery ─────────────────
+    [mobile-375] › e2e/workflows.spec.js:115:1 › Press queue › E2 change presses ───────────────────
+  29 passed (51.6s)
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Running
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Waiting
+[WebServer]  Container foil-v1-codex-docs-20261217053706-c68257-db-1  Healthy
+[WebServer] (node:8841) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8865) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:8940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8941) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9549) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9779) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10294) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10314) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11034) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11043) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11295) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11598) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11706) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12038) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12391) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12641) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

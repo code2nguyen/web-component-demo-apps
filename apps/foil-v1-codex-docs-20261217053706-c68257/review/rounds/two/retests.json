@@ -1,0 +1,603 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/node_modules/.bin/playwright",
+      "test",
+      "S1.spec",
+      "S3.spec",
+      "E3.spec",
+      "E9.spec"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../review/acceptance-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 3,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "E3.spec.js",
+      "file": "E3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E3",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9246,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('link', { name: 'Account' })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('link', { name: 'Account' })\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js:3:168\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js",
+                      "column": 168,
+                      "line": 3
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mE3.spec.js:3\n\n  1 | import {run} from './desk.js'; run('E3',async({go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests})=>{\n  2 | await login();const pattern='**/api/holds**'\n> 3 | const h=await holdResponses(p,pattern);await click('Refresh holds');await wait(100);await click('Menu');await p.getByRole('dialog').getByRole('link',{name:'Account'}).click();h.release();await wait();expect(h.held).toBeTruthy();await expect(p.getByRole('heading',{name:'Noor Park'})).toBeVisible()\n    |                                                                                                                                                                        ^\n  4 | })\n  5 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js",
+                        "column": 168,
+                        "line": 3
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('link', { name: 'Account' })\u001b[22m\n\n\n   at E3.spec.js:3\n\n  1 | import {run} from './desk.js'; run('E3',async({go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests})=>{\n  2 | await login();const pattern='**/api/holds**'\n> 3 | const h=await holdResponses(p,pattern);await click('Refresh holds');await wait(100);await click('Menu');await p.getByRole('dialog').getByRole('link',{name:'Account'}).click();h.release();await wait();expect(h.held).toBeTruthy();await expect(p.getByRole('heading',{name:'Noor Park'})).toBeVisible()\n    |                                                                                                                                                                        ^\n  4 | })\n  5 |\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js:3:168\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-skeleton'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:07:59.301Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results/E3-E3-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results/E3-E3-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js",
+                    "column": 168,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-c3aea02b7d6d12b9c3c1",
+          "file": "desk.js",
+          "line": 9,
+          "column": 27
+        },
+        {
+          "title": "E3",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6871,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('link', { name: 'Account' })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('link', { name: 'Account' })\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js:3:168\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js",
+                      "column": 168,
+                      "line": 3
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mE3.spec.js:3\n\n  1 | import {run} from './desk.js'; run('E3',async({go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests})=>{\n  2 | await login();const pattern='**/api/holds**'\n> 3 | const h=await holdResponses(p,pattern);await click('Refresh holds');await wait(100);await click('Menu');await p.getByRole('dialog').getByRole('link',{name:'Account'}).click();h.release();await wait();expect(h.held).toBeTruthy();await expect(p.getByRole('heading',{name:'Noor Park'})).toBeVisible()\n    |                                                                                                                                                                        ^\n  4 | })\n  5 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js",
+                        "column": 168,
+                        "line": 3
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('link', { name: 'Account' })\u001b[22m\n\n\n   at E3.spec.js:3\n\n  1 | import {run} from './desk.js'; run('E3',async({go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests})=>{\n  2 | await login();const pattern='**/api/holds**'\n> 3 | const h=await holdResponses(p,pattern);await click('Refresh holds');await wait(100);await click('Menu');await p.getByRole('dialog').getByRole('link',{name:'Account'}).click();h.release();await wait();expect(h.held).toBeTruthy();await expect(p.getByRole('heading',{name:'Noor Park'})).toBeVisible()\n    |                                                                                                                                                                        ^\n  4 | })\n  5 |\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js:3:168\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,        \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,   \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,         \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-skeleton'\u001b[39m,      \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,    \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:08:09.723Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results/E3-E3-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results/E3-E3-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E3.spec.js",
+                    "column": 168,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-3a2ceb50d16df0774fd5",
+          "file": "desk.js",
+          "line": 9,
+          "column": 27
+        }
+      ]
+    },
+    {
+      "title": "E9.spec.js",
+      "file": "E9.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E9",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 5631,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "empty [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Proof · Foil'\u001b[39m,\n    px: \u001b[33m72\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:07:59.274Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results/E9-E9-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results/E9-E9-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-d9d29331dcab692ade87",
+          "file": "desk.js",
+          "line": 9,
+          "column": 27
+        },
+        {
+          "title": "E9",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 7490,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option', { name: 'Humber 01', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <c2-list-item selected value=\"0\" role=\"option\" data-index=\"0\" label=\"Humber 01\" id=\"c2-autocomplete-listbox-1-option-0\">…</c2-list-item>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-month-picker value=\"2026-12\"></c2-month-picker> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    2 × element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    7 × element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not visible\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option', { name: 'Humber 01', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <c2-list-item selected value=\"0\" role=\"option\" data-index=\"0\" label=\"Humber 01\" id=\"c2-autocomplete-listbox-1-option-0\">…</c2-list-item>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-month-picker value=\"2026-12\"></c2-month-picker> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    2 × element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    7 × element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not visible\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at fill (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:6:898)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E9.spec.js:3:191\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js",
+                      "column": 898,
+                      "line": 6
+                    },
+                    "snippet": "  4 | export function desk(p,i,id){\n  5 |  p.setDefaultTimeout(4500)\n> 6 |  let go=x=>p.goto('/'+x),field=(r,name)=>p.getByRole(r,{name,exact:true}).first(),btn=n=>field('button',n),click=n=>btn(n).click(),link=n=>field('link',n).click(),txt=n=>field('textbox',n),q=p.getByRole('searchbox'),title='Seal '+crypto.randomUUID().slice(0,10),wait=(n=350)=>p.waitForTimeout(n),photo=async n=>{await wait(150);console.log(n,await renderedComponents(p),await auditHints(p),await auditOverflow(p));await snap(p,i,id,n)},login=async(user='noor')=>{await go('login');await txt('Email').fill(user+'@foil.test');await txt('Password').fill(passwordFor(user==='jo'?'lead':'operator'));await click('Show password');await p.locator('c2-password-field').getByRole('button').first().click();await click('Sign in');await btn('Menu').waitFor();await wait()},fill=async(n=800)=>{await txt('Title').fill(title);await field('combobox','Press').fill('Humber 01');await field('option','Humber 01').click();await p.getByRole('gridcell',{name:/^January/}).click();await field('spinbutton','Sheets').fill(String(n));await field('spinbutton','Defects').fill('2')},create=async()=>{await click('New hold');await fill();await click('Create hold');await btn('Add box').waitFor()},tree=async(n='01')=>{await click('Press filter');let tree=p.locator('c2-tree');await txt('Search').fill('Humber '+n);await wait();await p.locator('c2-tree:visible c2-tree-item[value=\"Humber '+n+'\"]').first().click()},logout=async()=>{await go('account');await click('Sign out');await txt('Email').waitFor()}\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^\n  7 |  return {go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout}\n  8 | }\n  9 | export const run=(id,fn)=>test(id,async({page:p,request},i)=>{test.setTimeout(80000);const d=desk(p,i,id);let errors=watchErrors(p);try{await fn({...d,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests,expectNoHorizontalScroll,expectNoSeriousAxe})}finally{if(!p.isClosed())await d.photo('end').catch(()=>{})}if(id.startsWith('E'))errors.expectNone()})"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js",
+                        "column": 898,
+                        "line": 6
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('option', { name: 'Humber 01', exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <c2-list-item selected value=\"0\" role=\"option\" data-index=\"0\" label=\"Humber 01\" id=\"c2-autocomplete-listbox-1-option-0\">…</c2-list-item>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <c2-month-picker value=\"2026-12\"></c2-month-picker> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    2 × element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    7 × element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not visible\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n\n  4 | export function desk(p,i,id){\n  5 |  p.setDefaultTimeout(4500)\n> 6 |  let go=x=>p.goto('/'+x),field=(r,name)=>p.getByRole(r,{name,exact:true}).first(),btn=n=>field('button',n),click=n=>btn(n).click(),link=n=>field('link',n).click(),txt=n=>field('textbox',n),q=p.getByRole('searchbox'),title='Seal '+crypto.randomUUID().slice(0,10),wait=(n=350)=>p.waitForTimeout(n),photo=async n=>{await wait(150);console.log(n,await renderedComponents(p),await auditHints(p),await auditOverflow(p));await snap(p,i,id,n)},login=async(user='noor')=>{await go('login');await txt('Email').fill(user+'@foil.test');await txt('Password').fill(passwordFor(user==='jo'?'lead':'operator'));await click('Show password');await p.locator('c2-password-field').getByRole('button').first().click();await click('Sign in');await btn('Menu').waitFor();await wait()},fill=async(n=800)=>{await txt('Title').fill(title);await field('combobox','Press').fill('Humber 01');await field('option','Humber 01').click();await p.getByRole('gridcell',{name:/^January/}).click();await field('spinbutton','Sheets').fill(String(n));await field('spinbutton','Defects').fill('2')},create=async()=>{await click('New hold');await fill();await click('Create hold');await btn('Add box').waitFor()},tree=async(n='01')=>{await click('Press filter');let tree=p.locator('c2-tree');await txt('Search').fill('Humber '+n);await wait();await p.locator('c2-tree:visible c2-tree-item[value=\"Humber '+n+'\"]').first().click()},logout=async()=>{await go('account');await click('Sign out');await txt('Email').waitFor()}\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^\n  7 |  return {go,field,btn,click,link,txt,q,title,wait,photo,login,fill,create,tree,logout}\n  8 | }\n  9 | export const run=(id,fn)=>test(id,async({page:p,request},i)=>{test.setTimeout(80000);const d=desk(p,i,id);let errors=watchErrors(p);try{await fn({...d,p,i,request,expect,snap,errors,outOfOrder,holdResponses,delayResponses,failResponses,countRequests,expectNoHorizontalScroll,expectNoSeriousAxe})}finally{if(!p.isClosed())await d.photo('end').catch(()=>{})}if(id.startsWith('E'))errors.expectNone()})\n    at fill (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:6:898)\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/E9.spec.js:3:191\n    at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:137"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "empty [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,        \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,   \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,     \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,      \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,    \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,        \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,   \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-list-item'\u001b[39m,     \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,       \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,    \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,     \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,      \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,    \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,       \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,     \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:08:11.891Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results/E9-E9-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/test-results/E9-E9-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js",
+                    "column": 898,
+                    "line": 6
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-12727431da3a05075aea",
+          "file": "desk.js",
+          "line": 9,
+          "column": 27
+        }
+      ]
+    },
+    {
+      "title": "S1.spec.js",
+      "file": "S1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 11635,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "proof [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.row.between > div.row > c2-copy-button > span.c2-copy-button-status'\u001b[39m,\n    text: \u001b[32m'Copied'\u001b[39m,\n    px: \u001b[33m47\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "audit [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,\n  \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Trace · Foil'\u001b[39m,\n    px: \u001b[33m74\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,\n  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-skeleton'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,\n  \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,\n  \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:07:59.277Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-d971e63f0372868bda37",
+          "file": "desk.js",
+          "line": 9,
+          "column": 27
+        },
+        {
+          "title": "S1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8094,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "proof [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-copy-button'\u001b[39m,\n  \u001b[32m'c2-document-checklist'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-image-annotator'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'div.row.between > div.row > c2-copy-button > span.c2-copy-button-status'\u001b[39m,\n    text: \u001b[32m'Copied'\u001b[39m,\n    px: \u001b[33m47\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "audit [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-format-date'\u001b[39m,   \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-log-viewer'\u001b[39m,    \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-native-select'\u001b[39m, \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-relative-time'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-switch'\u001b[39m,        \u001b[32m'c2-timeline'\u001b[39m,\n  \u001b[32m'c2-timeline-item'\u001b[39m, \u001b[32m'c2-tooltip'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Trace · Foil'\u001b[39m,\n    px: \u001b[33m74\u001b[39m\n  }\n]\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,     \u001b[32m'c2-autocomplete'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,        \u001b[32m'c2-badge'\u001b[39m,\n  \u001b[32m'c2-bubble-chart'\u001b[39m,  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-format-number'\u001b[39m, \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,   \u001b[32m'c2-key-value-editor'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,   \u001b[32m'c2-list'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,          \u001b[32m'c2-month-picker'\u001b[39m,\n  \u001b[32m'c2-number-input'\u001b[39m,  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,   \u001b[32m'c2-pagination'\u001b[39m,\n  \u001b[32m'c2-search-field'\u001b[39m,  \u001b[32m'c2-separator'\u001b[39m,\n  \u001b[32m'c2-sheet'\u001b[39m,         \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-table'\u001b[39m,         \u001b[32m'c2-text-field'\u001b[39m,\n  \u001b[32m'c2-toggletip'\u001b[39m,     \u001b[32m'c2-tooltip'\u001b[39m,\n  \u001b[32m'c2-tree'\u001b[39m,          \u001b[32m'c2-tree-item'\u001b[39m,\n  \u001b[32m'c2-tree-select'\u001b[39m,   \u001b[32m'c2-truncate'\u001b[39m\n] [] [\n  {\n    issue: \u001b[32m'text-clipped-without-ellipsis'\u001b[39m,\n    element: \u001b[32m'html > body > div > div#svelte-announcer'\u001b[39m,\n    text: \u001b[32m'Holds · Foil'\u001b[39m,\n    px: \u001b[33m75\u001b[39m\n  }\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:08:12.321Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-77c1b46244ef881b93d5",
+          "file": "desk.js",
+          "line": 9,
+          "column": 27
+        }
+      ]
+    },
+    {
+      "title": "S3.spec.js",
+      "file": "S3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5275,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "bad [\n  \u001b[32m'c2-banner'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-password-field'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "denied [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu'\u001b[39m,\n  \u001b[32m'c2-navigation-menu-item'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:08:06.121Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-636e3d3bd03d3d529c79",
+          "file": "desk.js",
+          "line": 9,
+          "column": 27
+        },
+        {
+          "title": "S3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 80000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4621,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "bad [\n  \u001b[32m'c2-banner'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-form'\u001b[39m,\n  \u001b[32m'c2-password-field'\u001b[39m,\n  \u001b[32m'c2-text-field'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "denied [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    },
+                    {
+                      "text": "end [\n  \u001b[32m'c2-app-shell'\u001b[39m,\n  \u001b[32m'c2-avatar'\u001b[39m,\n  \u001b[32m'c2-button'\u001b[39m,\n  \u001b[32m'c2-header'\u001b[39m,\n  \u001b[32m'c2-icon-button'\u001b[39m,\n  \u001b[32m'c2-link-button'\u001b[39m,\n  \u001b[32m'c2-menu'\u001b[39m,\n  \u001b[32m'c2-overlay'\u001b[39m,\n  \u001b[32m'c2-page-header'\u001b[39m,\n  \u001b[32m'c2-side-nav'\u001b[39m,\n  \u001b[32m'c2-status-panel'\u001b[39m,\n  \u001b[32m'c2-tooltip'\u001b[39m\n] [] []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T06:08:17.541Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-0b694401523596446b99",
+          "file": "desk.js",
+          "line": 9,
+          "column": 27
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T06:07:58.373Z",
+    "duration": 24116.147999999997,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,14 @@
+
+> test
+> playwright test --project=desktop isolated.spec
+
+
+Running 3 tests using 1 worker
+
+(node:90718) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/isolated.spec.js:4:1 › Pinned sheet in isolation (23.0s)
+  ✓  2 [desktop] › tests/isolated.spec.js:22:1 › Pinned selector and table without API or app (17.7s)
+  ✓  3 [desktop] › tests/isolated.spec.js:40:1 › Switch between account and holds without a cold reload (9.9s)
+
+  3 passed (51.7s)

@@ -1,0 +1,109 @@
+
+> test
+> playwright test E3.spec
+
+
+Running 2 tests using 2 workers
+
+(node:61998) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61997) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+end [
+  'c2-app-shell',   'c2-avatar',
+  'c2-button',      'c2-card',
+  'c2-copy-button', 'c2-header',
+  'c2-icon-button', 'c2-link-button',
+  'c2-menu',        'c2-overlay',
+  'c2-page-header', 'c2-separator',
+  'c2-side-nav',    'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-card',
+  'c2-copy-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] []
+  ✘  1 [mobile-375] › tests/desk.js:9:27 › E3 (2.8s)
+  ✘  2 [desktop] › tests/desk.js:9:27 › E3 (2.9s)
+
+
+  1) [desktop] › tests/desk.js:9:27 › E3 ───────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E3-E3-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E3-E3-desktop/error-context.md
+
+  2) [mobile-375] › tests/desk.js:9:27 › E3 ────────────────────────────────────────────────────────
+
+    Error: console errors or unhandled exceptions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at chaos.js:82
+
+      80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })
+      81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })
+    > 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }
+         |                                                                                               ^
+      83 | }
+      84 |
+      85 | // Ends the session in the browser, as if it expired or was revoked.
+        at Object.expectNone (/workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/chaos.js:82:95)
+        at /workspace/web-component-demo-apps/apps/foil-v1-codex-docs-20261217053706-c68257/acceptance/tests/desk.js:9:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/E3-E3-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/E3-E3-mobile-375/error-context.md
+
+  2 failed
+    [desktop] › tests/desk.js:9:27 › E3 ────────────────────────────────────────────────────────────
+    [mobile-375] › tests/desk.js:9:27 › E3 ─────────────────────────────────────────────────────────

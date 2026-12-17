@@ -1,0 +1,681 @@
+
+> c2n-trial-foil-v1-codex-docs-20261217053706-c68257@0.1.0 build
+> npm --prefix web run build && node -e "const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('web/.svelte-kit/output/client','dist',{recursive:true})"
+
+
+> web@0.0.1 build
+> vite build
+
+vite v8.4.4 building ssr environment for production...
+transforming...
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:291:8 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+289:     <c2-form use:events={{ 'valid-submit': login }}>
+290:       <div class="stack">
+291:         <label>
+                    ^
+292:           Email<c2-text-field
+293:             type="email"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:301:8 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+299:           ></c2-text-field>
+300:         </label>
+301:         <label>
+                    ^
+302:           Password<c2-password-field
+303:             aria-label="Password"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:309:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+307:           ></c2-password-field>
+308:         </label>
+309:         <c2-button variant="primary" type="submit" disabled={working} onclick={login}>Sign in</c2-button>
+                                                                                                              ^
+310:       </div>
+311:     </c2-form>
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:309:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+307:           ></c2-password-field>
+308:         </label>
+309:         <c2-button variant="primary" type="submit" disabled={working} onclick={login}>Sign in</c2-button>
+                                                                                                              ^
+310:       </div>
+311:     </c2-form>
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:318:8 Visible, non-interactive element `<c2-link-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+316:       <div class="brand">Foil</div>
+317:       {#each Object.entries(routes) as [key, title]}
+318:         <c2-link-button href={'/' + key} onclick={() => side.toggle(false)}>{title}</c2-link-button>
+                                                                                                         ^
+319:       {/each}
+320:       {#if menuUsed && screen === 'holds'}
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:318:8 `<c2-link-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+316:       <div class="brand">Foil</div>
+317:       {#each Object.entries(routes) as [key, title]}
+318:         <c2-link-button href={'/' + key} onclick={() => side.toggle(false)}>{title}</c2-link-button>
+                                                                                                         ^
+319:       {/each}
+320:       {#if menuUsed && screen === 'holds'}
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:322:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+320:       {#if menuUsed && screen === 'holds'}
+321:         <c2-separator></c2-separator>
+322:         <c2-button
+                       ^
+323:           onclick={() => {
+324:             side.toggle(false)
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:322:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+320:       {#if menuUsed && screen === 'holds'}
+321:         <c2-separator></c2-separator>
+322:         <c2-button
+                       ^
+323:           onclick={() => {
+324:             side.toggle(false)
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:349:8 Visible, non-interactive element `<c2-icon-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+347:       <c2-header slot="header">
+348:         <div class="brand" slot="brand">Foil</div>
+349:         <c2-icon-button
+                            ^
+350:           slot="actions"
+351:           aria-label="Menu"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:349:8 `<c2-icon-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+347:       <c2-header slot="header">
+348:         <div class="brand" slot="brand">Foil</div>
+349:         <c2-icon-button
+                            ^
+350:           slot="actions"
+351:           aria-label="Menu"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:373:63 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+371:         <c2-page-header>
+372:           <h1>{routes[screen] || 'Press desk'}</h1>
+373:           {#if user?.role === 'operator' && screen === 'holds'}<c2-button
+                             ^
+374:               slot="actions"
+375:               id="new"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:373:63 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+371:         <c2-page-header>
+372:           <h1>{routes[screen] || 'Press desk'}</h1>
+373:           {#if user?.role === 'operator' && screen === 'holds'}<c2-button
+                             ^
+374:               slot="actions"
+375:               id="new"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:390:70 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+388:           >
+389:             <div class="row" slot="actions">
+390:               <c2-link-button href="/holds">All holds</c2-link-button><c2-button onclick={() => load()}>
+                               ^
+391:                 Retry
+392:               </c2-button>
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:390:70 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+388:           >
+389:             <div class="row" slot="actions">
+390:               <c2-link-button href="/holds">All holds</c2-link-button><c2-button onclick={() => load()}>
+                               ^
+391:                 Retry
+392:               </c2-button>
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:419:16 Visible, non-interactive element `<c2-icon-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+417:                   onchange={(e) => filter(q, e.target.value[0] || '')}
+418:                 ></c2-tree-select>
+419:                 <c2-icon-button
+                                    ^
+420:                   id="refresh"
+421:                   aria-label="Refresh holds"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:419:16 `<c2-icon-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+417:                   onchange={(e) => filter(q, e.target.value[0] || '')}
+418:                 ></c2-tree-select>
+419:                 <c2-icon-button
+                                    ^
+420:                   id="refresh"
+421:                   aria-label="Refresh holds"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:484:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+482:                   description="Record a print issue or clear your filters."
+483:                 >
+484:                   <c2-button slot="actions" onclick={() => (q || press ? filter('', '') : start())}>
+                                   ^
+485:                     {q || press ? 'Clear filters' : 'Create first hold'}
+486:                   </c2-button>
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:484:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+482:                   description="Record a print issue or clear your filters."
+483:                 >
+484:                   <c2-button slot="actions" onclick={() => (q || press ? filter('', '') : start())}>
+                                   ^
+485:                     {q || press ? 'Clear filters' : 'Create first hold'}
+486:                   </c2-button>
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:504:20 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+502:                   <div class="stack">
+503:                     {#if draftError}<c2-banner message={draftError} variant="danger"></c2-banner>{/if}
+504:                     <label>
+                                ^
+505:                       Title<c2-text-field
+506:                         aria-label="Title"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:513:20 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+511:                       ></c2-text-field>
+512:                     </label>
+513:                     <label>
+                                ^
+514:                       Press<c2-autocomplete
+515:                         aria-label="Press"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:539:20 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+537:                       oninput={(e) => (draft.sheets = e.target.value)}
+538:                     ></c2-number-input>
+539:                     <label>
+                                ^
+540:                       Defects<c2-number-input
+541:                         aria-label="Defects"
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:557:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+555:                   </div>
+556:                 {/key}
+557:                 <c2-button slot="footer" variant="primary" disabled={working} onclick={create}>
+                                 ^
+558:                   Create hold
+559:                 </c2-button>
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:557:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+555:                   </div>
+556:                 {/key}
+557:                 <c2-button slot="footer" variant="primary" disabled={working} onclick={create}>
+                                 ^
+558:                   Create hold
+559:                 </c2-button>
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:587:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+585:                     <small>This session expires eight hours after sign-in.</small>
+586:                   </div>
+587:                   <c2-button onclick={logout}>Sign out</c2-button>
+                                                                       ^
+588:                 </div>
+589:               </c2-card>
+6:19:45 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:587:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+585:                     <small>This session expires eight hours after sign-in.</small>
+586:                   </div>
+587:                   <c2-button onclick={logout}>Sign out</c2-button>
+                                                                       ^
+588:                 </div>
+589:               </c2-card>
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:53:10 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+51:               (marks = marks.map((m) => (m.id === mark.id ? { ...m, label: e.target.value } : m)))}
+52:           ></c2-text-field>
+53:           <c2-button onclick={() => (marks = marks.filter((m) => m.id !== mark.id))}>Remove</c2-button>
+                                                                                                           ^
+54:         {:else}{mark.label || mark.type}{/if}
+55:       </div>
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:53:10 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+51:               (marks = marks.map((m) => (m.id === mark.id ? { ...m, label: e.target.value } : m)))}
+52:           ></c2-text-field>
+53:           <c2-button onclick={() => (marks = marks.filter((m) => m.id !== mark.id))}>Remove</c2-button>
+                                                                                                           ^
+54:         {:else}{mark.label || mark.type}{/if}
+55:       </div>
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:60:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+58:       <p class="muted">Draw on the proof or add a box, then label the defect.</p>
+59:       <div class="row between">
+60:         <c2-button
+                      ^
+61:           onclick={() =>
+62:             (marks = [
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:60:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+58:       <p class="muted">Draw on the proof or add a box, then label the defect.</p>
+59:       <div class="row between">
+60:         <c2-button
+                      ^
+61:           onclick={() =>
+62:             (marks = [
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:78:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+76:           Add box
+77:         </c2-button>
+78:         <c2-button
+                      ^
+79:           variant="primary"
+80:           disabled={working}
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:78:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+76:           Add box
+77:         </c2-button>
+78:         <c2-button
+                      ^
+79:           variant="primary"
+80:           disabled={working}
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:106:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+104:     {#if user.role === 'lead' && h.state === 'Open'}
+105:       <div class="row">
+106:         <c2-button variant="primary" onclick={() => decide('Released')}>Release batch</c2-button><c2-button
+                                                                                                      ^
+107:           onclick={() => dialog.show()}
+108:         >
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:106:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+104:     {#if user.role === 'lead' && h.state === 'Open'}
+105:       <div class="row">
+106:         <c2-button variant="primary" onclick={() => decide('Released')}>Release batch</c2-button><c2-button
+                                                                                                      ^
+107:           onclick={() => dialog.show()}
+108:         >
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:106:97 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+104:     {#if user.role === 'lead' && h.state === 'Open'}
+105:       <div class="row">
+106:         <c2-button variant="primary" onclick={() => decide('Released')}>Release batch</c2-button><c2-button
+                         ^
+107:           onclick={() => dialog.show()}
+108:         >
+6:19:45 AM [vite-plugin-svelte] src/lib/Proof.svelte:106:97 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+104:     {#if user.role === 'lead' && h.state === 'Open'}
+105:       <div class="row">
+106:         <c2-button variant="primary" onclick={() => decide('Released')}>Release batch</c2-button><c2-button
+                         ^
+107:           onclick={() => dialog.show()}
+108:         >
+✓ 148 modules transformed.
+rendering chunks...
+computing gzip size...
+.svelte-kit/output/server/.vite/manifest.json                           3.64 kB │ gzip:  0.64 kB
+.svelte-kit/output/server/_app/immutable/assets/_layout.DCSYd1Pl.css  356.16 kB │ gzip: 29.61 kB
+.svelte-kit/output/server/entries/pages/_layout.js                      0.09 kB │ gzip:  0.10 kB │ map:   0.17 kB
+.svelte-kit/output/server/entries/endpoints/health/_server.js           0.14 kB │ gzip:  0.14 kB │ map:   0.26 kB
+.svelte-kit/output/server/entries/pages/_layout.svelte.js               0.25 kB │ gzip:  0.20 kB │ map:   0.34 kB
+.svelte-kit/output/server/env.js                                        0.29 kB │ gzip:  0.18 kB │ map:   0.57 kB
+.svelte-kit/output/server/entries/fallbacks/error.svelte.js             0.43 kB │ gzip:  0.27 kB │ map:   0.46 kB
+.svelte-kit/output/server/chunks/press.js                               0.45 kB │ gzip:  0.31 kB │ map:   0.85 kB
+.svelte-kit/output/server/chunks/navigation.js                          0.63 kB │ gzip:  0.30 kB │ map:   1.21 kB
+.svelte-kit/output/server/entries/hooks.server.js                       0.65 kB │ gzip:  0.41 kB │ map:   1.15 kB
+.svelte-kit/output/server/chunks/state.js                               0.68 kB │ gzip:  0.28 kB │ map:   2.21 kB
+.svelte-kit/output/server/index.js                                      2.24 kB │ gzip:  0.89 kB │ map:   3.32 kB
+.svelte-kit/output/server/entries/endpoints/api/_action_/_server.js     7.07 kB │ gzip:  2.87 kB │ map:  14.46 kB
+.svelte-kit/output/server/chunks/functions.js                          20.87 kB │ gzip:  4.04 kB │ map:  35.01 kB
+.svelte-kit/output/server/entries/pages/_...screen_/_page.svelte.js    25.15 kB │ gzip:  7.16 kB │ map:  43.36 kB
+.svelte-kit/output/server/chunks/server.js                             41.82 kB │ gzip: 11.67 kB │ map: 127.11 kB
+.svelte-kit/output/server/remote-entry.js                              54.83 kB │ gzip: 11.99 kB │ map:  91.52 kB
+.svelte-kit/output/server/chunks/internal.js                           89.61 kB │ gzip: 24.68 kB │ map: 202.16 kB
+.svelte-kit/output/server/chunks/instance.js                          119.55 kB │ gzip: 32.40 kB │ map: 242.83 kB
+
+✓ built in 431ms
+Analysing routes
+Building app
+vite v8.4.4 building client environment for production...
+transforming...
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:291:8 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+289:     <c2-form use:events={{ 'valid-submit': login }}>
+290:       <div class="stack">
+291:         <label>
+                    ^
+292:           Email<c2-text-field
+293:             type="email"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:301:8 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+299:           ></c2-text-field>
+300:         </label>
+301:         <label>
+                    ^
+302:           Password<c2-password-field
+303:             aria-label="Password"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:309:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+307:           ></c2-password-field>
+308:         </label>
+309:         <c2-button variant="primary" type="submit" disabled={working} onclick={login}>Sign in</c2-button>
+                                                                                                              ^
+310:       </div>
+311:     </c2-form>
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:309:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+307:           ></c2-password-field>
+308:         </label>
+309:         <c2-button variant="primary" type="submit" disabled={working} onclick={login}>Sign in</c2-button>
+                                                                                                              ^
+310:       </div>
+311:     </c2-form>
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:318:8 Visible, non-interactive element `<c2-link-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+316:       <div class="brand">Foil</div>
+317:       {#each Object.entries(routes) as [key, title]}
+318:         <c2-link-button href={'/' + key} onclick={() => side.toggle(false)}>{title}</c2-link-button>
+                                                                                                         ^
+319:       {/each}
+320:       {#if menuUsed && screen === 'holds'}
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:318:8 `<c2-link-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+316:       <div class="brand">Foil</div>
+317:       {#each Object.entries(routes) as [key, title]}
+318:         <c2-link-button href={'/' + key} onclick={() => side.toggle(false)}>{title}</c2-link-button>
+                                                                                                         ^
+319:       {/each}
+320:       {#if menuUsed && screen === 'holds'}
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:322:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+320:       {#if menuUsed && screen === 'holds'}
+321:         <c2-separator></c2-separator>
+322:         <c2-button
+                       ^
+323:           onclick={() => {
+324:             side.toggle(false)
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:322:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+320:       {#if menuUsed && screen === 'holds'}
+321:         <c2-separator></c2-separator>
+322:         <c2-button
+                       ^
+323:           onclick={() => {
+324:             side.toggle(false)
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:349:8 Visible, non-interactive element `<c2-icon-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+347:       <c2-header slot="header">
+348:         <div class="brand" slot="brand">Foil</div>
+349:         <c2-icon-button
+                            ^
+350:           slot="actions"
+351:           aria-label="Menu"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:349:8 `<c2-icon-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+347:       <c2-header slot="header">
+348:         <div class="brand" slot="brand">Foil</div>
+349:         <c2-icon-button
+                            ^
+350:           slot="actions"
+351:           aria-label="Menu"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:373:63 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+371:         <c2-page-header>
+372:           <h1>{routes[screen] || 'Press desk'}</h1>
+373:           {#if user?.role === 'operator' && screen === 'holds'}<c2-button
+                             ^
+374:               slot="actions"
+375:               id="new"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:373:63 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+371:         <c2-page-header>
+372:           <h1>{routes[screen] || 'Press desk'}</h1>
+373:           {#if user?.role === 'operator' && screen === 'holds'}<c2-button
+                             ^
+374:               slot="actions"
+375:               id="new"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:390:70 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+388:           >
+389:             <div class="row" slot="actions">
+390:               <c2-link-button href="/holds">All holds</c2-link-button><c2-button onclick={() => load()}>
+                               ^
+391:                 Retry
+392:               </c2-button>
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:390:70 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+388:           >
+389:             <div class="row" slot="actions">
+390:               <c2-link-button href="/holds">All holds</c2-link-button><c2-button onclick={() => load()}>
+                               ^
+391:                 Retry
+392:               </c2-button>
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:419:16 Visible, non-interactive element `<c2-icon-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+417:                   onchange={(e) => filter(q, e.target.value[0] || '')}
+418:                 ></c2-tree-select>
+419:                 <c2-icon-button
+                                    ^
+420:                   id="refresh"
+421:                   aria-label="Refresh holds"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:419:16 `<c2-icon-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+417:                   onchange={(e) => filter(q, e.target.value[0] || '')}
+418:                 ></c2-tree-select>
+419:                 <c2-icon-button
+                                    ^
+420:                   id="refresh"
+421:                   aria-label="Refresh holds"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:484:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+482:                   description="Record a print issue or clear your filters."
+483:                 >
+484:                   <c2-button slot="actions" onclick={() => (q || press ? filter('', '') : start())}>
+                                   ^
+485:                     {q || press ? 'Clear filters' : 'Create first hold'}
+486:                   </c2-button>
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:484:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+482:                   description="Record a print issue or clear your filters."
+483:                 >
+484:                   <c2-button slot="actions" onclick={() => (q || press ? filter('', '') : start())}>
+                                   ^
+485:                     {q || press ? 'Clear filters' : 'Create first hold'}
+486:                   </c2-button>
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:504:20 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+502:                   <div class="stack">
+503:                     {#if draftError}<c2-banner message={draftError} variant="danger"></c2-banner>{/if}
+504:                     <label>
+                                ^
+505:                       Title<c2-text-field
+506:                         aria-label="Title"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:513:20 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+511:                       ></c2-text-field>
+512:                     </label>
+513:                     <label>
+                                ^
+514:                       Press<c2-autocomplete
+515:                         aria-label="Press"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:539:20 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+537:                       oninput={(e) => (draft.sheets = e.target.value)}
+538:                     ></c2-number-input>
+539:                     <label>
+                                ^
+540:                       Defects<c2-number-input
+541:                         aria-label="Defects"
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:557:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+555:                   </div>
+556:                 {/key}
+557:                 <c2-button slot="footer" variant="primary" disabled={working} onclick={create}>
+                                 ^
+558:                   Create hold
+559:                 </c2-button>
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:557:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+555:                   </div>
+556:                 {/key}
+557:                 <c2-button slot="footer" variant="primary" disabled={working} onclick={create}>
+                                 ^
+558:                   Create hold
+559:                 </c2-button>
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:587:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+585:                     <small>This session expires eight hours after sign-in.</small>
+586:                   </div>
+587:                   <c2-button onclick={logout}>Sign out</c2-button>
+                                                                       ^
+588:                 </div>
+589:               </c2-card>
+6:19:46 AM [vite-plugin-svelte] src/routes/[...screen]/+page.svelte:587:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+585:                     <small>This session expires eight hours after sign-in.</small>
+586:                   </div>
+587:                   <c2-button onclick={logout}>Sign out</c2-button>
+                                                                       ^
+588:                 </div>
+589:               </c2-card>
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:53:10 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+51:               (marks = marks.map((m) => (m.id === mark.id ? { ...m, label: e.target.value } : m)))}
+52:           ></c2-text-field>
+53:           <c2-button onclick={() => (marks = marks.filter((m) => m.id !== mark.id))}>Remove</c2-button>
+                                                                                                           ^
+54:         {:else}{mark.label || mark.type}{/if}
+55:       </div>
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:53:10 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+51:               (marks = marks.map((m) => (m.id === mark.id ? { ...m, label: e.target.value } : m)))}
+52:           ></c2-text-field>
+53:           <c2-button onclick={() => (marks = marks.filter((m) => m.id !== mark.id))}>Remove</c2-button>
+                                                                                                           ^
+54:         {:else}{mark.label || mark.type}{/if}
+55:       </div>
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:60:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+58:       <p class="muted">Draw on the proof or add a box, then label the defect.</p>
+59:       <div class="row between">
+60:         <c2-button
+                      ^
+61:           onclick={() =>
+62:             (marks = [
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:60:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+58:       <p class="muted">Draw on the proof or add a box, then label the defect.</p>
+59:       <div class="row between">
+60:         <c2-button
+                      ^
+61:           onclick={() =>
+62:             (marks = [
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:78:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+76:           Add box
+77:         </c2-button>
+78:         <c2-button
+                      ^
+79:           variant="primary"
+80:           disabled={working}
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:78:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+76:           Add box
+77:         </c2-button>
+78:         <c2-button
+                      ^
+79:           variant="primary"
+80:           disabled={working}
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:106:8 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+104:     {#if user.role === 'lead' && h.state === 'Open'}
+105:       <div class="row">
+106:         <c2-button variant="primary" onclick={() => decide('Released')}>Release batch</c2-button><c2-button
+                                                                                                      ^
+107:           onclick={() => dialog.show()}
+108:         >
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:106:8 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+104:     {#if user.role === 'lead' && h.state === 'Open'}
+105:       <div class="row">
+106:         <c2-button variant="primary" onclick={() => decide('Released')}>Release batch</c2-button><c2-button
+                                                                                                      ^
+107:           onclick={() => dialog.show()}
+108:         >
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:106:97 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+104:     {#if user.role === 'lead' && h.state === 'Open'}
+105:       <div class="row">
+106:         <c2-button variant="primary" onclick={() => decide('Released')}>Release batch</c2-button><c2-button
+                         ^
+107:           onclick={() => dialog.show()}
+108:         >
+6:19:46 AM [vite-plugin-svelte] src/lib/Proof.svelte:106:97 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+104:     {#if user.role === 'lead' && h.state === 'Open'}
+105:       <div class="row">
+106:         <c2-button variant="primary" onclick={() => decide('Released')}>Release batch</c2-button><c2-button
+                         ^
+107:           onclick={() => dialog.show()}
+108:         >
+✓ 994 modules transformed.
+rendering chunks...
+computing gzip size...
+.svelte-kit/output/client/_app/version.json                           0.02 kB │ gzip:   0.04 kB
+.svelte-kit/output/client/.vite/manifest.json                        18.48 kB │ gzip:   2.67 kB
+.svelte-kit/output/client/_app/immutable/assets/0.DCSYd1Pl.css      356.16 kB │ gzip:  29.61 kB
+.svelte-kit/output/client/_app/immutable/chunks/DlEGpHvr.js           0.02 kB │ gzip:   0.04 kB
+.svelte-kit/output/client/_app/immutable/chunks/DKXtI1fR.js           0.03 kB │ gzip:   0.05 kB
+.svelte-kit/output/client/_app/immutable/nodes/2.DzyvssGv.js          0.05 kB │ gzip:   0.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/UA9-aPw4.js           0.05 kB │ gzip:   0.06 kB
+.svelte-kit/output/client/_app/immutable/chunks/D9WT9qUa.js           0.05 kB │ gzip:   0.07 kB
+.svelte-kit/output/client/_app/immutable/entry/payload.DSmR2FwN.js    0.06 kB │ gzip:   0.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/DK3Fl9T5.js           0.15 kB │ gzip:   0.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/P3Pd_6ND.js           0.22 kB │ gzip:   0.19 kB
+.svelte-kit/output/client/_app/immutable/nodes/0.w0jA7rPA.js          0.22 kB │ gzip:   0.19 kB
+.svelte-kit/output/client/_app/immutable/chunks/B3KLIx2E.js           0.34 kB │ gzip:   0.24 kB
+.svelte-kit/output/client/_app/immutable/nodes/1.Dt1WnXpw.js          0.35 kB │ gzip:   0.25 kB
+.svelte-kit/output/client/_app/immutable/chunks/s270Nr4p.js           0.48 kB │ gzip:   0.30 kB
+.svelte-kit/output/client/_app/immutable/chunks/Corn5fd4.js           0.49 kB │ gzip:   0.30 kB
+.svelte-kit/output/client/_app/immutable/entry/start.DhOfLR4d.js      0.54 kB │ gzip:   0.31 kB
+.svelte-kit/output/client/_app/immutable/chunks/DqSfx6Ko.js           0.62 kB │ gzip:   0.38 kB
+.svelte-kit/output/client/_app/immutable/chunks/B7_mZ4u2.js           0.70 kB │ gzip:   0.41 kB
+.svelte-kit/output/client/_app/immutable/chunks/C4Yx6B9D.js           0.82 kB │ gzip:   0.42 kB
+.svelte-kit/output/client/_app/immutable/chunks/BKdzn2IQ.js           0.83 kB │ gzip:   0.48 kB
+.svelte-kit/output/client/_app/immutable/chunks/DEdRH7zU.js           0.89 kB │ gzip:   0.53 kB
+.svelte-kit/output/client/_app/immutable/chunks/rPzUmNWr.js           0.91 kB │ gzip:   0.58 kB
+.svelte-kit/output/client/_app/immutable/chunks/Beqi9dRN.js           1.32 kB │ gzip:   0.65 kB
+.svelte-kit/output/client/_app/immutable/chunks/JUzDMluf.js           1.34 kB │ gzip:   0.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/BLmtjcXE.js           1.45 kB │ gzip:   0.67 kB
+.svelte-kit/output/client/_app/immutable/chunks/R788qrqa.js           1.71 kB │ gzip:   0.88 kB
+.svelte-kit/output/client/_app/immutable/entry/app.92mUEF6n.js        1.97 kB │ gzip:   0.90 kB
+.svelte-kit/output/client/_app/immutable/chunks/BafYgpQz.js           2.81 kB │ gzip:   1.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/CpZnOjRz.js           3.04 kB │ gzip:   1.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/CsHDOVRE.js           3.06 kB │ gzip:   1.24 kB
+.svelte-kit/output/client/_app/immutable/chunks/CSSdkETz.js           3.79 kB │ gzip:   1.56 kB
+.svelte-kit/output/client/_app/immutable/chunks/CpyAT3Da.js           4.19 kB │ gzip:   1.76 kB
+.svelte-kit/output/client/_app/immutable/chunks/S28dvijE.js           4.38 kB │ gzip:   1.97 kB
+.svelte-kit/output/client/_app/immutable/chunks/D2Pc4_Tg.js           4.57 kB │ gzip:   1.81 kB
+.svelte-kit/output/client/_app/immutable/chunks/QycPHN9g.js           4.64 kB │ gzip:   1.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/Diz13Nma.js           4.74 kB │ gzip:   2.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/fbjw25tb.js           5.52 kB │ gzip:   2.22 kB
+.svelte-kit/output/client/_app/immutable/chunks/DSlzvFBt.js           5.81 kB │ gzip:   2.24 kB
+.svelte-kit/output/client/_app/immutable/chunks/BYyew8Vn.js           6.32 kB │ gzip:   2.69 kB
+.svelte-kit/output/client/_app/immutable/chunks/B60YHTry.js           7.49 kB │ gzip:   2.50 kB
+.svelte-kit/output/client/_app/immutable/chunks/DAvusA36.js           7.57 kB │ gzip:   3.18 kB
+.svelte-kit/output/client/_app/immutable/chunks/BHJqvnXo.js           9.15 kB │ gzip:   2.61 kB
+.svelte-kit/output/client/_app/immutable/chunks/QvwBCL01.js          10.61 kB │ gzip:   5.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/5E_uFNhT.js          10.64 kB │ gzip:   4.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/DSZHHcPR.js          13.68 kB │ gzip:   3.60 kB
+.svelte-kit/output/client/_app/immutable/chunks/jOY5caAj.js          14.99 kB │ gzip:   5.84 kB
+.svelte-kit/output/client/_app/immutable/chunks/BPq4Zn2-.js          15.60 kB │ gzip:   4.44 kB
+.svelte-kit/output/client/_app/immutable/chunks/DzYCrHFJ.js          16.12 kB │ gzip:   5.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/UvDTHZ1H.js          16.48 kB │ gzip:   4.09 kB
+.svelte-kit/output/client/_app/immutable/chunks/q9Utsd4u.js          18.09 kB │ gzip:   7.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/BKtx-agk.js          18.28 kB │ gzip:   3.84 kB
+.svelte-kit/output/client/_app/immutable/chunks/UmOJWVWo.js          20.37 kB │ gzip:   6.66 kB
+.svelte-kit/output/client/_app/immutable/chunks/CGefDT38.js          25.78 kB │ gzip:   6.77 kB
+.svelte-kit/output/client/_app/immutable/chunks/CXJ__vR1.js          33.48 kB │ gzip:  12.92 kB
+.svelte-kit/output/client/_app/immutable/chunks/uCZqz9dX.js          35.05 kB │ gzip:   9.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bb_gCu3i.js          38.89 kB │ gzip:  14.34 kB
+.svelte-kit/output/client/_app/immutable/chunks/DZoLLthv.js          47.20 kB │ gzip:  14.27 kB
+.svelte-kit/output/client/_app/immutable/chunks/BKEZ9G6E.js          47.76 kB │ gzip:  18.54 kB
+.svelte-kit/output/client/_app/immutable/chunks/Z11ladwV.js          54.55 kB │ gzip:  12.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/CP-WMQra.js          62.13 kB │ gzip:  22.47 kB
+.svelte-kit/output/client/_app/immutable/chunks/D6iLlib6.js          84.17 kB │ gzip:  24.33 kB
+.svelte-kit/output/client/_app/immutable/chunks/BwxrLQLI.js         146.00 kB │ gzip:  47.64 kB
+.svelte-kit/output/client/_app/immutable/chunks/BM-zKsAV.js         148.04 kB │ gzip:  49.50 kB
+.svelte-kit/output/client/_app/immutable/chunks/CzdoIW-t.js         208.88 kB │ gzip:  69.54 kB
+.svelte-kit/output/client/_app/immutable/chunks/fYM_aA1p.js         237.39 kB │ gzip:  81.80 kB
+.svelte-kit/output/client/_app/immutable/chunks/CaizH5ET.js         900.25 kB │ gzip: 210.28 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 656ms
+
+Run npm run preview to preview your production build locally.
+
+> Using @sveltejs/adapter-auto
+Could not detect a supported production environment. See https://svelte.dev/docs/kit/adapters to learn how to configure your app to run on the platform of your choosing
+✔ done

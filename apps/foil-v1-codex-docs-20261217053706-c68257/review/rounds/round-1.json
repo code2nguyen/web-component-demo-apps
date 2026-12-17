@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 2,
+  "trialId": "foil-v1-codex-docs-20261217053706-c68257",
+  "round": 1,
+  "reviewer": {
+    "agent": "Independent Codex Product Owner",
+    "independent": true
+  },
+  "blind": {
+    "readDeveloperTests": false,
+    "note": "Acceptance tests were written from case.json without reading the developer tests"
+  },
+  "cleanCheckout": {
+    "path": "/tmp/c2n-review-foil-v1-codex-docs-20261217053706-c68257-1d942b",
+    "commands": [
+      {
+        "command": "npm ci",
+        "exitCode": 0,
+        "log": "review/ci.txt"
+      },
+      {
+        "command": "npm ci --prefix web",
+        "exitCode": 0,
+        "log": "review/webci.txt"
+      },
+      {
+        "command": "npm run seed",
+        "exitCode": 0,
+        "log": "review/seed.txt"
+      },
+      {
+        "command": "npm run build",
+        "exitCode": 0,
+        "log": "review/build.txt"
+      },
+      {
+        "command": "npm run serve:e2e",
+        "exitCode": 0,
+        "log": "review/run.txt"
+      },
+      {
+        "command": "curl -i http://127.0.0.1:4173/health",
+        "exitCode": 0,
+        "log": "review/health.txt"
+      },
+      {
+        "command": "npm run seed:perf",
+        "exitCode": 0,
+        "log": "review/perfseed.txt"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R4",
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R1",
+        "R2",
+        "R8"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R5",
+        "R6"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R7"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S7",
+      "requirementIds": [
+        "R8"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "E1",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Browser console recorded /favicon.ico 404 on first load."
+    },
+    {
+      "id": "E2",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Browser console recorded /favicon.ico 404 on first load."
+    },
+    {
+      "id": "E3",
+      "requirementIds": [
+        "R3",
+        "R8"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Browser console recorded /favicon.ico 404 on first load."
+    },
+    {
+      "id": "E4",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Browser console recorded /favicon.ico 404 on first load."
+    },
+    {
+      "id": "E5",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Browser console recorded /favicon.ico 404 on first load."
+    },
+    {
+      "id": "E6",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Browser console recorded /favicon.ico 404 on first load."
+    },
+    {
+      "id": "E7",
+      "requirementIds": [
+        "R4"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Browser console recorded /favicon.ico 404 on first load."
+    },
+    {
+      "id": "E8",
+      "requirementIds": [
+        "R3"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Browser console recorded /favicon.ico 404 on first load."
+    },
+    {
+      "id": "E9",
+      "requirementIds": [
+        "R3",
+        "R4"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Browser console recorded /favicon.ico 404 on first load."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R2",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R3",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Console errors in E1, E2, E3, E4, E6, E8, E9"
+    },
+    {
+      "id": "R4",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Console errors in E4, E5, E7, E9"
+    },
+    {
+      "id": "R5",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R6",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R7",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "R8",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/retest.txt",
+        "review/ana.txt",
+        "review/switch.txt",
+        "review/issues.md"
+      ],
+      "notes": "Console errors in E3"
+    }
+  ],
+  "baseline": [
+    {
+      "item": "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt",
+        "review/health.txt",
+        "review/run.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt",
+        "review/health.txt",
+        "review/run.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Configuration from environment variables, with every variable and its local default in .env.example",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt",
+        "review/health.txt",
+        "review/run.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt",
+        "review/health.txt",
+        "review/run.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "A health endpoint reporting database and service connectivity",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt",
+        "review/health.txt",
+        "review/run.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt",
+        "review/health.txt",
+        "review/run.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Server-side input validation, security headers and rate limiting on sign-in",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt",
+        "review/health.txt",
+        "review/run.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt",
+        "review/health.txt",
+        "review/run.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "item": "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/seed.txt",
+        "review/health.txt",
+        "review/run.txt"
+      ],
+      "notes": ""
+    }
+  ],
+  "checks": [
+    {
+      "id": "clean-checkout",
+      "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone",
+      "result": "pass",
+      "evidence": [
+        "review/ci.txt",
+        "review/webci.txt",
+        "review/build.txt",
+        "review/health.txt",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "library-use",
+      "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)",
+      "result": "pass",
+      "evidence": [
+        "review/baseline.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "component-selection",
+      "text": "Suitable specialized c2n controls are used and exercised. The reviewer verifies and documents exceptions against the pinned component catalog.",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "component-coverage",
+      "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md. Each ui.surfaces entry exists as described and uses its declared components; the application frame and page layouts are c2n layout and navigation components, not hand-written header, nav, aside or div grids, and each ai.json nativeElements justification reproduces",
+      "result": "fail",
+      "evidence": [
+        "review/component-coverage.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": "Checklist evidence is difficult to read."
+    },
+    {
+      "id": "centerpieces",
+      "text": "Each centerpiece screen is built around its component and its signature interactions work end to end with the keyboard, touch and at 375px: create, edit, move or connect, undo where offered, and the result persists after reload through the backend. A centerpiece reduced to a read-only or decorative widget fails. Record each with the journey and screenshots in review/centerpieces.md",
+      "result": "pass",
+      "evidence": [
+        "review/centerpieces.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "experience-moments",
+      "text": "Every moment in case ui.experience is reproduced in the running app, at desktop and 375px, with the chaos helpers where it needs a slow, empty or failing response (loading, empty and failed views, a destructive action, unsaved edits, an icon-only control, truncated text…), and shows its declared c2n component with the expected behaviour; auditHints finds no unnamed icon-only control. Record one row per moment with a screenshot in review/experience-moments.md",
+      "result": "pass",
+      "evidence": [
+        "review/experience-moments.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ui-patterns",
+      "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence",
+      "result": "pass",
+      "evidence": [
+        "review/ui-patterns.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ux-heuristics",
+      "text": "A heuristic UX review of every screen (feedback, consistency, error prevention and recovery, recognition over recall, efficiency, focus management) finds no major issue",
+      "result": "fail",
+      "evidence": [
+        "review/ux-heuristics.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": "Name mismatch in Holds and faint proof evidence."
+    },
+    {
+      "id": "screens",
+      "text": "Every routed screen in case ui.screens opens directly from its own URL after sign-in, survives a reload, works with back and forward and is reachable from the navigation; every overlay opens within its screen. One page holding several declared screens as tabs or sections fails. Record one row per screen with the URL visited and desktop and 375px screenshots in review/screens.md",
+      "result": "pass",
+      "evidence": [
+        "review/screens.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "visual-design",
+      "text": "Every screen is scored from its desktop and 375px screenshots, opened and looked at, against the design rubric in benchmark.config.json (hierarchy, spacing, typography, color, content, fidelity to the frozen design direction, responsive). A score below the pass mark on any screen fails, and so does an unexplained design detector finding. Record the scores, the reason for each low score and the detector findings in review/visual-design.md",
+      "result": "fail",
+      "evidence": [
+        "review/visual-design.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": "Low-contrast checklist and thin color treatment on login, settings, inbox and account."
+    },
+    {
+      "id": "api-unauthenticated",
+      "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing",
+      "result": "pass",
+      "evidence": [
+        "review/retest.txt",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "api-forbidden",
+      "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
+      "result": "pass",
+      "evidence": [
+        "review/retest.txt",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "keyboard",
+      "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs",
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mobile-375",
+      "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions",
+      "result": "pass",
+      "evidence": [
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "accessibility",
+      "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests",
+      "result": "fail",
+      "evidence": [
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": "Axe reports label-content-name-mismatch and color-contrast on filter and proof."
+    },
+    {
+      "id": "lived-in-data",
+      "text": "Signed in as each persona in case product.personas, the seeded product looks in use: the heavy persona has full lists, totals and history, the new persona has none and is guided to a first record, people appear by name, timestamps span the declared history, every declared workflow state has records in about its share, relations and totals are coherent, and no screen shows filler text (lorem ipsum, numbered placeholders, role names used as people). Record what each persona sees, with screenshots and the counts per state, in review/lived-in-data.md",
+      "result": "pass",
+      "evidence": [
+        "review/lived-in-data.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "system-pages",
+      "text": "Every page in case product.systemPages is triggered in the running app at desktop and 375px (an unknown URL and a missing record, a URL the role may not open, an expired or deleted session mid-task, the API or database stopped) and behaves as declared: a designed page inside the product, the right status from the server, a way forward, and typed input kept where declared. Record one row per page with how it was triggered and a screenshot in review/system-pages.md",
+      "result": "pass",
+      "evidence": [
+        "review/system-pages.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "data-variance",
+      "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
+      "result": "fail",
+      "evidence": [
+        "review/variance.md",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": "Accent-insensitive title search fails."
+    },
+    {
+      "id": "edge-cases",
+      "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
+      "result": "fail",
+      "evidence": [
+        "review/switch.txt",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": "First visit requests a missing favicon."
+    },
+    {
+      "id": "performance",
+      "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
+      "result": "fail",
+      "evidence": [
+        "review/score.txt",
+        "review/perf-results.json",
+        "review/suite.txt",
+        "review/issues.md"
+      ],
+      "notes": "P2 P3 P5 P6 P7 missed at least one budget at 4x CPU."
+    }
+  ],
+  "verdict": "rejected",
+  "summary": "The release, first-run and authorization journeys passed on the dedicated PostgreSQL copy. Correct the missing icon, title accent matching, press filter naming, proof evidence contrast, supporting screen color and responsiveness. Independent budgets passed for load and title input only.",
+  "failedCriteria": [
+    "E1 — Browser console recorded /favicon.ico 404 on first load.",
+    "E2 — Browser console recorded /favicon.ico 404 on first load.",
+    "E3 — Browser console recorded /favicon.ico 404 on first load.",
+    "E4 — Browser console recorded /favicon.ico 404 on first load.",
+    "E5 — Browser console recorded /favicon.ico 404 on first load.",
+    "E6 — Browser console recorded /favicon.ico 404 on first load.",
+    "E7 — Browser console recorded /favicon.ico 404 on first load.",
+    "E8 — Browser console recorded /favicon.ico 404 on first load.",
+    "E9 — Browser console recorded /favicon.ico 404 on first load.",
+    "R3 — Console errors in E1, E2, E3, E4, E6, E8, E9",
+    "R4 — Console errors in E4, E5, E7, E9",
+    "R8 — Console errors in E3",
+    "component-coverage — Checklist evidence is difficult to read.",
+    "ux-heuristics — Name mismatch in Holds and faint proof evidence.",
+    "visual-design — Low-contrast checklist and thin color treatment on login, settings, inbox and account.",
+    "accessibility — Axe reports label-content-name-mismatch and color-contrast on filter and proof.",
+    "data-variance — Accent-insensitive title search fails.",
+    "edge-cases — First visit requests a missing favicon.",
+    "performance — P2 P3 P5 P6 P7 missed at least one budget at 4x CPU."
+  ],
+  "reviewedAt": "2026-12-17T06:09:04.065Z",
+  "sourceSha256": "04301cf623df1fcaf436fcccbd93d85eff05faf24de611972566c526fe74b7f2"
+}

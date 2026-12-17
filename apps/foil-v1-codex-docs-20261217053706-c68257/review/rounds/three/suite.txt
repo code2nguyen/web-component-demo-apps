@@ -1,0 +1,2488 @@
+
+> test
+> playwright test --grep-invert Independent holds performance|Pinned |Switch between
+
+
+Running 42 tests using 3 workers
+
+(node:120196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:120195) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:120194) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+login [ 'c2-button', 'c2-form', 'c2-password-field', 'c2-text-field' ] [] []
+http://127.0.0.1:4173/unknown 404
+unknown [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+http://127.0.0.1:4173/proof?id=999999 200
+http://127.0.0.1:4173/api/detail?id=999999 404
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+http://127.0.0.1:4173/holds 200
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+http://127.0.0.1:4173/api/holds? 503
+  ✓   1 [desktop] › tests/desk.js:9:27 › E1 (5.0s)
+unavailable [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+http://127.0.0.1:4173/account 200
+http://127.0.0.1:4173/api/me 401
+expired [
+  'c2-banner',
+  'c2-button',
+  'c2-form',
+  'c2-password-field',
+  'c2-text-field'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Sign in · Foil',
+    px: 82
+  }
+]
+http://127.0.0.1:4173/login 200
+holds [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+http://127.0.0.1:4173/proof?id=1 200
+churn [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-skeleton',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+http://127.0.0.1:4173/api/detail?id=1 403
+denied [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+  ✓   2 [desktop] › tests/desk.js:9:27 › system (7.8s)
+<c2-tree id="tree" aria-label="All presses · Press filter" selection="single" selection-propagation="both" expand-on-click="" value="">
+          <!--?lit$909316668$-->
+        </c2-tree>
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+tree [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+  ✓   4 [desktop] › tests/desk.js:9:27 › E2 (5.0s)
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-card',
+  'c2-copy-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-status-light',
+  'c2-tooltip'
+] [] []
+drawer [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+  ✓   5 [desktop] › tests/desk.js:9:27 › E3 (2.4s)
+end [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓   6 [desktop] › tests/desk.js:9:27 › E4 (2.3s)
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✓   7 [desktop] › tests/desk.js:9:27 › E5 (3.1s)
+loading [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-skeleton',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+trace [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-format-date',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-log-viewer',
+  'c2-menu',
+  'c2-native-select',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-timeline',
+  'c2-timeline-item',
+  'c2-tooltip'
+] [] []
+  ✓   8 [desktop] › tests/desk.js:9:27 › E6 (3.0s)
+failed [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-banner',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-list-item',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✓   9 [desktop] › tests/desk.js:9:27 › E7 (3.3s)
+inbox [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '100 unread',
+    px: 70
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  10 [desktop] › tests/desk.js:9:27 › E8 (3.5s)
+empty [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✓  11 [desktop] › tests/desk.js:9:27 › E9 (3.3s)
+visible [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+chart points 10
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-bubble-chart',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  12 [desktop] › tests/desk.js:9:27 › exposure (2.8s)
+settings [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-confirm-dialog',
+  'c2-fieldset',
+  'c2-form',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-modal',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-save-bar',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-tooltip'
+] [] []
+Search cafe 16
+plain [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  14 [desktop] › tests/S0-example.spec.js:8:3 › S0 example — replace me › anonymous visitor is sent to sign-in and the health endpoint answers (1.2s)
+- main:
+  - banner:
+    - heading "Settings" [level=1]
+  - text: Display · Noor Park
+  - group "Holds overview":
+    - text: Holds overview Personal display options
+    - switch "Show run exposure chart"
+    - text: Show run exposure chart
+  - heading "Table only" [level=2]
+  - paragraph: Hide the chart to keep the focus on print runs and decisions.
+  - status: Unsaved changes
+  - text: Unsaved changes
+  - button "Discard"
+  - button "Save"
+Search café 16
+- main:
+  - banner:
+    - heading "Settings" [level=1]
+  - text: Display · Noor Park
+  - group "Holds overview":
+    - text: Holds overview Personal display options
+    - switch "Show run exposure chart"
+    - text: Show run exposure chart
+  - heading "Table only" [level=2]
+  - paragraph: Hide the chart to keep the focus on print runs and decisions.
+  - status: Unsaved changes
+  - text: Unsaved changes
+  - button "Discard"
+  - button "Save"
+accent [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+discard [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-confirm-dialog',
+  'c2-fieldset',
+  'c2-form',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-modal',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-save-bar',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.workspace > div.panel.narrow > c2-save-bar > span.announcer',
+    text: 'Unsaved changes',
+    px: 119
+  }
+]
+copy [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-card',
+  'c2-copy-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-status-light',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.stack > div.row > c2-copy-button > span.c2-copy-button-status',
+    text: 'Copied',
+    px: 47
+  }
+]
+menu [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+account [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-card',
+  'c2-copy-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-status-light',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] []
+  ✓  13 [desktop] › tests/desk.js:9:27 › search (4.9s)
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-text-field',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.row.between > div.row > c2-copy-button > span.c2-copy-button-status',
+    text: 'Copied',
+    px: 47
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-card',
+  'c2-copy-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-separator',
+  'c2-side-nav',
+  'c2-status-light',
+  'c2-tooltip'
+] [] []
+  ✓   3 [desktop] › tests/desk.js:9:27 › screens (25.8s)
+empty [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+bad [
+  'c2-banner',
+  'c2-button',
+  'c2-form',
+  'c2-password-field',
+  'c2-text-field'
+] [] []
+audit [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-format-date',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-log-viewer',
+  'c2-menu',
+  'c2-native-select',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-timeline',
+  'c2-timeline-item',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Trace · Foil',
+    px: 74
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select'
+] [] []
+  ✓  16 [desktop] › tests/desk.js:9:27 › S2 (3.0s)
+hint [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+denied [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  15 [desktop] › tests/desk.js:9:27 › S1 (8.3s)
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+  ✓  17 [desktop] › tests/desk.js:9:27 › S3 (5.1s)
+filtered [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-table',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+help [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+invalid [
+  'c2-app-shell',
+  'c2-autocomplete',
+  'c2-avatar',
+  'c2-badge',
+  'c2-banner',
+  'c2-button',
+  'c2-format-number',
+  'c2-header',
+  'c2-icon-button',
+  'c2-key-value-editor',
+  'c2-link-button',
+  'c2-list',
+  'c2-menu',
+  'c2-month-picker',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-number-input',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-pagination',
+  'c2-search-field',
+  'c2-sheet',
+  'c2-side-nav',
+  'c2-table',
+  'c2-text-field',
+  'c2-toggletip',
+  'c2-tooltip',
+  'c2-tree',
+  'c2-tree-item',
+  'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+search [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-format-date',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-log-viewer',
+  'c2-menu',
+  'c2-native-select',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-timeline',
+  'c2-timeline-item',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Trace · Foil',
+    px: 74
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✓  18 [desktop] › tests/desk.js:9:27 › S4 (6.5s)
+undo [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-toast',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '98 unread',
+    px: 62
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-format-date',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-log-viewer',
+  'c2-menu',
+  'c2-native-select',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-search-field',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-timeline',
+  'c2-timeline-item',
+  'c2-tooltip'
+] [] []
+  ✓  19 [desktop] › tests/desk.js:9:27 › S5 (4.7s)
+(node:122266) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+edits [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-confirm-dialog',
+  'c2-fieldset',
+  'c2-form',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-modal',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-save-bar',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.workspace > div.panel.narrow > c2-save-bar > span.announcer',
+    text: 'Unsaved changes',
+    px: 119
+  }
+]
+login [ 'c2-button', 'c2-form', 'c2-password-field', 'c2-text-field' ] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-confirm-dialog',
+  'c2-fieldset',
+  'c2-form',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-modal',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-save-bar',
+  'c2-side-nav',
+  'c2-switch',
+  'c2-toast',
+  'c2-tooltip'
+] [] []
+  ✓  21 [desktop] › tests/desk.js:9:27 › S7 (4.2s)
+(node:122506) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-navigation-menu',
+  'c2-navigation-menu-item',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '98 unread',
+    px: 62
+  }
+]
+  ✓  20 [desktop] › tests/desk.js:9:27 › S6 (9.9s)
+holds [
+  'c2-app-shell',   'c2-avatar',
+  'c2-badge',       'c2-bubble-chart',
+  'c2-button',      'c2-format-number',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-overlay',     'c2-page-header',
+  'c2-pagination',  'c2-search-field',
+  'c2-side-nav',    'c2-table',
+  'c2-tooltip',     'c2-tree',
+  'c2-tree-item',   'c2-tree-select',
+  'c2-truncate'
+] [] []
+http://127.0.0.1:4173/unknown 404
+(node:122709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+unknown [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+http://127.0.0.1:4173/proof?id=999999 200
+http://127.0.0.1:4173/api/detail?id=999999 404
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+http://127.0.0.1:4173/holds 200
+http://127.0.0.1:4173/api/holds? 503
+unavailable [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-status-panel',  'c2-table',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select',
+  'c2-truncate'
+] [] []
+http://127.0.0.1:4173/account 200
+<c2-tree id="tree" aria-label="All presses · Press filter" selection="single" selection-propagation="both" expand-on-click="" value="">
+          <!--?lit$945881746$-->
+        </c2-tree>
+tree [
+  'c2-app-shell',   'c2-avatar',
+  'c2-badge',       'c2-bubble-chart',
+  'c2-button',      'c2-format-number',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-overlay',     'c2-page-header',
+  'c2-pagination',  'c2-search-field',
+  'c2-side-nav',    'c2-table',
+  'c2-tooltip',     'c2-tree',
+  'c2-tree-item',   'c2-tree-select',
+  'c2-truncate'
+] [] []
+http://127.0.0.1:4173/api/me 401
+expired [
+  'c2-banner',
+  'c2-button',
+  'c2-form',
+  'c2-password-field',
+  'c2-text-field'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Sign in · Foil',
+    px: 82
+  }
+]
+http://127.0.0.1:4173/login 200
+drawer [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-bubble-chart',  'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-sheet',
+  'c2-side-nav',      'c2-table',
+  'c2-text-field',    'c2-toggletip',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select',
+  'c2-truncate'
+] [] []
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  24 [mobile-375] › tests/desk.js:9:27 › E1 (3.7s)
+http://127.0.0.1:4173/proof?id=1 200
+http://127.0.0.1:4173/api/detail?id=1 403
+denied [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+  ✓  23 [mobile-375] › tests/desk.js:9:27 › system (6.9s)
+churn [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-skeleton',      'c2-table',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',    'c2-avatar',
+  'c2-badge',        'c2-button',
+  'c2-card',         'c2-copy-button',
+  'c2-header',       'c2-icon-button',
+  'c2-link-button',  'c2-menu',
+  'c2-overlay',      'c2-page-header',
+  'c2-separator',    'c2-side-nav',
+  'c2-status-light', 'c2-tooltip'
+] [] []
+  ✓  26 [mobile-375] › tests/desk.js:9:27 › E3 (2.5s)
+trace [
+  'c2-app-shell',     'c2-avatar',
+  'c2-format-date',   'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-log-viewer',    'c2-menu',
+  'c2-native-select', 'c2-overlay',
+  'c2-page-header',   'c2-relative-time',
+  'c2-search-field',  'c2-side-nav',
+  'c2-switch',        'c2-timeline',
+  'c2-timeline-item', 'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  25 [mobile-375] › tests/desk.js:9:27 › E2 (5.3s)
+end [
+  'c2-app-shell',        'c2-autocomplete',
+  'c2-avatar',           'c2-badge',
+  'c2-button',           'c2-format-number',
+  'c2-header',           'c2-icon-button',
+  'c2-key-value-editor', 'c2-link-button',
+  'c2-list',             'c2-menu',
+  'c2-month-picker',     'c2-number-input',
+  'c2-overlay',          'c2-page-header',
+  'c2-pagination',       'c2-search-field',
+  'c2-sheet',            'c2-side-nav',
+  'c2-table',            'c2-text-field',
+  'c2-toggletip',        'c2-tooltip',
+  'c2-tree',             'c2-tree-item',
+  'c2-tree-select',      'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+inbox [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '99 unread',
+    px: 62
+  }
+]
+  ✓  27 [mobile-375] › tests/desk.js:9:27 › E4 (2.3s)
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✓  28 [mobile-375] › tests/desk.js:9:27 › E5 (2.4s)
+loading [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-skeleton',      'c2-table',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  29 [mobile-375] › tests/desk.js:9:27 › E6 (2.9s)
+failed [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-banner',        'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-list-item',     'c2-menu',
+  'c2-month-picker',  'c2-number-input',
+  'c2-overlay',       'c2-page-header',
+  'c2-pagination',    'c2-search-field',
+  'c2-sheet',         'c2-side-nav',
+  'c2-table',         'c2-text-field',
+  'c2-toggletip',     'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+settings [
+  'c2-app-shell',   'c2-avatar',
+  'c2-button',      'c2-confirm-dialog',
+  'c2-fieldset',    'c2-form',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-modal',       'c2-overlay',
+  'c2-page-header', 'c2-save-bar',
+  'c2-side-nav',    'c2-switch',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✓  30 [mobile-375] › tests/desk.js:9:27 › E7 (3.2s)
+- main:
+  - banner:
+    - heading "Settings" [level=1]
+  - text: Display · Noor Park
+  - group "Holds overview":
+    - text: Holds overview Personal display options
+    - switch "Show run exposure chart"
+    - text: Show run exposure chart
+  - heading "Table only" [level=2]
+  - paragraph: Hide the chart to keep the focus on print runs and decisions.
+  - status: Unsaved changes
+  - text: Unsaved changes
+  - button "Discard"
+  - button "Save"
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  31 [mobile-375] › tests/desk.js:9:27 › E8 (3.3s)
+- main:
+  - banner:
+    - heading "Settings" [level=1]
+  - text: Display · Noor Park
+  - group "Holds overview":
+    - text: Holds overview Personal display options
+    - switch "Show run exposure chart"
+    - text: Show run exposure chart
+  - heading "Table only" [level=2]
+  - paragraph: Hide the chart to keep the focus on print runs and decisions.
+  - status: Unsaved changes
+  - text: Unsaved changes
+  - button "Discard"
+  - button "Save"
+discard [
+  'c2-app-shell',   'c2-avatar',
+  'c2-button',      'c2-confirm-dialog',
+  'c2-fieldset',    'c2-form',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-modal',       'c2-overlay',
+  'c2-page-header', 'c2-save-bar',
+  'c2-side-nav',    'c2-switch',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.workspace > div.panel.narrow > c2-save-bar > span.announcer',
+    text: 'Unsaved changes',
+    px: 119
+  }
+]
+empty [
+  'c2-app-shell',    'c2-avatar',
+  'c2-button',       'c2-format-number',
+  'c2-header',       'c2-icon-button',
+  'c2-link-button',  'c2-menu',
+  'c2-overlay',      'c2-page-header',
+  'c2-search-field', 'c2-side-nav',
+  'c2-status-panel', 'c2-tooltip',
+  'c2-tree',         'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+account [
+  'c2-app-shell',    'c2-avatar',
+  'c2-badge',        'c2-button',
+  'c2-card',         'c2-copy-button',
+  'c2-header',       'c2-icon-button',
+  'c2-link-button',  'c2-menu',
+  'c2-overlay',      'c2-page-header',
+  'c2-separator',    'c2-side-nav',
+  'c2-status-light', 'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✓  32 [mobile-375] › tests/desk.js:9:27 › E9 (3.0s)
+visible [
+  'c2-app-shell',   'c2-avatar',
+  'c2-badge',       'c2-bubble-chart',
+  'c2-button',      'c2-format-number',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-overlay',     'c2-page-header',
+  'c2-pagination',  'c2-search-field',
+  'c2-side-nav',    'c2-table',
+  'c2-tooltip',     'c2-tree',
+  'c2-tree-item',   'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+chart points 10
+end [
+  'c2-app-shell',    'c2-avatar',
+  'c2-badge',        'c2-button',
+  'c2-card',         'c2-copy-button',
+  'c2-header',       'c2-icon-button',
+  'c2-link-button',  'c2-menu',
+  'c2-overlay',      'c2-page-header',
+  'c2-separator',    'c2-side-nav',
+  'c2-status-light', 'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',   'c2-avatar',
+  'c2-badge',       'c2-bubble-chart',
+  'c2-button',      'c2-format-number',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-overlay',     'c2-page-header',
+  'c2-pagination',  'c2-search-field',
+  'c2-side-nav',    'c2-table',
+  'c2-tooltip',     'c2-tree',
+  'c2-tree-item',   'c2-tree-select',
+  'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  22 [mobile-375] › tests/desk.js:9:27 › screens (24.4s)
+  ✓  33 [mobile-375] › tests/desk.js:9:27 › exposure (3.0s)
+Search cafe 16
+plain [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+Search café 16
+  ✓  35 [mobile-375] › tests/S0-example.spec.js:8:3 › S0 example — replace me › anonymous visitor is sent to sign-in and the health endpoint answers (1.6s)
+end [] [] []
+  -  37 [mobile-375] › tests/desk.js:9:27 › S2
+accent [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select',   'c2-truncate'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+copy [
+  'c2-app-shell',    'c2-avatar',
+  'c2-badge',        'c2-button',
+  'c2-card',         'c2-copy-button',
+  'c2-header',       'c2-icon-button',
+  'c2-link-button',  'c2-menu',
+  'c2-overlay',      'c2-page-header',
+  'c2-separator',    'c2-side-nav',
+  'c2-status-light', 'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.stack > div.row > c2-copy-button > span.c2-copy-button-status',
+    text: 'Copied',
+    px: 47
+  }
+]
+bad [
+  'c2-banner',
+  'c2-button',
+  'c2-form',
+  'c2-password-field',
+  'c2-text-field'
+] [] []
+proof [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-text-field',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.row.between > div.row > c2-copy-button > span.c2-copy-button-status',
+    text: 'Copied',
+    px: 47
+  }
+]
+menu [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-side-nav',      'c2-table',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select'
+] [] []
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-separator',
+  'c2-side-nav',      'c2-table',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select'
+] [] []
+  ✓  34 [mobile-375] › tests/desk.js:9:27 › search (4.9s)
+audit [
+  'c2-app-shell',     'c2-avatar',
+  'c2-format-date',   'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-log-viewer',    'c2-menu',
+  'c2-native-select', 'c2-overlay',
+  'c2-page-header',   'c2-relative-time',
+  'c2-search-field',  'c2-side-nav',
+  'c2-switch',        'c2-timeline',
+  'c2-timeline-item', 'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Trace · Foil',
+    px: 74
+  }
+]
+hint [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+denied [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-status-panel',
+  'c2-tooltip'
+] [] []
+  ✓  38 [mobile-375] › tests/desk.js:9:27 › S3 (4.8s)
+filtered [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-badge',         'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-menu',          'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-side-nav',
+  'c2-table',         'c2-tooltip',
+  'c2-tree',          'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+  ✓  36 [mobile-375] › tests/desk.js:9:27 › S1 (8.4s)
+help [
+  'c2-app-shell',        'c2-autocomplete',
+  'c2-avatar',           'c2-badge',
+  'c2-button',           'c2-format-number',
+  'c2-header',           'c2-icon-button',
+  'c2-key-value-editor', 'c2-link-button',
+  'c2-list',             'c2-menu',
+  'c2-month-picker',     'c2-number-input',
+  'c2-overlay',          'c2-page-header',
+  'c2-pagination',       'c2-search-field',
+  'c2-sheet',            'c2-side-nav',
+  'c2-table',            'c2-text-field',
+  'c2-toggletip',        'c2-tooltip',
+  'c2-tree',             'c2-tree-item',
+  'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+invalid [
+  'c2-app-shell',     'c2-autocomplete',
+  'c2-avatar',        'c2-badge',
+  'c2-banner',        'c2-button',
+  'c2-format-number', 'c2-header',
+  'c2-icon-button',   'c2-key-value-editor',
+  'c2-link-button',   'c2-list',
+  'c2-menu',          'c2-month-picker',
+  'c2-number-input',  'c2-overlay',
+  'c2-page-header',   'c2-pagination',
+  'c2-search-field',  'c2-sheet',
+  'c2-side-nav',      'c2-table',
+  'c2-text-field',    'c2-toggletip',
+  'c2-tooltip',       'c2-tree',
+  'c2-tree-item',     'c2-tree-select'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Holds · Foil',
+    px: 75
+  }
+]
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-button',
+  'c2-copy-button',
+  'c2-document-checklist',
+  'c2-header',
+  'c2-icon-button',
+  'c2-image-annotator',
+  'c2-link-button',
+  'c2-menu',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Proof · Foil',
+    px: 72
+  }
+]
+  ✓  39 [mobile-375] › tests/desk.js:9:27 › S4 (6.2s)
+search [
+  'c2-app-shell',     'c2-avatar',
+  'c2-format-date',   'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-log-viewer',    'c2-menu',
+  'c2-native-select', 'c2-overlay',
+  'c2-page-header',   'c2-relative-time',
+  'c2-search-field',  'c2-side-nav',
+  'c2-switch',        'c2-timeline',
+  'c2-timeline-item', 'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'html > body > div > div#svelte-announcer',
+    text: 'Trace · Foil',
+    px: 74
+  }
+]
+end [
+  'c2-app-shell',     'c2-avatar',
+  'c2-format-date',   'c2-header',
+  'c2-icon-button',   'c2-link-button',
+  'c2-log-viewer',    'c2-menu',
+  'c2-native-select', 'c2-overlay',
+  'c2-page-header',   'c2-relative-time',
+  'c2-search-field',  'c2-side-nav',
+  'c2-switch',        'c2-timeline',
+  'c2-timeline-item', 'c2-tooltip'
+] [] []
+  ✓  40 [mobile-375] › tests/desk.js:9:27 › S5 (4.5s)
+edits [
+  'c2-app-shell',   'c2-avatar',
+  'c2-button',      'c2-confirm-dialog',
+  'c2-fieldset',    'c2-form',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-modal',       'c2-overlay',
+  'c2-page-header', 'c2-save-bar',
+  'c2-side-nav',    'c2-switch',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.workspace > div.panel.narrow > c2-save-bar > span.announcer',
+    text: 'Unsaved changes',
+    px: 119
+  }
+]
+undo [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-toast',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '96 unread',
+    px: 62
+  }
+]
+end [
+  'c2-app-shell',   'c2-avatar',
+  'c2-button',      'c2-confirm-dialog',
+  'c2-fieldset',    'c2-form',
+  'c2-header',      'c2-icon-button',
+  'c2-link-button', 'c2-menu',
+  'c2-modal',       'c2-overlay',
+  'c2-page-header', 'c2-save-bar',
+  'c2-side-nav',    'c2-switch',
+  'c2-toast',       'c2-tooltip'
+] [] []
+  ✓  42 [mobile-375] › tests/desk.js:9:27 › S7 (3.9s)
+end [
+  'c2-app-shell',
+  'c2-avatar',
+  'c2-badge',
+  'c2-header',
+  'c2-icon-button',
+  'c2-link-button',
+  'c2-menu',
+  'c2-notification-center',
+  'c2-overlay',
+  'c2-page-header',
+  'c2-relative-time',
+  'c2-side-nav',
+  'c2-tooltip'
+] [] [
+  {
+    issue: 'text-clipped-without-ellipsis',
+    element: 'div.panel > div.header > div.heading > span.visually-hidden',
+    text: '96 unread',
+    px: 62
+  }
+]
+  ✓  41 [mobile-375] › tests/desk.js:9:27 › S6 (10.0s)
+
+  1 skipped
+  41 passed (1.4m)

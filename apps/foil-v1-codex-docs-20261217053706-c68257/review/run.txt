@@ -1,0 +1,13 @@
+
+> c2n-trial-foil-v1-codex-docs-20261217053706-c68257@0.1.0 serve:e2e
+> npm run db && node web/seed.js && npm --prefix web run preview -- --host 127.0.0.1 --port 4173 --strictPort --bypass-lock
+
+
+> c2n-trial-foil-v1-codex-docs-20261217053706-c68257@0.1.0 db
+> if [ -z "$DATABASE_URL" ]; then docker compose up -d --wait; fi
+
+
+> web@0.0.1 preview
+> vite preview --host 127.0.0.1 --port 4173 --strictPort --bypass-lock
+
+  ➜  Local:   http://127.0.0.1:4173/

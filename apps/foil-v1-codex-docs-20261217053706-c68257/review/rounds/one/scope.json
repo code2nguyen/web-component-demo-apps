@@ -1,0 +1,70 @@
+{
+  "sinceRound": 1,
+  "verdict": "rejected",
+  "failedCriteria": [
+    "E1 — Browser console recorded /favicon.ico 404 on first load.",
+    "E2 — Browser console recorded /favicon.ico 404 on first load.",
+    "E3 — Browser console recorded /favicon.ico 404 on first load.",
+    "E4 — Browser console recorded /favicon.ico 404 on first load.",
+    "E5 — Browser console recorded /favicon.ico 404 on first load.",
+    "E6 — Browser console recorded /favicon.ico 404 on first load.",
+    "E7 — Browser console recorded /favicon.ico 404 on first load.",
+    "E8 — Browser console recorded /favicon.ico 404 on first load.",
+    "E9 — Browser console recorded /favicon.ico 404 on first load.",
+    "R3 — Console errors in E1, E2, E3, E4, E6, E8, E9",
+    "R4 — Console errors in E4, E5, E7, E9",
+    "R8 — Console errors in E3",
+    "component-coverage — Checklist evidence is difficult to read.",
+    "ux-heuristics — Name mismatch in Holds and faint proof evidence.",
+    "visual-design — Low-contrast checklist and thin color treatment on login, settings, inbox and account.",
+    "accessibility — Axe reports label-content-name-mismatch and color-contrast on filter and proof.",
+    "data-variance — Accent-insensitive title search fails.",
+    "edge-cases — First visit requests a missing favicon.",
+    "performance — P2 P3 P5 P6 P7 missed at least one budget at 4x CPU."
+  ],
+  "files": {
+    "changed": [
+      "README.md",
+      "e2e/screens.spec.js",
+      "e2e/smoke.spec.js",
+      "e2e/workflows.spec.js",
+      "package.json",
+      "perf/example.perf.js",
+      "web/src/app.html",
+      "web/src/lib/Proof.svelte",
+      "web/src/lib/register.js",
+      "web/src/routes/[...screen]/+page.svelte",
+      "web/src/routes/api/[action]/+server.js",
+      "web/src/style.css"
+    ],
+    "added": [
+      "web/migrations/002_title_search.js",
+      "web/static/foil.svg"
+    ],
+    "removed": []
+  },
+  "carryable": [
+    "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+    "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+    "Configuration from environment variables, with every variable and its local default in .env.example",
+    "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+    "A health endpoint reporting database and service connectivity",
+    "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+    "Server-side input validation, security headers and rate limiting on sign-in",
+    "README.md with prerequisites, setup, run, seed, test and reset instructions",
+    "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
+    "library-use",
+    "component-selection",
+    "centerpieces",
+    "experience-moments",
+    "ui-patterns",
+    "screens",
+    "api-unauthenticated",
+    "api-forbidden",
+    "keyboard",
+    "mobile-375",
+    "lived-in-data",
+    "system-pages"
+  ],
+  "note": "Re-check every failed criterion and every audit touched by a changed file; carry the other passed audits with carriedFrom. Run the full blind suite and the clean checkout every round."
+}

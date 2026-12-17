@@ -35,11 +35,17 @@ const pageScript = () => {
   perf.stopRecording = () => { perf.recording = false }
   // Responsiveness probe: a task every intervalMs; its queueing delay is what a user input would wait.
   perf.startProbe = (intervalMs = 50) => {
-    perf.probes = []; perf.probing = true
-    const tick = expected => setTimeout(() => { const now = performance.now(); perf.probes.push({ at: now, delay: Math.max(0, now - expected) }); if (perf.probing) tick(now + intervalMs) }, intervalMs)
+    perf.stopProbe(); perf.probes = []
+    const tick = expected => {
+      perf.probeTimer = setTimeout(() => {
+        const now = performance.now()
+        perf.probes.push({ at: now, delay: Math.max(0, now - expected) })
+        tick(now + intervalMs)
+      }, intervalMs)
+    }
     tick(performance.now() + intervalMs)
   }
-  perf.stopProbe = () => { perf.probing = false }
+  perf.stopProbe = () => clearTimeout(perf.probeTimer)
   const frameStats = (from, to) => {
     const times = perf.frames.filter(t => t >= from && t <= to)
     const deltas = times.slice(1).map((t, i) => t - times[i])
@@ -55,27 +61,51 @@ const pageScript = () => {
     for (const el of root.querySelectorAll('*')) if (el.shadowRoot) found.push(...deepAll(selector, el.shadowRoot))
     return found
   }
-  const snapshot = cond => deepAll(cond.selector).map(el => `${el.textContent}|${cond.attribute ? el.getAttribute(cond.attribute) : ''}`).join('\n')
+  // An explicit path avoids walking unrelated components on every frame.
+  // Re-resolve the hosts each time because a route change may replace them.
+  const matches = cond => {
+    if (cond.shadowPath === undefined) return deepAll(cond.selector)
+    if (!Array.isArray(cond.shadowPath)) throw new Error('shadowPath must be an array of host selectors')
+    let roots = [document]
+    for (const host of cond.shadowPath) {
+      roots = roots.flatMap(root => [...root.querySelectorAll(host)].map(el => el.shadowRoot).filter(Boolean))
+    }
+    return roots.flatMap(root => [...root.querySelectorAll(cond.selector)])
+  }
+  const snapshot = (cond, els) => els.map(el => `${el.textContent}|${cond.attribute ? el.getAttribute(cond.attribute) : ''}`).join('\n')
   const met = (cond, initial) => {
-    const els = deepAll(cond.selector)
+    const els = matches(cond)
+    if (cond.changed && snapshot(cond, els) === initial) return false
+    const needsLayout = cond.count !== undefined || cond.minCount !== undefined || cond.visible !== undefined || cond.text !== undefined
+    if (!needsLayout) return true
     const visible = els.filter(el => el.getClientRects().length > 0)
     if (cond.count !== undefined && visible.length !== cond.count) return false
     if (cond.minCount !== undefined && visible.length < cond.minCount) return false
     if (cond.visible === true && !visible.length) return false
     if (cond.visible === false && visible.length) return false
     if (cond.text !== undefined && !visible.some(el => el.textContent.includes(cond.text))) return false
-    if (cond.changed && snapshot(cond) === initial) return false
     return true
   }
+  perf.loaded = cond => {
+    if (cond.changed) throw new Error('Load needs a readiness signal, not a change from a previous page')
+    // Keep the original document-only presence check for plain load selectors.
+    const scoped = { shadowPath: [], ...cond }
+    if (cond.visible !== undefined || cond.text !== undefined || cond.count !== undefined) return met(scoped)
+    return matches(scoped).length >= (cond.minCount ?? 1)
+  }
   perf.arm = (cond, { probe = false } = {}) => {
+    const initial = cond.changed ? snapshot(cond, matches(cond)) : null
     perf.armedAt = performance.now(); perf.inputAt = null; perf.events.length = 0
     perf.record()
     if (probe) perf.startProbe()
-    const initial = cond.changed ? snapshot(cond) : null
     perf.done = new Promise((resolve, reject) => {
       const limit = performance.now() + (cond.timeoutMs ?? 15000)
       const check = () => {
-        if (perf.inputAt !== null && met(cond, initial)) return resolve(performance.now())
+        try {
+          if (perf.inputAt !== null && met(cond, initial)) return resolve(performance.now())
+        } catch (error) {
+          return reject(error)
+        }
         if (performance.now() > limit) return reject(new Error(`condition not met: ${JSON.stringify(cond)}`))
         requestAnimationFrame(check)
       }
@@ -83,9 +113,14 @@ const pageScript = () => {
     })
   }
   perf.collect = async ({ settleMs = 1000 } = {}) => {
-    const doneAt = await perf.done
-    await new Promise(resolve => setTimeout(resolve, settleMs))
-    perf.stopRecording(); perf.stopProbe()
+    let doneAt
+    try {
+      doneAt = await perf.done
+      await new Promise(resolve => setTimeout(resolve, settleMs))
+    } finally {
+      perf.stopRecording(); perf.stopProbe()
+      perf.armedAt = null
+    }
     const start = perf.inputAt
     const inp = perf.events.filter(e => e.start >= start - 1).reduce((max, e) => Math.max(max, e.duration), 0)
     const blocking = perf.longtasks.filter(t => t.start >= start - 1 && t.start <= doneAt).reduce((sum, t) => sum + Math.max(0, t.duration - 50), 0)
@@ -93,7 +128,6 @@ const pageScript = () => {
     const shiftAfterDone = perf.shifts.filter(s => s.start > doneAt && s.start <= doneAt + settleMs).reduce((sum, s) => sum + s.value, 0)
     const forcedLayoutMs = perf.loafs.filter(l => l.start + l.duration >= start && l.start <= doneAt).reduce((sum, l) => sum + l.forced, 0)
     const probeDelays = perf.probes.filter(p => p.at >= start && p.at <= doneAt + 100).map(p => p.delay)
-    perf.armedAt = null
     return { completeMs: doneAt - start, inpMs: inp, blockingMs: blocking, maxFrameMs: frames.maxFrameMs, droppedPct: frames.droppedPct, shiftAfterDone, forcedLayoutMs, probeDelays }
   }
   const metaKeys = new Set(['offset', 'computedOffset', 'easing', 'composite'])
@@ -220,7 +254,9 @@ function summarize(runs) {
  * id: the case's interaction ID (P1, P2, ...).
  * action(i): performs the user input with Playwright (click, type, press, drag).
  * until: the UI state that means "done", checked every frame in the page:
- *   { selector, count | minCount | text | visible | changed: true, attribute?, timeoutMs? }
+ * shadowPath: [] searches only the document. Each entry enters an open shadow root.
+ * Omit for recursive interaction search. Load defaults to the document.
+ *   { selector, shadowPath?, count | minCount | text | visible | changed: true, attribute?, timeoutMs? }
  * reset(i): optional, restores the starting state between samples (not timed).
  */
 export async function measureInteraction(page, testInfo, id, { action, until, reset, samples = 20, warmup = 2, settleMs = 1000 }) {
@@ -284,7 +320,7 @@ export async function measureLoad(page, testInfo, id, url, { until, samples = 5 
     await page.goto('about:blank')
     const started = Date.now()
     await page.goto(url, { waitUntil: 'commit' })
-    if (until) await page.waitForFunction(cond => { const els = document.querySelectorAll(cond.selector); return cond.minCount ? els.length >= cond.minCount : els.length > 0 }, until, { polling: 'raf', timeout: 30000 })
+    if (until) await page.waitForFunction(cond => window.__c2nPerf?.loaded(cond), until, { polling: 'raf', timeout: 30000 })
     else await page.waitForLoadState('load')
     const usableMs = Date.now() - started
     await page.waitForTimeout(500)
