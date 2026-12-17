@@ -113,3 +113,22 @@ The fourth review exhausted the repository’s correction rounds. No library cha
 ## Upstream pull requests
 
 - [web-components#642](https://github.com/code2nguyen/web-components/pull/642) — Proposes responsive, read-only evidence review, deferred tree rows, sheet scroll locking before focus, and navigation and status guidance. Performance budgets remain unresolved.
+
+## Follow-up
+
+These proposed changes apply to the shared library and future trials. The four recorded rounds and their scores are unchanged.
+
+| Finding IDs | Outcome | Change or reason and evidence |
+| --- | --- | --- |
+| improvementProposals1 | proposed | Library PR #642 adds responsive sizing and read-only review. The 300px grid and file-control regressions passed in Chromium, Firefox and WebKit. |
+| workflowImprovements1, apiMistakes1 | proposed | The [benchmark skill](../../.agents/skills/c2n-benchmark/SKILL.md) now checks declaration defaults, slots, commands, long titles, evidence and navigation at 375px before desktop composition. This covers the unsupported shell mode and missing mobile trigger. |
+| discoveryReview1, skill | proposed | The library table recipe now shows four labeled badge states and distinguishes a live indicator. Verified the generated guide and installer. |
+| discoveryReview2 | app | A searchable selector and persistent branch navigation serve separate needs. The corrected app used both, as recorded in [component coverage](review/component-coverage.md). |
+| discoveryReview3, mcp | proposed | The mobile primary routes query returned Navigation Menu and Side Nav first and second in the library MCP check. Both explain the mobile trigger. |
+| improvementProposals2, budget-P3, budget-P7 | proposed | The sheet locks scrolling before focus. The isolated opening p95 improved, but forced layout and animation still exceeded their budgets. See the [library comparison](#upstream-pull-requests). |
+| improvementProposals3, budget-P2, budget-P5 | proposed | The selector defers row creation and preserves search labels. Cold mounting improved. Selection latency and warm grid reactivation remain unresolved. See the same comparison and [original grid fixture](evidence/grid/README.md). |
+| budget-P4, budget-P6 | deferred | No standalone input or refresh defect was isolated. The [shared harness](../../templates/perf/perf-helpers.js) now supports targeted readiness checks and avoids duplicate scans. A future trial must measure the full draft and refresh paths again. |
+| measurementNotes1 | unsupported | Model build and token counters were unavailable. Bundle and source detector limits remain documented in the frozen metadata. |
+| review1 | deferred | The [independent review](review/issues.md) rejected performance. Isolated component checks cannot resolve the six end-to-end misses. |
+
+The benchmark and review instructions also cover region-scoped locators, strict preview ports, rendered-range readiness, shadow boundaries and separate cold and warm runs. No new component was justified by the repeated patterns review.
