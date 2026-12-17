@@ -11,7 +11,11 @@ import { measureAnimation, measureDuringLoad, measureInteraction, measureLoad, m
 
 test('performance budgets', async ({ page }, testInfo) => {
   await preparePerf(page)
-  await measureLoad(page, testInfo, 'LOAD', '/', { until: { selector: 'c2-button' } })
+  // Mark the host ready only after the first rows render. Scope the selector to
+  // the document so polling does not visit every cell and unrelated shadow root.
+  await measureLoad(page, testInfo, 'LOAD', '/', { until: { selector: 'c2-table[data-ready]', shadowPath: [], visible: true } })
+  // For an internal input use { shadowPath: ['c2-text-field'], selector: 'input', visible: true }.
+  // A single CSS selector cannot cross a shadow boundary.
 
   // P2 (filter): choosing a category updates rows and totals.
   // await measureInteraction(page, testInfo, 'P2', {
@@ -23,7 +27,7 @@ test('performance budgets', async ({ page }, testInfo) => {
   // P9 (refresh): a background refresh brings new data while the user keeps working.
   // await measureDuringLoad(page, testInfo, 'P9', {
   //   action: () => page.getByRole('button', { name: 'Refresh' }).click(),
-  //   until: { selector: '[data-testid="last-refreshed"]', changed: true }
+  //   until: { selector: '[data-testid="last-refreshed"]', shadowPath: [], changed: true }
   // })
 
   // P10 (animation): the detail drawer slides in.
