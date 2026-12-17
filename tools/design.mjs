@@ -43,6 +43,7 @@ export function validateDesign(caseData, config) {
   if (color.accent !== undefined && !hex.test(color.accent)) fail('design.color.accent must be a hex color')
   if (!settings.schemes.includes(color.scheme)) fail(`design.color.scheme must be one of: ${settings.schemes.join(', ')}`)
   if (!text(color.usage)) fail('design.color.usage says where color is spent (for example "primary only on the main action and the active navigation item")')
+  validateStatusColors(caseData, settings)
   if (!text(design.typography?.ui) || !text(design.typography?.scale)) fail('design.typography needs ui (the interface typeface with fallbacks) and scale (sizes and weights for titles, body and data)')
   if (!settings.densities.includes(design.density)) fail(`design.density must be one of: ${settings.densities.join(', ')}`)
   if (!text(design.shape)) fail('design.shape describes corner radius, borders and elevation')
@@ -51,12 +52,27 @@ export function validateDesign(caseData, config) {
   if (/\bc2-[a-z]/.test(JSON.stringify(design))) fail('design must not name c2- tags; describe the look, not the components')
 }
 
+// A status palette keeps a product from reading as grey with one accent: each
+// workflow state gets its own hue. Cases frozen before this rule are exempt.
+function validateStatusColors(caseData, settings) {
+  const status = caseData.design.color.status
+  // A trial validated against the config it froze, from before this rule, has no minimum.
+  const exempt = settings.minStatusColors === undefined || (settings.statusColorExempt ?? []).includes(caseData.id)
+  if (status === undefined && exempt) return
+  const minimum = settings.minStatusColors ?? 0
+  if (!Array.isArray(status) || status.length < minimum) fail(`design.color.status needs at least ${minimum} { state, color } entries: a distinct hue for each workflow state (for example waiting, in progress, done, late), so the product is not grey with one accent`)
+  if (status.some(entry => !text(entry?.state) || !hex.test(entry?.color ?? ''))) fail('design.color.status entries need state (the word shown) and color (a hex color such as #2F7D4F)')
+  const colors = status.map(entry => entry.color.toLowerCase())
+  if (new Set(colors).size !== colors.length) fail('design.color.status gives each state its own color')
+  if (colors.includes(caseData.design.color.primary.toLowerCase())) fail('design.color.status must not reuse the primary color; the primary marks action and selection, not a state')
+}
+
 const list = values => values.map(value => `- ${value}`).join('\n')
 
 // The direction itself, in the DESIGN.md shape design tools read.
 function direction(design) {
   const color = design.color
-  return `### Brand\n\n**${design.brand.name}** — ${design.brand.personality}\n\nReferences:\n${list(design.references.map(r => `${r.product}: ${r.take}`))}\n\n### Colors\n\n- Primary: ${color.primary}\n- Neutral: ${color.neutral}${color.accent ? `\n- Accent: ${color.accent}` : ''}\n- Scheme: ${color.scheme}\n- Usage: ${color.usage}\n\n### Typography\n\n- Interface: ${design.typography.ui}${design.typography.display ? `\n- Display: ${design.typography.display}` : ''}\n- Scale: ${design.typography.scale}\n\n### Density and shape\n\n- Density: ${design.density}\n- Shape: ${design.shape}\n\n### Voice\n\n${design.voice}\n\n### Principles\n\n${list(design.principles)}\n`
+  return `### Brand\n\n**${design.brand.name}** — ${design.brand.personality}\n\nReferences:\n${list(design.references.map(r => `${r.product}: ${r.take}`))}\n\n### Colors\n\n- Primary: ${color.primary}\n- Neutral: ${color.neutral}${color.accent ? `\n- Accent: ${color.accent}` : ''}${color.status ? `\n- Status: ${color.status.map(s => `${s.state} ${s.color}`).join(', ')}` : ''}\n- Scheme: ${color.scheme}\n- Usage: ${color.usage}\n\n### Typography\n\n- Interface: ${design.typography.ui}${design.typography.display ? `\n- Display: ${design.typography.display}` : ''}\n- Scale: ${design.typography.scale}\n\n### Density and shape\n\n- Density: ${design.density}\n- Shape: ${design.shape}\n\n### Voice\n\n${design.voice}\n\n### Principles\n\n${list(design.principles)}\n`
 }
 
 export function renderDesign(caseData, config) {

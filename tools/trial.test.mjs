@@ -73,7 +73,7 @@ const fixtureProduct = {
 const fixtureDesign = {
   brand: { name: 'Fixture', personality: 'Plain and exact.' },
   references: [{ product: 'Linear', take: 'restrained color and crisp small type' }],
-  color: { primary: '#1F5F8B', neutral: '#5B6472', scheme: 'light', usage: 'Primary only on the main action.' },
+  color: { primary: '#1F5F8B', neutral: '#5B6472', scheme: 'light', usage: 'Primary only on the main action.', status: [{ state: 'open', color: '#B7791F' }, { state: 'doing', color: '#6B46C1' }, { state: 'done', color: '#2F855A' }, { state: 'late', color: '#C53030' }] },
   typography: { ui: 'Inter, system-ui, sans-serif', scale: 'Titles 24px semibold, body 14px.' },
   density: 'comfortable', shape: 'Small corners, hairline borders.', voice: 'Plain sentence case.',
   principles: ['One primary action per view.', 'Numbers are tabular.', 'Empty states say what to do next.']
@@ -382,6 +382,8 @@ test('cases must fit the complexity rubric and browser cases get a Playwright st
     await attemptCase('no-forbidden-page', v => { v.product.systemPages = v.product.systemPages.filter(p => p.page !== 'forbidden') }, /product.systemPages needs forbidden/)
     await attemptCase('undesigned', v => { delete v.design }, /Case needs design/)
     await attemptCase('bad-color', v => { v.design.color.primary = 'blue' }, /design.color.primary must be a hex color/)
+    await attemptCase('no-status-colors', v => { delete v.design.color.status }, /design.color.status needs at least 4/)
+    await attemptCase('status-is-primary', v => { v.design.color.status[0].color = '#1F5F8B' }, /must not reuse the primary color/)
     await attemptCase('few-principles', v => { v.design.principles = ['Be nice.'] }, /design.principles needs at least 3/)
     await attemptCase('tagged-design', v => { v.design.principles[0] = 'Use c2-card everywhere.' }, /design must not name c2- tags/)
     const started = run('start', '--case', 'expense-v1', '--mode', 'docs', '--agent', 'claude', '--model', 'm')

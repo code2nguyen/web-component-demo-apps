@@ -771,7 +771,7 @@ async function main() {
     const config = await loadConfig()
     const planned = await plan({ complexity: options.complexity, stackText: options.stack }, config, apps)
     const product = config.product && { level: config.product.levels[options.complexity], workloads: config.product.workloads, requiredWorkloads: config.product.requiredWorkloads, minStates: config.product.minStates, minExamples: config.product.minExamples, lifecycle: config.product.lifecycle, systemPages: config.product.systemPages }
-    const design = config.design && { minScreens: config.complexity[options.complexity]?.minScreens, schemes: config.design.schemes, densities: config.design.densities, minPrinciples: config.design.minPrinciples, craft: config.design.craft, rubric: config.design.rubric }
+    const design = config.design && { minScreens: config.complexity[options.complexity]?.minScreens, schemes: config.design.schemes, densities: config.design.densities, minPrinciples: config.design.minPrinciples, minStatusColors: config.design.minStatusColors, craft: config.design.craft, rubric: config.design.rubric }
     console.log(JSON.stringify({ ...planned, components: await planComponents(options.complexity, config, apps), ...(design ? { design } : {}), ...(product ? { product } : {}) }, null, 2))
   } else if (command === 'validate-case') {
     assertId(id)

@@ -2865,12 +2865,17 @@
       "spacious"
     ],
     "minPrinciples": 3,
+    "minStatusColors": 4,
+    "statusColorExempt": [
+      "haul-v1",
+      "dock-booking-v1"
+    ],
     "craft": [
       "Hierarchy: one page title, one primary action per view, and secondary actions visibly quieter. A screen where everything has the same weight is unfinished.",
       "Spacing: one spacing scale, used consistently. Related things sit closer than unrelated things; align edges to the page grid.",
       "Width: constrain reading text and forms to a comfortable measure; let grids, boards and planners use the full width.",
       "Typography: at most two typefaces and a small set of sizes and weights. Balance headings (text-wrap: balance) and use tabular numbers for amounts, counts, dates and table columns.",
-      "Color: neutral surfaces first. Spend the primary color on the main action, the active navigation item and selection; keep status colors for status. Text meets WCAG AA contrast on its background in every scheme.",
+      "Color: neutral surfaces carry the layout, but a product is not monochrome. Spend the primary color on the main action, the active navigation item and selection; give every workflow state its own status color from the direction (badges, planner blocks, chart series, tiles), distinct in hue from each other and from the primary, and always with the word; tint surfaces and charts so a full screen reads as designed, not as grey with one red. Text meets WCAG AA contrast on its background in every scheme.",
       "Real content: the product name and a simple wordmark in the frame, real labels, helpful empty states and seed data that reads like this domain. No lorem ipsum, no \"Item 1\", no developer wording in the interface.",
       "States look designed too: loading, empty, error, disabled, hover, focus and selected states follow the same direction as the default state.",
       "Touch and motion: targets at least 44px on a phone; motion is short, purposeful and respects prefers-reduced-motion.",
@@ -2884,7 +2889,7 @@
         "hierarchy": "The title, the primary action and the most important content are obvious at a glance; secondary things are quieter.",
         "spacing": "Consistent spacing and alignment; related items are grouped; nothing is cramped, floating or misaligned.",
         "typography": "A small, consistent set of sizes and weights; readable line lengths; numbers aligned in columns.",
-        "color": "Restrained, consistent use of color that follows the direction; sufficient contrast in every scheme.",
+        "color": "Purposeful, consistent color that follows the direction: the primary marks the main action and selection, each status has its own hue, charts use distinct series colors, and the screen does not read as grey with a single accent; sufficient contrast in every scheme. A near-monochrome screen scores at most 2.",
         "content": "Real product name, labels, copy and data for this domain; designed empty, loading and error states.",
         "fidelity": "The screen follows the frozen direction (brand, color, typography, density, shape, voice) and looks like the same product as every other screen.",
         "responsive": "At 375px the screen is rearranged for a phone, not merely squeezed."
