@@ -1,0 +1,46 @@
+$ npm run test:perf
+exit: 0
+
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 24 tests using 1 worker
+
+  ✓   1 [desktop] › perf/example.perf.js:24:3 › P1 (35.6s)
+  ✓   2 [desktop] › perf/example.perf.js:24:3 › P2 (34.0s)
+  ✓   3 [desktop] › perf/example.perf.js:24:3 › P3 (24.7s)
+  ✓   4 [desktop] › perf/example.perf.js:24:3 › P4 (56.8s)
+  ✓   5 [desktop] › perf/example.perf.js:24:3 › P5 (24.2s)
+  ✓   6 [desktop] › perf/example.perf.js:24:3 › P6 (38.0s)
+  ✓   7 [desktop] › perf/example.perf.js:24:3 › P7 (1.0m)
+  ✓   8 [desktop] › perf/example.perf.js:24:3 › P8 (34.0s)
+  ✓   9 [desktop] › perf/example.perf.js:24:3 › P9 (17.9s)
+  ✓  10 [desktop] › perf/example.perf.js:24:3 › P10 (57.7s)
+  ✓  11 [desktop] › perf/example.perf.js:24:3 › P11 (16.3s)
+  ✓  12 [desktop] › perf/example.perf.js:24:3 › P12 (24.5s)
+  ✓  13 [mobile-375] › perf/example.perf.js:24:3 › P1 (39.7s)
+  ✓  14 [mobile-375] › perf/example.perf.js:24:3 › P2 (32.9s)
+  ✓  15 [mobile-375] › perf/example.perf.js:24:3 › P3 (27.4s)
+  ✓  16 [mobile-375] › perf/example.perf.js:24:3 › P4 (47.0s)
+  ✓  17 [mobile-375] › perf/example.perf.js:24:3 › P5 (20.6s)
+  ✓  18 [mobile-375] › perf/example.perf.js:24:3 › P6 (35.4s)
+  ✓  19 [mobile-375] › perf/example.perf.js:24:3 › P7 (35.5s)
+  ✓  20 [mobile-375] › perf/example.perf.js:24:3 › P8 (23.8s)
+  ✓  21 [mobile-375] › perf/example.perf.js:24:3 › P9 (18.5s)
+  ✓  22 [mobile-375] › perf/example.perf.js:24:3 › P10 (54.5s)
+  ✓  23 [mobile-375] › perf/example.perf.js:24:3 › P11 (17.2s)
+  ✓  24 [mobile-375] › perf/example.perf.js:24:3 › P12 (24.7s)
+
+  Slow test file: [desktop] › perf/example.perf.js (7.1m)
+  Slow test file: [mobile-375] › perf/example.perf.js (6.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  24 passed (13.5m)
+[WebServer] (node:42831) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:42854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-16T04:41:21.890Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+(node:43888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

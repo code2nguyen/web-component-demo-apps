@@ -1,0 +1,2482 @@
+{
+  "schemaVersion": 1,
+  "trialId": "haul-v1-codex-docs-20261216033319-28ea30",
+  "caseId": "haul-v1",
+  "complexity": "complex",
+  "mode": "docs",
+  "agent": "codex",
+  "model": "gpt-6",
+  "c2nVersion": "1.0.36",
+  "caseSha256": "8dccfff0654b89b7d02b968baf623de10b22db8e6cb3c216bf643937ab9ebf0c",
+  "promptSha256": "e4e354c0a8508c0377d43b1be9aceb8b3086051d6da74dc6e4327bb27dde7374",
+  "startedAt": "2026-12-16T03:33:20.043Z",
+  "firstAttemptAt": "2026-12-16T03:40:27.867Z",
+  "finishedAt": null,
+  "status": "in_progress",
+  "availableTools": [
+    "Codex shell",
+    "GitHub connector",
+    "Chromium via Playwright",
+    "npm",
+    "package README, custom-elements.json and TypeScript declarations"
+  ],
+  "stack": {
+    "layers": {
+      "frontend": {
+        "choice": "sveltekit",
+        "source": "user",
+        "status": "verified",
+        "evidence": "npm:@sveltejs/kit (web/package.json)"
+      },
+      "database": {
+        "choice": "postgresql",
+        "source": "user",
+        "status": "verified",
+        "evidence": "npm:pg (web/package.json)"
+      },
+      "auth": {
+        "choice": "better-auth",
+        "source": "user",
+        "status": "verified",
+        "evidence": "npm:better-auth (web/package.json)"
+      },
+      "backend": {
+        "choice": "sveltekit-server",
+        "source": "ai",
+        "status": "verified",
+        "evidence": "npm:@sveltejs/kit (web/package.json)"
+      }
+    },
+    "additionalDependencies": {
+      "npm": [
+        "@faker-js/faker",
+        "@sveltejs/adapter-node",
+        "@sveltejs/vite-plugin-svelte",
+        "echarts",
+        "embedded-postgres",
+        "helmet",
+        "knex",
+        "nodemailer",
+        "pino",
+        "rate-limiter-flexible",
+        "svelte",
+        "vite",
+        "zod"
+      ],
+      "python": []
+    },
+    "c2nManifests": [
+      [
+        "web/package.json",
+        "1.0.36"
+      ]
+    ],
+    "compose": null,
+    "concerns": {
+      "validation": {
+        "status": "library",
+        "packages": [
+          "npm:zod"
+        ],
+        "framework": [],
+        "examples": "zod, valibot, pydantic"
+      },
+      "migrations": {
+        "status": "library",
+        "packages": [
+          "npm:knex"
+        ],
+        "framework": [],
+        "examples": "drizzle-kit, prisma migrate, knex, alembic"
+      },
+      "logging": {
+        "status": "library",
+        "packages": [
+          "npm:pino"
+        ],
+        "framework": [],
+        "examples": "pino, winston, structlog"
+      },
+      "rate-limiting": {
+        "status": "library",
+        "packages": [
+          "npm:rate-limiter-flexible"
+        ],
+        "framework": [
+          "better-auth"
+        ],
+        "examples": "rate-limiter-flexible, express-rate-limit, slowapi"
+      },
+      "security-headers": {
+        "status": "library",
+        "packages": [
+          "npm:helmet"
+        ],
+        "framework": [
+          "sveltekit-server"
+        ],
+        "examples": "helmet, framework header config"
+      },
+      "csrf": {
+        "status": "framework",
+        "packages": [],
+        "framework": [
+          "sveltekit-server",
+          "better-auth"
+        ],
+        "examples": "framework CSRF protection, csrf-csrf"
+      },
+      "email": {
+        "status": "library",
+        "packages": [
+          "npm:nodemailer"
+        ],
+        "framework": [],
+        "examples": "nodemailer, fastapi-mail"
+      }
+    },
+    "licenses": {
+      "@playwright/test": {
+        "license": "Apache-2.0",
+        "acceptable": true
+      },
+      "@axe-core/playwright": {
+        "license": "MPL-2.0",
+        "acceptable": true
+      },
+      "@c2n/components": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@faker-js/faker": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@sveltejs/adapter-node": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "better-auth": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "echarts": {
+        "license": "Apache-2.0",
+        "acceptable": true
+      },
+      "embedded-postgres": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "helmet": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "knex": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "nodemailer": {
+        "license": "MIT-0",
+        "acceptable": false
+      },
+      "pg": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "pino": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "rate-limiter-flexible": {
+        "license": "ISC",
+        "acceptable": true
+      },
+      "zod": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@sveltejs/kit": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "@sveltejs/vite-plugin-svelte": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "svelte": {
+        "license": "MIT",
+        "acceptable": true
+      },
+      "vite": {
+        "license": "MIT",
+        "acceptable": true
+      }
+    },
+    "codeSize": {
+      "appLines": 1587,
+      "uiLines": 1358,
+      "backendLines": 229,
+      "testLines": 1072,
+      "files": 20,
+      "uiShare": 0.86
+    }
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S1",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S2, E1, E2, E3, E6, E8, E9, E10",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S3, E4, E5, E7, E11",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S4",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S5",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S6",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R7",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S7",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R8",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S8",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R9",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S9",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R10",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S10",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R11",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S11",
+      "acceptance": "pass"
+    },
+    {
+      "id": "R12",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — server exited before journeys",
+      "final": "pass",
+      "finalEvidence": "evidence/final-4-e2e.txt — S12, E12",
+      "acceptance": "pass"
+    }
+  ],
+  "checks": {
+    "first": {
+      "build": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "durationMs": 32241,
+        "log": "evidence/first-build.txt",
+        "error": null
+      },
+      "test": {
+        "command": "npm test",
+        "exitCode": 0,
+        "durationMs": 1799,
+        "log": "evidence/first-test.txt",
+        "error": null
+      },
+      "e2e": {
+        "command": "npm run test:e2e",
+        "exitCode": 1,
+        "durationMs": 10114,
+        "log": "evidence/first-e2e.txt",
+        "error": null,
+        "report": "evidence/first-e2e.json",
+        "totalTests": 0,
+        "scenarios": {
+          "S1": {
+            "tests": 0,
+            "passed": false
+          },
+          "S2": {
+            "tests": 0,
+            "passed": false
+          },
+          "S3": {
+            "tests": 0,
+            "passed": false
+          },
+          "S4": {
+            "tests": 0,
+            "passed": false
+          },
+          "S5": {
+            "tests": 0,
+            "passed": false
+          },
+          "S6": {
+            "tests": 0,
+            "passed": false
+          },
+          "S7": {
+            "tests": 0,
+            "passed": false
+          },
+          "S8": {
+            "tests": 0,
+            "passed": false
+          },
+          "S9": {
+            "tests": 0,
+            "passed": false
+          },
+          "S10": {
+            "tests": 0,
+            "passed": false
+          },
+          "S11": {
+            "tests": 0,
+            "passed": false
+          },
+          "S12": {
+            "tests": 0,
+            "passed": false
+          },
+          "E1": {
+            "tests": 0,
+            "passed": false
+          },
+          "E2": {
+            "tests": 0,
+            "passed": false
+          },
+          "E3": {
+            "tests": 0,
+            "passed": false
+          },
+          "E4": {
+            "tests": 0,
+            "passed": false
+          },
+          "E5": {
+            "tests": 0,
+            "passed": false
+          },
+          "E6": {
+            "tests": 0,
+            "passed": false
+          },
+          "E7": {
+            "tests": 0,
+            "passed": false
+          },
+          "E8": {
+            "tests": 0,
+            "passed": false
+          },
+          "E9": {
+            "tests": 0,
+            "passed": false
+          },
+          "E10": {
+            "tests": 0,
+            "passed": false
+          },
+          "E11": {
+            "tests": 0,
+            "passed": false
+          },
+          "E12": {
+            "tests": 0,
+            "passed": false
+          }
+        }
+      },
+      "sourceSha256": "cea63affc42783633f9d7a2afabd16c3f4130a496fe93777abed8e9f23abcfcf",
+      "at": "2026-12-16T03:40:19.742Z"
+    },
+    "final": {
+      "build": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "durationMs": 12507,
+        "log": "evidence/final-4-build.txt",
+        "error": null
+      },
+      "test": {
+        "command": "npm test",
+        "exitCode": 0,
+        "durationMs": 2441,
+        "log": "evidence/final-4-test.txt",
+        "error": null
+      },
+      "e2e": {
+        "command": "npm run test:e2e",
+        "exitCode": 0,
+        "durationMs": 296827,
+        "log": "evidence/final-4-e2e.txt",
+        "error": null,
+        "report": "evidence/final-4-e2e.json",
+        "totalTests": 54,
+        "scenarios": {
+          "S1": {
+            "tests": 2,
+            "passed": true
+          },
+          "S2": {
+            "tests": 2,
+            "passed": true
+          },
+          "S3": {
+            "tests": 2,
+            "passed": true
+          },
+          "S4": {
+            "tests": 2,
+            "passed": true
+          },
+          "S5": {
+            "tests": 2,
+            "passed": true
+          },
+          "S6": {
+            "tests": 2,
+            "passed": true
+          },
+          "S7": {
+            "tests": 2,
+            "passed": true
+          },
+          "S8": {
+            "tests": 2,
+            "passed": true
+          },
+          "S9": {
+            "tests": 2,
+            "passed": true
+          },
+          "S10": {
+            "tests": 2,
+            "passed": true
+          },
+          "S11": {
+            "tests": 2,
+            "passed": true
+          },
+          "S12": {
+            "tests": 2,
+            "passed": true
+          },
+          "E1": {
+            "tests": 2,
+            "passed": true
+          },
+          "E2": {
+            "tests": 2,
+            "passed": true
+          },
+          "E3": {
+            "tests": 2,
+            "passed": true
+          },
+          "E4": {
+            "tests": 2,
+            "passed": true
+          },
+          "E5": {
+            "tests": 2,
+            "passed": true
+          },
+          "E6": {
+            "tests": 2,
+            "passed": true
+          },
+          "E7": {
+            "tests": 2,
+            "passed": true
+          },
+          "E8": {
+            "tests": 2,
+            "passed": true
+          },
+          "E9": {
+            "tests": 2,
+            "passed": true
+          },
+          "E10": {
+            "tests": 2,
+            "passed": true
+          },
+          "E11": {
+            "tests": 2,
+            "passed": true
+          },
+          "E12": {
+            "tests": 2,
+            "passed": true
+          }
+        }
+      },
+      "sourceSha256": "75134c621ca4f7e9aa7c776a66cb50390308c9af9ce5c3d1703cff391bd9daf9",
+      "at": "2026-12-16T04:41:05.793Z"
+    },
+    "finalHistory": [
+      {
+        "build": {
+          "command": "npm run build",
+          "exitCode": 0,
+          "durationMs": 15087,
+          "log": "evidence/final-build.txt",
+          "error": null
+        },
+        "test": {
+          "command": "npm test",
+          "exitCode": 0,
+          "durationMs": 3254,
+          "log": "evidence/final-test.txt",
+          "error": null
+        },
+        "e2e": {
+          "command": "npm run test:e2e",
+          "exitCode": 1,
+          "durationMs": 306388,
+          "log": "evidence/final-e2e.txt",
+          "error": null,
+          "report": "evidence/final-e2e.json",
+          "totalTests": 54,
+          "scenarios": {
+            "S1": {
+              "tests": 2,
+              "passed": true
+            },
+            "S2": {
+              "tests": 2,
+              "passed": true
+            },
+            "S3": {
+              "tests": 2,
+              "passed": true
+            },
+            "S4": {
+              "tests": 2,
+              "passed": true
+            },
+            "S5": {
+              "tests": 2,
+              "passed": false
+            },
+            "S6": {
+              "tests": 2,
+              "passed": false
+            },
+            "S7": {
+              "tests": 2,
+              "passed": true
+            },
+            "S8": {
+              "tests": 2,
+              "passed": true
+            },
+            "S9": {
+              "tests": 2,
+              "passed": true
+            },
+            "S10": {
+              "tests": 2,
+              "passed": true
+            },
+            "S11": {
+              "tests": 2,
+              "passed": true
+            },
+            "S12": {
+              "tests": 2,
+              "passed": true
+            },
+            "E1": {
+              "tests": 2,
+              "passed": true
+            },
+            "E2": {
+              "tests": 2,
+              "passed": true
+            },
+            "E3": {
+              "tests": 2,
+              "passed": true
+            },
+            "E4": {
+              "tests": 2,
+              "passed": true
+            },
+            "E5": {
+              "tests": 2,
+              "passed": true
+            },
+            "E6": {
+              "tests": 2,
+              "passed": true
+            },
+            "E7": {
+              "tests": 2,
+              "passed": true
+            },
+            "E8": {
+              "tests": 2,
+              "passed": true
+            },
+            "E9": {
+              "tests": 2,
+              "passed": true
+            },
+            "E10": {
+              "tests": 2,
+              "passed": true
+            },
+            "E11": {
+              "tests": 2,
+              "passed": true
+            },
+            "E12": {
+              "tests": 2,
+              "passed": true
+            }
+          }
+        },
+        "sourceSha256": "3cbd7c7214a5616481c5ee286ec0ead4444bee7c7473b4f12604175890303392",
+        "at": "2026-12-16T03:51:52.455Z"
+      },
+      {
+        "build": {
+          "command": "npm run build",
+          "exitCode": 0,
+          "durationMs": 12414,
+          "log": "evidence/final-2-build.txt",
+          "error": null
+        },
+        "test": {
+          "command": "npm test",
+          "exitCode": 0,
+          "durationMs": 2426,
+          "log": "evidence/final-2-test.txt",
+          "error": null
+        },
+        "e2e": {
+          "command": "npm run test:e2e",
+          "exitCode": 1,
+          "durationMs": 345621,
+          "log": "evidence/final-2-e2e.txt",
+          "error": null,
+          "report": "evidence/final-2-e2e.json",
+          "totalTests": 54,
+          "scenarios": {
+            "S1": {
+              "tests": 2,
+              "passed": false
+            },
+            "S2": {
+              "tests": 2,
+              "passed": true
+            },
+            "S3": {
+              "tests": 2,
+              "passed": true
+            },
+            "S4": {
+              "tests": 2,
+              "passed": true
+            },
+            "S5": {
+              "tests": 2,
+              "passed": true
+            },
+            "S6": {
+              "tests": 2,
+              "passed": true
+            },
+            "S7": {
+              "tests": 2,
+              "passed": true
+            },
+            "S8": {
+              "tests": 2,
+              "passed": true
+            },
+            "S9": {
+              "tests": 2,
+              "passed": true
+            },
+            "S10": {
+              "tests": 2,
+              "passed": true
+            },
+            "S11": {
+              "tests": 2,
+              "passed": true
+            },
+            "S12": {
+              "tests": 2,
+              "passed": true
+            },
+            "E1": {
+              "tests": 2,
+              "passed": true
+            },
+            "E2": {
+              "tests": 2,
+              "passed": true
+            },
+            "E3": {
+              "tests": 2,
+              "passed": true
+            },
+            "E4": {
+              "tests": 2,
+              "passed": true
+            },
+            "E5": {
+              "tests": 2,
+              "passed": true
+            },
+            "E6": {
+              "tests": 2,
+              "passed": true
+            },
+            "E7": {
+              "tests": 2,
+              "passed": true
+            },
+            "E8": {
+              "tests": 2,
+              "passed": true
+            },
+            "E9": {
+              "tests": 2,
+              "passed": true
+            },
+            "E10": {
+              "tests": 2,
+              "passed": true
+            },
+            "E11": {
+              "tests": 2,
+              "passed": true
+            },
+            "E12": {
+              "tests": 2,
+              "passed": true
+            }
+          }
+        },
+        "sourceSha256": "9bead12188df9c3c3bdf1287a0f844eb9abc331b5d573616ca6857046a27ed33",
+        "at": "2026-12-16T03:58:32.148Z"
+      },
+      {
+        "build": {
+          "command": "npm run build",
+          "exitCode": 0,
+          "durationMs": 13260,
+          "log": "evidence/final-3-build.txt",
+          "error": null
+        },
+        "test": {
+          "command": "npm test",
+          "exitCode": 0,
+          "durationMs": 2019,
+          "log": "evidence/final-3-test.txt",
+          "error": null
+        },
+        "e2e": {
+          "command": "npm run test:e2e",
+          "exitCode": 1,
+          "durationMs": 301901,
+          "log": "evidence/final-3-e2e.txt",
+          "error": null,
+          "report": "evidence/final-3-e2e.json",
+          "totalTests": 54,
+          "scenarios": {
+            "S1": {
+              "tests": 2,
+              "passed": false
+            },
+            "S2": {
+              "tests": 2,
+              "passed": true
+            },
+            "S3": {
+              "tests": 2,
+              "passed": true
+            },
+            "S4": {
+              "tests": 2,
+              "passed": true
+            },
+            "S5": {
+              "tests": 2,
+              "passed": true
+            },
+            "S6": {
+              "tests": 2,
+              "passed": true
+            },
+            "S7": {
+              "tests": 2,
+              "passed": true
+            },
+            "S8": {
+              "tests": 2,
+              "passed": true
+            },
+            "S9": {
+              "tests": 2,
+              "passed": true
+            },
+            "S10": {
+              "tests": 2,
+              "passed": true
+            },
+            "S11": {
+              "tests": 2,
+              "passed": true
+            },
+            "S12": {
+              "tests": 2,
+              "passed": true
+            },
+            "E1": {
+              "tests": 2,
+              "passed": true
+            },
+            "E2": {
+              "tests": 2,
+              "passed": true
+            },
+            "E3": {
+              "tests": 2,
+              "passed": true
+            },
+            "E4": {
+              "tests": 2,
+              "passed": true
+            },
+            "E5": {
+              "tests": 2,
+              "passed": true
+            },
+            "E6": {
+              "tests": 2,
+              "passed": true
+            },
+            "E7": {
+              "tests": 2,
+              "passed": true
+            },
+            "E8": {
+              "tests": 2,
+              "passed": true
+            },
+            "E9": {
+              "tests": 2,
+              "passed": true
+            },
+            "E10": {
+              "tests": 2,
+              "passed": true
+            },
+            "E11": {
+              "tests": 2,
+              "passed": true
+            },
+            "E12": {
+              "tests": 2,
+              "passed": true
+            }
+          }
+        },
+        "sourceSha256": "b95774e079ae12b9890418bda7d57a3b16974d789cf7b6d1bd046250a4f10002",
+        "at": "2026-12-16T04:35:25.577Z"
+      }
+    ]
+  },
+  "browserTestsRequired": true,
+  "reviewer": {
+    "independent": true,
+    "agent": "Codex Product Owner subagent",
+    "verdict": "rejected",
+    "evidence": "review.json",
+    "round": 2,
+    "reviewedAt": "2026-12-16T05:07:55.923Z"
+  },
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "rejected",
+      "reviewedAt": "2026-12-16T04:27:28.532Z",
+      "failedCriteria": [
+        "component-selection Use time input for shift start or document the limitation.",
+        "component-coverage Badge only labels role. Integration lacks structured viewer.",
+        "experience-moments Load states lack the specified badge.",
+        "ui-patterns Search does not find the seeded Vietnamese record.",
+        "ux-heuristics Search hides matching loads and refresh loses selection.",
+        "data-variance Exact Hà Nội returns 0 despite row 6.",
+        "performance See measured interactions and sample counts.",
+        "R2 Hà Nội is seeded at id 6. Both exact and unaccented query returned zero. Selection lost on Refresh."
+      ]
+    },
+    {
+      "round": 2,
+      "verdict": "rejected",
+      "reviewedAt": "2026-12-16T05:07:55.923Z",
+      "failedCriteria": [
+        "experience-moments Unsaved theme lost when switching views without warning.",
+        "ui-patterns Settings warn-on-leave fails for in-app navigation.",
+        "ux-heuristics Account preference draft lost on internal navigation at both widths.",
+        "accessibility Serious axe findings on six signed-in screens including select and formula accessible names, and contrast.",
+        "performance Only sort passed. 11 of 12 budgets missed at 4x CPU, including 5,768 ms LCP."
+      ]
+    }
+  ],
+  "correctionCycles": 6,
+  "humanInterventions": [],
+  "apiMistakes": [
+    "Assumed shortcut, upload and pivot-table registered all subcomponents. Their declaration headers identify separate subpaths.",
+    "Used send for ChatInput.enterBehavior before checking submit versus newline.",
+    "Assumed # represented digits in a mask before reading the 9 token.",
+    "Assumed projected c2-form submit would initiate login. Added an explicit button listener."
+  ],
+  "documentationLookups": [
+    "README per-component entry convention",
+    "custom-elements.json for all tag names, slots and event names",
+    "dist/types for WeekPlannerEvent, Spreadsheet.getInput, ChatInput.enterBehavior, MaskInput tokens and TableRowEventDetail",
+    "Entry declaration headers for nested shortcut, upload and pivot-table registrations"
+  ],
+  "componentsUsed": [],
+  "customImplementations": [],
+  "toolingReview": {
+    "skill": {
+      "usage": "excluded",
+      "priority": "P1",
+      "finding": "Docs-only hypothesis. I missed c2-json-field when I interpreted a JSON preview as a source editor.",
+      "evidence": "first-attempt.json",
+      "proposal": "Show c2-json-field with a scope inside c2-json-form alongside a code editor for raw JSON. Distinguish schema layout and JSON syntax validation.",
+      "verification": "Give the next agent a depot schema and a raw labels object. Verify it places the depot field and rejects malformed label JSON."
+    },
+    "mcp": {
+      "usage": "excluded",
+      "priority": "P1",
+      "finding": "Docs-only hypothesis. Searching by task did not make the registration boundary clear to me. I used the parent upload entry, leaving the image picker unregistered.",
+      "evidence": "first-attempt.json",
+      "proposal": "Return the exact registering import for each tag and list related entries separately. Rank c2-todo-list above checkbox groups for checkable dispatch duties.",
+      "verification": "Query profile portrait upload, verify the result loads upload/image-uploader and customElements.get resolves. Query dispatch checklist and verify the task list ranks first."
+    }
+  },
+  "improvementProposals": [
+    {
+      "priority": "P1",
+      "summary": "Add registering import paths to the element manifest for split exports. Verify shortcut-sheet, image-uploader and aging-table with customElements.get in isolated documents.",
+      "evidence": "web/src/routes/extras.js"
+    }
+  ],
+  "componentProposals": [],
+  "componentProposalsNote": "Repeated groups are pairs of action buttons with unrelated commands. Existing c2-button and c2-button-group cover these cases. No additional combined control is justified.",
+  "componentUsage": {
+    "phase": "final",
+    "catalogSize": 268,
+    "used": [
+      "c2-aging-table",
+      "c2-app-shell",
+      "c2-autocomplete",
+      "c2-badge",
+      "c2-banner",
+      "c2-boxplot-chart",
+      "c2-button",
+      "c2-card",
+      "c2-chart-series",
+      "c2-chat-input",
+      "c2-chat-message-list",
+      "c2-code-viewer",
+      "c2-command",
+      "c2-confirm-dialog",
+      "c2-copy-button",
+      "c2-date-strip",
+      "c2-details",
+      "c2-fieldset",
+      "c2-form",
+      "c2-format-number",
+      "c2-header",
+      "c2-icon-button",
+      "c2-image-uploader",
+      "c2-json-field",
+      "c2-json-form",
+      "c2-json-viewer",
+      "c2-kbd",
+      "c2-key-value-editor",
+      "c2-list",
+      "c2-mask-input",
+      "c2-modal",
+      "c2-notification-center",
+      "c2-otp-input",
+      "c2-page-header",
+      "c2-password-field",
+      "c2-progress",
+      "c2-reaction-bar",
+      "c2-relative-time",
+      "c2-save-bar",
+      "c2-search-field",
+      "c2-secret-field",
+      "c2-select",
+      "c2-sheet",
+      "c2-shortcut-sheet",
+      "c2-side-nav",
+      "c2-skeleton",
+      "c2-spreadsheet",
+      "c2-status-light",
+      "c2-status-panel",
+      "c2-steps",
+      "c2-table",
+      "c2-text-field",
+      "c2-textarea",
+      "c2-theme-select",
+      "c2-time-input",
+      "c2-timeline",
+      "c2-toast",
+      "c2-todo-list",
+      "c2-toggletip",
+      "c2-tooltip",
+      "c2-tour",
+      "c2-truncate",
+      "c2-virtual-list",
+      "c2-week-planner",
+      "c2-working-indicator"
+    ],
+    "files": {
+      "c2-aging-table": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-app-shell": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-autocomplete": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-badge": [
+        "web/src/routes/+page.svelte",
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-banner": [
+        "web/src/routes/+page.svelte",
+        "web/src/routes/Desk.svelte",
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-boxplot-chart": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-button": [
+        "web/src/routes/+page.svelte",
+        "web/src/routes/Desk.svelte",
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-card": [
+        "web/src/routes/+page.svelte",
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-chart-series": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-chat-input": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-chat-message-list": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-code-viewer": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-command": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-confirm-dialog": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-copy-button": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-date-strip": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-details": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-fieldset": [
+        "web/src/routes/Desk.svelte",
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-form": [
+        "web/src/routes/+page.svelte",
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-format-number": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-header": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-icon-button": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-image-uploader": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-json-field": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-json-form": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-json-viewer": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-kbd": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-key-value-editor": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-list": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-mask-input": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-modal": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-notification-center": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-otp-input": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-page-header": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-password-field": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-progress": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-reaction-bar": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-relative-time": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-save-bar": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-search-field": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-secret-field": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-select": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-sheet": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-shortcut-sheet": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-side-nav": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-skeleton": [
+        "web/src/routes/+page.svelte",
+        "web/src/routes/Desk.svelte",
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-spreadsheet": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-status-light": [
+        "web/src/routes/Desk.svelte",
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-status-panel": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-steps": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-table": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-text-field": [
+        "web/src/routes/+page.svelte",
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-textarea": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-theme-select": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-time-input": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-timeline": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-toast": [
+        "web/src/routes/+page.svelte",
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-todo-list": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-toggletip": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-tooltip": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-tour": [
+        "web/src/routes/+page.svelte"
+      ],
+      "c2-truncate": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-virtual-list": [
+        "web/src/routes/Loads.svelte"
+      ],
+      "c2-week-planner": [
+        "web/src/routes/Desk.svelte"
+      ],
+      "c2-working-indicator": [
+        "web/src/routes/Desk.svelte"
+      ]
+    },
+    "distinct": 65,
+    "families": 17,
+    "advanced": 25,
+    "byFamily": {
+      "data-grids": 5,
+      "layout": 7,
+      "specialized-inputs": 4,
+      "data-display": 6,
+      "feedback": 6,
+      "charts": 2,
+      "actions": 6,
+      "conversation": 3,
+      "content-editors": 1,
+      "overlays": 6,
+      "date-time": 3,
+      "form-basics": 6,
+      "media-files": 1,
+      "structured-inputs": 3,
+      "navigation": 2,
+      "presentation": 1,
+      "boards-planning": 3
+    },
+    "coverage": 0.243,
+    "native": {}
+  },
+  "componentFallbacks": [],
+  "nativeElements": [],
+  "discovery": {
+    "expected": 59,
+    "found": 56,
+    "rate": 0.949,
+    "byKind": {
+      "centerpiece": {
+        "expected": 4,
+        "found": 4
+      },
+      "feature": {
+        "expected": 44,
+        "found": 42
+      },
+      "focus": {
+        "expected": 10,
+        "found": 9
+      },
+      "experience": {
+        "expected": 1,
+        "found": 1
+      }
+    },
+    "missed": [
+      {
+        "tag": "c2-select",
+        "kind": "feature",
+        "need": "State filter (R2)"
+      },
+      {
+        "tag": "c2-todo-list",
+        "kind": "focus",
+        "need": "Checkable dispatch duties (R4)"
+      },
+      {
+        "tag": "c2-json-field",
+        "kind": "feature",
+        "need": "Editable JSON preview for metadata validation (R10)"
+      }
+    ],
+    "native": {},
+    "otherUsed": [
+      "c2-chart-series",
+      "c2-checkbox",
+      "c2-checkbox-group",
+      "c2-code-editor",
+      "c2-icon-button",
+      "c2-modal",
+      "c2-native-select",
+      "c2-status-light"
+    ]
+  },
+  "revealedAt": "2026-12-16T03:40:28.112Z",
+  "discoveryReview": [
+    {
+      "tag": "c2-select",
+      "cause": "found-rejected",
+      "searched": "Compared select and native-select in the public manifest. Initially picked the native-select wrapper for three states.",
+      "evidence": "first-attempt.json"
+    },
+    {
+      "tag": "c2-todo-list",
+      "cause": "found-rejected",
+      "searched": "Read task and checkbox options in the manifest. Used a checkbox group for two fixed duties.",
+      "evidence": "first-attempt.json"
+    },
+    {
+      "tag": "c2-json-field",
+      "cause": "not-searched",
+      "searched": "Searched for an editable JSON source control. I did not investigate a schema field for this need before the reveal.",
+      "evidence": "first-attempt.json"
+    }
+  ],
+  "repeatedPatterns": {
+    "phase": "final",
+    "files": 12,
+    "candidates": []
+  },
+  "workflowImprovements": [
+    "Inspect every package export declaration header alongside the manifest before choosing an import. Verify registration of each nested entry on a clean page.",
+    "Require paired up and down functions in a Knex migration checklist. Preserve server stdout on failed webServer startup."
+  ],
+  "metrics": {
+    "firstCodeSize": {
+      "appLines": 514,
+      "uiLines": 426,
+      "backendLines": 88,
+      "testLines": 583,
+      "files": 20,
+      "uiShare": 0.83
+    },
+    "finalCodeSize": {
+      "appLines": 1587,
+      "uiLines": 1358,
+      "backendLines": 229,
+      "testLines": 1072,
+      "files": 20,
+      "uiShare": 0.86
+    },
+    "inputTokens": null,
+    "outputTokens": null,
+    "elapsedSeconds": null,
+    "bundleJsGzipBytes": 2928932,
+    "bundleCssGzipBytes": 1785,
+    "interactionP95Ms": 1201.4,
+    "initialLoadP95Ms": 5992,
+    "performance": {
+      "at": "2026-12-16T04:54:42.295Z",
+      "sourceSha256": "75134c621ca4f7e9aa7c776a66cb50390308c9af9ce5c3d1703cff391bd9daf9",
+      "exitCode": 0,
+      "durationMs": 812343,
+      "log": "evidence/perf-2.txt",
+      "datasetRecords": 100000,
+      "results": [
+        {
+          "id": "P1",
+          "kind": "load",
+          "type": "load",
+          "budget": {
+            "lcpP95Ms": 2500,
+            "clsMax": 0.1,
+            "usableP95Ms": 3000
+          },
+          "measured": {
+            "lcpP95Ms": 6100,
+            "clsMax": 0,
+            "tbtP95Ms": 4379,
+            "usableP95Ms": 5992
+          },
+          "samples": 4,
+          "mobile": {
+            "lcpP95Ms": 5496,
+            "clsMax": 0.001,
+            "tbtP95Ms": 5932,
+            "usableP95Ms": 7488
+          },
+          "pass": false,
+          "problems": [
+            "lcpP95Ms 6100 > 2500",
+            "usableP95Ms 5992 > 3000"
+          ]
+        },
+        {
+          "id": "P2",
+          "kind": "filter",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 300
+          },
+          "measured": {
+            "completeP50Ms": 142.8,
+            "completeP95Ms": 322.2,
+            "inpP95Ms": 448,
+            "blockingP95Ms": 324,
+            "maxFrameP95Ms": 250,
+            "droppedPct": 100,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 65,
+            "layoutP95Ms": 171.2,
+            "styleP95Ms": 220.9
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 126.6,
+            "completeP95Ms": 290.8,
+            "inpP95Ms": 384,
+            "blockingP95Ms": 260,
+            "maxFrameP95Ms": 350,
+            "droppedPct": 100,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 74.4,
+            "layoutP95Ms": 181.2,
+            "styleP95Ms": 169.4
+          },
+          "pass": false,
+          "problems": [
+            "inpP95Ms 448 > 200",
+            "maxFrameP95Ms 250 > 200",
+            "forcedLayoutP95Ms 65 > 50",
+            "completeP95Ms 322.2 > 300"
+          ]
+        },
+        {
+          "id": "P3",
+          "kind": "sort",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 300
+          },
+          "measured": {
+            "completeP50Ms": 107.3,
+            "completeP95Ms": 298.3,
+            "inpP95Ms": 352,
+            "blockingP95Ms": 271,
+            "maxFrameP95Ms": 283.4,
+            "droppedPct": 50,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 235.7,
+            "styleP95Ms": 120.1
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 108.6,
+            "completeP95Ms": 382.6,
+            "inpP95Ms": 432,
+            "blockingP95Ms": 265,
+            "maxFrameP95Ms": 116.7,
+            "droppedPct": 66.7,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 250.4,
+            "styleP95Ms": 182.7
+          },
+          "pass": false,
+          "problems": [
+            "inpP95Ms 352 > 200",
+            "maxFrameP95Ms 283.4 > 200"
+          ]
+        },
+        {
+          "id": "P4",
+          "kind": "open",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 150
+          },
+          "measured": {
+            "completeP50Ms": 440.1,
+            "completeP95Ms": 1201.4,
+            "inpP95Ms": 1352,
+            "blockingP95Ms": 1186,
+            "maxFrameP95Ms": 1283.3,
+            "droppedPct": 100,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 727.7,
+            "layoutP95Ms": 148.7,
+            "styleP95Ms": 660.5
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 413.2,
+            "completeP95Ms": 1043.3,
+            "inpP95Ms": 1144,
+            "blockingP95Ms": 1022,
+            "maxFrameP95Ms": 533.3,
+            "droppedPct": 50,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 472.8,
+            "layoutP95Ms": 103.2,
+            "styleP95Ms": 522.9
+          },
+          "pass": false,
+          "problems": [
+            "inpP95Ms 1352 > 200",
+            "maxFrameP95Ms 1283.3 > 200",
+            "forcedLayoutP95Ms 727.7 > 50",
+            "completeP95Ms 1201.4 > 150"
+          ]
+        },
+        {
+          "id": "P5",
+          "kind": "input",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 50
+          },
+          "measured": {
+            "completeP50Ms": 82.3,
+            "completeP95Ms": 616.2,
+            "inpP95Ms": 728,
+            "blockingP95Ms": 522,
+            "maxFrameP95Ms": 149.9,
+            "droppedPct": 16.7,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 44.2,
+            "layoutP95Ms": 187.5,
+            "styleP95Ms": 276.5
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 73.4,
+            "completeP95Ms": 278,
+            "inpP95Ms": 344,
+            "blockingP95Ms": 102,
+            "maxFrameP95Ms": 150,
+            "droppedPct": 20,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 74,
+            "layoutP95Ms": 153.4,
+            "styleP95Ms": 99.2
+          },
+          "pass": false,
+          "problems": [
+            "inpP95Ms 728 > 200",
+            "completeP95Ms 616.2 > 50"
+          ]
+        },
+        {
+          "id": "P6",
+          "kind": "navigate",
+          "type": "during-load",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 150,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 1000,
+            "probeDelayP95Ms": 100
+          },
+          "measured": {
+            "completeP50Ms": 718.6,
+            "completeP95Ms": 1496.3,
+            "inpP95Ms": 896,
+            "blockingP95Ms": 1241,
+            "maxFrameP95Ms": 866.6,
+            "droppedPct": 60,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 205.6,
+            "layoutP95Ms": 136.7,
+            "styleP95Ms": 210.6,
+            "probeDelayP95Ms": 805.9,
+            "probeDelayMaxMs": 882.8
+          },
+          "samples": 8,
+          "mobile": {
+            "completeP50Ms": 606,
+            "completeP95Ms": 1202.3,
+            "inpP95Ms": 344,
+            "blockingP95Ms": 896,
+            "maxFrameP95Ms": 749.9,
+            "droppedPct": 50,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 120.7,
+            "layoutP95Ms": 104.6,
+            "styleP95Ms": 188.8,
+            "probeDelayP95Ms": 478.3,
+            "probeDelayMaxMs": 743.5
+          },
+          "pass": false,
+          "problems": [
+            "inpP95Ms 896 > 200",
+            "maxFrameP95Ms 866.6 > 150",
+            "forcedLayoutP95Ms 205.6 > 50",
+            "completeP95Ms 1496.3 > 1000",
+            "probeDelayP95Ms 805.9 > 100"
+          ]
+        },
+        {
+          "id": "P7",
+          "kind": "refresh",
+          "type": "during-load",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 100,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 1500,
+            "probeDelayP95Ms": 50
+          },
+          "measured": {
+            "completeP50Ms": 350.5,
+            "completeP95Ms": 483.9,
+            "inpP95Ms": 840,
+            "blockingP95Ms": 390,
+            "maxFrameP95Ms": 533.3,
+            "droppedPct": 50,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 392.2,
+            "styleP95Ms": 435.2,
+            "probeDelayP95Ms": 609.8,
+            "probeDelayMaxMs": 609.8
+          },
+          "samples": 8,
+          "mobile": {
+            "completeP50Ms": 124.3,
+            "completeP95Ms": 295.5,
+            "inpP95Ms": 392,
+            "blockingP95Ms": 321,
+            "maxFrameP95Ms": 150,
+            "droppedPct": 66.7,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 160.2,
+            "styleP95Ms": 180.8,
+            "probeDelayP95Ms": 458.6,
+            "probeDelayMaxMs": 458.6
+          },
+          "pass": false,
+          "problems": [
+            "inpP95Ms 840 > 200",
+            "maxFrameP95Ms 533.3 > 100",
+            "probeDelayP95Ms 609.8 > 50"
+          ]
+        },
+        {
+          "id": "P8",
+          "kind": "animation",
+          "type": "animation",
+          "budget": {
+            "frameP95Ms": 20,
+            "maxFrameP95Ms": 50,
+            "droppedPct": 5,
+            "layoutAnimations": 0
+          },
+          "measured": {
+            "frameP95Ms": 100.1,
+            "maxFrameP95Ms": 1166.5,
+            "droppedPct": 13,
+            "layoutAnimations": 0,
+            "layoutAnimated": [],
+            "paintAnimated": [],
+            "animated": [
+              "transform",
+              "opacity"
+            ],
+            "layoutsPerFrameP95": 0.1
+          },
+          "samples": 4,
+          "mobile": {
+            "frameP95Ms": 233.3,
+            "maxFrameP95Ms": 933.3,
+            "droppedPct": 11.7,
+            "layoutAnimations": 0,
+            "layoutAnimated": [],
+            "paintAnimated": [],
+            "animated": [
+              "transform",
+              "opacity"
+            ],
+            "layoutsPerFrameP95": 0.3
+          },
+          "pass": false,
+          "problems": [
+            "frameP95Ms 100.1 > 20",
+            "maxFrameP95Ms 1166.5 > 50",
+            "droppedPct 13 > 5"
+          ]
+        },
+        {
+          "id": "P9",
+          "kind": "scroll",
+          "type": "scroll",
+          "budget": {
+            "frameP95Ms": 20,
+            "droppedPct": 5
+          },
+          "measured": {
+            "frameP50Ms": 66.7,
+            "frameP95Ms": 166.6,
+            "droppedPct": 92.6
+          },
+          "samples": 95,
+          "mobile": {
+            "frameP50Ms": 66.7,
+            "frameP95Ms": 133.4,
+            "droppedPct": 90.4
+          },
+          "pass": false,
+          "problems": [
+            "95 samples, need 100",
+            "frameP95Ms 166.6 > 20",
+            "droppedPct 92.6 > 5"
+          ]
+        },
+        {
+          "id": "P10",
+          "kind": "bulk",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 300
+          },
+          "measured": {
+            "completeP50Ms": 211,
+            "completeP95Ms": 441.2,
+            "inpP95Ms": 672,
+            "blockingP95Ms": 545,
+            "maxFrameP95Ms": 300,
+            "droppedPct": 100,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 51.4,
+            "layoutP95Ms": 121.5,
+            "styleP95Ms": 208.3
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 226.9,
+            "completeP95Ms": 411.9,
+            "inpP95Ms": 544,
+            "blockingP95Ms": 419,
+            "maxFrameP95Ms": 383.3,
+            "droppedPct": 100,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 56.5,
+            "layoutP95Ms": 110.6,
+            "styleP95Ms": 255.2
+          },
+          "pass": false,
+          "problems": [
+            "inpP95Ms 672 > 200",
+            "maxFrameP95Ms 300 > 200",
+            "forcedLayoutP95Ms 51.4 > 50",
+            "completeP95Ms 441.2 > 300"
+          ]
+        },
+        {
+          "id": "P11",
+          "kind": "input",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 50
+          },
+          "measured": {
+            "completeP50Ms": 40.9,
+            "completeP95Ms": 100.1,
+            "inpP95Ms": 136,
+            "blockingP95Ms": 18,
+            "maxFrameP95Ms": 99.9,
+            "droppedPct": 16.7,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 5.5,
+            "styleP95Ms": 0.9
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 39.7,
+            "completeP95Ms": 61.1,
+            "inpP95Ms": 88,
+            "blockingP95Ms": 11,
+            "maxFrameP95Ms": 33.4,
+            "droppedPct": 0,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 0,
+            "layoutP95Ms": 4.9,
+            "styleP95Ms": 2.8
+          },
+          "pass": false,
+          "problems": [
+            "completeP95Ms 100.1 > 50"
+          ]
+        },
+        {
+          "id": "P12",
+          "kind": "open",
+          "type": "interaction",
+          "budget": {
+            "inpP95Ms": 200,
+            "maxFrameP95Ms": 200,
+            "shiftAfterDoneMax": 0.05,
+            "forcedLayoutP95Ms": 50,
+            "completeP95Ms": 150
+          },
+          "measured": {
+            "completeP50Ms": 192.3,
+            "completeP95Ms": 236,
+            "inpP95Ms": 296,
+            "blockingP95Ms": 214,
+            "maxFrameP95Ms": 233.3,
+            "droppedPct": 25,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 160.4,
+            "layoutP95Ms": 78.1,
+            "styleP95Ms": 169.3
+          },
+          "samples": 15,
+          "mobile": {
+            "completeP50Ms": 198.9,
+            "completeP95Ms": 474.1,
+            "inpP95Ms": 552,
+            "blockingP95Ms": 452,
+            "maxFrameP95Ms": 500,
+            "droppedPct": 16.7,
+            "shiftAfterDoneMax": 0,
+            "forcedLayoutP95Ms": 363.8,
+            "layoutP95Ms": 54.9,
+            "styleP95Ms": 360.2
+          },
+          "pass": false,
+          "problems": [
+            "inpP95Ms 296 > 200",
+            "maxFrameP95Ms 233.3 > 200",
+            "forcedLayoutP95Ms 160.4 > 50",
+            "completeP95Ms 236 > 150"
+          ]
+        }
+      ],
+      "environment": {
+        "cpuThrottle": 4,
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      "allPassed": false,
+      "interactionP95Ms": 1201.4,
+      "loadingInputDelayP95Ms": 805.9,
+      "worstFrameP95Ms": 1283.3,
+      "initialLoadP95Ms": 5992,
+      "samplesFile": "evidence/perf-2.jsonl"
+    },
+    "performanceHistory": [
+      {
+        "at": "2026-12-16T04:12:20.009Z",
+        "sourceSha256": "9bead12188df9c3c3bdf1287a0f844eb9abc331b5d573616ca6857046a27ed33",
+        "exitCode": 1,
+        "durationMs": 820312,
+        "log": "evidence/perf.txt",
+        "datasetRecords": 100000,
+        "results": [
+          {
+            "id": "P1",
+            "kind": "load",
+            "type": "load",
+            "budget": {
+              "lcpP95Ms": 2500,
+              "clsMax": 0.1,
+              "usableP95Ms": 3000
+            },
+            "measured": {
+              "lcpP95Ms": 7268,
+              "clsMax": 0,
+              "tbtP95Ms": 5211,
+              "usableP95Ms": 7131
+            },
+            "samples": 4,
+            "mobile": {
+              "lcpP95Ms": 5360,
+              "clsMax": 0.001,
+              "tbtP95Ms": 5142,
+              "usableP95Ms": 6921
+            },
+            "pass": false,
+            "problems": [
+              "lcpP95Ms 7268 > 2500",
+              "usableP95Ms 7131 > 3000"
+            ]
+          },
+          {
+            "id": "P2",
+            "kind": "filter",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 210.8,
+              "completeP95Ms": 368.1,
+              "inpP95Ms": 632,
+              "blockingP95Ms": 499,
+              "maxFrameP95Ms": 383.4,
+              "droppedPct": 100,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 108.9,
+              "layoutP95Ms": 119.6,
+              "styleP95Ms": 194.1
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 183.6,
+              "completeP95Ms": 382.7,
+              "inpP95Ms": 504,
+              "blockingP95Ms": 373,
+              "maxFrameP95Ms": 466.6,
+              "droppedPct": 100,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 99.2,
+              "layoutP95Ms": 181.8,
+              "styleP95Ms": 155.7
+            },
+            "pass": false,
+            "problems": [
+              "inpP95Ms 632 > 200",
+              "maxFrameP95Ms 383.4 > 200",
+              "forcedLayoutP95Ms 108.9 > 50",
+              "completeP95Ms 368.1 > 300"
+            ]
+          },
+          {
+            "id": "P3",
+            "kind": "sort",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 123.3,
+              "completeP95Ms": 176.1,
+              "inpP95Ms": 224,
+              "blockingP95Ms": 106,
+              "maxFrameP95Ms": 183.3,
+              "droppedPct": 66.7,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 30.8,
+              "layoutP95Ms": 211.7,
+              "styleP95Ms": 94.7
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 131,
+              "completeP95Ms": 253.9,
+              "inpP95Ms": 400,
+              "blockingP95Ms": 312,
+              "maxFrameP95Ms": 250.1,
+              "droppedPct": 50,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 19.9,
+              "layoutP95Ms": 436.2,
+              "styleP95Ms": 139.3
+            },
+            "pass": false,
+            "problems": [
+              "inpP95Ms 224 > 200"
+            ]
+          },
+          {
+            "id": "P4",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 601.3,
+              "completeP95Ms": 1263.6,
+              "inpP95Ms": 1408,
+              "blockingP95Ms": 1221,
+              "maxFrameP95Ms": 1300,
+              "droppedPct": 100,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 697.6,
+              "layoutP95Ms": 67.8,
+              "styleP95Ms": 693.9
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 580,
+              "completeP95Ms": 906.7,
+              "inpP95Ms": 952,
+              "blockingP95Ms": 845,
+              "maxFrameP95Ms": 833.2,
+              "droppedPct": 100,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 538.5,
+              "layoutP95Ms": 59.1,
+              "styleP95Ms": 566.1
+            },
+            "pass": false,
+            "problems": [
+              "inpP95Ms 1408 > 200",
+              "maxFrameP95Ms 1300 > 200",
+              "forcedLayoutP95Ms 697.6 > 50",
+              "completeP95Ms 1263.6 > 150"
+            ]
+          },
+          {
+            "id": "P5",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 143.8,
+              "completeP95Ms": 362,
+              "inpP95Ms": 576,
+              "blockingP95Ms": 374,
+              "maxFrameP95Ms": 183.4,
+              "droppedPct": 33.3,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 10.5,
+              "layoutP95Ms": 232.8,
+              "styleP95Ms": 144.3
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 76.1,
+              "completeP95Ms": 268.3,
+              "inpP95Ms": 280,
+              "blockingP95Ms": 36,
+              "maxFrameP95Ms": 83.3,
+              "droppedPct": 16.7,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 26.9,
+              "layoutP95Ms": 90.5,
+              "styleP95Ms": 78.3
+            },
+            "pass": false,
+            "problems": [
+              "inpP95Ms 576 > 200",
+              "completeP95Ms 362 > 50"
+            ]
+          },
+          {
+            "id": "P6",
+            "kind": "navigate",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 150,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1000,
+              "probeDelayP95Ms": 100
+            },
+            "measured": {
+              "completeP50Ms": 579.1,
+              "completeP95Ms": 1054.7,
+              "inpP95Ms": 464,
+              "blockingP95Ms": 670,
+              "maxFrameP95Ms": 466.7,
+              "droppedPct": 50,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 125.1,
+              "layoutP95Ms": 64.9,
+              "styleP95Ms": 252.7,
+              "probeDelayP95Ms": 421.8,
+              "probeDelayMaxMs": 501.7
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 617.8,
+              "completeP95Ms": 1077.9,
+              "inpP95Ms": 296,
+              "blockingP95Ms": 638,
+              "maxFrameP95Ms": 566.6,
+              "droppedPct": 66.7,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 167.1,
+              "layoutP95Ms": 88.2,
+              "styleP95Ms": 257,
+              "probeDelayP95Ms": 433.5,
+              "probeDelayMaxMs": 544.8
+            },
+            "pass": false,
+            "problems": [
+              "inpP95Ms 464 > 200",
+              "maxFrameP95Ms 466.7 > 150",
+              "forcedLayoutP95Ms 125.1 > 50",
+              "completeP95Ms 1054.7 > 1000",
+              "probeDelayP95Ms 421.8 > 100"
+            ]
+          },
+          {
+            "id": "P7",
+            "kind": "refresh",
+            "type": "during-load",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 100,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 1500,
+              "probeDelayP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 176.4,
+              "completeP95Ms": 188,
+              "inpP95Ms": 256,
+              "blockingP95Ms": 127,
+              "maxFrameP95Ms": 200.1,
+              "droppedPct": 50,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 29.9,
+              "layoutP95Ms": 102.1,
+              "styleP95Ms": 157.6,
+              "probeDelayP95Ms": 205.4,
+              "probeDelayMaxMs": 205.4
+            },
+            "samples": 8,
+            "mobile": {
+              "completeP50Ms": 146.3,
+              "completeP95Ms": 303.8,
+              "inpP95Ms": 320,
+              "blockingP95Ms": 207,
+              "maxFrameP95Ms": 300,
+              "droppedPct": 40,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 32.6,
+              "layoutP95Ms": 134.3,
+              "styleP95Ms": 219.4,
+              "probeDelayP95Ms": 333.5,
+              "probeDelayMaxMs": 333.5
+            },
+            "pass": false,
+            "problems": [
+              "inpP95Ms 256 > 200",
+              "maxFrameP95Ms 200.1 > 100",
+              "probeDelayP95Ms 205.4 > 50"
+            ]
+          },
+          {
+            "id": "P8",
+            "kind": "animation",
+            "type": "animation",
+            "budget": {
+              "frameP95Ms": 20,
+              "maxFrameP95Ms": 50,
+              "droppedPct": 5,
+              "layoutAnimations": 0
+            },
+            "measured": {
+              "frameP95Ms": 183.3,
+              "maxFrameP95Ms": 183.3,
+              "droppedPct": 12.5,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [],
+              "layoutsPerFrameP95": 0.5
+            },
+            "samples": 4,
+            "mobile": {
+              "frameP95Ms": 699.9,
+              "maxFrameP95Ms": 699.9,
+              "droppedPct": 33.3,
+              "layoutAnimations": 0,
+              "layoutAnimated": [],
+              "paintAnimated": [],
+              "animated": [],
+              "layoutsPerFrameP95": 0.7
+            },
+            "pass": false,
+            "problems": [
+              "no CSS or Web Animations animation was running; animate with CSS transitions or the Web Animations API so it can be verified",
+              "frameP95Ms 183.3 > 20",
+              "maxFrameP95Ms 183.3 > 50",
+              "droppedPct 12.5 > 5"
+            ]
+          },
+          {
+            "id": "P9",
+            "kind": "scroll",
+            "type": "scroll",
+            "budget": {
+              "frameP95Ms": 20,
+              "droppedPct": 5
+            },
+            "measured": {
+              "frameP50Ms": 16.7,
+              "frameP95Ms": 16.8,
+              "droppedPct": 3.4
+            },
+            "samples": 436,
+            "mobile": null,
+            "pass": true,
+            "problems": []
+          },
+          {
+            "id": "P10",
+            "kind": "bulk",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 300
+            },
+            "measured": {
+              "completeP50Ms": 251,
+              "completeP95Ms": 429.8,
+              "inpP95Ms": 496,
+              "blockingP95Ms": 373,
+              "maxFrameP95Ms": 466.6,
+              "droppedPct": 100,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 150.1,
+              "layoutP95Ms": 87.2,
+              "styleP95Ms": 293.1
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 204.9,
+              "completeP95Ms": 547.1,
+              "inpP95Ms": 576,
+              "blockingP95Ms": 479,
+              "maxFrameP95Ms": 566.6,
+              "droppedPct": 100,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 39.8,
+              "layoutP95Ms": 46.8,
+              "styleP95Ms": 304.9
+            },
+            "pass": false,
+            "problems": [
+              "inpP95Ms 496 > 200",
+              "maxFrameP95Ms 466.6 > 200",
+              "forcedLayoutP95Ms 150.1 > 50",
+              "completeP95Ms 429.8 > 300"
+            ]
+          },
+          {
+            "id": "P11",
+            "kind": "input",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 50
+            },
+            "measured": {
+              "completeP50Ms": 82.7,
+              "completeP95Ms": 359.7,
+              "inpP95Ms": 456,
+              "blockingP95Ms": 311,
+              "maxFrameP95Ms": 400,
+              "droppedPct": 25,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 15.1,
+              "styleP95Ms": 7.1
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 45.6,
+              "completeP95Ms": 109.7,
+              "inpP95Ms": 128,
+              "blockingP95Ms": 47,
+              "maxFrameP95Ms": 116.7,
+              "droppedPct": 0,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 0,
+              "layoutP95Ms": 7.6,
+              "styleP95Ms": 5.8
+            },
+            "pass": false,
+            "problems": [
+              "inpP95Ms 456 > 200",
+              "maxFrameP95Ms 400 > 200",
+              "completeP95Ms 359.7 > 50"
+            ]
+          },
+          {
+            "id": "P12",
+            "kind": "open",
+            "type": "interaction",
+            "budget": {
+              "inpP95Ms": 200,
+              "maxFrameP95Ms": 200,
+              "shiftAfterDoneMax": 0.05,
+              "forcedLayoutP95Ms": 50,
+              "completeP95Ms": 150
+            },
+            "measured": {
+              "completeP50Ms": 308.6,
+              "completeP95Ms": 653.2,
+              "inpP95Ms": 688,
+              "blockingP95Ms": 567,
+              "maxFrameP95Ms": 650,
+              "droppedPct": 20,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 413.7,
+              "layoutP95Ms": 70.7,
+              "styleP95Ms": 600.4
+            },
+            "samples": 15,
+            "mobile": {
+              "completeP50Ms": 412.7,
+              "completeP95Ms": 696.5,
+              "inpP95Ms": 696,
+              "blockingP95Ms": 566,
+              "maxFrameP95Ms": 666.6,
+              "droppedPct": 33.3,
+              "shiftAfterDoneMax": 0,
+              "forcedLayoutP95Ms": 407.3,
+              "layoutP95Ms": 50.5,
+              "styleP95Ms": 611.5
+            },
+            "pass": false,
+            "problems": [
+              "inpP95Ms 688 > 200",
+              "maxFrameP95Ms 650 > 200",
+              "forcedLayoutP95Ms 413.7 > 50",
+              "completeP95Ms 653.2 > 150"
+            ]
+          }
+        ],
+        "environment": {
+          "cpuThrottle": 4,
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "allPassed": false,
+        "interactionP95Ms": 1263.6,
+        "loadingInputDelayP95Ms": 421.8,
+        "worstFrameP95Ms": 1300,
+        "initialLoadP95Ms": 7131,
+        "samplesFile": "evidence/perf.jsonl"
+      }
+    ]
+  },
+  "measurementNotes": [
+    "Provider token counts unavailable. The trial timestamps include waiting on builds and review.",
+    "Better Auth was selected to implement the requested authentication layer. The plan treats the selection as a pin."
+  ]
+}

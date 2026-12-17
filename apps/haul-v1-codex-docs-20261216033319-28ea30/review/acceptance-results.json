@@ -1,0 +1,2323 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/node_modules/.bin/playwright",
+      "test",
+      "[ES][0-9]+.spec",
+      "--workers=2",
+      "--timeout=48000"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 48000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 48000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../review/acceptance-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "E1.spec.js",
+      "file": "E1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9892,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:02.668Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-85a0547db27ba19e4d53",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 15968,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:04:02.101Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-b65c5a859e33ca0f6103",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E10.spec.js",
+      "file": "E10.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E10",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5853,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:02.827Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26ee8cf01647d32c66a9-8f97c9209b377c423592",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E10",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9389,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:04:21.535Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26ee8cf01647d32c66a9-623370df7c6ad1dfba2d",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E11.spec.js",
+      "file": "E11.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E11",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4153,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:09.791Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0b4380b6061a90bfdef8-c771b41a0c973e03892e",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E11",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5057,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:04:31.064Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0b4380b6061a90bfdef8-bca554c074fa015bca63",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E12.spec.js",
+      "file": "E12.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E12",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:13.197Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01e524ebf50766c0a98e-0cb8e20edfa06000cb71",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E12",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8921,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:04:36.177Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01e524ebf50766c0a98e-eb274ee77f5aa65639d8",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E2.spec.js",
+      "file": "E2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5653,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:14.036Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-57b828f47f87b178791c",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10397,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:04:40.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-37e11df461446dce5882",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E3.spec.js",
+      "file": "E3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:16.856Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-c3aea02b7d6d12b9c3c1",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8259,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:04:45.235Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-3a2ceb50d16df0774fd5",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E4.spec.js",
+      "file": "E4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5220,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:19.763Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-dadc6bf951d503ecf119",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6773,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:04:52.606Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-1b65b3d70de42132deb5",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E5.spec.js",
+      "file": "E5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7254,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:23.979Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-48ae7c51f5ff97f6e964",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8735,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:04:53.634Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-2e04f3ccbe5c3dddc914",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E6.spec.js",
+      "file": "E6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:25.094Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-386c3158e90f8656663b",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7035,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:04:59.483Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-42470afd5edd05ff796c",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E7.spec.js",
+      "file": "E7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E7",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18203,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 11000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/Back/i).visible().first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 11000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/Back/i).visible().first()\u001b[22m\n\n    at click (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:41:30)\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:475:17",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 30,
+                      "line": 41
+                    },
+                    "snippet": "  39 |       word = (s) =>\n  40 |         p.getByText(new RegExp(s, 'i')).filter({ visible: true }).first(),\n> 41 |       click = (s) => word(s).click(),\n     |                              ^\n  42 |       key = (k) => p.keyboard.press(k)\n  43 |     const shot = async (label) => {\n  44 |       await snap(p, info, id, label)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 30,
+                        "line": 41
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 11000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/Back/i).visible().first()\u001b[22m\n\n\n  39 |       word = (s) =>\n  40 |         p.getByText(new RegExp(s, 'i')).filter({ visible: true }).first(),\n> 41 |       click = (s) => word(s).click(),\n     |                              ^\n  42 |       key = (k) => p.keyboard.press(k)\n  43 |     const shot = async (label) => {\n  44 |       await snap(p, info, id, label)\n    at click (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:41:30)\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:475:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:31.366Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/E7-E7-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/E7-E7-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 30,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-6ceac57884d759609196",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E7",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 19346,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 11000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/Back/i).visible().first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 11000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/Back/i).visible().first()\u001b[22m\n\n    at click (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:41:30)\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:475:17",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 30,
+                      "line": 41
+                    },
+                    "snippet": "  39 |       word = (s) =>\n  40 |         p.getByText(new RegExp(s, 'i')).filter({ visible: true }).first(),\n> 41 |       click = (s) => word(s).click(),\n     |                              ^\n  42 |       key = (k) => p.keyboard.press(k)\n  43 |     const shot = async (label) => {\n  44 |       await snap(p, info, id, label)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 30,
+                        "line": 41
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 11000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/Back/i).visible().first()\u001b[22m\n\n\n  39 |       word = (s) =>\n  40 |         p.getByText(new RegExp(s, 'i')).filter({ visible: true }).first(),\n> 41 |       click = (s) => word(s).click(),\n     |                              ^\n  42 |       key = (k) => p.keyboard.press(k)\n  43 |     const shot = async (label) => {\n  44 |       await snap(p, info, id, label)\n    at click (/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:41:30)\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:475:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:02.638Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/E7-E7-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/E7-E7-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 30,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-8c54a23b702f7074d021",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E8.spec.js",
+      "file": "E8.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4364,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:32.641Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-0c410e757668a31fd031",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5731,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:06.710Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-402bccbac2ed4d1c7190",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "E9.spec.js",
+      "file": "E9.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5511,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:37.243Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-d9d29331dcab692ade87",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "E9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4986,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:12.940Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-12727431da3a05075aea",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S1.spec.js",
+      "file": "S1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 18228,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:42.807Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-d971e63f0372868bda37",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20683,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:18.037Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-77c1b46244ef881b93d5",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S10.spec.js",
+      "file": "S10.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S10",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12201,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"haul-demo-local-9246\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"haul-demo-local-9246\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:408:14",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 14,
+                      "line": 408
+                    },
+                    "snippet": "  406 |           await expect\n  407 |             .poll(() => p.evaluate(() => navigator.clipboard.readText()))\n> 408 |             .toBe(await L('secret-field').evaluate((el) => el.value))\n      |              ^\n  409 |           await L('code-viewer').waitFor()\n  410 |           break\n  411 |         case 'S11':"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 14,
+                        "line": 408
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"haul-demo-local-9246\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  406 |           await expect\n  407 |             .poll(() => p.evaluate(() => navigator.clipboard.readText()))\n> 408 |             .toBe(await L('secret-field').evaluate((el) => el.value))\n      |              ^\n  409 |           await L('code-viewer').waitFor()\n  410 |           break\n  411 |         case 'S11':\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:408:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:02:53.785Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S10-S10-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S10-S10-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 14,
+                    "line": 408
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "26f222ecddce2c2b2044-0ea004b1103313adeac5",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S10",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 16141,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"haul-demo-local-9246\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"haul-demo-local-9246\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:408:14",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 14,
+                      "line": 408
+                    },
+                    "snippet": "  406 |           await expect\n  407 |             .poll(() => p.evaluate(() => navigator.clipboard.readText()))\n> 408 |             .toBe(await L('secret-field').evaluate((el) => el.value))\n      |              ^\n  409 |           await L('code-viewer').waitFor()\n  410 |           break\n  411 |         case 'S11':"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 14,
+                        "line": 408
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"haul-demo-local-9246\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  406 |           await expect\n  407 |             .poll(() => p.evaluate(() => navigator.clipboard.readText()))\n> 408 |             .toBe(await L('secret-field').evaluate((el) => el.value))\n      |              ^\n  409 |           await L('code-viewer').waitFor()\n  410 |           break\n  411 |         case 'S11':\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:408:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:24.876Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S10-S10-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S10-S10-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 14,
+                    "line": 408
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "26f222ecddce2c2b2044-da0b82aa5dd07b92b260",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S11.spec.js",
+      "file": "S11.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S11",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 2697,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m401\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m401\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:422:64",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 64,
+                      "line": 422
+                    },
+                    "snippet": "  420 |           ).toBe(403)\n  421 |           await click('sign out')\n> 422 |           expect((await p.request.get('/api/loads')).status()).toBe(401)\n      |                                                                ^\n  423 |           break\n  424 |         case 'E1':\n  425 |           await outOfOrder(p, api)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 64,
+                        "line": 422
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m401\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  420 |           ).toBe(403)\n  421 |           await click('sign out')\n> 422 |           expect((await p.request.get('/api/loads')).status()).toBe(401)\n      |                                                                ^\n  423 |           break\n  424 |         case 'E1':\n  425 |           await outOfOrder(p, api)\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:422:64"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:01.092Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S11-S11-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S11-S11-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 64,
+                    "line": 422
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c230ec3b5da6cdc14df6-05e1dfd5fa74b94cca97",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S11",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7013,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:38.819Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c230ec3b5da6cdc14df6-d26d72ef963908529f79",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S12.spec.js",
+      "file": "S12.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S12",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 7723,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:98:36",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 36,
+                      "line": 98
+                    },
+                    "snippet": "   96 |           )\n   97 |           await p.locator('c2-form c2-button').click()\n>  98 |           expect((await req).ok()).toBe(digits === code)\n      |                                    ^\n   99 |         }\n  100 |         await expect(p.locator('h1')).toHaveText('Sign in')\n  101 |         await L('password-field input').fill('Another918!')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 36,
+                        "line": 98
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n   96 |           )\n   97 |           await p.locator('c2-form c2-button').click()\n>  98 |           expect((await req).ok()).toBe(digits === code)\n      |                                    ^\n   99 |         }\n  100 |         await expect(p.locator('h1')).toHaveText('Sign in')\n  101 |         await L('password-field input').fill('Another918!')\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:98:36"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:04.947Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S12-S12-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S12-S12-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 36,
+                    "line": 98
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "02ffdea070925ad42dc0-f95dd18654d3e8cb5437",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S12",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 6906,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:98:36",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 36,
+                      "line": 98
+                    },
+                    "snippet": "   96 |           )\n   97 |           await p.locator('c2-form c2-button').click()\n>  98 |           expect((await req).ok()).toBe(digits === code)\n      |                                    ^\n   99 |         }\n  100 |         await expect(p.locator('h1')).toHaveText('Sign in')\n  101 |         await L('password-field input').fill('Another918!')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 36,
+                        "line": 98
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n   96 |           )\n   97 |           await p.locator('c2-form c2-button').click()\n>  98 |           expect((await req).ok()).toBe(digits === code)\n      |                                    ^\n   99 |         }\n  100 |         await expect(p.locator('h1')).toHaveText('Sign in')\n  101 |         await L('password-field input').fill('Another918!')\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:98:36"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:44.121Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S12-S12-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S12-S12-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 36,
+                    "line": 98
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "02ffdea070925ad42dc0-0e57bf5490eba5de603a",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S2.spec.js",
+      "file": "S2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16742,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:09.724Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-f8518290869c50d4b2a6",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13155,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:46.019Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-2ea5f418f5b749c92a85",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S3.spec.js",
+      "file": "S3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13684,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:16.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-636e3d3bd03d3d529c79",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11192,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:55.081Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-0b694401523596446b99",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S4.spec.js",
+      "file": "S4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14699,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "- progressbar \"0 of 2 tasks done\"\n- heading \"Duties\" [level=2]\n- paragraph: 0 of 2 done\n- tablist \"Show\": All 2 To do 2 Done 0\n- tabpanel:\n  - paragraph: Press Space to pick up an item. Use Arrow keys, Home, or End to move it; Space drops and Escape cancels.\n  - list \"Duties tasks\":\n    - listitem:\n      - checkbox \"Verify manifest\"\n      - text: Verify manifest\n      - button \"Actions for Verify manifest\"\n    - listitem:\n      - checkbox \"Check gate\"\n      - text: Check gate\n      - button \"Actions for Check gate\"\n  - status\n- textbox \"New task\":\n  - /placeholder: Add a task — a note after a dash\n- button \"Add\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:27.408Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-531589d61188a87a6026",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10642,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "- progressbar \"1 of 2 tasks done\"\n- heading \"Duties\" [level=2]\n- paragraph: 1 of 2 done\n- tablist \"Show\": All 2 To do 1 Done 1\n- tabpanel:\n  - paragraph: Press Space to pick up an item. Use Arrow keys, Home, or End to move it; Space drops and Escape cancels.\n  - list \"Duties tasks\":\n    - listitem:\n      - checkbox \"Verify manifest\" [checked]\n      - text: Verify manifest\n      - button \"Actions for Verify manifest\"\n    - listitem:\n      - checkbox \"Check gate\"\n      - text: Check gate\n      - button \"Actions for Check gate\"\n  - status\n- textbox \"New task\":\n  - /placeholder: Add a task — a note after a dash\n- button \"Add\" [disabled]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:05:59.459Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-eb4ae2aa99abb96836f3",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S5.spec.js",
+      "file": "S5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12995,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:30.952Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-8c59841c4500937fe7fc",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8199,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:06:07.228Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-13556f2273b12b618cf9",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S6.spec.js",
+      "file": "S6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S6",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13336,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:296:14",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 14,
+                      "line": 296
+                    },
+                    "snippet": "  294 |                   .length,\n  295 |             )\n> 296 |             .toBeGreaterThan(0)\n      |              ^\n  297 |           await p.reload()\n  298 |           await click('Chat')\n  299 |           await expect(word(msg)).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 14,
+                        "line": 296
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  294 |                   .length,\n  295 |             )\n> 296 |             .toBeGreaterThan(0)\n      |              ^\n  297 |           await p.reload()\n  298 |           await click('Chat')\n  299 |           await expect(word(msg)).toBeVisible()\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:296:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:42.231Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S6-S6-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S6-S6-desktop/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S6-S6-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 14,
+                    "line": 296
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-2fcb631d4fd1f72ce917",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S6",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12448,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:296:14",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 14,
+                      "line": 296
+                    },
+                    "snippet": "  294 |                   .length,\n  295 |             )\n> 296 |             .toBeGreaterThan(0)\n      |              ^\n  297 |           await p.reload()\n  298 |           await click('Chat')\n  299 |           await expect(word(msg)).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 14,
+                        "line": 296
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  294 |                   .length,\n  295 |             )\n> 296 |             .toBeGreaterThan(0)\n      |              ^\n  297 |           await p.reload()\n  298 |           await click('Chat')\n  299 |           await expect(word(msg)).toBeVisible()\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:296:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:06:10.158Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S6-S6-mobile-375/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S6-S6-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S6-S6-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 14,
+                    "line": 296
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-7af104385e665934b4de",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S7.spec.js",
+      "file": "S7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6685,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:44.060Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-754b762adb02c0ead62f",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4860,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:06:15.499Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2a06a57cdf2685b73615-2caff75e6d2ea9df1f42",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S8.spec.js",
+      "file": "S8.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7371,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:50.911Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2f125fbdb22bdbfa292b-25200448170eafe668df",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6342,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:06:20.456Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2f125fbdb22bdbfa292b-c2ef32e72e3a2a762f2e",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "S9.spec.js",
+      "file": "S9.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S9",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 38018,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('c2-timeline-item').first()\nExpected: \u001b[32m\"dispatcher@example.test\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('c2-timeline-item').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-timeline-item').first()\u001b[22m\n\u001b[2m    12 × locator resolved to <c2-timeline-item>…</c2-timeline-item>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('c2-timeline-item').first()\nExpected: \u001b[32m\"dispatcher@example.test\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('c2-timeline-item').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-timeline-item').first()\u001b[22m\n\u001b[2m    12 × locator resolved to <c2-timeline-item>…</c2-timeline-item>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:382:44",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 44,
+                      "line": 382
+                    },
+                    "snippet": "  380 |           await L('json-viewer').waitFor()\n  381 |           const event = (await (await p.request.get('/api/history')).json())[0]\n> 382 |           await expect(L('timeline-item')).toHaveAttribute('label', event.actor)\n      |                                            ^\n  383 |           break\n  384 |         case 'S10':\n  385 |           await p.getByRole('button', { name: 'Admin', exact: true }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 44,
+                        "line": 382
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('c2-timeline-item').first()\nExpected: \u001b[32m\"dispatcher@example.test\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('c2-timeline-item').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-timeline-item').first()\u001b[22m\n\u001b[2m    12 × locator resolved to <c2-timeline-item>…</c2-timeline-item>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n\n  380 |           await L('json-viewer').waitFor()\n  381 |           const event = (await (await p.request.get('/api/history')).json())[0]\n> 382 |           await expect(L('timeline-item')).toHaveAttribute('label', event.actor)\n      |                                            ^\n  383 |           break\n  384 |         case 'S10':\n  385 |           await p.getByRole('button', { name: 'Admin', exact: true }).click()\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:382:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:03:58.465Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S9-S9-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S9-S9-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 44,
+                    "line": 382
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "69f489e19705d8743e92-f1826e71fc5ca54c2c1a",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "S9",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 48000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15067,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('c2-timeline-item').first()\nExpected: \u001b[32m\"dispatcher@example.test\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('c2-timeline-item').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-timeline-item').first()\u001b[22m\n\u001b[2m    13 × locator resolved to <c2-timeline-item>…</c2-timeline-item>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('c2-timeline-item').first()\nExpected: \u001b[32m\"dispatcher@example.test\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('c2-timeline-item').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-timeline-item').first()\u001b[22m\n\u001b[2m    13 × locator resolved to <c2-timeline-item>…</c2-timeline-item>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:382:44",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                      "column": 44,
+                      "line": 382
+                    },
+                    "snippet": "  380 |           await L('json-viewer').waitFor()\n  381 |           const event = (await (await p.request.get('/api/history')).json())[0]\n> 382 |           await expect(L('timeline-item')).toHaveAttribute('label', event.actor)\n      |                                            ^\n  383 |           break\n  384 |         case 'S10':\n  385 |           await p.getByRole('button', { name: 'Admin', exact: true }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                        "column": 44,
+                        "line": 382
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('c2-timeline-item').first()\nExpected: \u001b[32m\"dispatcher@example.test\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('c2-timeline-item').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-timeline-item').first()\u001b[22m\n\u001b[2m    13 × locator resolved to <c2-timeline-item>…</c2-timeline-item>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n\n  380 |           await L('json-viewer').waitFor()\n  381 |           const event = (await (await p.request.get('/api/history')).json())[0]\n> 382 |           await expect(L('timeline-item')).toHaveAttribute('label', event.actor)\n      |                                            ^\n  383 |           break\n  384 |         case 'S10':\n  385 |           await p.getByRole('button', { name: 'Admin', exact: true }).click()\n    at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js:382:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T05:06:24.089Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S9-S9-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/test-results/S9-S9-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/acceptance/tests/journeys.js",
+                    "column": 44,
+                    "line": 382
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "69f489e19705d8743e92-1fdf474bbc9a9656a327",
+          "file": "journeys.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T05:02:00.239Z",
+    "duration": 281304.97099999996,
+    "expected": 37,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}

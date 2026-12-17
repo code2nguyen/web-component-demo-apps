@@ -1,0 +1,73 @@
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 seed:perf
+> npm run seed
+
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 seed
+> cd web && node local.js seed
+
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  locale provider:   libc
+  LC_COLLATE:  C.UTF-8
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: en_US.utf8
+  LC_MONETARY: C.UTF-8
+  LC_NUMERIC:  C.UTF-8
+  LC_TIME:     C.UTF-8
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/c2n-review-haul-v1-codex-docs-20261216033319-28ea30-12e963/web/.data/pg ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 
+100
+selecting default "shared_buffers" ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... 
+ok
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/tmp/c2n-review-haul-v1-codex-docs-20261216033319-28ea30-12e963/web/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/c2n-review-haul-v1-codex-docs-20261216033319-28ea30-12e963/web/.data/pg -l logfile start
+
+
+2026-12-16 04:55:31.181 UTC [45241] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-16 04:55:31.182 UTC [45241] LOG:  listening on IPv6 address "::1", port 55439
+2026-12-16 04:55:31.182 UTC [45241] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+
+2026-12-16 04:55:31.191 UTC [45241] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55439"
+
+2026-12-16 04:55:31.205 UTC [45244] LOG:  database system was shut down at 2026-12-16 04:55:30 UTC
+
+2026-12-16 04:55:31.213 UTC [45241] LOG:  database system is ready to accept connections
+
+2026-12-16 04:55:36.043 UTC [45241] LOG:  received fast shutdown request
+
+2026-12-16 04:55:36.046 UTC [45241] LOG:  aborting any active transactions
+
+2026-12-16 04:55:36.048 UTC [45241] LOG:  background worker "logical replication launcher" (PID 45247) exited with exit code 1
+
+2026-12-16 04:55:36.049 UTC [45242] LOG:  shutting down
+
+2026-12-16 04:55:36.050 UTC [45242] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-16 04:55:36.196 UTC [45242] LOG:  checkpoint complete: wrote 3416 buffers (20.8%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.025 s, sync=0.113 s, total=0.148 s; sync files=107, longest=0.015 s, average=0.002 s; distance=51803 kB, estimate=51803 kB; lsn=0/479FBD8, redo lsn=0/479FBD8
+
+2026-12-16 04:55:36.205 UTC [45241] LOG:  database system is shut down
+
+SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.

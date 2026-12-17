@@ -1,0 +1,303 @@
+$ npm run test:e2e
+exit: 1
+
+
+> c2n-trial-haul-v1-codex-docs-20261216033319-28ea30@0.1.0 test:e2e
+> playwright test
+
+
+Running 54 tests using 2 workers
+
+  ✓   1 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (6.6s)
+  ✓   3 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (2.6s)
+  ✓   4 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (1.6s)
+  ✓   2 [desktop] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe (18.7s)
+  ✓   6 [desktop] › e2e/dispatch.spec.js:52:1 › S2 freight search, sort, list and retry (12.5s)
+  ✓   5 [mobile-375] › e2e/dispatch.spec.js:31:1 › S1 guide, shortcuts, navigation and axe (19.2s)
+  ✓   7 [desktop] › e2e/dispatch.spec.js:69:1 › S3 required destination, discard, save and reload (13.9s)
+  ✓   8 [mobile-375] › e2e/dispatch.spec.js:52:1 › S2 freight search, sort, list and retry (15.0s)
+  ✓   9 [desktop] › e2e/dispatch.spec.js:91:1 › S4 flag, undo and checklist (9.6s)
+  ✓  10 [mobile-375] › e2e/dispatch.spec.js:69:1 › S3 required destination, discard, save and reload (10.7s)
+  ✓  12 [mobile-375] › e2e/dispatch.spec.js:91:1 › S4 flag, undo and checklist (7.0s)
+  ✘  11 [desktop] › e2e/dispatch.spec.js:103:1 › S5 create and move shift (45.3s)
+  ✘  13 [mobile-375] › e2e/dispatch.spec.js:103:1 › S5 create and move shift (45.5s)
+  ✘  14 [desktop] › e2e/dispatch.spec.js:121:1 › S6 message and reaction across sessions (24.8s)
+  ✓  16 [desktop] › e2e/dispatch.spec.js:145:1 › S7 range paste and formula persistence (7.0s)
+  ✘  15 [mobile-375] › e2e/dispatch.spec.js:121:1 › S6 message and reaction across sessions (27.8s)
+  ✓  17 [desktop] › e2e/dispatch.spec.js:171:1 › S8 overview export (9.7s)
+  ✓  18 [mobile-375] › e2e/dispatch.spec.js:145:1 › S7 range paste and formula persistence (10.8s)
+  ✓  19 [desktop] › e2e/dispatch.spec.js:183:1 › S9 preferences and audit (8.9s)
+  ✓  20 [mobile-375] › e2e/dispatch.spec.js:171:1 › S8 overview export (14.0s)
+  ✓  21 [desktop] › e2e/dispatch.spec.js:207:1 › S10 admin integration (18.4s)
+  ✓  22 [mobile-375] › e2e/dispatch.spec.js:183:1 › S9 preferences and audit (13.2s)
+  ✓  23 [desktop] › e2e/dispatch.spec.js:223:1 › S11 role boundaries and revocation (14.9s)
+  ✓  24 [mobile-375] › e2e/dispatch.spec.js:207:1 › S10 admin integration (10.2s)
+  ✓  25 [desktop] › e2e/dispatch.spec.js:249:1 › S12 register and recover (11.0s)
+  ✓  27 [desktop] › e2e/dispatch.spec.js:295:3 › E1 race (5.0s)
+  ✓  26 [mobile-375] › e2e/dispatch.spec.js:223:1 › S11 role boundaries and revocation (12.0s)
+  ✓  28 [desktop] › e2e/dispatch.spec.js:295:3 › E2 filter churn (11.5s)
+  ✓  29 [mobile-375] › e2e/dispatch.spec.js:249:1 › S12 register and recover (16.3s)
+  ✓  30 [desktop] › e2e/dispatch.spec.js:295:3 › E3 switch (8.4s)
+  ✓  31 [mobile-375] › e2e/dispatch.spec.js:295:3 › E1 race (10.0s)
+  ✓  32 [desktop] › e2e/dispatch.spec.js:295:3 › E4 refresh (8.6s)
+  ✓  33 [mobile-375] › e2e/dispatch.spec.js:295:3 › E2 filter churn (9.7s)
+  ✓  34 [desktop] › e2e/dispatch.spec.js:295:3 › E5 repeat (7.9s)
+  ✓  36 [desktop] › e2e/dispatch.spec.js:295:3 › E6 delay (7.8s)
+  ✓  35 [mobile-375] › e2e/dispatch.spec.js:295:3 › E3 switch (9.0s)
+  ✓  37 [desktop] › e2e/dispatch.spec.js:295:3 › E7 failure (4.9s)
+  ✓  38 [mobile-375] › e2e/dispatch.spec.js:295:3 › E4 refresh (4.9s)
+  ✓  40 [mobile-375] › e2e/dispatch.spec.js:295:3 › E5 repeat (4.9s)
+  ✓  39 [desktop] › e2e/dispatch.spec.js:295:3 › E8 history (6.6s)
+  ✓  41 [mobile-375] › e2e/dispatch.spec.js:295:3 › E6 delay (3.6s)
+  ✓  42 [desktop] › e2e/dispatch.spec.js:295:3 › E9 empty (5.1s)
+  ✓  43 [mobile-375] › e2e/dispatch.spec.js:295:3 › E7 failure (6.2s)
+  ✓  44 [desktop] › e2e/dispatch.spec.js:295:3 › E10 overflow (4.3s)
+  ✓  45 [mobile-375] › e2e/dispatch.spec.js:295:3 › E8 history (4.9s)
+  ✓  46 [desktop] › e2e/dispatch.spec.js:295:3 › E11 conflict (5.2s)
+  ✓  47 [mobile-375] › e2e/dispatch.spec.js:295:3 › E9 empty (4.0s)
+  ✓  48 [desktop] › e2e/dispatch.spec.js:295:3 › E12 expiry (3.7s)
+  ✓  49 [mobile-375] › e2e/dispatch.spec.js:295:3 › E10 overflow (2.9s)
+  ✓  51 [mobile-375] › e2e/dispatch.spec.js:295:3 › E11 conflict (5.1s)
+  ✓  50 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (4.6s)
+  ✓  53 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (1.7s)
+  ✓  54 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (757ms)
+  ✓  52 [mobile-375] › e2e/dispatch.spec.js:295:3 › E12 expiry (4.0s)
+
+
+  1) [desktop] › e2e/dispatch.spec.js:103:1 › S5 create and move shift ─────────────────────────────
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.dragTo: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByText('Gate 1797392873572', { exact: true }).first()
+        - locator resolved to <span class="event-title">…</span>
+      - attempting move and down action
+        - waiting for element to be visible and stable
+        - element is visible and stable
+        - scrolling into view if needed
+        - done scrolling
+        - performing move and down action
+        - move and down action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+      - waiting for getByText('Gate 1797392873572', { exact: true }).first()
+        - locator resolved to <span class="event-title">…</span>
+      - attempting move and up action
+        2 × waiting for element to be visible and stable
+          - element is visible and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="hour-line"></div> intercepts pointer events
+        - retrying move and up action
+        - waiting 20ms
+        2 × waiting for element to be visible and stable
+          - element is visible and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="hour-line"></div> intercepts pointer events
+        - retrying move and up action
+          - waiting 100ms
+        65 × waiting for element to be visible and stable
+           - element is visible and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="hour-line"></div> intercepts pointer events
+         - retrying move and up action
+           - waiting 500ms
+        - waiting for element to be visible and stable
+        - element is visible and stable
+        - scrolling into view if needed
+        - done scrolling
+        - element is not visible
+      - retrying move and up action
+        - waiting 500ms
+
+
+      109 |   await click(p, 'Add shift')
+      110 |   const block = p.getByText(title, { exact: true }).first()
+    > 111 |   await block.dragTo(block, { targetPosition: { x: 10, y: 65 } })
+          |               ^
+      112 |   await p.waitForTimeout(300)
+      113 |   await block.click()
+      114 |   await p.locator('c2-text-field input').last().fill('11:00')
+        at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/e2e/dispatch.spec.js:111:15
+
+    Error Context: test-results/dispatch-S5-create-and-move-shift-desktop/error-context.md
+
+  2) [desktop] › e2e/dispatch.spec.js:121:1 › S6 message and reaction across sessions ──────────────
+
+    Error: expect(locator).toHaveJSProperty(expected) failed
+
+    Locator: locator('c2-reaction-bar')
+    Timeout: 10000ms
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        Object {
+    -     "count": 1,
+    +     "count": 0,
+          "emoji": "👍",
+        },
+      ]
+
+    Call log:
+      - Expect "toHaveJSProperty" locator('c2-reaction-bar') with timeout 10000ms
+      - waiting for locator('c2-reaction-bar')
+        21 × locator resolved to <c2-reaction-bar></c2-reaction-bar>
+
+
+      138 |   await p.reload()
+      139 |   await click(p, 'Chat')
+    > 140 |   await expect(p.locator('c2-reaction-bar')).toHaveJSProperty('reactions', [
+          |                                              ^
+      141 |     { emoji: '👍', count: 1 },
+      142 |   ])
+      143 |   await other.close()
+        at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/e2e/dispatch.spec.js:140:46
+
+    Error Context: test-results/dispatch-S6-message-and-reaction-across-sessions-desktop/error-context.md
+
+  3) [mobile-375] › e2e/dispatch.spec.js:103:1 › S5 create and move shift ──────────────────────────
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.dragTo: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByText('Gate 1797392885228', { exact: true }).first()
+        - locator resolved to <span class="event-title">…</span>
+      - attempting move and down action
+        - waiting for element to be visible and stable
+        - element is visible and stable
+        - scrolling into view if needed
+        - done scrolling
+        - performing move and down action
+        - move and down action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+      - waiting for getByText('Gate 1797392885228', { exact: true }).first()
+        - locator resolved to <span class="event-title">…</span>
+      - attempting move and up action
+        - waiting for element to be visible and stable
+        - element is visible and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="hour-line"></div> intercepts pointer events
+      - retrying move and up action
+        - waiting for element to be visible and stable
+        - element is visible and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <html lang="en" data-theme="system">…</html> intercepts pointer events
+      - retrying move and up action
+        - waiting 20ms
+        2 × waiting for element to be visible and stable
+          - element is visible and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="hour-line"></div> intercepts pointer events
+        - retrying move and up action
+          - waiting 100ms
+        17 × waiting for element to be visible and stable
+           - element is visible and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="hour-line"></div> intercepts pointer events
+         - retrying move and up action
+           - waiting 500ms
+           - waiting for element to be visible and stable
+           - element is visible and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <html lang="en" data-theme="system">…</html> intercepts pointer events
+         - retrying move and up action
+           - waiting 500ms
+           - waiting for element to be visible and stable
+           - element is visible and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="hour-line"></div> intercepts pointer events
+         - retrying move and up action
+           - waiting 500ms
+           - waiting for element to be visible and stable
+           - element is visible and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="hour-line"></div> intercepts pointer events
+         - retrying move and up action
+           - waiting 500ms
+
+
+      109 |   await click(p, 'Add shift')
+      110 |   const block = p.getByText(title, { exact: true }).first()
+    > 111 |   await block.dragTo(block, { targetPosition: { x: 10, y: 65 } })
+          |               ^
+      112 |   await p.waitForTimeout(300)
+      113 |   await block.click()
+      114 |   await p.locator('c2-text-field input').last().fill('11:00')
+        at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/e2e/dispatch.spec.js:111:15
+
+    Error Context: test-results/dispatch-S5-create-and-move-shift-mobile-375/error-context.md
+
+  4) [mobile-375] › e2e/dispatch.spec.js:121:1 › S6 message and reaction across sessions ───────────
+
+    Error: expect(locator).toHaveJSProperty(expected) failed
+
+    Locator: locator('c2-reaction-bar')
+    Timeout: 10000ms
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        Object {
+    -     "count": 1,
+    +     "count": 0,
+          "emoji": "👍",
+        },
+      ]
+
+    Call log:
+      - Expect "toHaveJSProperty" locator('c2-reaction-bar') with timeout 10000ms
+      - waiting for locator('c2-reaction-bar')
+        22 × locator resolved to <c2-reaction-bar></c2-reaction-bar>
+
+
+      138 |   await p.reload()
+      139 |   await click(p, 'Chat')
+    > 140 |   await expect(p.locator('c2-reaction-bar')).toHaveJSProperty('reactions', [
+          |                                              ^
+      141 |     { emoji: '👍', count: 1 },
+      142 |   ])
+      143 |   await other.close()
+        at /workspace/web-component-demo-apps/apps/haul-v1-codex-docs-20261216033319-28ea30/e2e/dispatch.spec.js:140:46
+
+    Error Context: test-results/dispatch-S6-message-and-reaction-across-sessions-mobile-375/error-context.md
+
+  4 failed
+    [desktop] › e2e/dispatch.spec.js:103:1 › S5 create and move shift ──────────────────────────────
+    [desktop] › e2e/dispatch.spec.js:121:1 › S6 message and reaction across sessions ───────────────
+    [mobile-375] › e2e/dispatch.spec.js:103:1 › S5 create and move shift ───────────────────────────
+    [mobile-375] › e2e/dispatch.spec.js:121:1 › S6 message and reaction across sessions ────────────
+  50 passed (5.1m)
+[WebServer] (node:6703) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:6746) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6745) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-16T03:46:59.829Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+(node:7220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8001) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8265) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8677) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-16T03:50:00.711Z WARN [Better Auth]: Invalid password
+[WebServer] 2026-12-16T03:50:17.359Z WARN [Better Auth]: Invalid password
+(node:11577) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
