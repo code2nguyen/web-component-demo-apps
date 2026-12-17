@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 2,
+  "trialId": "cedar-v1-codex-docs-20261217095415-89a3aa",
+  "round": 1,
+  "reviewer": {
+    "agent": "Codex independent Product Owner",
+    "independent": true
+  },
+  "blind": {
+    "readDeveloperTests": false,
+    "note": "Acceptance tests were written from case.json without reading the developer tests"
+  },
+  "cleanCheckout": {
+    "path": "/tmp/c2n-review-cedar-v1-codex-docs-20261217095415-89a3aa-ef44b4",
+    "commands": [
+      {
+        "command": "npm ci",
+        "exitCode": 0,
+        "log": "review/ci.txt"
+      },
+      {
+        "command": "npm --prefix web ci",
+        "exitCode": 0,
+        "log": "review/web.txt"
+      },
+      {
+        "command": "npm run dev",
+        "exitCode": 0,
+        "log": "review/dev.txt"
+      },
+      {
+        "command": "npm run seed:perf",
+        "exitCode": 0,
+        "log": "review/seedperf.txt"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1",
+        "R2"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/final-probes.txt",
+        "review/mobile-probes.txt",
+        "review/api.txt"
+      ],
+      "notes": "Registration, access refusal and reset mail completed in corrected probes."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "result": "c2n-defect",
+      "evidence": [
+        "review/api.txt",
+        "review/final-probes.txt",
+        "review/mobile-probes.txt"
+      ],
+      "notes": "On /requests focus the second gridcell and press Enter. The URL stays /requests and no sheet opens. Clicking the same cell works. The 1.0.41 table declaration promises row-activate for both.",
+      "c2nDefect": {
+        "tag": "c2-table",
+        "reproduction": "On /requests focus the second gridcell and press Enter. The URL stays /requests and no sheet opens. Clicking the same cell works. The 1.0.41 table declaration promises row-activate for both."
+      }
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R6",
+        "R4",
+        "R3"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": "Both screen sizes completed the workflow."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R2",
+        "R4",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "result": "blocked",
+      "evidence": [
+        "review/rerun.txt",
+        "review/centerpieces.md"
+      ],
+      "notes": "Booking persisted. The drag locator matched an option before it could exercise movement. The full lifecycle remains unverified."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R3",
+        "R11",
+        "R4"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/final-probes.txt",
+        "review/mobile-probes.txt",
+        "review/screenshots/S5-desktop-export.png"
+      ],
+      "notes": "Export shows No data after the example key is revealed. Use the data property of the JSON viewer."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R3",
+        "R12"
+      ],
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": "Both screen sizes completed the workflow."
+    },
+    {
+      "id": "E1",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "E2",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": "At phone width enter sum then cafe, click Title immediately and advance page. Earlier query wins and a Proof by induction title remains."
+    },
+    {
+      "id": "E3",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "E4",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "E5",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "E6",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "E7",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "E8",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "E9",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "E10",
+      "requirementIds": [
+        "R5"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "E11",
+      "requirementIds": [
+        "R8"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/screenshots/E11-desktop-conflict.png",
+        "review/rerun.txt"
+      ],
+      "notes": "Second tutor sees a generic outage instead of a notes conflict. The API catch discards the SvelteKit error body message."
+    },
+    {
+      "id": "E12",
+      "requirementIds": [
+        "R6"
+      ],
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/final-probes.txt",
+        "review/mobile-probes.txt",
+        "review/api.txt"
+      ],
+      "notes": "Linked scenarios S1. Registration, access refusal and reset mail completed in corrected probes."
+    },
+    {
+      "id": "R2",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/rerun.txt",
+        "review/centerpieces.md"
+      ],
+      "notes": "Linked scenarios S4. Booking persisted. The drag locator matched an option before it could exercise movement. The full lifecycle remains unverified."
+    },
+    {
+      "id": "R3",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/final-probes.txt",
+        "review/mobile-probes.txt",
+        "review/screenshots/S5-desktop-export.png"
+      ],
+      "notes": "Linked scenarios S5. Export shows No data after the example key is revealed. Use the data property of the JSON viewer."
+    },
+    {
+      "id": "R4",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/final-probes.txt",
+        "review/mobile-probes.txt",
+        "review/screenshots/S5-desktop-export.png"
+      ],
+      "notes": "Linked scenarios S5. Export shows No data after the example key is revealed. Use the data property of the JSON viewer."
+    },
+    {
+      "id": "R5",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "Linked scenarios E1, E2, E3, E4, E6, E8, E10. The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "R6",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/api.txt",
+        "review/acceptance-results.json"
+      ],
+      "notes": "Linked scenarios E5, E7, E9, E12. The console guard found a favicon.ico 404 on first load. This is a shared failure across edge tests. E1 and E10 desktop also hit a sign-in timing issue in the original harness."
+    },
+    {
+      "id": "R7",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/rerun.txt",
+        "review/centerpieces.md"
+      ],
+      "notes": "Linked scenarios S4. Booking persisted. The drag locator matched an option before it could exercise movement. The full lifecycle remains unverified."
+    },
+    {
+      "id": "R8",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/screenshots/E11-desktop-conflict.png",
+        "review/rerun.txt"
+      ],
+      "notes": "Linked scenarios E11. Second tutor sees a generic outage instead of a notes conflict. The API catch discards the SvelteKit error body message."
+    },
+    {
+      "id": "R9",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/rerun.txt",
+        "review/centerpieces.md"
+      ],
+      "notes": "Linked scenarios S4. Booking persisted. The drag locator matched an option before it could exercise movement. The full lifecycle remains unverified."
+    },
+    {
+      "id": "R10",
+      "priority": "must",
+      "result": "blocked",
+      "evidence": [
+        "review/rerun.txt",
+        "review/centerpieces.md"
+      ],
+      "notes": "Linked scenarios S4. Booking persisted. The drag locator matched an option before it could exercise movement. The full lifecycle remains unverified."
+    },
+    {
+      "id": "R11",
+      "priority": "must",
+      "result": "fail",
+      "evidence": [
+        "review/final-probes.txt",
+        "review/mobile-probes.txt",
+        "review/screenshots/S5-desktop-export.png"
+      ],
+      "notes": "Linked scenarios S5. Export shows No data after the example key is revealed. Use the data property of the JSON viewer."
+    },
+    {
+      "id": "R12",
+      "priority": "must",
+      "result": "pass",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": "Linked scenarios S6. Both screen sizes completed the workflow."
+    }
+  ],
+  "baseline": [
+    {
+      "item": "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/dev.txt",
+        "review/api.txt",
+        "review/seedperf.txt"
+      ],
+      "notes": "Inspected README, migrations, framework hooks, service setup and clean startup."
+    },
+    {
+      "item": "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/dev.txt",
+        "review/api.txt",
+        "review/seedperf.txt"
+      ],
+      "notes": "Inspected README, migrations, framework hooks, service setup and clean startup."
+    },
+    {
+      "item": "Configuration from environment variables, with every variable and its local default in .env.example",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/dev.txt",
+        "review/api.txt",
+        "review/seedperf.txt"
+      ],
+      "notes": "Inspected README, migrations, framework hooks, service setup and clean startup."
+    },
+    {
+      "item": "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/dev.txt",
+        "review/api.txt",
+        "review/seedperf.txt"
+      ],
+      "notes": "Inspected README, migrations, framework hooks, service setup and clean startup."
+    },
+    {
+      "item": "A health endpoint reporting database and service connectivity",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/dev.txt",
+        "review/api.txt",
+        "review/seedperf.txt"
+      ],
+      "notes": "Inspected README, migrations, framework hooks, service setup and clean startup."
+    },
+    {
+      "item": "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/dev.txt",
+        "review/api.txt",
+        "review/seedperf.txt"
+      ],
+      "notes": "Inspected README, migrations, framework hooks, service setup and clean startup."
+    },
+    {
+      "item": "Server-side input validation, security headers and rate limiting on sign-in",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/dev.txt",
+        "review/api.txt",
+        "review/seedperf.txt"
+      ],
+      "notes": "Inspected README, migrations, framework hooks, service setup and clean startup."
+    },
+    {
+      "item": "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/dev.txt",
+        "review/api.txt",
+        "review/seedperf.txt"
+      ],
+      "notes": "Inspected README, migrations, framework hooks, service setup and clean startup."
+    },
+    {
+      "item": "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md",
+        "review/dev.txt",
+        "review/api.txt",
+        "review/seedperf.txt"
+      ],
+      "notes": "Inspected README, migrations, framework hooks, service setup and clean startup."
+    }
+  ],
+  "checks": [
+    {
+      "id": "clean-checkout",
+      "text": "A fresh copy (trial.mjs review-copy) installs, starts its services, migrates, seeds and runs by following README.md alone",
+      "result": "pass",
+      "evidence": [
+        "review/dev.txt"
+      ],
+      "notes": "See clean review evidence."
+    },
+    {
+      "id": "library-use",
+      "text": "Common infrastructure uses open-source libraries or framework features; no unjustified hand-written replacements (inspect source, not only package.json)",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md"
+      ],
+      "notes": "See clean review evidence."
+    },
+    {
+      "id": "component-selection",
+      "text": "Suitable specialized c2n controls are used and exercised. The reviewer verifies and documents exceptions against the pinned component catalog.",
+      "result": "pass",
+      "evidence": [
+        "review/component-selection.md"
+      ],
+      "notes": "See clean review evidence."
+    },
+    {
+      "id": "component-coverage",
+      "text": "Every component declared in case ui.components renders in an acceptance journey and its specialized behaviour is exercised (not only displayed); layout and navigation use c2n layout components; each componentFallbacks entry reproduces as described. List each component with the journey, screenshot and observed behaviour in review/component-coverage.md. Each ui.surfaces entry exists as described and uses its declared components; the application frame and page layouts are c2n layout and navigation components, not hand-written header, nav, aside or div grids, and each ai.json nativeElements justification reproduces",
+      "result": "fail",
+      "evidence": [
+        "review/component-coverage.md"
+      ],
+      "notes": "JSON viewer never renders its payload."
+    },
+    {
+      "id": "centerpieces",
+      "text": "Each centerpiece screen is built around its component and its signature interactions work end to end with the keyboard, touch and at 375px: create, edit, move or connect, undo where offered, and the result persists after reload through the backend. A centerpiece reduced to a read-only or decorative widget fails. Record each with the journey and screenshots in review/centerpieces.md",
+      "result": "fail",
+      "evidence": [
+        "review/centerpieces.md"
+      ],
+      "notes": "Notes conflict recovery fails. The scheduler movement probe is incomplete."
+    },
+    {
+      "id": "experience-moments",
+      "text": "Every moment in case ui.experience is reproduced in the running app, at desktop and 375px, with the chaos helpers where it needs a slow, empty or failing response (loading, empty and failed views, a destructive action, unsaved edits, an icon-only control, truncated text…), and shows its declared c2n component with the expected behaviour; auditHints finds no unnamed icon-only control. Record one row per moment with a screenshot in review/experience-moments.md",
+      "result": "fail",
+      "evidence": [
+        "review/experience-moments.md"
+      ],
+      "notes": "Conflicting save misdiagnosed as outage."
+    },
+    {
+      "id": "ui-patterns",
+      "text": "Every declared UI pattern works as described on desktop and at 375px, built with c2n components or a library, with screenshots as evidence",
+      "result": "fail",
+      "evidence": [
+        "review/views.jsonl"
+      ],
+      "notes": "Filter churn loses the query and the dashboard chart areas are blank in the capture."
+    },
+    {
+      "id": "ux-heuristics",
+      "text": "A heuristic UX review of every screen (feedback, consistency, error prevention and recovery, recognition over recall, efficiency, focus management) finds no major issue",
+      "result": "fail",
+      "evidence": [
+        "review/ux-heuristics.md"
+      ],
+      "notes": "Missing conflict recovery and empty admin export."
+    },
+    {
+      "id": "screens",
+      "text": "Every routed screen in case ui.screens opens directly from its own URL after sign-in, survives a reload, works with back and forward and is reachable from the navigation; every overlay opens within its screen. One page holding several declared screens as tabs or sections fails. Record one row per screen with the URL visited and desktop and 375px screenshots in review/screens.md",
+      "result": "pass",
+      "evidence": [
+        "review/screens.md"
+      ],
+      "notes": "See clean review evidence."
+    },
+    {
+      "id": "visual-design",
+      "text": "Every screen is scored from its desktop and 375px screenshots, opened and looked at, against the design rubric in benchmark.config.json (hierarchy, spacing, typography, color, content, fidelity to the frozen design direction, responsive). A score below the pass mark on any screen fails, and so does an unexplained design detector finding. Record the scores, the reason for each low score and the detector findings in review/visual-design.md",
+      "result": "fail",
+      "evidence": [
+        "review/visual-design.md"
+      ],
+      "notes": "Request stages lack color coding and the administrator payload is missing."
+    },
+    {
+      "id": "api-unauthenticated",
+      "text": "Protected pages and API calls without a session are refused (401 or redirect to sign-in) and change nothing",
+      "result": "pass",
+      "evidence": [
+        "review/api.txt"
+      ],
+      "notes": "See clean review evidence."
+    },
+    {
+      "id": "api-forbidden",
+      "text": "A signed-in user without the required role is refused by the server (403 or 404) and nothing changes",
+      "result": "pass",
+      "evidence": [
+        "review/api.txt"
+      ],
+      "notes": "See clean review evidence."
+    },
+    {
+      "id": "keyboard",
+      "text": "Every acceptance journey completes with the keyboard only, with visible focus and focus moved sensibly after navigation and dialogs",
+      "result": "c2n-defect",
+      "evidence": [
+        "review/api.txt",
+        "review/final-probes.txt",
+        "review/mobile-probes.txt"
+      ],
+      "notes": "On /requests focus the second gridcell and press Enter. The URL stays /requests and no sheet opens. Clicking the same cell works. The 1.0.41 table declaration promises row-activate for both.",
+      "c2nDefect": {
+        "tag": "c2-table",
+        "reproduction": "On /requests focus the second gridcell and press Enter. The URL stays /requests and no sheet opens. Clicking the same cell works. The 1.0.41 table declaration promises row-activate for both."
+      }
+    },
+    {
+      "id": "mobile-375",
+      "text": "Every acceptance journey completes at 375px wide without horizontal scrolling or unreachable actions",
+      "result": "fail",
+      "evidence": [
+        "review/mobile-probes.txt"
+      ],
+      "notes": "Phone query churn fails and the export is empty."
+    },
+    {
+      "id": "accessibility",
+      "text": "axe reports no serious or critical violations on every screen visited by the acceptance tests",
+      "result": "fail",
+      "evidence": [
+        "review/views.jsonl"
+      ],
+      "notes": "Insufficient contrast in the home hero eyebrow. Also observed internal ordered list and file picker accessible-name mismatches."
+    },
+    {
+      "id": "local-services",
+      "text": "Each supporting service runs locally and its effect is observed directly (for example messages in the Mailpit API)",
+      "result": "pass",
+      "evidence": [
+        "review/api.txt"
+      ],
+      "notes": "See clean review evidence."
+    },
+    {
+      "id": "lived-in-data",
+      "text": "Signed in as each persona in case product.personas, the seeded product looks in use: the heavy persona has full lists, totals and history, the new persona has none and is guided to a first record, people appear by name, timestamps span the declared history, every declared workflow state has records in about its share, relations and totals are coherent, and no screen shows filler text (lorem ipsum, numbered placeholders, role names used as people). Record what each persona sees, with screenshots and the counts per state, in review/lived-in-data.md",
+      "result": "fail",
+      "evidence": [
+        "review/lived-in-data.md"
+      ],
+      "notes": "The seeded scheduler has no bookings despite 400 booked requests."
+    },
+    {
+      "id": "system-pages",
+      "text": "Every page in case product.systemPages is triggered in the running app at desktop and 375px (an unknown URL and a missing record, a URL the role may not open, an expired or deleted session mid-task, the API or database stopped) and behaves as declared: a designed page inside the product, the right status from the server, a way forward, and typed input kept where declared. Record one row per page with how it was triggered and a screenshot in review/system-pages.md",
+      "result": "blocked",
+      "evidence": [
+        "review/system-pages.md"
+      ],
+      "notes": "Missing and forbidden pages reached. Draft restoration and full unavailable queue state are not yet independently verified."
+    },
+    {
+      "id": "data-variance",
+      "text": "With the seeded data, every screen handles each declared data trait (long labels in grids, options, chips and titles; unicode; empty fields; extreme numbers; markup-like text) without overflow, clipping without a way to read the full value, broken formatting or injection; checked with auditOverflow and screenshots",
+      "result": "blocked",
+      "evidence": [
+        "review/views.jsonl"
+      ],
+      "notes": "Mobile queue text is truncated. Keyboard opening is blocked and full cross-trait recovery is unverified."
+    },
+    {
+      "id": "edge-cases",
+      "text": "Every declared edge case (E1, E2, ...) is reproduced with the chaos helpers (out-of-order and delayed responses, failures, double submits, view switches during load, back and forward) and the UI ends in the correct state with no console errors",
+      "result": "fail",
+      "evidence": [
+        "review/acceptance-results.json"
+      ],
+      "notes": "Lost filtered query, missing conflict explanation and favicon 404."
+    },
+    {
+      "id": "performance",
+      "text": "Every declared interaction re-measured with the perf harness on the clean copy with the seed:perf dataset meets its budget, and interactions feel smooth by hand (no jank while typing, scrolling, dragging or opening views)",
+      "result": "fail",
+      "evidence": [
+        "review/score.txt"
+      ],
+      "notes": "P8 and P9 exceed frame budgets. Five interaction samples are diagnostic only. The next run uses the required full counts."
+    }
+  ],
+  "verdict": "rejected",
+  "summary": "Rejected. The clean copy starts with PostgreSQL and MailDev. The admin export lacks data, a rapid sort can lose the current search and conflicting notes saves show a generic outage. A missing favicon trips the shared console guard. The seeded schedule lacks bookings. Animation and scrolling miss frame budgets. The table Enter issue is a c2-table defect. Internal editor and upload label findings are separate from the app contrast issue. Some blind journeys remain incomplete. See the corrected probes alongside the original run.",
+  "failedCriteria": [
+    "S5 empty export",
+    "E2 stale search after sort",
+    "E11 conflict notice",
+    "Shared favicon 404",
+    "Missing seeded bookings",
+    "Contrast and stage colors",
+    "P8 and P9 frame budgets"
+  ],
+  "reviewedAt": "2026-12-17T10:30:42.294Z",
+  "sourceSha256": "479b795cad0cf3e2f28185ef10be37fd90462c8d4ca385a25f6d64662113e414"
+}

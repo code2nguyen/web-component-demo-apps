@@ -1,0 +1,88 @@
+
+> test
+> playwright test
+
+
+Running 54 tests using 3 workers
+
+(node:194082) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:194075) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:194076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   2 [desktop] › tests/drawer-perf.spec.js:5:1 › P8 fresh drawer between animation samples
+  -   4 [desktop] › tests/drawer-perf.spec.js:11:1 › P10 pin fresh pairs without a pointer on covered pagination
+  ✓   3 [desktop] › tests/blind.js:9:2 › E10 Sign in and open a long request drawer (7.4s)
+  ✓   1 [desktop] › tests/blind.js:9:2 › E1 Sign in and open requests to search cafe (9.1s)
+  ✓   6 [desktop] › tests/blind.js:9:2 › E12 Sign in and open new request (7.8s)
+  ✓   7 [desktop] › tests/blind.js:9:2 › E2 Sign in and open requests (7.8s)
+  ✓   9 [desktop] › tests/blind.js:9:2 › E4 Sign in and open requests with selection (4.1s)
+  ✓   8 [desktop] › tests/blind.js:9:2 › E3 Sign in and open requests then home (6.4s)
+  ✓   5 [desktop] › tests/blind.js:9:2 › E11 Sign in and open the same lesson notes in two sessions (20.3s)
+  ✓  10 [desktop] › tests/blind.js:9:2 › E5 Sign in and open new request review (6.7s)
+  ✓  11 [desktop] › tests/blind.js:9:2 › E6 Sign in and open requests (7.3s)
+  ✓  12 [desktop] › tests/blind.js:9:2 › E7 Sign in and open new request review (7.6s)
+  ✓  13 [desktop] › tests/blind.js:9:2 › E8 Sign in and open filtered requests and a detail drawer (6.3s)
+  ✓  14 [desktop] › tests/blind.js:9:2 › E9 Sign in and open new request with a 150-character title and 15 minutes then search requests (7.7s)
+  -  17 [desktop] › tests/performance.spec.js:4:1 › performance
+  ✓  16 [desktop] › tests/intro.spec.js:6:1 › onboarding tip and permanent dismissal (4.2s)
+Totals [
+  { stage: 'Complete', count: 4000 },
+  { stage: 'Teaching', count: 100 },
+  { stage: 'Requested', count: 504 },
+  { stage: 'Booked', count: 400 }
+] Near-term bookings 120
+  ✓  15 [desktop] › tests/feedback.spec.js:6:1 › feedback and dynamic components (16.1s)
+  ✓  20 [desktop] › tests/S0-example.spec.js:8:3 › S0 availability › anonymous visitor is sent to sign-in and the health endpoint answers (3.5s)
+  ✓  18 [desktop] › tests/recovery.spec.js:6:1 › outage, recovery, typed titles and service authorization (18.8s)
+  ✓  21 [desktop] › tests/blind.js:9:2 › S1 Call the protected list anonymously (8.7s)
+  ✓  22 [desktop] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation (12.2s)
+  ✓  23 [desktop] › tests/blind.js:9:2 › S3 Sign in as Luca Marin on a fresh seed or equivalent new learner (9.3s)
+  ✓  25 [desktop] › tests/blind.js:9:2 › S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard (10.6s)
+  ✓  26 [desktop] › tests/blind.js:9:2 › S6 Use mobile menu to open help (5.8s)
+  ✓  24 [desktop] › tests/blind.js:9:2 › S4 Iris Chen creates a uniquely titled request through the wizard (30.4s)
+(node:198869) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  28 [mobile-375] › tests/drawer-perf.spec.js:5:1 › P8 fresh drawer between animation samples
+  -  29 [mobile-375] › tests/drawer-perf.spec.js:11:1 › P10 pin fresh pairs without a pointer on covered pagination
+  ✓  30 [mobile-375] › tests/blind.js:9:2 › E1 Sign in and open requests to search cafe (5.8s)
+  ✓  27 [desktop] › tests/settled.spec.js:3:1 › settled workspaces (23.6s)
+(node:199477) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  31 [mobile-375] › tests/blind.js:9:2 › E10 Sign in and open a long request drawer (4.4s)
+  ✓  19 [desktop] › tests/routes.spec.js:4:1 › direct access (1.3m)
+(node:199862) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  33 [mobile-375] › tests/blind.js:9:2 › E12 Sign in and open new request (9.3s)
+  ✓  34 [mobile-375] › tests/blind.js:9:2 › E2 Sign in and open requests (8.1s)
+  ✓  35 [mobile-375] › tests/blind.js:9:2 › E3 Sign in and open requests then home (5.7s)
+  ✓  36 [mobile-375] › tests/blind.js:9:2 › E4 Sign in and open requests with selection (4.5s)
+  ✓  32 [mobile-375] › tests/blind.js:9:2 › E11 Sign in and open the same lesson notes in two sessions (20.1s)
+  ✓  37 [mobile-375] › tests/blind.js:9:2 › E5 Sign in and open new request review (7.1s)
+  ✓  38 [mobile-375] › tests/blind.js:9:2 › E6 Sign in and open requests (7.8s)
+  ✓  39 [mobile-375] › tests/blind.js:9:2 › E7 Sign in and open new request review (8.6s)
+  ✓  40 [mobile-375] › tests/blind.js:9:2 › E8 Sign in and open filtered requests and a detail drawer (7.7s)
+  ✓  41 [mobile-375] › tests/blind.js:9:2 › E9 Sign in and open new request with a 150-character title and 15 minutes then search requests (7.8s)
+  -  44 [mobile-375] › tests/performance.spec.js:4:1 › performance
+  ✓  43 [mobile-375] › tests/intro.spec.js:6:1 › onboarding tip and permanent dismissal (5.1s)
+Totals [
+  { stage: 'Complete', count: 4001 },
+  { stage: 'Teaching', count: 100 },
+  { stage: 'Requested', count: 510 },
+  { stage: 'Booked', count: 400 }
+] Near-term bookings 120
+  ✓  42 [mobile-375] › tests/feedback.spec.js:6:1 › feedback and dynamic components (17.0s)
+  ✓  47 [mobile-375] › tests/S0-example.spec.js:8:3 › S0 availability › anonymous visitor is sent to sign-in and the health endpoint answers (3.2s)
+  ✓  45 [mobile-375] › tests/recovery.spec.js:6:1 › outage, recovery, typed titles and service authorization (20.1s)
+  ✓  48 [mobile-375] › tests/blind.js:9:2 › S1 Call the protected list anonymously (8.6s)
+  ✓  50 [mobile-375] › tests/blind.js:9:2 › S3 Sign in as Luca Marin on a fresh seed or equivalent new learner (9.1s)
+  ✓  49 [mobile-375] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation (12.6s)
+  ✓  52 [mobile-375] › tests/blind.js:9:2 › S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard (9.1s)
+  ✓  53 [mobile-375] › tests/blind.js:9:2 › S6 Use mobile menu to open help (6.7s)
+  ✓  51 [mobile-375] › tests/blind.js:9:2 › S4 Iris Chen creates a uniquely titled request through the wizard (29.3s)
+  ✓  54 [mobile-375] › tests/settled.spec.js:3:1 › settled workspaces (21.2s)
+  ✓  46 [mobile-375] › tests/routes.spec.js:4:1 › direct access (1.2m)
+
+  6 skipped
+  48 passed (3.8m)

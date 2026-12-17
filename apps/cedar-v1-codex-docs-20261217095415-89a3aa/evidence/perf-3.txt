@@ -1,0 +1,16 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-cedar-v1-codex-docs-20261217095415-89a3aa@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+[WebServer]  Container cedar89a3aa-db-1  Recreate
+[WebServer]  Container cedar89a3aa-mail-1  Recreate
+[WebServer]  Container cedar89a3aa-mail-1  Recreated
+[WebServer]  Container cedar89a3aa-db-1  Recreated
+[WebServer]  Container cedar89a3aa-mail-1  Starting
+[WebServer]  Container cedar89a3aa-db-1  Starting
+[WebServer] Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint cedar89a3aa-db-1 (e11b9579b2ec230ff5409473c3bf148e0c3c78945238fe35fcc004b11d729169): Bind for 127.0.0.1:55372 failed: port is already allocated

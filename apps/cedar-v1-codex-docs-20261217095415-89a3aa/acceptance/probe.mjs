@@ -1,0 +1,16 @@
+import {chromium} from 'playwright'
+import {login,visit,pause} from './tests/desk.js'
+let b=await chromium.launch({executablePath:'/usr/bin/chromium'}),p=await b.newPage({baseURL:'http://127.0.0.1:4173'})
+p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())})
+p.on('console',m=>{if(m.type()==='error')console.log(m.text(),m.location())})
+console.log('health',await (await p.request.get('/api/health')).text())
+console.log('anonymous',(await p.request.get('/api/requests')).status())
+await login(p,'iris')
+console.log('learner admin',(await p.request.get('/api/admin')).status(),(await p.request.post('/api/admin',{headers:{origin:'http://127.0.0.1:4173'},data:{goal:10,bands:[]}})).status())
+await visit(p,'admin');await p.screenshot({path:'../review/screenshots/forbidden.png'})
+await visit(p,'requests');await p.getByRole('gridcell').nth(1).press('Enter');await pause(p);console.log('Enter',p.url())
+await visit(p,'login')
+await p.locator('input:visible').first().fill('iris@cedar.test')
+for(let n=0;n<2;n++)await p.getByRole('button',{name:'Email reset link'}).first().click()
+await pause(p);console.log('Local reset mail',(await (await p.request.get('http://127.0.0.1:11080/email')).json()).map(m=>m.subject))
+await b.close()

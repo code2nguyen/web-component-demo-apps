@@ -1,0 +1,1730 @@
+{
+  "schemaVersion": 1,
+  "id": "cedar-v1",
+  "complexity": "complex",
+  "origin": {
+    "stackRequest": "sveltekit postgresql",
+    "stackPins": {
+      "frontend": "sveltekit",
+      "database": "postgresql"
+    },
+    "request": "In web-componet-demo-apps, run benchmark for complex level and sveltkit and postgresql",
+    "specificationMethod": "Independent Product Owner",
+    "componentFocus": [
+      "c2-totp-code",
+      "c2-tier-editor",
+      "c2-time-slot-picker",
+      "c2-schema-tree",
+      "c2-state-timeline",
+      "c2-bullet-chart",
+      "c2-attachment",
+      "c2-math",
+      "c2-citation",
+      "c2-card-input"
+    ],
+    "centerpieceFocus": [
+      "kanban",
+      "rich-text-editor",
+      "scheduler"
+    ],
+    "componentFocusSwaps": [
+      {
+        "from": "c2-card-input",
+        "to": "c2-duration-input",
+        "rationale": "Campus tutoring is free and requested lesson length determines bookings."
+      },
+      {
+        "from": "c2-totp-code",
+        "to": "c2-autocomplete",
+        "rationale": "There is no authenticator vault. Learners need to search hundreds of courses."
+      }
+    ]
+  },
+  "title": "Cedar tutoring desk",
+  "domain": "Campus tutoring",
+  "problem": "Learners need to track tutoring requests while tutors plan room time and share lesson notes.",
+  "architecture": {
+    "rationale": "SvelteKit serves interactive workspaces and same-origin endpoints over PostgreSQL for shared records, with local reset mail."
+  },
+  "stack": {
+    "frontend": {
+      "choice": "sveltekit",
+      "source": "user",
+      "rationale": "Pinned for interactive workspaces."
+    },
+    "database": {
+      "choice": "postgresql",
+      "source": "user",
+      "rationale": "Pinned for concurrent scheduling."
+    },
+    "backend": {
+      "choice": "sveltekit-server",
+      "source": "ai",
+      "rationale": "Keep sessions and endpoints together."
+    },
+    "auth": {
+      "choice": "better-auth",
+      "source": "ai",
+      "rationale": "Server sessions and password recovery."
+    }
+  },
+  "services": [
+    {
+      "kind": "email",
+      "purpose": "Password recovery",
+      "local": "maildev",
+      "runsWith": "process",
+      "requirementIds": [
+        "R1"
+      ]
+    }
+  ],
+  "auth": {
+    "methods": [
+      "email-password"
+    ],
+    "session": "HttpOnly SameSite=Lax cookie, server sessions expire after 8 hours and sign out revokes access.",
+    "seedAccounts": [
+      {
+        "role": "learner",
+        "login": "iris@cedar.test"
+      },
+      {
+        "role": "learner",
+        "login": "luca@cedar.test"
+      },
+      {
+        "role": "tutor",
+        "login": "noor@cedar.test"
+      },
+      {
+        "role": "admin",
+        "login": "ana@cedar.test"
+      }
+    ]
+  },
+  "realApp": {
+    "rule": "Build a real application: complex UI on a thin but real backend. The only limit: the whole app, its services and its tests run on one machine without internet services after dependencies and images are installed.",
+    "baseline": [
+      "Database schema created and changed through versioned migrations, not ad-hoc DDL at startup",
+      "A seed script (npm run seed) that creates the case's seed accounts and records idempotently",
+      "Configuration from environment variables, with every variable and its local default in .env.example",
+      "One command (npm run dev) starts every service and the app; docker-compose.yml (or compose.yaml) for containerized services",
+      "A health endpoint reporting database and service connectivity",
+      "Structured server logs and one error-handling path that turns server errors into user-facing c2n error states",
+      "Server-side input validation, security headers and rate limiting on sign-in",
+      "README.md with prerequisites, setup, run, seed, test and reset instructions",
+      "Common infrastructure (validation, migrations, logging, rate limiting, security headers, CSRF and every service client) uses maintained open-source libraries or framework features; any hand-written replacement is justified in ai.json.customImplementations"
+    ],
+    "libraryPolicy": "Prefer maintained open-source libraries over hand-written infrastructure. Write custom code only for domain logic, glue between libraries, and c2n gaps; justify any other custom implementation in ai.json.customImplementations with the libraries considered.",
+    "effort": "Spend about 80% of the effort on a complex, polished UI and user experience and about 20% on the backend. Keep the backend thin: framework server routes or a small API, an ORM, an auth library and the libraries in the policy below; add no server feature the requirements do not need."
+  },
+  "users": {
+    "roles": [
+      "learner",
+      "tutor",
+      "admin"
+    ],
+    "expectedUsers": 800,
+    "concurrentUsers": 30
+  },
+  "data": {
+    "seedRecords": 5000,
+    "growthRecordsPerMonth": 450,
+    "traits": [
+      {
+        "trait": "long-text",
+        "where": "150 character titles with unbroken words in queue and drawer"
+      },
+      {
+        "trait": "unicode",
+        "where": "Café and Japanese in titles, searchable without accents"
+      },
+      {
+        "trait": "rtl",
+        "where": "Arabic mixed with Latin in queue titles"
+      },
+      {
+        "trait": "missing-optional",
+        "where": "Blank details in drawer"
+      },
+      {
+        "trait": "extreme-numbers",
+        "where": "15 and 120 minute session lengths in details"
+      },
+      {
+        "trait": "large-option-lists",
+        "where": "300 courses in request suggestions"
+      },
+      {
+        "trait": "near-duplicates",
+        "where": "Café and Cafe titles in queue"
+      },
+      {
+        "trait": "many-related",
+        "where": "Many sessions per course visible in requests"
+      },
+      {
+        "trait": "date-edges",
+        "where": "Activity events around UTC month boundaries"
+      },
+      {
+        "trait": "markup-like",
+        "where": "Literal <em> and quotes in titles and details"
+      },
+      {
+        "trait": "skewed-distribution",
+        "where": "Algebra dominates course totals in requests"
+      }
+    ]
+  },
+  "constraints": [
+    "Use @c2n/components for visible UI",
+    "Support keyboard and touch",
+    "Store shared changes on server across restarts"
+  ],
+  "ui": {
+    "screens": [
+      {
+        "id": "login",
+        "route": "/login",
+        "purpose": "Sign in, register and recover access"
+      },
+      {
+        "id": "home",
+        "route": "/home",
+        "purpose": "See session volumes and completion goal"
+      },
+      {
+        "id": "requests",
+        "route": "/requests",
+        "purpose": "Search the queue and inspect requests in a drawer"
+      },
+      {
+        "id": "new",
+        "route": "/new",
+        "purpose": "Request tutoring in two steps"
+      },
+      {
+        "id": "board",
+        "route": "/board",
+        "purpose": "Move recent requests between stages",
+        "centerpiece": "kanban"
+      },
+      {
+        "id": "notes",
+        "route": "/notes",
+        "purpose": "Write lesson notes for a selected request",
+        "centerpiece": "rich-text-editor"
+      },
+      {
+        "id": "schedule",
+        "route": "/schedule",
+        "purpose": "Book and move room sessions",
+        "centerpiece": "scheduler"
+      },
+      {
+        "id": "activity",
+        "route": "/activity",
+        "purpose": "Trace a request history"
+      },
+      {
+        "id": "inbox",
+        "route": "/inbox",
+        "purpose": "Read linked handovers"
+      },
+      {
+        "id": "settings",
+        "route": "/settings",
+        "purpose": "Set personal preferences and manage account"
+      },
+      {
+        "id": "admin",
+        "route": "/admin",
+        "purpose": "Configure tutoring targets and inspect local export integration"
+      },
+      {
+        "id": "help",
+        "route": "/help",
+        "purpose": "Learn the scoring formula and upload a practice worksheet"
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "data-grid",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "virtualized-list",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "complex-form",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "pattern": "multi-step-wizard",
+        "requirementIds": [
+          "R6"
+        ]
+      },
+      {
+        "pattern": "drag-and-drop",
+        "requirementIds": [
+          "R7"
+        ]
+      },
+      {
+        "pattern": "dialog-drawer",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "dashboard-charts",
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "pattern": "optimistic-undo",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "command-palette",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "loading-empty-error-states",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "responsive-navigation",
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "pattern": "bulk-actions",
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "pattern": "rich-text",
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "pattern": "calendar-timeline",
+        "requirementIds": [
+          "R9"
+        ]
+      }
+    ],
+    "components": [
+      {
+        "tag": "c2-app-shell",
+        "requirementIds": [
+          "R3"
+        ],
+        "use": "Application frame with top bar, adaptive side navigation and page heading"
+      },
+      {
+        "tag": "c2-header",
+        "requirementIds": [
+          "R3"
+        ],
+        "use": "Application frame with top bar, adaptive side navigation and page heading"
+      },
+      {
+        "tag": "c2-side-nav",
+        "requirementIds": [
+          "R3"
+        ],
+        "use": "Application frame with top bar, adaptive side navigation and page heading"
+      },
+      {
+        "tag": "c2-page-header",
+        "requirementIds": [
+          "R3"
+        ],
+        "use": "Application frame with top bar, adaptive side navigation and page heading"
+      },
+      {
+        "tag": "c2-card",
+        "requirementIds": [
+          "R5",
+          "R6"
+        ],
+        "use": "Group review fields in a card and separate detail sections in the queue drawer"
+      },
+      {
+        "tag": "c2-fieldset",
+        "requirementIds": [
+          "R5",
+          "R6"
+        ],
+        "use": "Group review fields in a card and separate detail sections in the queue drawer"
+      },
+      {
+        "tag": "c2-sheet",
+        "requirementIds": [
+          "R5",
+          "R6"
+        ],
+        "use": "Group review fields in a card and separate detail sections in the queue drawer"
+      },
+      {
+        "tag": "c2-separator",
+        "requirementIds": [
+          "R5",
+          "R6"
+        ],
+        "use": "Group review fields in a card and separate detail sections in the queue drawer"
+      },
+      {
+        "tag": "c2-form",
+        "requirementIds": [
+          "R11"
+        ],
+        "use": "Preference form with live indicator toggle, sort dropdown and sticky save/discard actions"
+      },
+      {
+        "tag": "c2-switch",
+        "requirementIds": [
+          "R11"
+        ],
+        "use": "Preference form with live indicator toggle, sort dropdown and sticky save/discard actions"
+      },
+      {
+        "tag": "c2-select",
+        "requirementIds": [
+          "R11"
+        ],
+        "use": "Preference form with live indicator toggle, sort dropdown and sticky save/discard actions"
+      },
+      {
+        "tag": "c2-save-bar",
+        "requirementIds": [
+          "R11"
+        ],
+        "use": "Preference form with live indicator toggle, sort dropdown and sticky save/discard actions"
+      },
+      {
+        "tag": "c2-password-field",
+        "requirementIds": [
+          "R1",
+          "R11"
+        ],
+        "use": "Revealable password, initials portrait and discard confirmation"
+      },
+      {
+        "tag": "c2-avatar",
+        "requirementIds": [
+          "R1",
+          "R11"
+        ],
+        "use": "Revealable password, initials portrait and discard confirmation"
+      },
+      {
+        "tag": "c2-confirm-dialog",
+        "requirementIds": [
+          "R1",
+          "R11"
+        ],
+        "use": "Revealable password, initials portrait and discard confirmation"
+      },
+      {
+        "tag": "c2-timeline",
+        "requirementIds": [
+          "R10"
+        ],
+        "use": "Chronological event history with relative timestamps and time spent in each stage"
+      },
+      {
+        "tag": "c2-relative-time",
+        "requirementIds": [
+          "R10"
+        ],
+        "use": "Chronological event history with relative timestamps and time spent in each stage"
+      },
+      {
+        "tag": "c2-state-timeline",
+        "requirementIds": [
+          "R10"
+        ],
+        "use": "Chronological event history with relative timestamps and time spent in each stage",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-notification-center",
+        "requirementIds": [
+          "R10"
+        ],
+        "use": "Notification center with live unread dot"
+      },
+      {
+        "tag": "c2-indicator",
+        "requirementIds": [
+          "R10"
+        ],
+        "use": "Notification center with live unread dot"
+      },
+      {
+        "tag": "c2-json-form",
+        "requirementIds": [
+          "R11"
+        ],
+        "use": "Schema-generated goal form with schema explorer and editable score tiers"
+      },
+      {
+        "tag": "c2-schema-tree",
+        "requirementIds": [
+          "R11"
+        ],
+        "use": "Schema-generated goal form with schema explorer and editable score tiers",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-tier-editor",
+        "requirementIds": [
+          "R11"
+        ],
+        "use": "Schema-generated goal form with schema explorer and editable score tiers",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-json-viewer",
+        "requirementIds": [
+          "R11"
+        ],
+        "use": "Expandable sample export payload, masked sample key and one-click copy"
+      },
+      {
+        "tag": "c2-secret-field",
+        "requirementIds": [
+          "R11"
+        ],
+        "use": "Expandable sample export payload, masked sample key and one-click copy"
+      },
+      {
+        "tag": "c2-copy-button",
+        "requirementIds": [
+          "R11",
+          "R5"
+        ],
+        "use": "Expandable sample export payload, masked sample key and one-click copy"
+      },
+      {
+        "tag": "c2-shortcut-sheet",
+        "requirementIds": [
+          "R12"
+        ],
+        "use": "Keyboard reference and inline keycaps"
+      },
+      {
+        "tag": "c2-kbd",
+        "requirementIds": [
+          "R12",
+          "R3"
+        ],
+        "use": "Keyboard reference and inline keycaps"
+      },
+      {
+        "tag": "c2-upload",
+        "requirementIds": [
+          "R12"
+        ],
+        "use": "Local practice file upload and progress bar"
+      },
+      {
+        "tag": "c2-progress",
+        "requirementIds": [
+          "R12"
+        ],
+        "use": "Local practice file upload and progress bar"
+      },
+      {
+        "tag": "c2-skeleton",
+        "requirementIds": [
+          "R5"
+        ],
+        "use": "Queue load placeholders"
+      },
+      {
+        "tag": "c2-status-panel",
+        "requirementIds": [
+          "R5"
+        ],
+        "use": "No matches with reset action"
+      },
+      {
+        "tag": "c2-toast",
+        "requirementIds": [
+          "R5"
+        ],
+        "use": "Pin confirmation with undo"
+      },
+      {
+        "tag": "c2-tooltip",
+        "requirementIds": [
+          "R3"
+        ],
+        "use": "Navigation icon hint on hover or focus"
+      },
+      {
+        "tag": "c2-banner",
+        "requirementIds": [
+          "R8"
+        ],
+        "use": "Persistent notes conflict warning"
+      },
+      {
+        "tag": "c2-toggletip",
+        "requirementIds": [
+          "R4"
+        ],
+        "use": "Explain goal on demand"
+      },
+      {
+        "tag": "c2-truncate",
+        "requirementIds": [
+          "R5"
+        ],
+        "use": "Reveal clipped request title"
+      },
+      {
+        "tag": "c2-badge",
+        "requirementIds": [
+          "R5"
+        ],
+        "use": "Textual stage pill"
+      },
+      {
+        "tag": "c2-format-number",
+        "requirementIds": [
+          "R4"
+        ],
+        "use": "Localized totals"
+      },
+      {
+        "tag": "c2-beacon",
+        "requirementIds": [
+          "R4"
+        ],
+        "use": "Dismissible hotspot for first request"
+      },
+      {
+        "tag": "c2-kanban",
+        "requirementIds": [
+          "R7"
+        ],
+        "use": "Stage board with movable cards"
+      },
+      {
+        "tag": "c2-rich-text-editor",
+        "requirementIds": [
+          "R8"
+        ],
+        "use": "Formatted lesson notes"
+      },
+      {
+        "tag": "c2-scheduler",
+        "requirementIds": [
+          "R9"
+        ],
+        "use": "Room and time planner"
+      },
+      {
+        "tag": "c2-bullet-chart",
+        "requirementIds": [
+          "R4"
+        ],
+        "use": "Completion against goal",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-bar-chart",
+        "requirementIds": [
+          "R4"
+        ],
+        "use": "Stage comparison"
+      },
+      {
+        "tag": "c2-time-slot-picker",
+        "requirementIds": [
+          "R6"
+        ],
+        "use": "Preferred session time",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-duration-input",
+        "requirementIds": [
+          "R6"
+        ],
+        "use": "Requested minutes",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-autocomplete",
+        "requirementIds": [
+          "R6"
+        ],
+        "use": "Course suggestions",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-steps",
+        "requirementIds": [
+          "R6"
+        ],
+        "use": "Request wizard progress"
+      },
+      {
+        "tag": "c2-text-field",
+        "requirementIds": [
+          "R6"
+        ],
+        "use": "Lesson title"
+      },
+      {
+        "tag": "c2-textarea",
+        "requirementIds": [
+          "R6"
+        ],
+        "use": "Optional detail"
+      },
+      {
+        "tag": "c2-button",
+        "requirementIds": [
+          "R6"
+        ],
+        "use": "Submit request"
+      },
+      {
+        "tag": "c2-command",
+        "requirementIds": [
+          "R3"
+        ],
+        "use": "Searchable navigation palette"
+      },
+      {
+        "tag": "c2-icon-button",
+        "requirementIds": [
+          "R3"
+        ],
+        "use": "Compact command trigger"
+      },
+      {
+        "tag": "c2-table",
+        "requirementIds": [
+          "R5"
+        ],
+        "use": "Virtualized sortable grid"
+      },
+      {
+        "tag": "c2-pagination",
+        "requirementIds": [
+          "R5"
+        ],
+        "use": "Queue pages"
+      },
+      {
+        "tag": "c2-search-field",
+        "requirementIds": [
+          "R5"
+        ],
+        "use": "Clearable title query"
+      },
+      {
+        "tag": "c2-selection-toolbar",
+        "requirementIds": [
+          "R5"
+        ],
+        "use": "Pin multiple selected requests"
+      },
+      {
+        "tag": "c2-attachment",
+        "requirementIds": [
+          "R12"
+        ],
+        "use": "Selected worksheet file",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-math",
+        "requirementIds": [
+          "R12"
+        ],
+        "use": "Typeset completion ratio",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-citation",
+        "requirementIds": [
+          "R12"
+        ],
+        "use": "Source reference for formula",
+        "source": "rotation"
+      },
+      {
+        "tag": "c2-date-input",
+        "use": "Pick the preferred session date",
+        "requirementIds": [
+          "R6"
+        ]
+      }
+    ],
+    "surfaces": [
+      {
+        "surface": "app-frame",
+        "where": "Application frame with top bar, adaptive side navigation and page heading",
+        "components": [
+          "c2-app-shell",
+          "c2-header",
+          "c2-side-nav",
+          "c2-page-header"
+        ],
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "surface": "page-layout",
+        "where": "Group review fields in a card and separate detail sections in the queue drawer",
+        "components": [
+          "c2-card",
+          "c2-fieldset",
+          "c2-sheet",
+          "c2-separator"
+        ],
+        "requirementIds": [
+          "R5",
+          "R6"
+        ]
+      },
+      {
+        "surface": "settings",
+        "where": "Preference form with live indicator toggle, sort dropdown and sticky save/discard actions",
+        "components": [
+          "c2-form",
+          "c2-switch",
+          "c2-select",
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "surface": "account-security",
+        "where": "Revealable password, initials portrait and discard confirmation",
+        "components": [
+          "c2-password-field",
+          "c2-avatar",
+          "c2-confirm-dialog"
+        ],
+        "requirementIds": [
+          "R1",
+          "R11"
+        ]
+      },
+      {
+        "surface": "activity-audit",
+        "where": "Chronological event history with relative timestamps and time spent in each stage",
+        "components": [
+          "c2-timeline",
+          "c2-relative-time",
+          "c2-state-timeline"
+        ],
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "surface": "notifications",
+        "where": "Notification center with live unread dot",
+        "components": [
+          "c2-notification-center",
+          "c2-indicator"
+        ],
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "surface": "admin-config",
+        "where": "Schema-generated goal form with schema explorer and editable score tiers",
+        "components": [
+          "c2-json-form",
+          "c2-schema-tree",
+          "c2-tier-editor"
+        ],
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "surface": "integrations",
+        "where": "Expandable sample export payload, masked sample key and one-click copy",
+        "components": [
+          "c2-json-viewer",
+          "c2-secret-field",
+          "c2-copy-button"
+        ],
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "surface": "help",
+        "where": "Keyboard reference and inline keycaps",
+        "components": [
+          "c2-shortcut-sheet",
+          "c2-kbd"
+        ],
+        "requirementIds": [
+          "R12"
+        ]
+      },
+      {
+        "surface": "import-export",
+        "where": "Local practice file upload and progress bar",
+        "components": [
+          "c2-upload",
+          "c2-progress"
+        ],
+        "requirementIds": [
+          "R12"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "moment": "loading",
+        "where": "Queue load placeholders",
+        "components": [
+          "c2-skeleton"
+        ],
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "moment": "empty-state",
+        "where": "No matches with reset action",
+        "components": [
+          "c2-status-panel"
+        ],
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "moment": "error-recovery",
+        "where": "Queue failure with retry",
+        "components": [
+          "c2-status-panel"
+        ],
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "moment": "action-feedback",
+        "where": "Pin confirmation with undo",
+        "components": [
+          "c2-toast"
+        ],
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "moment": "destructive-confirm",
+        "where": "Discard preference edits",
+        "components": [
+          "c2-confirm-dialog"
+        ],
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "moment": "icon-labels",
+        "where": "Navigation icon hint on hover or focus",
+        "components": [
+          "c2-tooltip"
+        ],
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "moment": "time-display",
+        "where": "Elapsed time since event",
+        "components": [
+          "c2-relative-time"
+        ],
+        "requirementIds": [
+          "R10"
+        ]
+      },
+      {
+        "moment": "page-notice",
+        "where": "Persistent notes conflict warning",
+        "components": [
+          "c2-banner"
+        ],
+        "requirementIds": [
+          "R8"
+        ]
+      },
+      {
+        "moment": "unsaved-changes",
+        "where": "Save or discard preference changes before leaving",
+        "components": [
+          "c2-save-bar"
+        ],
+        "requirementIds": [
+          "R11"
+        ]
+      },
+      {
+        "moment": "contextual-help",
+        "where": "Explain goal on demand",
+        "components": [
+          "c2-toggletip"
+        ],
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "moment": "truncated-text",
+        "where": "Reveal clipped request title",
+        "components": [
+          "c2-truncate"
+        ],
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "moment": "status-at-a-glance",
+        "where": "Textual stage pill",
+        "components": [
+          "c2-badge"
+        ],
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "moment": "number-display",
+        "where": "Localized totals",
+        "components": [
+          "c2-format-number"
+        ],
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "moment": "copy-value",
+        "where": "Copy request ID",
+        "components": [
+          "c2-copy-button"
+        ],
+        "requirementIds": [
+          "R5"
+        ]
+      },
+      {
+        "moment": "long-task",
+        "where": "Worksheet read progress",
+        "components": [
+          "c2-progress"
+        ],
+        "requirementIds": [
+          "R12"
+        ]
+      },
+      {
+        "moment": "shortcut-hints",
+        "where": "Command shortcut keycap",
+        "components": [
+          "c2-kbd"
+        ],
+        "requirementIds": [
+          "R3"
+        ]
+      },
+      {
+        "moment": "onboarding",
+        "where": "Dismissible hotspot for first request",
+        "components": [
+          "c2-beacon"
+        ],
+        "requirementIds": [
+          "R4"
+        ]
+      },
+      {
+        "moment": "live-activity",
+        "where": "Live unread signal",
+        "components": [
+          "c2-indicator"
+        ],
+        "requirementIds": [
+          "R10"
+        ]
+      }
+    ]
+  },
+  "design": {
+    "brand": {
+      "name": "Cedar",
+      "personality": "Quiet campus study room with a confident editorial rhythm."
+    },
+    "references": [
+      {
+        "product": "Linear",
+        "take": "Compact queue rows and clear keyboard cues."
+      }
+    ],
+    "color": {
+      "primary": "#115E59",
+      "neutral": "#334155",
+      "accent": "#A16207",
+      "status": [
+        {
+          "state": "Requested",
+          "color": "#B45309"
+        },
+        {
+          "state": "Booked",
+          "color": "#1D4ED8"
+        },
+        {
+          "state": "Teaching",
+          "color": "#7E22CE"
+        },
+        {
+          "state": "Complete",
+          "color": "#15803D"
+        }
+      ],
+      "scheme": "light",
+      "usage": "Adapt Tailwind CSS colors (MIT, https://github.com/tailwindlabs/tailwindcss) since designmd.ai returned proxy 403. Teal actions, slate text on white, tinted stage labels and matching chart bars."
+    },
+    "typography": {
+      "ui": "Arial, Liberation Sans, sans-serif",
+      "display": "Georgia, serif",
+      "scale": "28px bold serif titles, 16px regular body and 14px tabular queue data."
+    },
+    "density": "compact",
+    "shape": "6px corners, thin slate borders and shadows only on overlays.",
+    "voice": "Plain and encouraging. Choose a course to get started.",
+    "principles": [
+      "Pair each stage hue with a label.",
+      "Align counts right in tabular numerals.",
+      "Keep the lesson title above metadata on phones."
+    ]
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Email and password session with sign out, registration as learner, reset by single-use local email link and expiry recovery.",
+      "priority": "must",
+      "focus": "backend",
+      "areas": [
+        "authentication",
+        "account-lifecycle"
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "Server matrix: learners create and see only their own requests and notes. Tutor and admin see all and alone can schedule, write notes and change stages. Only admin manages program settings. Everyone controls only personal preferences, inbox and pins. Log changes by name and notify staff on request and learner on completion.",
+      "priority": "must",
+      "focus": "backend",
+      "areas": [
+        "authorization"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Accessible adaptive frame, role navigation and searchable command palette via Ctrl+K or button. All routes, including error states, support keyboard and 375px touch.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "R4",
+      "text": "Show scoped totals by stage, colored bars and completion percentage against admin target. Guide newcomers to first request.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "R5",
+      "text": "Server search by accent-insensitive title, sort by title, page and virtualize the grid. Keep query, order, page and animated detail drawer in URL. Optimistically pin selected rows with undo. Refresh without losing selection.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "R6",
+      "text": "Two-step validated request with 1–150 character title, course typeahead, 15–120 minute duration, preferred slot and optional detail. Review before submitting once. Retain input on failure.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "R7",
+      "text": "Recent board with request creation link and editable stage by drag, keyboard or touch. Persist moves and allow undo.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "R8",
+      "text": "Select a request, create and revise formatted notes with bold and lists via keyboard and touch, saving safely against concurrent edits.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "R9",
+      "text": "Room scheduler: create a booking for a request, move by drag and edit time or room by touch and keyboard. Persist changes and reject room overlaps.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "R10",
+      "text": "Linked inbox with live unread signal via polling, mark read and open record. Show named audit events and stage durations for a request.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "R11",
+      "text": "Save personal live unread indicator preference and default request sort. Show account identity, warn on unsaved changes and confirm discard. Admin updates completion goal and score bands and inspects a sample export with a masked local example key.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "R12",
+      "text": "Teach completion scoring with formula, citation and shortcut guide. Preview a local text worksheet upload as an attachment, with progress and removal. No transmission.",
+      "priority": "must",
+      "focus": "ui",
+      "areas": [
+        "interaction"
+      ]
+    }
+  ],
+  "testScenarios": [
+    {
+      "id": "S1",
+      "requirementIds": [
+        "R1",
+        "R2"
+      ],
+      "steps": [
+        "Call the protected list anonymously",
+        "Register a unique learner and sign out",
+        "Request password reset and read MailDev through its API",
+        "Follow reset link and change password",
+        "Retry link and sign in with new password",
+        "Try admin page and API as learner then sign out and retry list"
+      ],
+      "expected": "Anonymous access returns 401, forbidden 403 with route recovery, reset works only once and sign out invalidates access."
+    },
+    {
+      "id": "S2",
+      "requirementIds": [
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "steps": [
+        "Open home as Noor and inspect colored totals and target explanation",
+        "Open commands with Ctrl+K and navigate to requests",
+        "Search cafe then clear, sort, scroll virtual rows and page",
+        "Select two, pin, undo and reload",
+        "Open a long title by keyboard and copy ID, close with Escape",
+        "Hover and focus icon action then open mobile navigation",
+        "Refresh under delay and retry a failed load",
+        "Open unknown URL and missing request URL"
+      ],
+      "expected": "Counts match queue, search finds Café, pins revert, full titles accessible, focus returns. Responsive navigation, hints, placeholders, error recovery and 404 links work."
+    },
+    {
+      "id": "S3",
+      "requirementIds": [
+        "R6",
+        "R4",
+        "R3"
+      ],
+      "steps": [
+        "Sign in as Luca Marin on a fresh seed or equivalent new learner",
+        "Check zero home, requests and inbox",
+        "Dismiss first-use guide and start a request",
+        "Try blank title then enter title, search course and choose duration and slot and pick a date",
+        "Review and submit",
+        "Reload and inspect totals and full request"
+      ],
+      "expected": "Empty states lead to action. Invalid submission blocked. One Requested row, accurate total and dismissed guide persist."
+    },
+    {
+      "id": "S4",
+      "requirementIds": [
+        "R2",
+        "R4",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "steps": [
+        "Iris Chen creates a uniquely titled request through the wizard",
+        "Noor Ali waits for live unread change and opens inbox",
+        "Mark read and follow the link to the request",
+        "In schedule book this request in a free room",
+        "Drag booking to another free time then edit room by keyboard or touch and reload",
+        "Try an overlapping session",
+        "On board drag card to Booked and undo",
+        "Move to Booked then Teaching by keyboard or touch and reload",
+        "Create bold notes and revise with a list then reload",
+        "Move to Complete",
+        "Iris Chen follows inbox link and checks notes and status",
+        "Noor Ali checks named history, stage durations and totals",
+        "Iris Chen attempts staff write via API and checks staff navigation"
+      ],
+      "expected": "All edits persist, collision refused, handovers link correctly, totals and events agree, learner lacks staff controls and receives 403."
+    },
+    {
+      "id": "S5",
+      "requirementIds": [
+        "R3",
+        "R11",
+        "R4"
+      ],
+      "steps": [
+        "Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard",
+        "Save changed sort and live indicator preference and reload",
+        "Open admin by URL, inspect schema and edit goal and score tiers",
+        "Reveal sample key and copy it, inspect structured export",
+        "Reload home and check goal"
+      ],
+      "expected": "Discard preserves original values, saved preferences apply, bands and target persist and export is legible."
+    },
+    {
+      "id": "S6",
+      "requirementIds": [
+        "R3",
+        "R12"
+      ],
+      "steps": [
+        "Use mobile menu to open help",
+        "Read formula, citation and shortcut guide",
+        "Load a local text worksheet and inspect progress and attachment then remove",
+        "Reload and use back and forward across help and settings"
+      ],
+      "expected": "Readable formula, source and keys. File remains local, removal clears preview and routes restore correctly."
+    }
+  ],
+  "performance": {
+    "datasetRecords": 100000,
+    "interactions": [
+      {
+        "id": "P1",
+        "kind": "load",
+        "description": "Open requests until visible rows are usable",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P2",
+        "kind": "filter",
+        "description": "Search cafe until matching rows appear",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P3",
+        "kind": "sort",
+        "description": "Change title order until first visible titles reorder",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P4",
+        "kind": "open",
+        "description": "Open selected row until drawer title appears",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P5",
+        "kind": "input",
+        "description": "Type a query character until shown in search",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P6",
+        "kind": "navigate",
+        "description": "Go from queue to home until totals render",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P7",
+        "kind": "refresh",
+        "description": "Advance queue page until next rows render",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P8",
+        "kind": "animation",
+        "description": "Animate request drawer into view",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P9",
+        "kind": "scroll",
+        "description": "Scroll through virtualized queue rows",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P10",
+        "kind": "bulk",
+        "description": "Pin two selected rows until both show pins",
+        "scenarioIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "P11",
+        "kind": "input",
+        "description": "Type title character until visible on new request",
+        "scenarioIds": [
+          "S3"
+        ]
+      },
+      {
+        "id": "P12",
+        "kind": "open",
+        "description": "Open command palette until commands appear",
+        "scenarioIds": [
+          "S2"
+        ]
+      }
+    ]
+  },
+  "acceptance": {
+    "testKinds": [
+      "workflow",
+      "integration",
+      "accessibility",
+      "build",
+      "performance"
+    ],
+    "notes": "Check keyboard and touch, axe, API permissions, persistence and local reset mail."
+  },
+  "edgeCases": [
+    {
+      "id": "E1",
+      "kind": "stale-response",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in and open requests to search cafe",
+        "Type continuously in a search or filter while earlier requests are still in flight, with responses arriving out of order."
+      ],
+      "expected": "only the latest query's results show, the count matches, no flicker of older results, earlier requests cancelled or ignored."
+    },
+    {
+      "id": "E2",
+      "kind": "filter-churn",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in and open requests",
+        "Change several filters, sort and page in quick succession."
+      ],
+      "expected": "results, counts, URL state and selection stay consistent with the final combination."
+    },
+    {
+      "id": "E3",
+      "kind": "switch-during-load",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in and open requests then home",
+        "Switch view, tab or route before the current view's data has arrived, then switch back."
+      ],
+      "expected": "no stale data shown in the new view, no console errors, no duplicate requests left running, the view you return to is correct."
+    },
+    {
+      "id": "E4",
+      "kind": "edit-while-refresh",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in and open requests with selection",
+        "A background refresh or live update arrives while the user is typing, has rows selected or has a dialog open."
+      ],
+      "expected": "no lost input, selection, scroll position or focus."
+    },
+    {
+      "id": "E5",
+      "kind": "rapid-repeat",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Sign in and open new request review",
+        "Double-click or repeatedly press Enter on submit, save, delete and approve."
+      ],
+      "expected": "exactly one write; the control shows progress and prevents repeats."
+    },
+    {
+      "id": "E6",
+      "kind": "slow-network",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in and open requests",
+        "Responses take 2-3 seconds."
+      ],
+      "expected": "immediate feedback, skeletons the size of the content, actions disabled or queued, no layout jump when data arrives."
+    },
+    {
+      "id": "E7",
+      "kind": "server-error",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Sign in and open new request review",
+        "A request fails with 500 or times out, then succeeds on retry."
+      ],
+      "expected": "a clear error near the affected area, a retry, user input preserved, nothing left half-applied."
+    },
+    {
+      "id": "E8",
+      "kind": "back-forward",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in and open filtered requests and a detail drawer",
+        "Use browser back and forward and reload across views and dialogs."
+      ],
+      "expected": "view, filters, sort, page and open record restored from the URL; no broken state."
+    },
+    {
+      "id": "E9",
+      "kind": "empty-and-boundary",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Sign in and open new request with a 150-character title and 15 minutes then search requests",
+        "Zero results, exactly one result, the last page, maximum-length input and the minimum valid value."
+      ],
+      "expected": "a helpful empty state and correct boundary behaviour."
+    },
+    {
+      "id": "E10",
+      "kind": "resize-overflow",
+      "requirementIds": [
+        "R5"
+      ],
+      "steps": [
+        "Sign in and open a long request drawer",
+        "Long content at 375px, rotating or resizing the window while a dialog, drawer or menu is open."
+      ],
+      "expected": "layout adapts, nothing overflows the viewport, open overlays stay positioned and usable."
+    },
+    {
+      "id": "E11",
+      "kind": "concurrent-edit",
+      "requirementIds": [
+        "R8"
+      ],
+      "steps": [
+        "Sign in and open the same lesson notes in two sessions",
+        "Two sessions edit or approve the same record."
+      ],
+      "expected": "the second save is detected as a conflict and the user can review and resolve it; nothing is silently overwritten."
+    },
+    {
+      "id": "E12",
+      "kind": "session-expired",
+      "requirementIds": [
+        "R6"
+      ],
+      "steps": [
+        "Sign in and open new request",
+        "The session expires or is revoked while the user is mid-form."
+      ],
+      "expected": "the next action asks to sign in again and the user's input is preserved or restorable."
+    }
+  ],
+  "product": {
+    "personas": [
+      {
+        "name": "Iris Chen",
+        "role": "learner",
+        "login": "iris@cedar.test",
+        "workload": "typical",
+        "about": "Uses a phone after algebra class and has six requests."
+      },
+      {
+        "name": "Luca Marin",
+        "role": "learner",
+        "login": "luca@cedar.test",
+        "workload": "new",
+        "about": "Starts his first course on a phone."
+      },
+      {
+        "name": "Noor Ali",
+        "role": "tutor",
+        "login": "noor@cedar.test",
+        "workload": "heavy",
+        "about": "Handles the whole campus queue from her laptop."
+      },
+      {
+        "name": "Ana Costa",
+        "role": "admin",
+        "login": "ana@cedar.test",
+        "workload": "typical",
+        "about": "Runs the program and manages settings on a desktop."
+      }
+    ],
+    "history": {
+      "months": 12,
+      "description": "Exam season peaks, quiet summer and recent open work. Spread records across campus learners, with named changes and coherent stage histories."
+    },
+    "states": [
+      {
+        "state": "Requested",
+        "share": 10
+      },
+      {
+        "state": "Booked",
+        "share": 8
+      },
+      {
+        "state": "Teaching",
+        "share": 2
+      },
+      {
+        "state": "Complete",
+        "share": 80
+      }
+    ],
+    "examples": [
+      "Factoring cubic equations before finals",
+      "Café survey confidence intervals",
+      "Balancing redox reactions in acid",
+      "Finding limits from a graph",
+      "Proof by induction for sums"
+    ],
+    "lifecycle": [
+      {
+        "scenarioId": "S4",
+        "roles": [
+          "learner",
+          "tutor"
+        ],
+        "screens": [
+          "new",
+          "inbox",
+          "schedule",
+          "board",
+          "notes",
+          "activity"
+        ]
+      }
+    ],
+    "firstRun": {
+      "scenarioId": "S3",
+      "persona": "Luca Marin"
+    },
+    "systemPages": [
+      {
+        "page": "not-found",
+        "behaviour": "Unknown route or missing request gives framed 404 and queue link."
+      },
+      {
+        "page": "forbidden",
+        "behaviour": "Restricted page gives framed 403 with home action."
+      },
+      {
+        "page": "session-expired",
+        "behaviour": "Explain expiry, sign in again and recover request draft."
+      },
+      {
+        "page": "server-unavailable",
+        "behaviour": "Failed queue load shows unavailable status and retry in frame."
+      }
+    ]
+  }
+}

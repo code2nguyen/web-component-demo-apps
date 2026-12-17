@@ -1,0 +1,1620 @@
+$ npm run build
+exit: 0
+
+
+> c2n-trial-cedar-v1-codex-docs-20261217095415-89a3aa@0.1.0 build
+> npm --prefix web run build && node web/assets.js
+
+
+> web@0.0.1 build
+> vite build
+
+vite v8.4.4 building ssr environment for production...
+transforming...
+✓ 438 modules transformed.
+rendering chunks...
+computing gzip size...
+.svelte-kit/output/server/.vite/manifest.json                             8.50 kB │ gzip:   1.19 kB
+.svelte-kit/output/server/_app/immutable/assets/_page.DEQ-jeZb.css      356.22 kB │ gzip:  29.70 kB
+.svelte-kit/output/server/chunks/index-server.js                          0.03 kB │ gzip:   0.05 kB
+.svelte-kit/output/server/handler.js                                      0.05 kB │ gzip:   0.07 kB
+.svelte-kit/output/server/adapter-env.js                                  0.06 kB │ gzip:   0.08 kB
+.svelte-kit/output/server/chunks/kysely-adapter.js                        0.07 kB │ gzip:   0.08 kB
+.svelte-kit/output/server/env.js                                          0.13 kB │ gzip:   0.12 kB
+.svelte-kit/output/server/entries/pages/_...path_/_page.js                0.17 kB │ gzip:   0.15 kB │ map:     0.46 kB
+.svelte-kit/output/server/entries/pages/_...path_/_page.server.js         0.20 kB │ gzip:   0.16 kB │ map:     0.35 kB
+.svelte-kit/output/server/chunks/server.js                                0.21 kB │ gzip:   0.14 kB │ map:     0.56 kB
+.svelte-kit/output/server/chunks/config.js                                0.32 kB │ gzip:   0.20 kB │ map:     0.58 kB
+.svelte-kit/output/server/chunks/navigation.js                            0.61 kB │ gzip:   0.28 kB │ map:     1.20 kB
+.svelte-kit/output/server/chunks/functions.js                             0.62 kB │ gzip:   0.36 kB │ map:     0.98 kB
+.svelte-kit/output/server/entries/pages/_layout.svelte.js                 0.74 kB │ gzip:   0.48 kB │ map:     0.90 kB
+.svelte-kit/output/server/chunks/constants.js                             0.87 kB │ gzip:   0.52 kB │ map:     1.43 kB
+.svelte-kit/output/server/entries/fallbacks/error.svelte.js               1.02 kB │ gzip:   0.42 kB │ map:     2.58 kB
+.svelte-kit/output/server/adapter-node-env.js                             2.09 kB │ gzip:   0.93 kB │ map:     3.54 kB
+.svelte-kit/output/server/index.js                                        2.31 kB │ gzip:   0.91 kB │ map:     3.33 kB
+.svelte-kit/output/server/chunks/shared.js                                2.32 kB │ gzip:   1.00 kB │ map:     3.22 kB
+.svelte-kit/output/server/entries/hooks.server.js                         2.50 kB │ gzip:   1.15 kB │ map:     4.46 kB
+.svelte-kit/output/server/adapter-index.js                                3.04 kB │ gzip:   1.15 kB │ map:     5.72 kB
+.svelte-kit/output/server/chunks/node-sqlite-dialect.js                   3.09 kB │ gzip:   1.06 kB │ map:     5.46 kB
+.svelte-kit/output/server/chunks/bun-sqlite-dialect-C1xgdqho.js           3.10 kB │ gzip:   1.07 kB │ map:     5.46 kB
+.svelte-kit/output/server/chunks/sqlite-introspector-DeY-XxNH.js          3.61 kB │ gzip:   1.40 kB │ map:     5.87 kB
+.svelte-kit/output/server/chunks/d1-sqlite-dialect-CFQyWgtB.js            5.20 kB │ gzip:   1.73 kB │ map:     9.09 kB
+.svelte-kit/output/server/entries/endpoints/api/_...action_/_server.js    7.15 kB │ gzip:   2.75 kB │ map:    13.66 kB
+.svelte-kit/output/server/entries/pages/_...path_/_page.svelte.js        14.53 kB │ gzip:   4.33 kB │ map:    51.11 kB
+.svelte-kit/output/server/chunks/dist2.js                                15.63 kB │ gzip:   4.38 kB │ map:    26.00 kB
+.svelte-kit/output/server/chunks/server-errors.js                        21.13 kB │ gzip:   4.00 kB │ map:    34.21 kB
+.svelte-kit/output/server/chunks/uneval.js                               22.20 kB │ gzip:   6.65 kB │ map:    45.20 kB
+.svelte-kit/output/server/adapter-node-handler.js                        22.80 kB │ gzip:   7.75 kB │ map:    42.57 kB
+.svelte-kit/output/server/chunks/exports.js                              26.57 kB │ gzip:   6.71 kB │ map:    53.06 kB
+.svelte-kit/output/server/chunks/server2.js                              42.29 kB │ gzip:  11.84 kB │ map:   128.07 kB
+.svelte-kit/output/server/chunks/dist.js                                 45.23 kB │ gzip:  11.59 kB │ map:    78.12 kB
+.svelte-kit/output/server/remote-entry.js                                54.88 kB │ gzip:  11.99 kB │ map:    91.52 kB
+.svelte-kit/output/server/chunks/internal.js                            103.39 kB │ gzip:  28.45 kB │ map:   226.74 kB
+.svelte-kit/output/server/chunks/factory.js                             107.90 kB │ gzip:  26.66 kB │ map:   202.50 kB
+.svelte-kit/output/server/chunks/instance.js                            126.00 kB │ gzip:  34.25 kB │ map:   255.72 kB
+.svelte-kit/output/server/chunks/db.js                                  764.97 kB │ gzip: 184.61 kB │ map: 1,484.64 kB
+
+✓ built in 1.33s
+Analysing routes
+Building app
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 1076 modules transformed.
+rendering chunks...
+computing gzip size...
+.svelte-kit/output/client/_app/version.json                           0.02 kB │ gzip:   0.04 kB
+.svelte-kit/output/client/.vite/manifest.json                        33.96 kB │ gzip:   4.30 kB
+.svelte-kit/output/client/_app/immutable/assets/2.DEQ-jeZb.css      356.22 kB │ gzip:  29.70 kB
+.svelte-kit/output/client/_app/immutable/chunks/CPCssj8X.js           0.03 kB │ gzip:   0.05 kB
+.svelte-kit/output/client/_app/immutable/chunks/ChCS-v_T.js           0.04 kB │ gzip:   0.06 kB
+.svelte-kit/output/client/_app/immutable/chunks/C89Ftj67.js           0.05 kB │ gzip:   0.06 kB
+.svelte-kit/output/client/_app/immutable/chunks/gFjs6xrA.js           0.05 kB │ gzip:   0.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/Ch8-wpgR.js           0.05 kB │ gzip:   0.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/DZ5fzyV4.js           0.06 kB │ gzip:   0.07 kB
+.svelte-kit/output/client/_app/immutable/entry/payload.DSmR2FwN.js    0.06 kB │ gzip:   0.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/zi3dT8-P.js           0.07 kB │ gzip:   0.09 kB
+.svelte-kit/output/client/_app/immutable/chunks/B-fZDOQf.js           0.08 kB │ gzip:   0.09 kB
+.svelte-kit/output/client/_app/immutable/chunks/BrMQ3cpj.js           0.09 kB │ gzip:   0.11 kB
+.svelte-kit/output/client/_app/immutable/chunks/DK3Fl9T5.js           0.15 kB │ gzip:   0.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/D4opoWgv.js           0.21 kB │ gzip:   0.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/P3Pd_6ND.js           0.22 kB │ gzip:   0.19 kB
+.svelte-kit/output/client/_app/immutable/nodes/1.CThcONdy.js          0.32 kB │ gzip:   0.24 kB
+.svelte-kit/output/client/_app/immutable/chunks/CSlPWGFv.js           0.49 kB │ gzip:   0.30 kB
+.svelte-kit/output/client/_app/immutable/chunks/Corn5fd4.js           0.49 kB │ gzip:   0.30 kB
+.svelte-kit/output/client/_app/immutable/nodes/0.BDCNvcPF.js          0.54 kB │ gzip:   0.39 kB
+.svelte-kit/output/client/_app/immutable/entry/start.CoiSE12D.js      0.54 kB │ gzip:   0.31 kB
+.svelte-kit/output/client/_app/immutable/chunks/DG77tH25.js           0.62 kB │ gzip:   0.38 kB
+.svelte-kit/output/client/_app/immutable/chunks/DAI-PuMq.js           0.70 kB │ gzip:   0.41 kB
+.svelte-kit/output/client/_app/immutable/chunks/C4Yx6B9D.js           0.82 kB │ gzip:   0.42 kB
+.svelte-kit/output/client/_app/immutable/chunks/BNk-3tIA.js           0.83 kB │ gzip:   0.47 kB
+.svelte-kit/output/client/_app/immutable/chunks/CNvKUcot.js           0.83 kB │ gzip:   0.55 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bd4Pakny.js           0.89 kB │ gzip:   0.53 kB
+.svelte-kit/output/client/_app/immutable/chunks/C1j6kjph.js           0.91 kB │ gzip:   0.58 kB
+.svelte-kit/output/client/_app/immutable/chunks/CbDuSN1l.js           1.12 kB │ gzip:   0.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/Beqi9dRN.js           1.32 kB │ gzip:   0.65 kB
+.svelte-kit/output/client/_app/immutable/chunks/B2uRoy1B.js           1.33 kB │ gzip:   0.70 kB
+.svelte-kit/output/client/_app/immutable/chunks/-vM3Hmjo.js           1.34 kB │ gzip:   0.62 kB
+.svelte-kit/output/client/_app/immutable/chunks/Xp7CNeFW.js           1.45 kB │ gzip:   0.67 kB
+.svelte-kit/output/client/_app/immutable/chunks/BVGjlq29.js           1.64 kB │ gzip:   0.75 kB
+.svelte-kit/output/client/_app/immutable/chunks/R788qrqa.js           1.71 kB │ gzip:   0.88 kB
+.svelte-kit/output/client/_app/immutable/chunks/DueXlLZY.js           1.74 kB │ gzip:   0.83 kB
+.svelte-kit/output/client/_app/immutable/chunks/ch-50qa7.js           1.87 kB │ gzip:   0.94 kB
+.svelte-kit/output/client/_app/immutable/entry/app.ZzvS5udG.js        2.15 kB │ gzip:   0.96 kB
+.svelte-kit/output/client/_app/immutable/chunks/DgsV8l1g.js           2.17 kB │ gzip:   0.98 kB
+.svelte-kit/output/client/_app/immutable/chunks/BafYgpQz.js           2.81 kB │ gzip:   1.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/CpZnOjRz.js           3.04 kB │ gzip:   1.49 kB
+.svelte-kit/output/client/_app/immutable/chunks/CsHDOVRE.js           3.06 kB │ gzip:   1.24 kB
+.svelte-kit/output/client/_app/immutable/chunks/DXmPKEHq.js           3.18 kB │ gzip:   1.46 kB
+.svelte-kit/output/client/_app/immutable/chunks/yn2prAmX.js           3.62 kB │ gzip:   1.46 kB
+.svelte-kit/output/client/_app/immutable/chunks/CsBR7nW-.js           3.78 kB │ gzip:   1.55 kB
+.svelte-kit/output/client/_app/immutable/chunks/BeAY2snv.js           4.18 kB │ gzip:   1.71 kB
+.svelte-kit/output/client/_app/immutable/chunks/CpyAT3Da.js           4.19 kB │ gzip:   1.76 kB
+.svelte-kit/output/client/_app/immutable/chunks/ZF489ZWj.js           4.57 kB │ gzip:   1.81 kB
+.svelte-kit/output/client/_app/immutable/chunks/BiLv2_9C.js           4.64 kB │ gzip:   1.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/Diz13Nma.js           4.74 kB │ gzip:   2.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/eS-mdxYY.js           4.91 kB │ gzip:   2.21 kB
+.svelte-kit/output/client/_app/immutable/chunks/DktJRzz2.js           4.97 kB │ gzip:   2.01 kB
+.svelte-kit/output/client/_app/immutable/chunks/C2l9jisQ.js           5.02 kB │ gzip:   2.31 kB
+.svelte-kit/output/client/_app/immutable/chunks/DjWc_u8H.js           5.53 kB │ gzip:   2.10 kB
+.svelte-kit/output/client/_app/immutable/chunks/vuTLjV6W.js           6.12 kB │ gzip:   2.29 kB
+.svelte-kit/output/client/_app/immutable/chunks/CMcQS-ah.js           7.51 kB │ gzip:   2.51 kB
+.svelte-kit/output/client/_app/immutable/chunks/CrUc68-r.js           7.79 kB │ gzip:   3.07 kB
+.svelte-kit/output/client/_app/immutable/chunks/DBDIQ7gy.js           9.20 kB │ gzip:   2.63 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bg5Awf7-.js           9.31 kB │ gzip:   2.74 kB
+.svelte-kit/output/client/_app/immutable/chunks/BijNh4BS.js           9.39 kB │ gzip:   2.89 kB
+.svelte-kit/output/client/_app/immutable/chunks/DeN_Jo11.js           9.91 kB │ gzip:   3.33 kB
+.svelte-kit/output/client/_app/immutable/chunks/QvwBCL01.js          10.61 kB │ gzip:   5.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/DEGxlMMt.js          10.64 kB │ gzip:   4.14 kB
+.svelte-kit/output/client/_app/immutable/chunks/BxuI__2v.js          11.63 kB │ gzip:   3.56 kB
+.svelte-kit/output/client/_app/immutable/chunks/CURnhrwg.js          11.72 kB │ gzip:   3.51 kB
+.svelte-kit/output/client/_app/immutable/chunks/CiJeMrKa.js          11.73 kB │ gzip:   3.39 kB
+.svelte-kit/output/client/_app/immutable/chunks/D0lfa3uw.js          12.30 kB │ gzip:   5.05 kB
+.svelte-kit/output/client/_app/immutable/chunks/YovWjDan.js          12.58 kB │ gzip:   4.37 kB
+.svelte-kit/output/client/_app/immutable/chunks/IDJYRt_G.js          12.78 kB │ gzip:   3.91 kB
+.svelte-kit/output/client/_app/immutable/chunks/BQMo2KGs.js          13.73 kB │ gzip:   3.62 kB
+.svelte-kit/output/client/_app/immutable/chunks/CoRAK49H.js          13.77 kB │ gzip:   4.13 kB
+.svelte-kit/output/client/_app/immutable/chunks/O0xiaxQn.js          15.00 kB │ gzip:   5.85 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dnh78M7j.js          15.53 kB │ gzip:   4.39 kB
+.svelte-kit/output/client/_app/immutable/chunks/CvYKUhA2.js          16.18 kB │ gzip:   5.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/npwBGlfT.js          16.53 kB │ gzip:   4.11 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bb3HRtZH.js          17.76 kB │ gzip:   5.62 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bg-7-L30.js          18.36 kB │ gzip:   3.88 kB
+.svelte-kit/output/client/_app/immutable/chunks/DhVauZyr.js          18.73 kB │ gzip:   7.33 kB
+.svelte-kit/output/client/_app/immutable/chunks/Dv4pihm0.js          20.42 kB │ gzip:   6.68 kB
+.svelte-kit/output/client/_app/immutable/chunks/D7jGXjw6.js          21.82 kB │ gzip:   6.87 kB
+.svelte-kit/output/client/_app/immutable/chunks/Cjb-UU4J.js          22.11 kB │ gzip:   5.08 kB
+.svelte-kit/output/client/_app/immutable/chunks/CZj2AEIk.js          22.56 kB │ gzip:   6.67 kB
+.svelte-kit/output/client/_app/immutable/chunks/B7cRNwTB.js          22.65 kB │ gzip:   7.58 kB
+.svelte-kit/output/client/_app/immutable/chunks/C-Z9A6oO.js          22.97 kB │ gzip:   5.44 kB
+.svelte-kit/output/client/_app/immutable/chunks/DuW8-DR_.js          24.15 kB │ gzip:   7.17 kB
+.svelte-kit/output/client/_app/immutable/chunks/SECpYzQk.js          25.95 kB │ gzip:   6.86 kB
+.svelte-kit/output/client/_app/immutable/chunks/BqKPHZWa.js          28.89 kB │ gzip:   8.16 kB
+.svelte-kit/output/client/_app/immutable/chunks/CXJ__vR1.js          33.48 kB │ gzip:  12.92 kB
+.svelte-kit/output/client/_app/immutable/chunks/BX-J6al6.js          34.06 kB │ gzip:  11.57 kB
+.svelte-kit/output/client/_app/immutable/chunks/CGOwNadU.js          38.57 kB │ gzip:  10.47 kB
+.svelte-kit/output/client/_app/immutable/chunks/DHqRFpZ9.js          44.58 kB │ gzip:  16.42 kB
+.svelte-kit/output/client/_app/immutable/chunks/Bxa6DDSZ.js          46.62 kB │ gzip:  18.15 kB
+.svelte-kit/output/client/_app/immutable/chunks/D3iKt7UP.js          47.54 kB │ gzip:  13.62 kB
+.svelte-kit/output/client/_app/immutable/chunks/_M_OYcP5.js          47.90 kB │ gzip:  14.84 kB
+.svelte-kit/output/client/_app/immutable/chunks/CGyzj40q.js          50.48 kB │ gzip:  21.95 kB
+.svelte-kit/output/client/_app/immutable/chunks/CP-WMQra.js          62.13 kB │ gzip:  22.47 kB
+.svelte-kit/output/client/_app/immutable/chunks/0Uqu0hg-.js          88.15 kB │ gzip:  25.31 kB
+.svelte-kit/output/client/_app/immutable/chunks/ykybs3hh.js         131.89 kB │ gzip:  25.96 kB
+.svelte-kit/output/client/_app/immutable/chunks/BwxrLQLI.js         146.00 kB │ gzip:  47.64 kB
+.svelte-kit/output/client/_app/immutable/chunks/BM-zKsAV.js         148.04 kB │ gzip:  49.50 kB
+.svelte-kit/output/client/_app/immutable/chunks/DA4eggoq.js         159.20 kB │ gzip:  36.00 kB
+.svelte-kit/output/client/_app/immutable/chunks/e1i_wfik.js         162.02 kB │ gzip:  36.47 kB
+.svelte-kit/output/client/_app/immutable/chunks/CzdoIW-t.js         208.88 kB │ gzip:  69.54 kB
+.svelte-kit/output/client/_app/immutable/chunks/BXtFtwWd.js         219.51 kB │ gzip:  65.16 kB
+.svelte-kit/output/client/_app/immutable/chunks/fYM_aA1p.js         237.39 kB │ gzip:  81.80 kB
+.svelte-kit/output/client/_app/immutable/chunks/crcBYxyo.js         288.15 kB │ gzip:  90.01 kB
+.svelte-kit/output/client/_app/immutable/nodes/2.cOyeQM-C.js        483.49 kB │ gzip: 112.60 kB
+
+✓ built in 1.70s
+
+Run npm run preview to preview your production build locally.
+
+> Using @sveltejs/adapter-node
+Copying assets
+Compressing and hashing assets
+✔ done
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:399:21 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+397: {#snippet feedback()}
+398:   {#if error}<c2-banner variant="danger" message={error}>
+399:       {#if !conflict}<c2-button
+                         ^
+400:           slot="actions"
+401:           onclick={() => (review ? send() : refresh())}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:399:21 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+397: {#snippet feedback()}
+398:   {#if error}<c2-banner variant="danger" message={error}>
+399:       {#if !conflict}<c2-button
+                         ^
+400:           slot="actions"
+401:           onclick={() => (review ? send() : refresh())}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:407:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+405:     </c2-banner>{/if}
+406:   {#if notice}<c2-toast message={notice} ontoast-close={() => (notice = '')}>
+407:       {#if undo}<c2-button slot="action" onclick={() => run(undo)}>
+                         ^
+408:           Undo
+409:         </c2-button>{/if}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:407:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+405:     </c2-banner>{/if}
+406:   {#if notice}<c2-toast message={notice} ontoast-close={() => (notice = '')}>
+407:       {#if undo}<c2-button slot="action" onclick={() => run(undo)}>
+                         ^
+408:           Undo
+409:         </c2-button>{/if}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:417:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+415:     description="Choose a course to get started."
+416:   >
+417:     <c2-button slot="actions" onclick={() => go('/new')}>New request</c2-button>
+                                                                                     ^
+418:   </c2-status-panel>
+419: {/snippet}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:417:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+415:     description="Choose a course to get started."
+416:   >
+417:     <c2-button slot="actions" onclick={() => go('/new')}>New request</c2-button>
+                                                                                     ^
+418:   </c2-status-panel>
+419: {/snippet}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:431:10 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-text-field ...></c2-text-field>` rather than `<c2-text-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+429:       {@render feedback()}
+430:       {#if mode === 'Register'}<c2-form-field label="Name">
+431:           <c2-text-field
+                 ^
+432:             aria-label="Name"
+433:             oninput={(e) => (name = e.currentTarget.value)}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:437:10 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-text-field ...></c2-text-field>` rather than `<c2-text-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+435:         </c2-form-field>{/if}
+436:       {#if mode !== 'Reset password'}<c2-form-field label="Email">
+437:           <c2-text-field
+                 ^
+438:             aria-label="Email"
+439:             type="email"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:445:10 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-password-field ...></c2-password-field>` rather than `<c2-password-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+443:         </c2-form-field>{/if}
+444:       {#if mode !== 'Email reset link'}<c2-form-field label="Password">
+445:           <c2-password-field
+                 ^
+446:             aria-label="Password"
+447:             oninput={(e) => (password = e.currentTarget.value)}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:450:6 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+448:           />
+449:         </c2-form-field>{/if}
+450:       <c2-button class="primary" running={busy} onclick={login}>
+                       ^
+451:         {mode}
+452:       </c2-button>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:450:6 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+448:           />
+449:         </c2-form-field>{/if}
+450:       <c2-button class="primary" running={busy} onclick={login}>
+                       ^
+451:         {mode}
+452:       </c2-button>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:454:90 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+452:       </c2-button>
+453:       <div class="line">
+454:         {#each ['Sign in', 'Register', 'Email reset link'].filter((m) => m !== mode) as m}<c2-button
+                           ^
+455:             onclick={() => {
+456:               mode = m
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:454:90 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+452:       </c2-button>
+453:       <div class="line">
+454:         {#each ['Sign in', 'Register', 'Email reset link'].filter((m) => m !== mode) as m}<c2-button
+                           ^
+455:             onclick={() => {
+456:               mode = m
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:469:8 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-app-shell-toggle ...></c2-app-shell-toggle>` rather than `<c2-app-shell-toggle ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+467:     <c2-header slot="header">
+468:       <div slot="brand" class="line">
+469:         <c2-app-shell-toggle label="Navigation" />{@render brand()}
+                                                       ^
+470:       </div>
+471:       <div class="line" slot="actions">
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:472:8 Visible, non-interactive element `<c2-icon-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+470:       </div>
+471:       <div class="line" slot="actions">
+472:         <c2-icon-button
+                            ^
+473:           id="commands"
+474:           aria-label="Commands"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:472:8 `<c2-icon-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+470:       </div>
+471:       <div class="line" slot="actions">
+472:         <c2-icon-button
+                            ^
+473:           id="commands"
+474:           aria-label="Commands"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:484:8 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-avatar ...></c2-avatar>` rather than `<c2-avatar ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+482:           <a href="/inbox">Inbox</a>
+483:         </c2-indicator>
+484:         <c2-avatar name={user?.name} />
+                                            ^
+485:       </div>
+486:     </c2-header>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:490:27 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-separator ...></c2-separator>` rather than `<c2-separator ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+488:       <p class="eyebrow">Study desk</p>
+489:       {#each nav as k, i}
+490:         {#if k === 'inbox'}<c2-separator />{/if}
+                                                ^
+491:         <a href={'/' + k} aria-current={path === k ? 'page' : undefined}>
+492:           <span>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:500:47 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+498:       {/each}
+499:       <div class="identity">
+500:         {user?.name}<small>{user?.role}</small><c2-button
+                         ^
+501:           onclick={() =>
+502:             run(async () => {
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:500:47 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+498:       {/each}
+499:       <div class="identity">
+500:         {user?.name}<small>{user?.role}</small><c2-button
+                         ^
+501:           onclick={() =>
+502:             run(async () => {
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:527:60 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+525:         <c2-page-header>
+526:           <h1>{routes[path]}</h1>
+527:           {#if ['home', 'requests', 'board'].includes(path)}<c2-button
+                             ^
+528:               slot="actions"
+529:               id="start-request"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:527:60 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+525:         <c2-page-header>
+526:           <h1>{routes[path]}</h1>
+527:           {#if ['home', 'requests', 'board'].includes(path)}<c2-button
+                             ^
+528:               slot="actions"
+529:               id="start-request"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:538:34 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-skeleton ...></c2-skeleton>` rather than `<c2-skeleton ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+536:         {@render feedback()}
+537:         {#if loading && path === 'requests' && rows.length}
+538:           <div class="refreshing"><c2-skeleton style="height:4px" /></div>
+                                                                         ^
+539:         {:else if loading}<c2-skeleton style="height:48px" />{/if}
+540:         {#if workspace === path}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:539:26 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-skeleton ...></c2-skeleton>` rather than `<c2-skeleton ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+537:         {#if loading && path === 'requests' && rows.length}
+538:           <div class="refreshing"><c2-skeleton style="height:4px" /></div>
+539:         {:else if loading}<c2-skeleton style="height:48px" />{/if}
+                                                                  ^
+540:         {#if workspace === path}
+541:           {#if path === 'home'}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:547:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-format-number ...></c2-format-number>` rather than `<c2-format-number ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+545:                   <p class="eyebrow">All requests</p>
+546:                   <strong class="big">
+547:                     <c2-format-number value={total} />
+                                                           ^
+548:                   </strong>
+549:                   <p>Across your study desk</p>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:571:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-chart-series ...></c2-chart-series>` rather than `<c2-chart-series ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+569:                     ]}
+570:                   >
+571:                     <c2-chart-series field="actual" label="Actual" />
+                                                                          ^
+572:                   </c2-bullet-chart>
+573:                   <p>Program goal · {program.goal}%</p>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:576:37 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+574:                 </div>
+575:               </div>
+576:               {#if !total}{#if guide}<c2-button
+                                   ^
+577:                     onclick={() => {
+578:                       guide = false
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:576:37 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+574:                 </div>
+575:               </div>
+576:               {#if !total}{#if guide}<c2-button
+                                   ^
+577:                     onclick={() => {
+578:                       guide = false
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:624:46 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-chart-series ...></c2-chart-series>` rather than `<c2-chart-series ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+622:                     }))}
+623:                   >
+624:                     {#each stages as stage, i}<c2-chart-series
+                             ^
+625:                         field={'v' + i}
+626:                         label={stage}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:634:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-search-field ...></c2-search-field>` rather than `<c2-search-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+632:           {:else if path === 'requests'}
+633:             <div class="line">
+634:               <c2-search-field
+                     ^
+635:                 aria-label="Search titles"
+636:                 placeholder="Search titles"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:645:14 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+643:                 }}
+644:               />
+645:               <c2-button
+                             ^
+646:                 onclick={() =>
+647:                   queue({
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:645:14 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+643:                 }}
+644:               />
+645:               <c2-button
+                             ^
+646:                 onclick={() =>
+647:                   queue({
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:654:14 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+652:                 Title {order === 'asc' ? '↑' : '↓'}
+653:               </c2-button>
+654:               <c2-button onclick={refresh}>Refresh</c2-button>
+                                                                   ^
+655:               <small>{count.toLocaleString()} requests</small>
+656:             </div>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:654:14 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+652:                 Title {order === 'asc' ? '↑' : '↓'}
+653:               </c2-button>
+654:               <c2-button onclick={refresh}>Refresh</c2-button>
+                                                                   ^
+655:               <small>{count.toLocaleString()} requests</small>
+656:             </div>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:666:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-table ...></c2-table>` rather than `<c2-table ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+664:                 data-pinned={rows.filter((r) => r.pinned).length}
+665:               >
+666:                 <c2-table
+                       ^
+667:                   bind:this={grid}
+668:                   cellPart={stagePart}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:692:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-pagination ...></c2-pagination>` rather than `<c2-pagination ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+690:                 />
+691:               </div>
+692:               <c2-pagination
+                     ^
+693:                 page={num}
+694:                 pageSize={100}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:704:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+702:                 onclear={() => (selected = [])}
+703:               >
+704:                 <c2-button
+                               ^
+705:                   onclick={() => run(() => pin(selected.map(Number), true))}
+706:                 >
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:704:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+702:                 onclear={() => (selected = [])}
+703:               >
+704:                 <c2-button
+                               ^
+705:                   onclick={() => run(() => pin(selected.map(Number), true))}
+706:                 >
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:713:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+711:                   heading="No matching titles"
+712:                 >
+713:                   <c2-button
+                                 ^
+714:                     slot="actions"
+715:                     onclick={() => queue({ q: '', page: 1 })}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:713:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+711:                   heading="No matching titles"
+712:                 >
+713:                   <c2-button
+                                 ^
+714:                     slot="actions"
+715:                     onclick={() => queue({ q: '', page: 1 })}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:733:18 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-copy-button ...></c2-copy-button>` rather than `<c2-copy-button ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+731:                 <div slot="title">
+732:                   Request #{record.id}
+733:                   <c2-copy-button value={String(record.id)} />
+                                                                   ^
+734:                 </div>
+735:                 <h2 id="subject">{record.title}</h2>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:739:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-separator ...></c2-separator>` rather than `<c2-separator ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+737:                 <p>{record.course} · {record.minutes} minutes</p>
+738:                 <p>{record.preferred}</p>
+739:                 <c2-separator />
+                                     ^
+740:                 <p>{record.detail || 'No additional detail'}</p>
+741:                 <div class="line">
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:751:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-steps ...></c2-steps>` rather than `<c2-steps ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+749:           {:else if path === 'new'}
+750:             <section>
+751:               <c2-steps
+                     ^
+752:                 steps={[{ label: 'Details' }, { label: 'Review' }]}
+753:                 current={review ? 1 : 0}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:758:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-text-field ...></c2-text-field>` rather than `<c2-text-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+756:                 <c2-fieldset legend="What would you like to study?">
+757:                   <c2-form-field label="Title">
+758:                     <c2-text-field
+                           ^
+759:                       aria-label="Title"
+760:                       placeholder="What are you working on?"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:767:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-autocomplete ...></c2-autocomplete>` rather than `<c2-autocomplete ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+765:                   </c2-form-field>
+766:                   <c2-form-field label="Course">
+767:                     <c2-autocomplete
+                           ^
+768:                       aria-label="Course"
+769:                       suggestions={courses}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:778:22 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-duration-input ...></c2-duration-input>` rather than `<c2-duration-input ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+776:                   <div class="fields">
+777:                     <c2-form-field label="Minutes">
+778:                       <c2-duration-input
+                             ^
+779:                         aria-label="Minutes"
+780:                         unit="m"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:789:22 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-date-input ...></c2-date-input>` rather than `<c2-date-input ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+787:                     </c2-form-field>
+788:                     <c2-form-field label="Preferred date">
+789:                       <c2-date-input
+                             ^
+790:                         aria-label="Preferred date"
+791:                         value={date}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:796:18 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-time-slot-picker ...></c2-time-slot-picker>` rather than `<c2-time-slot-picker ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+794:                     </c2-form-field>
+795:                   </div>
+796:                   <c2-time-slot-picker
+                         ^
+797:                     label="Preferred time · UTC"
+798:                     time-zone="UTC"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:809:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-textarea ...></c2-textarea>` rather than `<c2-textarea ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+807:                   />
+808:                   <c2-form-field label="Detail (optional)">
+809:                     <c2-textarea
+                           ^
+810:                       aria-label="Detail"
+811:                       value={detail}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:816:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+814:                   </c2-form-field>
+815:                 </c2-fieldset>
+816:                 <c2-button
+                               ^
+817:                   class="primary"
+818:                   onclick={() => {
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:816:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+814:                   </c2-form-field>
+815:                 </c2-fieldset>
+816:                 <c2-button
+                               ^
+817:                   class="primary"
+818:                   onclick={() => {
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:841:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+839:                 </c2-card>
+840:                 <div class="line">
+841:                   <c2-button onclick={() => (review = false)}>
+                                   ^
+842:                     Edit
+843:                   </c2-button><c2-button
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:841:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+839:                 </c2-card>
+840:                 <div class="line">
+841:                   <c2-button onclick={() => (review = false)}>
+                                   ^
+842:                     Edit
+843:                   </c2-button><c2-button
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:843:30 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+841:                   <c2-button onclick={() => (review = false)}>
+842:                     Edit
+843:                   </c2-button><c2-button
+                                   ^
+844:                     class="primary"
+845:                     running={busy}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:843:30 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+841:                   <c2-button onclick={() => (review = false)}>
+842:                     Edit
+843:                   </c2-button><c2-button
+                                   ^
+844:                     class="primary"
+845:                     running={busy}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:858:40 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+856:             </p>
+857:             <div class="line">
+858:               {#each stages as stage, i}<c2-button
+                                 ^
+859:                   onclick={() =>
+860:                     document
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:858:40 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+856:             </p>
+857:             <div class="line">
+858:               {#each stages as stage, i}<c2-button
+                                 ^
+859:                   onclick={() =>
+860:                     document
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:903:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-native-select ...></c2-native-select>` rather than `<c2-native-select ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+901:                   · {record.course}
+902:                 </small><c2-truncate expandable>{record.title}</c2-truncate>
+903:                 <c2-native-select
+                       ^
+904:                   aria-label="Request"
+905:                   options={[
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:920:22 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+918:                         or compare and merge before saving.
+919:                       </p>
+920:                       <c2-button
+                                     ^
+921:                         onclick={() => {
+922:                           record = { ...record, revision: conflict.revision }
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:920:22 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+918:                         or compare and merge before saving.
+919:                       </p>
+920:                       <c2-button
+                                     ^
+921:                         onclick={() => {
+922:                           record = { ...record, revision: conflict.revision }
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:931:34 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-rich-text-editor ...></c2-rich-text-editor>` rather than `<c2-rich-text-editor ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+929:                       </c2-button>
+930:                     </c2-card>{/if}
+931:                   {#key record.id}<c2-rich-text-editor
+                           ^
+932:                       bind:this={editor}
+933:                       aria-label="Lesson notes"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:940:22 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+938:                     />{/key}
+939:                   {#if staff}<div class="line">
+940:                       <c2-button
+                                     ^
+941:                         class="primary"
+942:                         onclick={() =>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:940:22 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+938:                     />{/key}
+939:                   {#if staff}<div class="line">
+940:                       <c2-button
+                                     ^
+941:                         class="primary"
+942:                         onclick={() =>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:954:34 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+952:                       >
+953:                         Save notes
+954:                       </c2-button><c2-button
+                                       ^
+955:                         onclick={() =>
+956:                           run(async () => {
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:954:34 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+952:                       >
+953:                         Save notes
+954:                       </c2-button><c2-button
+                                       ^
+955:                         onclick={() =>
+956:                           run(async () => {
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:966:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-native-select ...></c2-native-select>` rather than `<c2-native-select ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+964:                 {:else if path === 'schedule'}
+965:                   <div class="fields">
+966:                     <c2-native-select
+                           ^
+967:                       aria-label="Room"
+968:                       options={opts(rooms)}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:972:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-date-input ...></c2-date-input>` rather than `<c2-date-input ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+970:                       onchange={(e) => (room = e.currentTarget.value)}
+971:                     />
+972:                     <c2-date-input
+                           ^
+973:                       aria-label="Booking date"
+974:                       value={date}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:978:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-time-input ...></c2-time-input>` rather than `<c2-time-input ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+976:                         run(() => showDay(e.currentTarget.value))}
+977:                     />
+978:                     <c2-time-input
+                           ^
+979:                       aria-label="Start time"
+980:                       value={time}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:984:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+982:                     />
+983:                   </div>
+984:                   <c2-button
+                                 ^
+985:                     class="primary"
+986:                     onclick={() => {
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:984:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+982:                     />
+983:                   </div>
+984:                   <c2-button
+                                 ^
+985:                     class="primary"
+986:                     onclick={() => {
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1001:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-scheduler ...></c2-scheduler>` rather than `<c2-scheduler ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+ 999:                   </c2-button>
+1000:                   <div class="scroll">
+1001:                     <c2-scheduler
+                            ^
+1002:                       editable
+1003:                       view="day"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1052:18 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-state-timeline ...></c2-state-timeline>` rather than `<c2-state-timeline ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1050:                     </p>{/each}
+1051:                 {:else}
+1052:                   <c2-state-timeline
+                          ^
+1053:                     states={stages.map((value, i) => ({
+1054:                       value,
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1071:42 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-relative-time ...></c2-relative-time>` rather than `<c2-relative-time ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1069:                         <strong>{event.action}</strong>
+1070:                         <p>
+1071:                           {event.actor} · <c2-relative-time date={event.at} />
+                                                                                    ^
+1072:                         </p>
+1073:                       </c2-timeline-item>{/each}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1081:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-notification-center ...></c2-notification-center>` rather than `<c2-notification-center ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1079:           {:else if path === 'inbox'}
+1080:             {#if inbox.length}<section>
+1081:                 <c2-notification-center
+                        ^
+1082:                   notifications={inbox.map((i) => ({
+1083:                     id: i.id,
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1101:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-avatar ...></c2-avatar>` rather than `<c2-avatar ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1099:             <section>
+1100:               <div class="line">
+1101:                 <c2-avatar name={user.name} />
+                                                    ^
+1102:                 <div>
+1103:                   <h2>{user.name}</h2>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1138:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-save-bar ...></c2-save-bar>` rather than `<c2-save-bar ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1136:                 </c2-form-field>
+1137:               </c2-form>
+1138:               <c2-save-bar
+                      ^
+1139:                 open={dirty && !discard}
+1140:                 onsave={() =>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1157:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-json-form ...></c2-json-form>` rather than `<c2-json-form ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1155:               <section>
+1156:                 <h2>Scoring</h2>
+1157:                 <c2-json-form
+                        ^
+1158:                   bind:this={goal}
+1159:                   {schema}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1162:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-tier-editor ...></c2-tier-editor>` rather than `<c2-tier-editor ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1160:                   value={{ goal: program.goal }}
+1161:                 />
+1162:                 <c2-tier-editor
+                        ^
+1163:                   bind:this={tiers}
+1164:                   tiers={program.bands.length
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1171:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+1169:                       ]}
+1170:                 />
+1171:                 <c2-button
+                                ^
+1172:                   class="primary"
+1173:                   onclick={() =>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1171:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+1169:                       ]}
+1170:                 />
+1171:                 <c2-button
+                                ^
+1172:                   class="primary"
+1173:                   onclick={() =>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1188:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-schema-tree ...></c2-schema-tree>` rather than `<c2-schema-tree ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1186:               <section>
+1187:                 <h2>Export schema</h2>
+1188:                 <c2-schema-tree {schema} /><c2-secret-field
+                                                 ^
+1189:                   label="Local example key"
+1190:                   value="cedar-example-local-42"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1188:43 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-secret-field ...></c2-secret-field>` rather than `<c2-secret-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1186:               <section>
+1187:                 <h2>Export schema</h2>
+1188:                 <c2-schema-tree {schema} /><c2-secret-field
+                        ^
+1189:                   label="Local example key"
+1190:                   value="cedar-example-local-42"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1191:18 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-json-viewer ...></c2-json-viewer>` rather than `<c2-json-viewer ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1189:                   label="Local example key"
+1190:                   value="cedar-example-local-42"
+1191:                 /><c2-json-viewer data={program} label="Sample export" />
+                                                                               ^
+1192:               </section>
+1193:             </div>
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1197:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-math ...></c2-math>` rather than `<c2-math ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1195:             <section>
+1196:               <h2>How completion is scored</h2>
+1197:               <c2-math value="100 × complete / total" />
+                                                              ^
+1198:               <p>
+1199:                 The percentage of all requests that have reached Complete. <c2-citation
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1199:75 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-citation ...></c2-citation>` rather than `<c2-citation ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1197:               <c2-math value="100 × complete / total" />
+1198:               <p>
+1199:                 The percentage of all requests that have reached Complete. <c2-citation
+                        ^
+1200:                   index={1}
+1201:                   source-title="Cedar program guide"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1207:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-shortcut-sheet ...></c2-shortcut-sheet>` rather than `<c2-shortcut-sheet ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1205:               </p>
+1206:               <h2>Keyboard shortcuts</h2>
+1207:               <c2-shortcut-sheet
+                      ^
+1208:                 inline
+1209:                 shortcuts={[
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1221:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-upload ...></c2-upload>` rather than `<c2-upload ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1219:               <h2>Practice worksheet</h2>
+1220:               <p>Preview a text file on this device. Nothing is sent.</p>
+1221:               <c2-upload
+                      ^
+1222:                 bind:this={upload}
+1223:                 accept=".txt"
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1226:24 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-progress ...></c2-progress>` rather than `<c2-progress ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1224:                 onfiles-selected={readFile}
+1225:               />
+1226:               {#if file}<c2-progress value={progress} /><c2-attachment
+                                                              ^
+1227:                   name={file.name}
+1228:                   size={file.size}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1226:56 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-attachment ...></c2-attachment>` rather than `<c2-attachment ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1224:                 onfiles-selected={readFile}
+1225:               />
+1226:               {#if file}<c2-progress value={progress} /><c2-attachment
+                        ^
+1227:                   name={file.name}
+1228:                   size={file.size}
+11:05:34 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1256:2 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-confirm-dialog ...></c2-confirm-dialog>` rather than `<c2-confirm-dialog ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1254:       </c2-command>
+1255:     </c2-modal>{/if}
+1256:   <c2-confirm-dialog
+          ^
+1257:     open={discard}
+1258:     heading="Discard changes?"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:399:21 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+397: {#snippet feedback()}
+398:   {#if error}<c2-banner variant="danger" message={error}>
+399:       {#if !conflict}<c2-button
+                         ^
+400:           slot="actions"
+401:           onclick={() => (review ? send() : refresh())}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:399:21 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+397: {#snippet feedback()}
+398:   {#if error}<c2-banner variant="danger" message={error}>
+399:       {#if !conflict}<c2-button
+                         ^
+400:           slot="actions"
+401:           onclick={() => (review ? send() : refresh())}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:407:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+405:     </c2-banner>{/if}
+406:   {#if notice}<c2-toast message={notice} ontoast-close={() => (notice = '')}>
+407:       {#if undo}<c2-button slot="action" onclick={() => run(undo)}>
+                         ^
+408:           Undo
+409:         </c2-button>{/if}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:407:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+405:     </c2-banner>{/if}
+406:   {#if notice}<c2-toast message={notice} ontoast-close={() => (notice = '')}>
+407:       {#if undo}<c2-button slot="action" onclick={() => run(undo)}>
+                         ^
+408:           Undo
+409:         </c2-button>{/if}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:417:4 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+415:     description="Choose a course to get started."
+416:   >
+417:     <c2-button slot="actions" onclick={() => go('/new')}>New request</c2-button>
+                                                                                     ^
+418:   </c2-status-panel>
+419: {/snippet}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:417:4 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+415:     description="Choose a course to get started."
+416:   >
+417:     <c2-button slot="actions" onclick={() => go('/new')}>New request</c2-button>
+                                                                                     ^
+418:   </c2-status-panel>
+419: {/snippet}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:431:10 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-text-field ...></c2-text-field>` rather than `<c2-text-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+429:       {@render feedback()}
+430:       {#if mode === 'Register'}<c2-form-field label="Name">
+431:           <c2-text-field
+                 ^
+432:             aria-label="Name"
+433:             oninput={(e) => (name = e.currentTarget.value)}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:437:10 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-text-field ...></c2-text-field>` rather than `<c2-text-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+435:         </c2-form-field>{/if}
+436:       {#if mode !== 'Reset password'}<c2-form-field label="Email">
+437:           <c2-text-field
+                 ^
+438:             aria-label="Email"
+439:             type="email"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:445:10 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-password-field ...></c2-password-field>` rather than `<c2-password-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+443:         </c2-form-field>{/if}
+444:       {#if mode !== 'Email reset link'}<c2-form-field label="Password">
+445:           <c2-password-field
+                 ^
+446:             aria-label="Password"
+447:             oninput={(e) => (password = e.currentTarget.value)}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:450:6 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+448:           />
+449:         </c2-form-field>{/if}
+450:       <c2-button class="primary" running={busy} onclick={login}>
+                       ^
+451:         {mode}
+452:       </c2-button>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:450:6 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+448:           />
+449:         </c2-form-field>{/if}
+450:       <c2-button class="primary" running={busy} onclick={login}>
+                       ^
+451:         {mode}
+452:       </c2-button>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:454:90 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+452:       </c2-button>
+453:       <div class="line">
+454:         {#each ['Sign in', 'Register', 'Email reset link'].filter((m) => m !== mode) as m}<c2-button
+                           ^
+455:             onclick={() => {
+456:               mode = m
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:454:90 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+452:       </c2-button>
+453:       <div class="line">
+454:         {#each ['Sign in', 'Register', 'Email reset link'].filter((m) => m !== mode) as m}<c2-button
+                           ^
+455:             onclick={() => {
+456:               mode = m
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:469:8 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-app-shell-toggle ...></c2-app-shell-toggle>` rather than `<c2-app-shell-toggle ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+467:     <c2-header slot="header">
+468:       <div slot="brand" class="line">
+469:         <c2-app-shell-toggle label="Navigation" />{@render brand()}
+                                                       ^
+470:       </div>
+471:       <div class="line" slot="actions">
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:472:8 Visible, non-interactive element `<c2-icon-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+470:       </div>
+471:       <div class="line" slot="actions">
+472:         <c2-icon-button
+                            ^
+473:           id="commands"
+474:           aria-label="Commands"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:472:8 `<c2-icon-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+470:       </div>
+471:       <div class="line" slot="actions">
+472:         <c2-icon-button
+                            ^
+473:           id="commands"
+474:           aria-label="Commands"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:484:8 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-avatar ...></c2-avatar>` rather than `<c2-avatar ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+482:           <a href="/inbox">Inbox</a>
+483:         </c2-indicator>
+484:         <c2-avatar name={user?.name} />
+                                            ^
+485:       </div>
+486:     </c2-header>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:490:27 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-separator ...></c2-separator>` rather than `<c2-separator ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+488:       <p class="eyebrow">Study desk</p>
+489:       {#each nav as k, i}
+490:         {#if k === 'inbox'}<c2-separator />{/if}
+                                                ^
+491:         <a href={'/' + k} aria-current={path === k ? 'page' : undefined}>
+492:           <span>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:500:47 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+498:       {/each}
+499:       <div class="identity">
+500:         {user?.name}<small>{user?.role}</small><c2-button
+                         ^
+501:           onclick={() =>
+502:             run(async () => {
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:500:47 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+498:       {/each}
+499:       <div class="identity">
+500:         {user?.name}<small>{user?.role}</small><c2-button
+                         ^
+501:           onclick={() =>
+502:             run(async () => {
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:527:60 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+525:         <c2-page-header>
+526:           <h1>{routes[path]}</h1>
+527:           {#if ['home', 'requests', 'board'].includes(path)}<c2-button
+                             ^
+528:               slot="actions"
+529:               id="start-request"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:527:60 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+525:         <c2-page-header>
+526:           <h1>{routes[path]}</h1>
+527:           {#if ['home', 'requests', 'board'].includes(path)}<c2-button
+                             ^
+528:               slot="actions"
+529:               id="start-request"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:538:34 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-skeleton ...></c2-skeleton>` rather than `<c2-skeleton ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+536:         {@render feedback()}
+537:         {#if loading && path === 'requests' && rows.length}
+538:           <div class="refreshing"><c2-skeleton style="height:4px" /></div>
+                                                                         ^
+539:         {:else if loading}<c2-skeleton style="height:48px" />{/if}
+540:         {#if workspace === path}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:539:26 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-skeleton ...></c2-skeleton>` rather than `<c2-skeleton ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+537:         {#if loading && path === 'requests' && rows.length}
+538:           <div class="refreshing"><c2-skeleton style="height:4px" /></div>
+539:         {:else if loading}<c2-skeleton style="height:48px" />{/if}
+                                                                  ^
+540:         {#if workspace === path}
+541:           {#if path === 'home'}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:547:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-format-number ...></c2-format-number>` rather than `<c2-format-number ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+545:                   <p class="eyebrow">All requests</p>
+546:                   <strong class="big">
+547:                     <c2-format-number value={total} />
+                                                           ^
+548:                   </strong>
+549:                   <p>Across your study desk</p>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:571:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-chart-series ...></c2-chart-series>` rather than `<c2-chart-series ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+569:                     ]}
+570:                   >
+571:                     <c2-chart-series field="actual" label="Actual" />
+                                                                          ^
+572:                   </c2-bullet-chart>
+573:                   <p>Program goal · {program.goal}%</p>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:576:37 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+574:                 </div>
+575:               </div>
+576:               {#if !total}{#if guide}<c2-button
+                                   ^
+577:                     onclick={() => {
+578:                       guide = false
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:576:37 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+574:                 </div>
+575:               </div>
+576:               {#if !total}{#if guide}<c2-button
+                                   ^
+577:                     onclick={() => {
+578:                       guide = false
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:624:46 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-chart-series ...></c2-chart-series>` rather than `<c2-chart-series ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+622:                     }))}
+623:                   >
+624:                     {#each stages as stage, i}<c2-chart-series
+                             ^
+625:                         field={'v' + i}
+626:                         label={stage}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:634:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-search-field ...></c2-search-field>` rather than `<c2-search-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+632:           {:else if path === 'requests'}
+633:             <div class="line">
+634:               <c2-search-field
+                     ^
+635:                 aria-label="Search titles"
+636:                 placeholder="Search titles"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:645:14 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+643:                 }}
+644:               />
+645:               <c2-button
+                             ^
+646:                 onclick={() =>
+647:                   queue({
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:645:14 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+643:                 }}
+644:               />
+645:               <c2-button
+                             ^
+646:                 onclick={() =>
+647:                   queue({
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:654:14 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+652:                 Title {order === 'asc' ? '↑' : '↓'}
+653:               </c2-button>
+654:               <c2-button onclick={refresh}>Refresh</c2-button>
+                                                                   ^
+655:               <small>{count.toLocaleString()} requests</small>
+656:             </div>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:654:14 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+652:                 Title {order === 'asc' ? '↑' : '↓'}
+653:               </c2-button>
+654:               <c2-button onclick={refresh}>Refresh</c2-button>
+                                                                   ^
+655:               <small>{count.toLocaleString()} requests</small>
+656:             </div>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:666:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-table ...></c2-table>` rather than `<c2-table ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+664:                 data-pinned={rows.filter((r) => r.pinned).length}
+665:               >
+666:                 <c2-table
+                       ^
+667:                   bind:this={grid}
+668:                   cellPart={stagePart}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:692:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-pagination ...></c2-pagination>` rather than `<c2-pagination ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+690:                 />
+691:               </div>
+692:               <c2-pagination
+                     ^
+693:                 page={num}
+694:                 pageSize={100}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:704:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+702:                 onclear={() => (selected = [])}
+703:               >
+704:                 <c2-button
+                               ^
+705:                   onclick={() => run(() => pin(selected.map(Number), true))}
+706:                 >
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:704:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+702:                 onclear={() => (selected = [])}
+703:               >
+704:                 <c2-button
+                               ^
+705:                   onclick={() => run(() => pin(selected.map(Number), true))}
+706:                 >
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:713:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+711:                   heading="No matching titles"
+712:                 >
+713:                   <c2-button
+                                 ^
+714:                     slot="actions"
+715:                     onclick={() => queue({ q: '', page: 1 })}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:713:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+711:                   heading="No matching titles"
+712:                 >
+713:                   <c2-button
+                                 ^
+714:                     slot="actions"
+715:                     onclick={() => queue({ q: '', page: 1 })}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:733:18 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-copy-button ...></c2-copy-button>` rather than `<c2-copy-button ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+731:                 <div slot="title">
+732:                   Request #{record.id}
+733:                   <c2-copy-button value={String(record.id)} />
+                                                                   ^
+734:                 </div>
+735:                 <h2 id="subject">{record.title}</h2>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:739:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-separator ...></c2-separator>` rather than `<c2-separator ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+737:                 <p>{record.course} · {record.minutes} minutes</p>
+738:                 <p>{record.preferred}</p>
+739:                 <c2-separator />
+                                     ^
+740:                 <p>{record.detail || 'No additional detail'}</p>
+741:                 <div class="line">
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:751:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-steps ...></c2-steps>` rather than `<c2-steps ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+749:           {:else if path === 'new'}
+750:             <section>
+751:               <c2-steps
+                     ^
+752:                 steps={[{ label: 'Details' }, { label: 'Review' }]}
+753:                 current={review ? 1 : 0}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:758:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-text-field ...></c2-text-field>` rather than `<c2-text-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+756:                 <c2-fieldset legend="What would you like to study?">
+757:                   <c2-form-field label="Title">
+758:                     <c2-text-field
+                           ^
+759:                       aria-label="Title"
+760:                       placeholder="What are you working on?"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:767:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-autocomplete ...></c2-autocomplete>` rather than `<c2-autocomplete ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+765:                   </c2-form-field>
+766:                   <c2-form-field label="Course">
+767:                     <c2-autocomplete
+                           ^
+768:                       aria-label="Course"
+769:                       suggestions={courses}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:778:22 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-duration-input ...></c2-duration-input>` rather than `<c2-duration-input ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+776:                   <div class="fields">
+777:                     <c2-form-field label="Minutes">
+778:                       <c2-duration-input
+                             ^
+779:                         aria-label="Minutes"
+780:                         unit="m"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:789:22 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-date-input ...></c2-date-input>` rather than `<c2-date-input ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+787:                     </c2-form-field>
+788:                     <c2-form-field label="Preferred date">
+789:                       <c2-date-input
+                             ^
+790:                         aria-label="Preferred date"
+791:                         value={date}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:796:18 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-time-slot-picker ...></c2-time-slot-picker>` rather than `<c2-time-slot-picker ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+794:                     </c2-form-field>
+795:                   </div>
+796:                   <c2-time-slot-picker
+                         ^
+797:                     label="Preferred time · UTC"
+798:                     time-zone="UTC"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:809:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-textarea ...></c2-textarea>` rather than `<c2-textarea ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+807:                   />
+808:                   <c2-form-field label="Detail (optional)">
+809:                     <c2-textarea
+                           ^
+810:                       aria-label="Detail"
+811:                       value={detail}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:816:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+814:                   </c2-form-field>
+815:                 </c2-fieldset>
+816:                 <c2-button
+                               ^
+817:                   class="primary"
+818:                   onclick={() => {
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:816:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+814:                   </c2-form-field>
+815:                 </c2-fieldset>
+816:                 <c2-button
+                               ^
+817:                   class="primary"
+818:                   onclick={() => {
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:841:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+839:                 </c2-card>
+840:                 <div class="line">
+841:                   <c2-button onclick={() => (review = false)}>
+                                   ^
+842:                     Edit
+843:                   </c2-button><c2-button
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:841:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+839:                 </c2-card>
+840:                 <div class="line">
+841:                   <c2-button onclick={() => (review = false)}>
+                                   ^
+842:                     Edit
+843:                   </c2-button><c2-button
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:843:30 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+841:                   <c2-button onclick={() => (review = false)}>
+842:                     Edit
+843:                   </c2-button><c2-button
+                                   ^
+844:                     class="primary"
+845:                     running={busy}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:843:30 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+841:                   <c2-button onclick={() => (review = false)}>
+842:                     Edit
+843:                   </c2-button><c2-button
+                                   ^
+844:                     class="primary"
+845:                     running={busy}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:858:40 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+856:             </p>
+857:             <div class="line">
+858:               {#each stages as stage, i}<c2-button
+                                 ^
+859:                   onclick={() =>
+860:                     document
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:858:40 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+856:             </p>
+857:             <div class="line">
+858:               {#each stages as stage, i}<c2-button
+                                 ^
+859:                   onclick={() =>
+860:                     document
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:903:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-native-select ...></c2-native-select>` rather than `<c2-native-select ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+901:                   · {record.course}
+902:                 </small><c2-truncate expandable>{record.title}</c2-truncate>
+903:                 <c2-native-select
+                       ^
+904:                   aria-label="Request"
+905:                   options={[
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:920:22 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+918:                         or compare and merge before saving.
+919:                       </p>
+920:                       <c2-button
+                                     ^
+921:                         onclick={() => {
+922:                           record = { ...record, revision: conflict.revision }
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:920:22 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+918:                         or compare and merge before saving.
+919:                       </p>
+920:                       <c2-button
+                                     ^
+921:                         onclick={() => {
+922:                           record = { ...record, revision: conflict.revision }
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:931:34 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-rich-text-editor ...></c2-rich-text-editor>` rather than `<c2-rich-text-editor ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+929:                       </c2-button>
+930:                     </c2-card>{/if}
+931:                   {#key record.id}<c2-rich-text-editor
+                           ^
+932:                       bind:this={editor}
+933:                       aria-label="Lesson notes"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:940:22 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+938:                     />{/key}
+939:                   {#if staff}<div class="line">
+940:                       <c2-button
+                                     ^
+941:                         class="primary"
+942:                         onclick={() =>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:940:22 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+938:                     />{/key}
+939:                   {#if staff}<div class="line">
+940:                       <c2-button
+                                     ^
+941:                         class="primary"
+942:                         onclick={() =>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:954:34 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+952:                       >
+953:                         Save notes
+954:                       </c2-button><c2-button
+                                       ^
+955:                         onclick={() =>
+956:                           run(async () => {
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:954:34 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+952:                       >
+953:                         Save notes
+954:                       </c2-button><c2-button
+                                       ^
+955:                         onclick={() =>
+956:                           run(async () => {
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:966:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-native-select ...></c2-native-select>` rather than `<c2-native-select ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+964:                 {:else if path === 'schedule'}
+965:                   <div class="fields">
+966:                     <c2-native-select
+                           ^
+967:                       aria-label="Room"
+968:                       options={opts(rooms)}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:972:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-date-input ...></c2-date-input>` rather than `<c2-date-input ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+970:                       onchange={(e) => (room = e.currentTarget.value)}
+971:                     />
+972:                     <c2-date-input
+                           ^
+973:                       aria-label="Booking date"
+974:                       value={date}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:978:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-time-input ...></c2-time-input>` rather than `<c2-time-input ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+976:                         run(() => showDay(e.currentTarget.value))}
+977:                     />
+978:                     <c2-time-input
+                           ^
+979:                       aria-label="Start time"
+980:                       value={time}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:984:18 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+982:                     />
+983:                   </div>
+984:                   <c2-button
+                                 ^
+985:                     class="primary"
+986:                     onclick={() => {
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:984:18 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+982:                     />
+983:                   </div>
+984:                   <c2-button
+                                 ^
+985:                     class="primary"
+986:                     onclick={() => {
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1001:20 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-scheduler ...></c2-scheduler>` rather than `<c2-scheduler ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+ 999:                   </c2-button>
+1000:                   <div class="scroll">
+1001:                     <c2-scheduler
+                            ^
+1002:                       editable
+1003:                       view="day"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1052:18 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-state-timeline ...></c2-state-timeline>` rather than `<c2-state-timeline ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1050:                     </p>{/each}
+1051:                 {:else}
+1052:                   <c2-state-timeline
+                          ^
+1053:                     states={stages.map((value, i) => ({
+1054:                       value,
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1071:42 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-relative-time ...></c2-relative-time>` rather than `<c2-relative-time ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1069:                         <strong>{event.action}</strong>
+1070:                         <p>
+1071:                           {event.actor} · <c2-relative-time date={event.at} />
+                                                                                    ^
+1072:                         </p>
+1073:                       </c2-timeline-item>{/each}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1081:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-notification-center ...></c2-notification-center>` rather than `<c2-notification-center ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1079:           {:else if path === 'inbox'}
+1080:             {#if inbox.length}<section>
+1081:                 <c2-notification-center
+                        ^
+1082:                   notifications={inbox.map((i) => ({
+1083:                     id: i.id,
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1101:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-avatar ...></c2-avatar>` rather than `<c2-avatar ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1099:             <section>
+1100:               <div class="line">
+1101:                 <c2-avatar name={user.name} />
+                                                    ^
+1102:                 <div>
+1103:                   <h2>{user.name}</h2>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1138:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-save-bar ...></c2-save-bar>` rather than `<c2-save-bar ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1136:                 </c2-form-field>
+1137:               </c2-form>
+1138:               <c2-save-bar
+                      ^
+1139:                 open={dirty && !discard}
+1140:                 onsave={() =>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1157:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-json-form ...></c2-json-form>` rather than `<c2-json-form ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1155:               <section>
+1156:                 <h2>Scoring</h2>
+1157:                 <c2-json-form
+                        ^
+1158:                   bind:this={goal}
+1159:                   {schema}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1162:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-tier-editor ...></c2-tier-editor>` rather than `<c2-tier-editor ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1160:                   value={{ goal: program.goal }}
+1161:                 />
+1162:                 <c2-tier-editor
+                        ^
+1163:                   bind:this={tiers}
+1164:                   tiers={program.bands.length
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1171:16 Visible, non-interactive element `<c2-button>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+1169:                       ]}
+1170:                 />
+1171:                 <c2-button
+                                ^
+1172:                   class="primary"
+1173:                   onclick={() =>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1171:16 `<c2-button>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+1169:                       ]}
+1170:                 />
+1171:                 <c2-button
+                                ^
+1172:                   class="primary"
+1173:                   onclick={() =>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1188:16 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-schema-tree ...></c2-schema-tree>` rather than `<c2-schema-tree ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1186:               <section>
+1187:                 <h2>Export schema</h2>
+1188:                 <c2-schema-tree {schema} /><c2-secret-field
+                                                 ^
+1189:                   label="Local example key"
+1190:                   value="cedar-example-local-42"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1188:43 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-secret-field ...></c2-secret-field>` rather than `<c2-secret-field ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1186:               <section>
+1187:                 <h2>Export schema</h2>
+1188:                 <c2-schema-tree {schema} /><c2-secret-field
+                        ^
+1189:                   label="Local example key"
+1190:                   value="cedar-example-local-42"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1191:18 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-json-viewer ...></c2-json-viewer>` rather than `<c2-json-viewer ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1189:                   label="Local example key"
+1190:                   value="cedar-example-local-42"
+1191:                 /><c2-json-viewer data={program} label="Sample export" />
+                                                                               ^
+1192:               </section>
+1193:             </div>
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1197:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-math ...></c2-math>` rather than `<c2-math ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1195:             <section>
+1196:               <h2>How completion is scored</h2>
+1197:               <c2-math value="100 × complete / total" />
+                                                              ^
+1198:               <p>
+1199:                 The percentage of all requests that have reached Complete. <c2-citation
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1199:75 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-citation ...></c2-citation>` rather than `<c2-citation ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1197:               <c2-math value="100 × complete / total" />
+1198:               <p>
+1199:                 The percentage of all requests that have reached Complete. <c2-citation
+                        ^
+1200:                   index={1}
+1201:                   source-title="Cedar program guide"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1207:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-shortcut-sheet ...></c2-shortcut-sheet>` rather than `<c2-shortcut-sheet ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1205:               </p>
+1206:               <h2>Keyboard shortcuts</h2>
+1207:               <c2-shortcut-sheet
+                      ^
+1208:                 inline
+1209:                 shortcuts={[
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1221:14 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-upload ...></c2-upload>` rather than `<c2-upload ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1219:               <h2>Practice worksheet</h2>
+1220:               <p>Preview a text file on this device. Nothing is sent.</p>
+1221:               <c2-upload
+                      ^
+1222:                 bind:this={upload}
+1223:                 accept=".txt"
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1226:24 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-progress ...></c2-progress>` rather than `<c2-progress ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1224:                 onfiles-selected={readFile}
+1225:               />
+1226:               {#if file}<c2-progress value={progress} /><c2-attachment
+                                                              ^
+1227:                   name={file.name}
+1228:                   size={file.size}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1226:56 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-attachment ...></c2-attachment>` rather than `<c2-attachment ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1224:                 onfiles-selected={readFile}
+1225:               />
+1226:               {#if file}<c2-progress value={progress} /><c2-attachment
+                        ^
+1227:                   name={file.name}
+1228:                   size={file.size}
+11:05:39 AM [vite-plugin-svelte] src/routes/[...path]/+page.svelte:1256:2 Self-closing HTML tags for non-void elements are ambiguous — use `<c2-confirm-dialog ...></c2-confirm-dialog>` rather than `<c2-confirm-dialog ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+1254:       </c2-command>
+1255:     </c2-modal>{/if}
+1256:   <c2-confirm-dialog
+          ^
+1257:     open={discard}
+1258:     heading="Discard changes?"

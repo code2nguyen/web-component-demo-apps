@@ -1,0 +1,52 @@
+$ npm run test:perf
+exit: 0
+
+
+> c2n-trial-cedar-v1-codex-docs-20261217095415-89a3aa@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 24 tests using 1 worker
+
+  ✓   1 [desktop] › perf/example.perf.js:13:3 › P1 Cedar (11.8s)
+  ✓   2 [desktop] › perf/example.perf.js:13:3 › P2 Cedar (32.2s)
+  ✓   3 [desktop] › perf/example.perf.js:13:3 › P3 Cedar (29.5s)
+  ✓   4 [desktop] › perf/example.perf.js:13:3 › P4 Cedar (33.0s)
+  ✓   5 [desktop] › perf/example.perf.js:13:3 › P5 Cedar (30.0s)
+  ✓   6 [desktop] › perf/example.perf.js:13:3 › P6 Cedar (23.7s)
+  ✓   7 [desktop] › perf/example.perf.js:13:3 › P7 Cedar (18.8s)
+  ✓   8 [desktop] › perf/example.perf.js:13:3 › P8 Cedar (8.2s)
+  ✓   9 [desktop] › perf/example.perf.js:13:3 › P9 Cedar (12.2s)
+  ✓  10 [desktop] › perf/example.perf.js:13:3 › P10 Cedar (30.8s)
+  ✓  11 [desktop] › perf/example.perf.js:13:3 › P11 Cedar (27.7s)
+  ✓  12 [desktop] › perf/example.perf.js:13:3 › P12 Cedar (27.6s)
+  ✓  13 [mobile-375] › perf/example.perf.js:13:3 › P1 Cedar (11.9s)
+  ✓  14 [mobile-375] › perf/example.perf.js:13:3 › P2 Cedar (30.9s)
+  ✓  15 [mobile-375] › perf/example.perf.js:13:3 › P3 Cedar (27.2s)
+  ✓  16 [mobile-375] › perf/example.perf.js:13:3 › P4 Cedar (31.9s)
+  ✓  17 [mobile-375] › perf/example.perf.js:13:3 › P5 Cedar (28.9s)
+  ✓  18 [mobile-375] › perf/example.perf.js:13:3 › P6 Cedar (24.8s)
+  ✓  19 [mobile-375] › perf/example.perf.js:13:3 › P7 Cedar (20.1s)
+  ✓  20 [mobile-375] › perf/example.perf.js:13:3 › P8 Cedar (8.0s)
+  ✓  21 [mobile-375] › perf/example.perf.js:13:3 › P9 Cedar (11.7s)
+  ✓  22 [mobile-375] › perf/example.perf.js:13:3 › P10 Cedar (27.6s)
+  ✓  23 [mobile-375] › perf/example.perf.js:13:3 › P11 Cedar (27.9s)
+  ✓  24 [mobile-375] › perf/example.perf.js:13:3 › P12 Cedar (27.0s)
+
+  24 passed (9.5m)
+[WebServer]  Container cedar89a3aav3-db-1  Running
+[WebServer]  Container cedar89a3aav3-mail-1  Running
+[WebServer]  Container cedar89a3aav3-mail-1  Waiting
+[WebServer]  Container cedar89a3aav3-db-1  Waiting
+[WebServer]  Container cedar89a3aav3-db-1  Healthy
+[WebServer]  Container cedar89a3aav3-mail-1  Healthy
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:175914) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:175968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:176001) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:184320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

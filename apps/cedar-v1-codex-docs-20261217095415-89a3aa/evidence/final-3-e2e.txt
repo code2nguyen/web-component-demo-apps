@@ -1,0 +1,12 @@
+$ npm run test:e2e
+exit: 1
+
+
+> c2n-trial-cedar-v1-codex-docs-20261217095415-89a3aa@0.1.0 test:e2e
+> playwright test
+
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+[WebServer]  Container cedar89a3aa-mail-1  Starting
+[WebServer]  Container cedar89a3aa-db-1  Starting
+[WebServer] Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint cedar89a3aa-mail-1 (a2a1597a7dfb15fdcdfbed727cb1d6ac5f377fa1a25048385e77c58d8d869d0d): Bind for 127.0.0.1:11025 failed: port is already allocated

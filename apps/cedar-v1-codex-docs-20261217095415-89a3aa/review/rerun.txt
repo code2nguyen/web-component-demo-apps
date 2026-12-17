@@ -1,0 +1,199 @@
+
+> test
+> playwright test --reporter=list --output=../review/rerun --project=desktop --grep ^(.* )?(S1 |S2 |S4 |S5 |E11 )
+
+
+Running 5 tests using 3 workers
+
+(node:77225) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77226) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop] › tests/blind.js:9:2 › S1 Call the protected list anonymously (5.8s)
+(node:77938) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [desktop] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation (15.2s)
+(node:78597) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [desktop] › tests/blind.js:9:2 › E11 Sign in and open the same lesson notes in two sessions (21.2s)
+  ✘  4 [desktop] › tests/blind.js:9:2 › S4 Iris Chen creates a uniquely titled request through the wizard (18.4s)
+  ✘  5 [desktop] › tests/blind.js:9:2 › S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard (12.9s)
+
+
+  1) [desktop] › tests/blind.js:9:2 › E11 Sign in and open the same lesson notes in two sessions ───
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/conflict|changed|newer/i).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/conflict|changed|newer/i).first() with timeout 5000ms
+      - waiting for getByText(/conflict|changed|newer/i).first()
+
+
+      76 |  const another=await q.context().newPage();await visit(another,notes)
+      77 |  for(const page of [q,another]){await page.locator('[contenteditable=true]').first().click();await page.keyboard.press('Control+b');await page.keyboard.type(page===q?'Derivative':'Chain rule');await page.getByRole('button',{name:/save/i}).first().click();await pause(page)}
+    > 78 |  await snap(another,i,id,'conflict');await expect(another.getByText(/conflict|changed|newer/i).first()).toBeVisible()
+         |                                                                                                         ^
+      79 |  await q.reload();await expect(q.locator('[contenteditable=true]').first()).toContainText('Derivative')
+      80 |  if(id==='S4'){await visit(q,'board');await q.getByText(title).first().dragTo(q.getByRole('list',{name:'Complete'}));await visit(p,'inbox');await p.getByText(title,{exact:false}).first().click();await expect(p.getByText('Complete').first()).toBeVisible();await visit(q,'activity?id='+record);await snap(q,i,id,'history');expect((await p.request.post('/api/notes',{data:{id:record,notes:'X'}})).status()).toBe(403)}
+      81 |  }finally{await q.context().close()}
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:78:105
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../review/rerun/E11-E11-Sign-in-and-open-t-b7383-esson-notes-in-two-sessions-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../review/rerun/E11-E11-Sign-in-and-open-t-b7383-esson-notes-in-two-sessions-desktop/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../review/rerun/E11-E11-Sign-in-and-open-t-b7383-esson-notes-in-two-sessions-desktop/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../review/rerun/E11-E11-Sign-in-and-open-t-b7383-esson-notes-in-two-sessions-desktop/error-context.md
+
+  2) [desktop] › tests/blind.js:9:2 › S1 Call the protected list anonymously ───────────────────────
+
+    Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:4173/login
+    Call log:
+      - navigating to "http://127.0.0.1:4173/login", waiting until "load"
+
+
+       at desk.js:15
+
+      13 |  await p.waitForURL(/home|requests/);await pause(p)
+      14 | }
+    > 15 | export async function visit(p,path){await p.goto('/'+path);await pause(p)}
+         |                                             ^
+      16 | export async function survey(p,i,path){
+      17 |  let file=await snap(p,i,'routes',path)
+      18 |  let item={file,url:p.url(),hints:await auditHints(p),overflow:await auditOverflow(p),tags:await renderedComponents(p),title:await p.title(),text:(await p.locator('body').innerText()).slice(0,600)}
+        at visit (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js:15:45)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:36:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../review/rerun/S1-S1-Call-the-protected-list-anonymously-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../review/rerun/S1-S1-Call-the-protected-list-anonymously-desktop/error-context.md
+
+  3) [desktop] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation 
+
+    TimeoutError: locator.click: Timeout 8000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /undo/i }).first()
+
+
+      50 |  await btn(/Title/).click();await p.mouse.wheel(0,800);await btn(/next/i).click()
+      51 |  await pick.check();await p.getByRole('checkbox',{name:'Select row'}).nth(1).check()
+    > 52 |  await btn(/pin/i).click();await btn(/undo/i).click();await p.reload();await row.press('Enter');await shot('detail');await btn(/copy/i).click();await p.keyboard.press('Escape')
+         |                                               ^
+      53 |  await delayResponses(p,queue,2000);await btn('Refresh').click();await shot('delay');await p.waitForTimeout(2300)
+      54 |  await failResponses(p,queue);await btn('Refresh').click();await pause(p);await shot('error');await btn(/retry/i).click()
+      55 |  }
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:52:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../review/rerun/S2-S2-Open-home-as-Noor-an-922ac-tals-and-target-explanation-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../review/rerun/S2-S2-Open-home-as-Noor-an-922ac-tals-and-target-explanation-desktop/error-context.md
+
+  4) [desktop] › tests/blind.js:9:2 › S4 Iris Chen creates a uniquely titled request through the wizard 
+
+    TimeoutError: locator.dragTo: Timeout 8000ms exceeded.
+    Call log:
+      - waiting for getByText('Calculus 17975031972463').last()
+        - locator resolved to <option value="13">…</option>
+      - attempting move and down action
+        2 × waiting for element to be visible and stable
+          - element is not visible
+        - retrying move and down action
+        - waiting 20ms
+        2 × waiting for element to be visible and stable
+          - element is not visible
+        - retrying move and down action
+          - waiting 100ms
+        15 × waiting for element to be visible and stable
+           - element is not visible
+         - retrying move and down action
+           - waiting 500ms
+
+
+      68 |  if(id==='S4'){
+      69 |  await visit(q,'schedule?id='+record);await snap(q,i,id,'scheduler');await q.getByRole('button',{name:/book/i}).first().click()
+    > 70 |  const item=q.getByText(title).last();await item.dragTo(q.getByRole('gridcell').last());await q.reload();await expect(item).toBeVisible()
+         |                                                  ^
+      71 |  await visit(q,'board');await item.dragTo(q.getByRole('list',{name:'Booked'}));await q.getByText('Undo').click()
+      72 |  for(let n=0;n<2;n++){await item.press('Space');await q.keyboard.press('ArrowRight');await q.keyboard.press('Space');await pause(q)}
+      73 |  await q.reload();await expect(q.getByRole('list',{name:'Teaching'})).toContainText(title)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:70:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../review/rerun/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../review/rerun/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-desktop/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../review/rerun/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-desktop/error-context.md
+
+  5) [desktop] › tests/blind.js:9:2 › S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard 
+
+    TimeoutError: locator.click: Timeout 8000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /^Discard$/ }).first().last()
+        - locator resolved to <button part="button" type="button" class="c2-button">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-confirm-dialog open="" destructive="" confirm-label="Discard"></c2-confirm-dialog> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <c2-confirm-dialog open="" destructive="" confirm-label="Discard"></c2-confirm-dialog> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        15 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <c2-confirm-dialog open="" destructive="" confirm-label="Discard"></c2-confirm-dialog> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      84 |  await visit(p,'settings');await p.getByRole('switch').click();await shot('dirty')
+      85 |  await btn('Commands').click();await pause(p);await p.locator('c2-command input').first().fill('Home');await pause(p);await p.keyboard.press('Enter');await shot('confirm')
+    > 86 |  await btn('Cancel').click();await btn(/discard/i).click();await btn(/^Discard$/).last().click()
+         |                                                                                          ^
+      87 |  await visit(p,'settings');await p.getByRole('switch').click();await btn(/save/i).click();await p.reload()
+      88 |  await visit(p,'admin');await btn('Show secret').click();await btn('Copy secret').click();await shot('export');await expect(p.getByText('No data')).toHaveCount(0)
+      89 |  await p.getByRole('spinbutton').fill('89');await field('Rate, tier 1').fill('Review');await btn('Save program').click();await p.reload();await expect(p.getByRole('spinbutton')).toHaveValue('89')
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:86:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../review/rerun/S5-S5-Open-settings-as-Ana-6b23d-iscard-then-confirm-discard-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../review/rerun/S5-S5-Open-settings-as-Ana-6b23d-iscard-then-confirm-discard-desktop/error-context.md
+
+  5 failed
+    [desktop] › tests/blind.js:9:2 › E11 Sign in and open the same lesson notes in two sessions ────
+    [desktop] › tests/blind.js:9:2 › S1 Call the protected list anonymously ────────────────────────
+    [desktop] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation 
+    [desktop] › tests/blind.js:9:2 › S4 Iris Chen creates a uniquely titled request through the wizard 
+    [desktop] › tests/blind.js:9:2 › S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard 

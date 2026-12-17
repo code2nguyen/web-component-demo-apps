@@ -1,0 +1,75 @@
+
+> test
+> playwright test --reporter=list --output=test-results/final-probes --project=desktop --grep S1 |S2 |S5 
+
+
+Running 3 tests using 3 workers
+
+(node:84006) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:84007) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:84008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/blind.js:9:2 › S1 Call the protected list anonymously (8.7s)
+  ✘  3 [desktop] › tests/blind.js:9:2 › S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard (13.9s)
+  ✘  2 [desktop] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation (16.1s)
+
+
+  1) [desktop] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation 
+
+    TimeoutError: locator.click: Timeout 8000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /copy/i }).first()
+
+
+      50 |  await btn(/Title/).click();await p.mouse.wheel(0,800);await btn(/next/i).click()
+      51 |  await pick.check();await p.getByRole('checkbox',{name:'Select row'}).nth(1).check()
+    > 52 |  await btn('Pin selected').click();await btn(/undo/i).click();await p.reload();await row.press('Enter');await shot('detail');await btn(/copy/i).click();await p.keyboard.press('Escape')
+         |                                                                                                                                                 ^
+      53 |  await delayResponses(p,queue,2000);await btn('Refresh').click();await shot('delay');await p.waitForTimeout(2300)
+      54 |  await failResponses(p,queue);await btn('Refresh').click();await pause(p);await shot('error');await btn(/retry/i).click()
+      55 |  }
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:52:145
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/final-probes/S2-S2-Open-home-as-Noor-an-922ac-tals-and-target-explanation-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/final-probes/S2-S2-Open-home-as-Noor-an-922ac-tals-and-target-explanation-desktop/error-context.md
+
+  2) [desktop] › tests/blind.js:9:2 › S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByText('No data')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByText('No data') with timeout 5000ms
+      - waiting for getByText('No data')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      86 |  await btn('Cancel').click();await btn(/discard/i).click();await p.locator('c2-confirm-dialog').getByRole('button',{name:'Discard'}).click()
+      87 |  await visit(p,'settings');await p.getByRole('switch').click();await btn(/save/i).click();await p.reload()
+    > 88 |  await visit(p,'admin');await btn('Show secret').click();await btn('Copy secret').click();await shot('export');await expect(p.getByText('No data')).toHaveCount(0)
+         |                                                                                                                                                     ^
+      89 |  await p.getByRole('spinbutton').fill('89');await field('Rate, tier 1').fill('Review');await btn('Save program').click();await p.reload();await expect(p.getByRole('spinbutton')).toHaveValue('89')
+      90 |  }
+      91 |  if(id==='S6'){
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:88:149
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/final-probes/S5-S5-Open-settings-as-Ana-6b23d-iscard-then-confirm-discard-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/final-probes/S5-S5-Open-settings-as-Ana-6b23d-iscard-then-confirm-discard-desktop/error-context.md
+
+  2 failed
+    [desktop] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation 
+    [desktop] › tests/blind.js:9:2 › S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard 
+  1 passed (18.9s)

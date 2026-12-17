@@ -1,0 +1,75 @@
+
+> test
+> playwright test --reporter=list --output=test-results/updated --grep S4 |S2 |outage, recovery
+
+
+Running 6 tests using 3 workers
+
+(node:134284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:134285) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:134282) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Totals [
+  { stage: 'Complete', count: 4000 },
+  { stage: 'Teaching', count: 100 },
+  { stage: 'Requested', count: 511 },
+  { stage: 'Booked', count: 400 }
+] Near-term bookings 120
+  ✓  1 [desktop] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation (30.6s)
+(node:136106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [desktop] › tests/recovery.spec.js:6:1 › outage, recovery, typed titles and service authorization (50.7s)
+(node:137037) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Totals [
+  { stage: 'Complete', count: 4001 },
+  { stage: 'Teaching', count: 100 },
+  { stage: 'Requested', count: 512 },
+  { stage: 'Booked', count: 400 }
+] Near-term bookings 120
+  ✘  2 [desktop] › tests/blind.js:9:2 › S4 Iris Chen creates a uniquely titled request through the wizard (1.1m)
+(node:137697) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [mobile-375] › tests/recovery.spec.js:6:1 › outage, recovery, typed titles and service authorization (48.5s)
+  ✓  5 [mobile-375] › tests/blind.js:9:2 › S2 Open home as Noor and inspect colored totals and target explanation (28.5s)
+  ✓  6 [mobile-375] › tests/blind.js:9:2 › S4 Iris Chen creates a uniquely titled request through the wizard (44.5s)
+
+
+  1) [desktop] › tests/blind.js:9:2 › S4 Iris Chen creates a uniquely titled request through the wizard 
+
+    Test timeout of 60000ms exceeded.
+
+    TimeoutError: page.screenshot: Timeout 8000ms exceeded.
+    Call log:
+      - taking page screenshot
+      - waiting for fonts to load...
+      - fonts loaded
+
+
+       at helpers.js:16
+
+      14 |   await mkdir('../review/screenshots', { recursive: true })
+      15 |   const name = `review/screenshots/${scenario}-${testInfo.project.name}-${step}.png`
+    > 16 |   await page.screenshot({ path: `../${name}`, fullPage: true })
+         |              ^
+      17 |   return name
+      18 | }
+      19 |
+        at snap (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/helpers.js:16:14)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:84:386
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/updated/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/updated/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-desktop/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/updated/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-desktop/error-context.md
+
+  1 failed
+    [desktop] › tests/blind.js:9:2 › S4 Iris Chen creates a uniquely titled request through the wizard 
+  5 passed (2.0m)
