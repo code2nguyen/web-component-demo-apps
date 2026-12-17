@@ -1,0 +1,75 @@
+
+> test
+> playwright test --reporter=list --output=test-results/final settled.spec.js feedback.spec.js
+
+
+Running 4 tests using 3 workers
+
+(node:148480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:148473) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:148474) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [mobile-375] › tests/feedback.spec.js:6:1 › feedback and dynamic components (18.6s)
+(node:149585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [desktop] › tests/feedback.spec.js:6:1 › feedback and dynamic components (19.8s)
+  ✓  3 [desktop] › tests/settled.spec.js:3:1 › settled workspaces (24.1s)
+  ✓  4 [mobile-375] › tests/settled.spec.js:3:1 › settled workspaces (17.1s)
+
+
+  1) [desktop] › tests/feedback.spec.js:6:1 › feedback and dynamic components ──────────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Register' }) resolved to 2 elements:
+        1) <button part="button" type="button" class="c2-button">…</button> aka getByRole('button', { name: 'Register' }).first()
+        2) <button part="button" type="button" class="c2-button">…</button> aka getByRole('button', { name: 'Register' }).nth(1)
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Register' })
+
+
+      47 |  await p.getByRole('textbox',{name:'Email',exact:true}).fill('mira'+Date.now()+i.project.name+'@cedar.test')
+      48 |  await p.getByRole('textbox',{name:'Password',exact:true}).fill('Temp!1234-'+Date.now())
+    > 49 |  await p.getByRole('button',{name:'Register'}).click()
+         |                                                ^
+      50 |  await p.waitForURL(/home/)
+      51 |  await capture('intro','c2-beacon')
+      52 |  await p.getByRole('button',{name:'Dismiss guide'}).click()
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/feedback.spec.js:49:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/final/feedback-feedback-and-dynamic-components-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/final/feedback-feedback-and-dynamic-components-desktop/error-context.md
+
+  2) [mobile-375] › tests/feedback.spec.js:6:1 › feedback and dynamic components ───────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Register' }) resolved to 2 elements:
+        1) <button part="button" type="button" class="c2-button">…</button> aka getByRole('button', { name: 'Register' }).first()
+        2) <button part="button" type="button" class="c2-button">…</button> aka getByRole('button', { name: 'Register' }).nth(1)
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Register' })
+
+
+      47 |  await p.getByRole('textbox',{name:'Email',exact:true}).fill('mira'+Date.now()+i.project.name+'@cedar.test')
+      48 |  await p.getByRole('textbox',{name:'Password',exact:true}).fill('Temp!1234-'+Date.now())
+    > 49 |  await p.getByRole('button',{name:'Register'}).click()
+         |                                                ^
+      50 |  await p.waitForURL(/home/)
+      51 |  await capture('intro','c2-beacon')
+      52 |  await p.getByRole('button',{name:'Dismiss guide'}).click()
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/feedback.spec.js:49:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/final/feedback-feedback-and-dynamic-components-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/final/feedback-feedback-and-dynamic-components-mobile-375/error-context.md
+
+  2 failed
+    [desktop] › tests/feedback.spec.js:6:1 › feedback and dynamic components ───────────────────────
+    [mobile-375] › tests/feedback.spec.js:6:1 › feedback and dynamic components ────────────────────
+  2 passed (40.3s)

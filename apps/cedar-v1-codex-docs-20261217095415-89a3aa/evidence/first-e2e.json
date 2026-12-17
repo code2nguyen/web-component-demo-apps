@@ -1,0 +1,2696 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/evidence/first-e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 4,
+    "webServer": {
+      "command": "npm run serve:e2e",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true,
+      "timeout": 180000
+    }
+  },
+  "suites": [
+    {
+      "title": "screens.spec.js",
+      "file": "screens.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "screen home",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4563,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:06.266Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-07a92d70a7efe6ea1c9f",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen requests",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5147,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:06.025Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-6c53cd507dd3034dc6dd",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen new",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4317,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:06.507Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-e07d350e8c5fc468df16",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen board",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 4503,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:06.520Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-305b383d17101b84a3f2",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen notes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4485,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:11.702Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-8eac166fa976aa617a70",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen schedule",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5053,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:11.787Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-641b15f84f5e23aca086",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen activity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 4340,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:11.947Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-9fdeef2382f6d1cc199d",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen inbox",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4911,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:12.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-de76fb1065b6849db80d",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4150,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:16.213Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-29439e37aeaf85293fcf",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen admin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 4897,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:16.341Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-6265b850e01deb84be9e",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen help",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5147,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:16.892Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-5dea9d71c9344a49bee8",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 2419,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:17.760Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-8d0e39cd156772762dcf",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen home",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3656,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:55.353Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-091b99aa52c095881893",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen requests",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4433,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:55.364Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-d9e07bedb375a6cb2b88",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen new",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 3695,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:58.805Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-d98827d6fd841051791f",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen board",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4122,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:59.487Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-3ca6f67cff9220cfd0e7",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen notes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:00.503Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-e2701164b412bdb1d01a",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen schedule",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 4539,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:02.590Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-e2f8f19edbf8f94e2994",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen activity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4508,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:03.171Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-6b7361b5ab265d7e2e9c",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen inbox",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4090,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:03.676Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-c6a1cdaecf30c0a9cb7c",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3624,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:03.999Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-1ff716f3b5a7540d48c2",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen admin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 4518,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:07.563Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-8fa561b086a281c11032",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen help",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4235,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:07.725Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-2a7ae815b5475c4d543a",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        },
+        {
+          "title": "screen login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 2741,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:07.756Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e58ca2a3cb798687116-eb58071a3717e28f0810",
+          "file": "screens.spec.js",
+          "line": 5,
+          "column": 40
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.js",
+      "file": "smoke.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 5908,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:20.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-01104440fda7b1c41a1e",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:20.508Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-79c3413ac81989de3c3a",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 2428,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:21.712Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-ded8b26ed024309c7763",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "page renders c2n components without serious accessibility violations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:08.090Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-aba406f741f75952fc9a",
+          "file": "smoke.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "a c2n control is reachable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:10.761Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-68318f4ba6509bec11d3",
+          "file": "smoke.spec.js",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "no text overflows or is clipped without a way to read it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2499,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:12.167Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-cf7e680c2db0a625eadd",
+          "file": "smoke.spec.js",
+          "line": 34,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "workflows.spec.js",
+      "file": "workflows.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1 account lifecycle",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 11094,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-banner')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-banner') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-banner')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-banner')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-banner') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-banner')\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:36:57",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 57,
+                      "line": 36
+                    },
+                    "snippet": "  34 |  const url=msg.text.match(/http\\S+/)[0]\n  35 |  await p.goto(url);await input(p,'password-field').fill('NewPractice123!');await button(p,'Reset password').click();await p.waitForURL('**/login')\n> 36 |  await p.goto(url);await expect(p.locator('c2-banner')).toBeVisible()\n     |                                                         ^\n  37 |  await login(p,who,'/home','NewPractice123!')\n  38 |  expect((await p.goto('/admin')).status()).toBe(403)\n  39 |  expect((await p.request.get('/api/admin')).status()).toBe(403)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 57,
+                        "line": 36
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-banner')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-banner') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-banner')\u001b[22m\n\n\n  34 |  const url=msg.text.match(/http\\S+/)[0]\n  35 |  await p.goto(url);await input(p,'password-field').fill('NewPractice123!');await button(p,'Reset password').click();await p.waitForURL('**/login')\n> 36 |  await p.goto(url);await expect(p.locator('c2-banner')).toBeVisible()\n     |                                                         ^\n  37 |  await login(p,who,'/home','NewPractice123!')\n  38 |  expect((await p.goto('/admin')).status()).toBe(403)\n  39 |  expect((await p.request.get('/api/admin')).status()).toBe(403)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:36:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:22.244Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-S1-account-lifecycle-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 57,
+                    "line": 36
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-3fb29dad96275f068030",
+          "file": "workflows.spec.js",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "S2 queue and command navigation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12788,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-copy-button')\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-copy-button')\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:49:88",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 88,
+                      "line": 49
+                    },
+                    "snippet": "  47 |  await select(p).first().click();await select(p).nth(1).click();await button(p,'Pin selected').click()\n  48 |  await p.getByText('Undo',{exact:true}).first().click();await p.reload();await ready(p)\n> 49 |  await p.getByRole('gridcell').nth(1).press('Enter');await p.locator('c2-copy-button').click();await p.keyboard.press('Escape')\n     |                                                                                        ^\n  50 |  await p.locator('#commands').hover();await p.locator('#commands').focus()\n  51 |  await failResponses(p,pattern);await button(p,'Refresh').click();await button(p,'Retry').click();await ready(p)\n  52 |  expect((await p.goto('/unknown')).status()).toBe(404)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 88,
+                        "line": 49
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-copy-button')\u001b[22m\n\n\n  47 |  await select(p).first().click();await select(p).nth(1).click();await button(p,'Pin selected').click()\n  48 |  await p.getByText('Undo',{exact:true}).first().click();await p.reload();await ready(p)\n> 49 |  await p.getByRole('gridcell').nth(1).press('Enter');await p.locator('c2-copy-button').click();await p.keyboard.press('Escape')\n     |                                                                                        ^\n  50 |  await p.locator('#commands').hover();await p.locator('#commands').focus()\n  51 |  await failResponses(p,pattern);await button(p,'Refresh').click();await button(p,'Retry').click();await ready(p)\n  52 |  expect((await p.goto('/unknown')).status()).toBe(404)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:49:88"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:22.707Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-S2-queue-and-command-navigation-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 88,
+                    "line": 49
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-10224e8dd5d00e31121c",
+          "file": "workflows.spec.js",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "S3 first request",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 6213,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:24.275Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-864fc4f5d53b7bb0d794",
+          "file": "workflows.spec.js",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "S4 lesson handoff",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 14933,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href=\"/requests?id=1\"]').first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href=\"/requests?id=1\"]').first()\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:74:82",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 82,
+                      "line": 74
+                    },
+                    "snippet": "  72 |  await tutor.goto('/notes?id='+id);await tutor.locator('[contenteditable=true]').first().click();await tutor.keyboard.press('Control+b');await tutor.keyboard.type('Practice');await button(tutor,'Save notes').click()\n  73 |  await tutor.goto('/board');await card.press('Space');await tutor.keyboard.press('ArrowRight');await tutor.keyboard.press('Space')\n> 74 |  await p.goto('/inbox');await p.locator('a[href=\"/requests?id='+id+'\"]').first().click();await p.goto('/notes?id='+id);await expect(p.getByText('Practice')).toBeVisible()\n     |                                                                                  ^\n  75 |  await tutor.goto('/activity?id='+id);await expect(tutor.locator('c2-timeline')).toContainText('Noor Ali');await tutor.close()\n  76 | })\n  77 | test('S5 preferences and goal',async({page:p})=>{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 82,
+                        "line": 74
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href=\"/requests?id=1\"]').first()\u001b[22m\n\n\n  72 |  await tutor.goto('/notes?id='+id);await tutor.locator('[contenteditable=true]').first().click();await tutor.keyboard.press('Control+b');await tutor.keyboard.type('Practice');await button(tutor,'Save notes').click()\n  73 |  await tutor.goto('/board');await card.press('Space');await tutor.keyboard.press('ArrowRight');await tutor.keyboard.press('Space')\n> 74 |  await p.goto('/inbox');await p.locator('a[href=\"/requests?id='+id+'\"]').first().click();await p.goto('/notes?id='+id);await expect(p.getByText('Practice')).toBeVisible()\n     |                                                                                  ^\n  75 |  await tutor.goto('/activity?id='+id);await expect(tutor.locator('c2-timeline')).toContainText('Noor Ali');await tutor.close()\n  76 | })\n  77 | test('S5 preferences and goal',async({page:p})=>{\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:74:82"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:26.396Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-S4-lesson-handoff-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 82,
+                    "line": 74
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-6a3d8c868d4e5cb463af",
+          "file": "workflows.spec.js",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "S5 preferences and goal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 2749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:30.566Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-fc72258add2f2c39fc2d",
+          "file": "workflows.spec.js",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "S6 local worksheet",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 2910,
+                  "error": {
+                    "message": "Error: locator.click: Error: strict mode violation: locator('c2-attachment').getByRole('button', { name: /remove/i }) resolved to 2 elements:\n    1) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka locator('article').filter({ hasText: 'study.txt 9' }).getByLabel('Remove study.txt')\n    2) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka getByRole('list', { name: 'Selected files' }).getByRole('button', { name: 'Remove study.txt' })\n\nCall log:\n\u001b[2m  - waiting for locator('c2-attachment').getByRole('button', { name: /remove/i })\u001b[22m\n",
+                    "stack": "Error: locator.click: Error: strict mode violation: locator('c2-attachment').getByRole('button', { name: /remove/i }) resolved to 2 elements:\n    1) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka locator('article').filter({ hasText: 'study.txt 9' }).getByLabel('Remove study.txt')\n    2) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka getByRole('list', { name: 'Selected files' }).getByRole('button', { name: 'Remove study.txt' })\n\nCall log:\n\u001b[2m  - waiting for locator('c2-attachment').getByRole('button', { name: /remove/i })\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:88:127",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 127,
+                      "line": 88
+                    },
+                    "snippet": "  86 |  await login(p,'iris','/help');await expect(p.locator('c2-math')).toBeVisible()\n  87 |  await p.locator('c2-upload input[type=file]').setInputFiles({name:'study.txt',mimeType:'text/plain',buffer:Buffer.from('Fractions')})\n> 88 |  await expect(p.locator('pre')).toHaveText('Fractions');await p.locator('c2-attachment').getByRole('button',{name:/remove/i}).click()\n     |                                                                                                                               ^\n  89 |  await expect(p.locator('pre')).toHaveCount(0);await p.goto('/settings');await p.goBack();await p.goForward();await expect(p).toHaveURL(/settings/)\n  90 | })\n  91 | for(const n of [1,2,3,4,6,8,10])test('E'+n+' queue resilience',async({page:p})=>{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 127,
+                        "line": 88
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: locator('c2-attachment').getByRole('button', { name: /remove/i }) resolved to 2 elements:\n    1) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka locator('article').filter({ hasText: 'study.txt 9' }).getByLabel('Remove study.txt')\n    2) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka getByRole('list', { name: 'Selected files' }).getByRole('button', { name: 'Remove study.txt' })\n\nCall log:\n\u001b[2m  - waiting for locator('c2-attachment').getByRole('button', { name: /remove/i })\u001b[22m\n\n\n  86 |  await login(p,'iris','/help');await expect(p.locator('c2-math')).toBeVisible()\n  87 |  await p.locator('c2-upload input[type=file]').setInputFiles({name:'study.txt',mimeType:'text/plain',buffer:Buffer.from('Fractions')})\n> 88 |  await expect(p.locator('pre')).toHaveText('Fractions');await p.locator('c2-attachment').getByRole('button',{name:/remove/i}).click()\n     |                                                                                                                               ^\n  89 |  await expect(p.locator('pre')).toHaveCount(0);await p.goto('/settings');await p.goBack();await p.goForward();await expect(p).toHaveURL(/settings/)\n  90 | })\n  91 | for(const n of [1,2,3,4,6,8,10])test('E'+n+' queue resilience',async({page:p})=>{\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:88:127"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:33.347Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-S6-local-worksheet-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 127,
+                    "line": 88
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-f874ff96c4fdc3ec8780",
+          "file": "workflows.spec.js",
+          "line": 85,
+          "column": 1
+        },
+        {
+          "title": "E1 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4924,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:35.035Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-366b3c04c97b0dece91f",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E2 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:36.900Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-7aec18bcd802d8b621b4",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E3 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 4846,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:38.416Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-37f47ac0de425f9fed76",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E4 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4688,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:40.709Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-31f4aa4ecddc5a2d0aae",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E6 queue resilience",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 12831,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('checkbox', { name: 'Select row', exact: true }).first()\nExpected: checked\nReceived: unchecked\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('checkbox', { name: 'Select row', exact: true }).first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('checkbox', { name: 'Select row', exact: true }).first()\u001b[22m\n\u001b[2m    13 × locator resolved to <input name=\"\" value=\"on\" type=\"checkbox\" aria-label=\"Select row\" class=\"c2-checkbox-input\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('checkbox', { name: 'Select row', exact: true }).first()\nExpected: checked\nReceived: unchecked\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('checkbox', { name: 'Select row', exact: true }).first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('checkbox', { name: 'Select row', exact: true }).first()\u001b[22m\n\u001b[2m    13 × locator resolved to <input name=\"\" value=\"on\" type=\"checkbox\" aria-label=\"Select row\" class=\"c2-checkbox-input\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:101:215",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 215,
+                      "line": 101
+                    },
+                    "snippet": "   99 |  const errors=watchErrors(p),gate=await holdResponses(p,pattern);await button(p,'Refresh').click();await p.goto('/home');gate.release();await p.goBack();await ready(p);errors.expectNone()\n  100 |  }else if(n===4||n===6){\n> 101 |  await select(p).first().click();await delayResponses(p,pattern,n===6?2200:400);await button(p,'Refresh').click();await expect(p.locator('c2-skeleton')).toBeVisible();await ready(p);await expect(select(p).first()).toBeChecked()\n      |                                                                                                                                                                                                                       ^\n  102 |  }else if(n===8){\n  103 |  await field.fill('cafe');await p.waitForURL(/q=cafe/);await ready(p);await p.getByRole('gridcell').nth(1).click();await p.locator('#subject').waitFor();await p.goBack();await p.goForward();await p.reload();await expect(p.locator('#subject')).toHaveText(/Caf/)\n  104 |  }else{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 215,
+                        "line": 101
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('checkbox', { name: 'Select row', exact: true }).first()\nExpected: checked\nReceived: unchecked\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('checkbox', { name: 'Select row', exact: true }).first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('checkbox', { name: 'Select row', exact: true }).first()\u001b[22m\n\u001b[2m    13 × locator resolved to <input name=\"\" value=\"on\" type=\"checkbox\" aria-label=\"Select row\" class=\"c2-checkbox-input\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n\n\n   99 |  const errors=watchErrors(p),gate=await holdResponses(p,pattern);await button(p,'Refresh').click();await p.goto('/home');gate.release();await p.goBack();await ready(p);errors.expectNone()\n  100 |  }else if(n===4||n===6){\n> 101 |  await select(p).first().click();await delayResponses(p,pattern,n===6?2200:400);await button(p,'Refresh').click();await expect(p.locator('c2-skeleton')).toBeVisible();await ready(p);await expect(select(p).first()).toBeChecked()\n      |                                                                                                                                                                                                                       ^\n  102 |  }else if(n===8){\n  103 |  await field.fill('cafe');await p.waitForURL(/q=cafe/);await ready(p);await p.getByRole('gridcell').nth(1).click();await p.locator('#subject').waitFor();await p.goBack();await p.goForward();await p.reload();await expect(p.locator('#subject')).toHaveText(/Caf/)\n  104 |  }else{\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:101:215"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:43.498Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-E6-queue-resilience-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 215,
+                    "line": 101
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-6b8e5646b1bb56b31eb9",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E8 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6662,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:42.576Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-16feeebb6efc7dc934ef",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E10 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 5004,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:44.010Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-a9738250e031cba06e2e",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E5 submit safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4026,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:45.506Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-bbd4110111a1701ba54f",
+          "file": "workflows.spec.js",
+          "line": 108,
+          "column": 27
+        },
+        {
+          "title": "E7 submit safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 3824,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:49.104Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-7067041e1a0694f70d48",
+          "file": "workflows.spec.js",
+          "line": 108,
+          "column": 27
+        },
+        {
+          "title": "E9 submit safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4740,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:49.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-ff5349d1d721dabf7427",
+          "file": "workflows.spec.js",
+          "line": 108,
+          "column": 27
+        },
+        {
+          "title": "E12 submit safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4397,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:49.662Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-d1612462139cd1c06466",
+          "file": "workflows.spec.js",
+          "line": 108,
+          "column": 27
+        },
+        {
+          "title": "E11 simultaneous notes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 7962,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:03:53.008Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-ac5dbf0f26bde75acfa3",
+          "file": "workflows.spec.js",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "S1 account lifecycle",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 12084,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-banner')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-banner') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-banner')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-banner')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-banner') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-banner')\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:36:57",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 57,
+                      "line": 36
+                    },
+                    "snippet": "  34 |  const url=msg.text.match(/http\\S+/)[0]\n  35 |  await p.goto(url);await input(p,'password-field').fill('NewPractice123!');await button(p,'Reset password').click();await p.waitForURL('**/login')\n> 36 |  await p.goto(url);await expect(p.locator('c2-banner')).toBeVisible()\n     |                                                         ^\n  37 |  await login(p,who,'/home','NewPractice123!')\n  38 |  expect((await p.goto('/admin')).status()).toBe(403)\n  39 |  expect((await p.request.get('/api/admin')).status()).toBe(403)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 57,
+                        "line": 36
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-banner')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-banner') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-banner')\u001b[22m\n\n\n  34 |  const url=msg.text.match(/http\\S+/)[0]\n  35 |  await p.goto(url);await input(p,'password-field').fill('NewPractice123!');await button(p,'Reset password').click();await p.waitForURL('**/login')\n> 36 |  await p.goto(url);await expect(p.locator('c2-banner')).toBeVisible()\n     |                                                         ^\n  37 |  await login(p,who,'/home','NewPractice123!')\n  38 |  expect((await p.goto('/admin')).status()).toBe(403)\n  39 |  expect((await p.request.get('/api/admin')).status()).toBe(403)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:36:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:12.070Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-S1-account-lifecycle-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 57,
+                    "line": 36
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-fbee96f9b25ca71a3510",
+          "file": "workflows.spec.js",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "S2 queue and command navigation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 13608,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-copy-button')\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-copy-button')\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:49:88",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 88,
+                      "line": 49
+                    },
+                    "snippet": "  47 |  await select(p).first().click();await select(p).nth(1).click();await button(p,'Pin selected').click()\n  48 |  await p.getByText('Undo',{exact:true}).first().click();await p.reload();await ready(p)\n> 49 |  await p.getByRole('gridcell').nth(1).press('Enter');await p.locator('c2-copy-button').click();await p.keyboard.press('Escape')\n     |                                                                                        ^\n  50 |  await p.locator('#commands').hover();await p.locator('#commands').focus()\n  51 |  await failResponses(p,pattern);await button(p,'Refresh').click();await button(p,'Retry').click();await ready(p)\n  52 |  expect((await p.goto('/unknown')).status()).toBe(404)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 88,
+                        "line": 49
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('c2-copy-button')\u001b[22m\n\n\n  47 |  await select(p).first().click();await select(p).nth(1).click();await button(p,'Pin selected').click()\n  48 |  await p.getByText('Undo',{exact:true}).first().click();await p.reload();await ready(p)\n> 49 |  await p.getByRole('gridcell').nth(1).press('Enter');await p.locator('c2-copy-button').click();await p.keyboard.press('Escape')\n     |                                                                                        ^\n  50 |  await p.locator('#commands').hover();await p.locator('#commands').focus()\n  51 |  await failResponses(p,pattern);await button(p,'Refresh').click();await button(p,'Retry').click();await ready(p)\n  52 |  expect((await p.goto('/unknown')).status()).toBe(404)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:49:88"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:12.151Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-S2-queue-and-command-navigation-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 88,
+                    "line": 49
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-b9f8f0efef038cbabfe8",
+          "file": "workflows.spec.js",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "S3 first request",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 8414,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-status-panel')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-status-panel') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-status-panel')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-status-panel')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-status-panel') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-status-panel')\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:56:67",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 67,
+                      "line": 56
+                    },
+                    "snippet": "  54 | })\n  55 | test('S3 first request',async({page:p})=>{\n> 56 |  await login(p,'luca');await expect(p.locator('c2-status-panel')).toBeVisible()\n     |                                                                   ^\n  57 |  for(const path of ['requests','inbox']){await p.goto('/'+path);await expect(p.locator('c2-status-panel')).toBeVisible()}\n  58 |  const title='First lesson '+unique()\n  59 |  await request(p,title,'luca',true);await button(p,'Submit request').click();await expect(p.locator('#subject')).toHaveText(title);await p.reload();await expect(p.locator('#subject')).toHaveText(title)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 67,
+                        "line": 56
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-status-panel')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-status-panel') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-status-panel')\u001b[22m\n\n\n  54 | })\n  55 | test('S3 first request',async({page:p})=>{\n> 56 |  await login(p,'luca');await expect(p.locator('c2-status-panel')).toBeVisible()\n     |                                                                   ^\n  57 |  for(const path of ['requests','inbox']){await p.goto('/'+path);await expect(p.locator('c2-status-panel')).toBeVisible()}\n  58 |  const title='First lesson '+unique()\n  59 |  await request(p,title,'luca',true);await button(p,'Submit request').click();await expect(p.locator('#subject')).toHaveText(title);await p.reload();await expect(p.locator('#subject')).toHaveText(title)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:56:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:12.675Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-S3-first-request-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 67,
+                    "line": 56
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-73c31086992063a19082",
+          "file": "workflows.spec.js",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "S4 lesson handoff",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10849,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-toast')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-toast') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-toast')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-toast')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-toast') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-toast')\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:68:85",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 85,
+                      "line": 68
+                    },
+                    "snippet": "  66 |  await tutor.locator('a[href=\"/requests?id='+id+'\"]').first().click()\n  67 |  await tutor.getByText('Schedule',{exact:true}).last().click()\n> 68 |  await button(tutor,'Save booking').click();await expect(tutor.locator('c2-toast')).toBeVisible()\n     |                                                                                     ^\n  69 |  await tutor.goto('/board')\n  70 |  const card=tutor.getByText(await p.locator('#subject').innerText(),{exact:true}).first()\n  71 |  for(let n=0;n<2;n++){await card.press('Space');await tutor.keyboard.press('ArrowRight');await tutor.keyboard.press('Space');await tutor.waitForTimeout(300)}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 85,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('c2-toast')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('c2-toast') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('c2-toast')\u001b[22m\n\n\n  66 |  await tutor.locator('a[href=\"/requests?id='+id+'\"]').first().click()\n  67 |  await tutor.getByText('Schedule',{exact:true}).last().click()\n> 68 |  await button(tutor,'Save booking').click();await expect(tutor.locator('c2-toast')).toBeVisible()\n     |                                                                                     ^\n  69 |  await tutor.goto('/board')\n  70 |  const card=tutor.getByText(await p.locator('#subject').innerText(),{exact:true}).first()\n  71 |  for(let n=0;n<2;n++){await card.press('Space');await tutor.keyboard.press('ArrowRight');await tutor.keyboard.press('Space');await tutor.waitForTimeout(300)}\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:68:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:14.767Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-S4-lesson-handoff-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 85,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-ff3bb58f009d3b830b7e",
+          "file": "workflows.spec.js",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "S5 preferences and goal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:21.804Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-a9732d7c259a6a14965f",
+          "file": "workflows.spec.js",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "S6 local worksheet",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 5420,
+                  "error": {
+                    "message": "Error: locator.click: Error: strict mode violation: locator('c2-attachment').getByRole('button', { name: /remove/i }) resolved to 2 elements:\n    1) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka locator('article').filter({ hasText: 'study.txt 9' }).getByLabel('Remove study.txt')\n    2) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka getByRole('list', { name: 'Selected files' }).getByRole('button', { name: 'Remove study.txt' })\n\nCall log:\n\u001b[2m  - waiting for locator('c2-attachment').getByRole('button', { name: /remove/i })\u001b[22m\n",
+                    "stack": "Error: locator.click: Error: strict mode violation: locator('c2-attachment').getByRole('button', { name: /remove/i }) resolved to 2 elements:\n    1) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka locator('article').filter({ hasText: 'study.txt 9' }).getByLabel('Remove study.txt')\n    2) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka getByRole('list', { name: 'Selected files' }).getByRole('button', { name: 'Remove study.txt' })\n\nCall log:\n\u001b[2m  - waiting for locator('c2-attachment').getByRole('button', { name: /remove/i })\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:88:127",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 127,
+                      "line": 88
+                    },
+                    "snippet": "  86 |  await login(p,'iris','/help');await expect(p.locator('c2-math')).toBeVisible()\n  87 |  await p.locator('c2-upload input[type=file]').setInputFiles({name:'study.txt',mimeType:'text/plain',buffer:Buffer.from('Fractions')})\n> 88 |  await expect(p.locator('pre')).toHaveText('Fractions');await p.locator('c2-attachment').getByRole('button',{name:/remove/i}).click()\n     |                                                                                                                               ^\n  89 |  await expect(p.locator('pre')).toHaveCount(0);await p.goto('/settings');await p.goBack();await p.goForward();await expect(p).toHaveURL(/settings/)\n  90 | })\n  91 | for(const n of [1,2,3,4,6,8,10])test('E'+n+' queue resilience',async({page:p})=>{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 127,
+                        "line": 88
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: locator('c2-attachment').getByRole('button', { name: /remove/i }) resolved to 2 elements:\n    1) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka locator('article').filter({ hasText: 'study.txt 9' }).getByLabel('Remove study.txt')\n    2) <button type=\"button\" part=\"remove-button\" aria-label=\"Remove study.txt\">…</button> aka getByRole('list', { name: 'Selected files' }).getByRole('button', { name: 'Remove study.txt' })\n\nCall log:\n\u001b[2m  - waiting for locator('c2-attachment').getByRole('button', { name: /remove/i })\u001b[22m\n\n\n  86 |  await login(p,'iris','/help');await expect(p.locator('c2-math')).toBeVisible()\n  87 |  await p.locator('c2-upload input[type=file]').setInputFiles({name:'study.txt',mimeType:'text/plain',buffer:Buffer.from('Fractions')})\n> 88 |  await expect(p.locator('pre')).toHaveText('Fractions');await p.locator('c2-attachment').getByRole('button',{name:/remove/i}).click()\n     |                                                                                                                               ^\n  89 |  await expect(p.locator('pre')).toHaveCount(0);await p.goto('/settings');await p.goBack();await p.goForward();await expect(p).toHaveURL(/settings/)\n  90 | })\n  91 | for(const n of [1,2,3,4,6,8,10])test('E'+n+' queue resilience',async({page:p})=>{\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:88:127"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:25.344Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-S6-local-worksheet-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 127,
+                    "line": 88
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-9eb1c2ef6d8f1e9650b9",
+          "file": "workflows.spec.js",
+          "line": 85,
+          "column": 1
+        },
+        {
+          "title": "E1 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4601,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:24.554Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-33519211cf0f1644b061",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E2 queue resilience",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 10679,
+                  "error": {
+                    "message": "TimeoutError: page.waitForURL: Timeout 6000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n  navigated to \"http://127.0.0.1:4173/requests?q=proof&order=recent&page=1\"\n============================================================",
+                    "stack": "TimeoutError: page.waitForURL: Timeout 6000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n  navigated to \"http://127.0.0.1:4173/requests?q=proof&order=recent&page=1\"\n============================================================\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:96:10",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                      "column": 10,
+                      "line": 96
+                    },
+                    "snippet": "  94 |  if(n===1||n===2){\n  95 |  await outOfOrder(p,pattern);await field.fill('proof');await p.waitForTimeout(200);await field.fill('cafe')\n> 96 |  await p.waitForURL(/q=cafe/);if(n===2){await button(p,'Title').click();await p.waitForURL(/asc/)}\n     |          ^\n  97 |  await expect(p.getByRole('gridcell',{name:/Caf/}).first()).toBeVisible();await expect(p.getByRole('gridcell',{name:/Proof/})).toHaveCount(0)\n  98 |  }else if(n===3){\n  99 |  const errors=watchErrors(p),gate=await holdResponses(p,pattern);await button(p,'Refresh').click();await p.goto('/home');gate.release();await p.goBack();await ready(p);errors.expectNone()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                        "column": 10,
+                        "line": 96
+                      },
+                      "message": "TimeoutError: page.waitForURL: Timeout 6000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n  navigated to \"http://127.0.0.1:4173/requests?q=proof&order=recent&page=1\"\n============================================================\n\n  94 |  if(n===1||n===2){\n  95 |  await outOfOrder(p,pattern);await field.fill('proof');await p.waitForTimeout(200);await field.fill('cafe')\n> 96 |  await p.waitForURL(/q=cafe/);if(n===2){await button(p,'Title').click();await p.waitForURL(/asc/)}\n     |          ^\n  97 |  await expect(p.getByRole('gridcell',{name:/Caf/}).first()).toBeVisible();await expect(p.getByRole('gridcell',{name:/Proof/})).toHaveCount(0)\n  98 |  }else if(n===3){\n  99 |  const errors=watchErrors(p),gate=await holdResponses(p,pattern);await button(p,'Refresh').click();await p.goto('/home');gate.release();await p.goBack();await ready(p);errors.expectNone()\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:96:10"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:27.499Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/test-results/workflows-E2-queue-resilience-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js",
+                    "column": 10,
+                    "line": 96
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-f20f78677f58cf518705",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E3 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5265,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:27.815Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-fedd0638dc0dbf51af9c",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E4 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:29.304Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-0eeba53d8a9e1d948c55",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E6 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 6198,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:33.295Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-844d56982299bc219a7e",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E8 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4374,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:34.123Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-581d6cb93eec9e9c13f1",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E10 queue resilience",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3352,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:34.170Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-c6f823009d8b3d5ed3c6",
+          "file": "workflows.spec.js",
+          "line": 91,
+          "column": 33
+        },
+        {
+          "title": "E5 submit safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2718,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:37.561Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-73c4b3a74b5effc1f47c",
+          "file": "workflows.spec.js",
+          "line": 108,
+          "column": 27
+        },
+        {
+          "title": "E7 submit safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4306,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:38.528Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-53a75b08a3142e102787",
+          "file": "workflows.spec.js",
+          "line": 108,
+          "column": 27
+        },
+        {
+          "title": "E9 submit safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 4724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:40.878Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-d255e7d73215405ab018",
+          "file": "workflows.spec.js",
+          "line": 108,
+          "column": 27
+        },
+        {
+          "title": "E12 submit safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 5967,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:40.089Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-42ebdb38d1255b0d4dcb",
+          "file": "workflows.spec.js",
+          "line": 108,
+          "column": 27
+        },
+        {
+          "title": "E11 simultaneous notes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8279,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:04:40.320Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "500e814c046e2132c6e8-4431368b4626d12c275f",
+          "file": "workflows.spec.js",
+          "line": 121,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T10:03:05.064Z",
+    "duration": 103719.54500000001,
+    "expected": 55,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}

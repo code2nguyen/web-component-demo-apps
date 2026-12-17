@@ -1,0 +1,206 @@
+$ npm run test:e2e
+exit: 1
+
+
+> c2n-trial-cedar-v1-codex-docs-20261217095415-89a3aa@0.1.0 test:e2e
+> playwright test
+
+
+Running 66 tests using 4 workers
+
+  ✓   2 [desktop] › e2e/screens.spec.js:6:3 › screen requests (5.8s)
+  ✓   1 [desktop] › e2e/screens.spec.js:6:3 › screen board (6.2s)
+  ✓   3 [desktop] › e2e/screens.spec.js:6:3 › screen new (6.8s)
+  ✓   4 [desktop] › e2e/screens.spec.js:6:3 › screen home (6.8s)
+  ✓   5 [desktop] › e2e/screens.spec.js:6:3 › screen notes (4.7s)
+  ✓   6 [desktop] › e2e/screens.spec.js:6:3 › screen schedule (5.0s)
+  ✓   7 [desktop] › e2e/screens.spec.js:6:3 › screen activity (4.3s)
+  ✓   8 [desktop] › e2e/screens.spec.js:6:3 › screen inbox (4.4s)
+  ✓  12 [desktop] › e2e/screens.spec.js:6:3 › screen login (3.0s)
+  ✓   9 [desktop] › e2e/screens.spec.js:6:3 › screen settings (4.3s)
+  ✓  10 [desktop] › e2e/screens.spec.js:6:3 › screen admin (4.7s)
+  ✓  11 [desktop] › e2e/screens.spec.js:6:3 › screen help (4.7s)
+  ✓  14 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (1.8s)
+  ✓  15 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (1.7s)
+  ✓  13 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (5.2s)
+  ✓  18 [desktop] › e2e/workflows.spec.js:122:1 › S3 first request (6.9s)
+  ✘  16 [desktop] › e2e/workflows.spec.js:41:1 › S1 account lifecycle (10.1s)
+  ✓  20 [desktop] › e2e/workflows.spec.js:221:1 › S5 preferences and goal (6.5s)
+  ✘  17 [desktop] › e2e/workflows.spec.js:84:1 › S2 queue and command navigation (16.3s)
+  ✓  21 [desktop] › e2e/workflows.spec.js:237:1 › S6 local worksheet (5.0s)
+  ✓  19 [desktop] › e2e/workflows.spec.js:146:1 › S4 lesson handoff (14.9s)
+  ✓  22 [desktop] › e2e/workflows.spec.js:259:3 › E1 queue resilience (4.9s)
+  ✓  23 [desktop] › e2e/workflows.spec.js:259:3 › E3 queue resilience (5.4s)
+  ✓  24 [desktop] › e2e/workflows.spec.js:259:3 › E4 queue resilience (5.1s)
+  ✓  25 [desktop] › e2e/workflows.spec.js:259:3 › E2 queue resilience (5.7s)
+  ✓  26 [desktop] › e2e/workflows.spec.js:259:3 › E6 queue resilience (6.1s)
+  ✓  28 [desktop] › e2e/workflows.spec.js:259:3 › E10 queue resilience (4.5s)
+  ✓  27 [desktop] › e2e/workflows.spec.js:259:3 › E8 queue resilience (5.6s)
+  ✓  29 [desktop] › e2e/workflows.spec.js:315:3 › E5 submit safely (5.5s)
+  ✓  30 [desktop] › e2e/workflows.spec.js:315:3 › E7 submit safely (4.7s)
+  ✓  31 [desktop] › e2e/workflows.spec.js:315:3 › E9 submit safely (5.4s)
+  ✓  32 [desktop] › e2e/workflows.spec.js:315:3 › E12 submit safely (5.5s)
+  ✓  34 [mobile-375] › e2e/screens.spec.js:6:3 › screen home (5.8s)
+  ✓  36 [mobile-375] › e2e/screens.spec.js:6:3 › screen new (4.9s)
+  ✓  35 [mobile-375] › e2e/screens.spec.js:6:3 › screen requests (5.0s)
+  ✓  33 [desktop] › e2e/workflows.spec.js:342:1 › E11 simultaneous notes (11.0s)
+  ✓  37 [mobile-375] › e2e/screens.spec.js:6:3 › screen board (5.5s)
+  ✓  38 [mobile-375] › e2e/screens.spec.js:6:3 › screen notes (5.3s)
+  ✓  39 [mobile-375] › e2e/screens.spec.js:6:3 › screen schedule (5.7s)
+  ✓  41 [mobile-375] › e2e/screens.spec.js:6:3 › screen inbox (5.6s)
+  ✓  40 [mobile-375] › e2e/screens.spec.js:6:3 › screen activity (5.4s)
+  ✓  42 [mobile-375] › e2e/screens.spec.js:6:3 › screen settings (4.7s)
+  ✓  43 [mobile-375] › e2e/screens.spec.js:6:3 › screen admin (4.6s)
+  ✓  45 [mobile-375] › e2e/screens.spec.js:6:3 › screen login (2.3s)
+  ✓  47 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (2.1s)
+  ✓  44 [mobile-375] › e2e/screens.spec.js:6:3 › screen help (5.0s)
+  ✓  48 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (2.0s)
+  ✓  46 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (6.0s)
+  ✓  51 [mobile-375] › e2e/workflows.spec.js:122:1 › S3 first request (9.7s)
+  ✓  49 [mobile-375] › e2e/workflows.spec.js:41:1 › S1 account lifecycle (12.9s)
+  ✓  54 [mobile-375] › e2e/workflows.spec.js:237:1 › S6 local worksheet (4.0s)
+  ✓  53 [mobile-375] › e2e/workflows.spec.js:221:1 › S5 preferences and goal (6.1s)
+  ✘  50 [mobile-375] › e2e/workflows.spec.js:84:1 › S2 queue and command navigation (19.2s)
+  ✓  52 [mobile-375] › e2e/workflows.spec.js:146:1 › S4 lesson handoff (17.2s)
+  ✓  55 [mobile-375] › e2e/workflows.spec.js:259:3 › E1 queue resilience (4.6s)
+  ✓  56 [mobile-375] › e2e/workflows.spec.js:259:3 › E2 queue resilience (4.7s)
+  ✓  57 [mobile-375] › e2e/workflows.spec.js:259:3 › E4 queue resilience (5.7s)
+  ✓  58 [mobile-375] › e2e/workflows.spec.js:259:3 › E6 queue resilience (7.1s)
+  ✓  60 [mobile-375] › e2e/workflows.spec.js:259:3 › E8 queue resilience (7.6s)
+  ✓  59 [mobile-375] › e2e/workflows.spec.js:259:3 › E3 queue resilience (6.6s)
+  ✓  61 [mobile-375] › e2e/workflows.spec.js:259:3 › E10 queue resilience (6.5s)
+  ✓  62 [mobile-375] › e2e/workflows.spec.js:315:3 › E5 submit safely (5.9s)
+  ✓  63 [mobile-375] › e2e/workflows.spec.js:315:3 › E7 submit safely (6.9s)
+  ✓  64 [mobile-375] › e2e/workflows.spec.js:315:3 › E9 submit safely (6.8s)
+  ✓  65 [mobile-375] › e2e/workflows.spec.js:315:3 › E12 submit safely (5.1s)
+  ✓  66 [mobile-375] › e2e/workflows.spec.js:342:1 › E11 simultaneous notes (6.0s)
+
+
+  1) [desktop] › e2e/workflows.spec.js:41:1 › S1 account lifecycle ─────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('c2-button').filter({ hasText: 'Sign out' }).first()
+        - locator resolved to <c2-button>Sign out</c2-button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="page">…</div> from <div class="c2-app-shell measured mode-side bp-desktop ready">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+        - element is not visible
+      - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        11 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+
+
+      53 |     if (!(await button(p, 'Sign out').isVisible()))
+      54 |       await p.getByRole('button', { name: 'Navigation' }).click()
+    > 55 |     await button(p, 'Sign out').click()
+         |                                 ^
+      56 |     await p.waitForURL('**/login')
+      57 |   }
+      58 |   await logout()
+        at logout (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:55:33)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:58:3
+
+    Error Context: test-results/workflows-S1-account-lifecycle-desktop/error-context.md
+
+  2) [desktop] › e2e/workflows.spec.js:84:1 › S2 queue and command navigation ──────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('#subject')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('#subject') with timeout 5000ms
+      - waiting for locator('#subject')
+
+
+      118 |   await p.getByRole('gridcell').nth(1).focus()
+      119 |   await p.keyboard.press('Enter')
+    > 120 |   await expect(p.locator('#subject')).toBeVisible()
+          |                                       ^
+      121 | })
+      122 | test('S3 first request', async ({ page: p }) => {
+      123 |   const who = 'fresh' + unique()
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:120:39
+
+    Error Context: test-results/workflows-S2-queue-and-command-navigation-desktop/error-context.md
+
+  3) [mobile-375] › e2e/workflows.spec.js:84:1 › S2 queue and command navigation ───────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('#subject')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('#subject') with timeout 5000ms
+      - waiting for locator('#subject')
+
+
+      118 |   await p.getByRole('gridcell').nth(1).focus()
+      119 |   await p.keyboard.press('Enter')
+    > 120 |   await expect(p.locator('#subject')).toBeVisible()
+          |                                       ^
+      121 | })
+      122 | test('S3 first request', async ({ page: p }) => {
+      123 |   const who = 'fresh' + unique()
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:120:39
+
+    Error Context: test-results/workflows-S2-queue-and-command-navigation-mobile-375/error-context.md
+
+  3 failed
+    [desktop] › e2e/workflows.spec.js:41:1 › S1 account lifecycle ──────────────────────────────────
+    [desktop] › e2e/workflows.spec.js:84:1 › S2 queue and command navigation ───────────────────────
+    [mobile-375] › e2e/workflows.spec.js:84:1 › S2 queue and command navigation ────────────────────
+  63 passed (2.0m)
+[WebServer]  Container cedar89a3aa-db-1  Running
+[WebServer]  Container cedar89a3aa-mail-1  Running
+[WebServer]  Container cedar89a3aa-db-1  Waiting
+[WebServer]  Container cedar89a3aa-mail-1  Waiting
+[WebServer]  Container cedar89a3aa-mail-1  Healthy
+[WebServer]  Container cedar89a3aa-db-1  Healthy
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:96302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:96381) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:96399) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:96397) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:96398) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:96396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:98654) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:99047) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:100095) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:100304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:100346) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:101125) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:103367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

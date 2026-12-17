@@ -1906,9 +1906,11 @@
         "c2-date-strip",
         "c2-time-slot-picker"
       ],
+      "selected-text": [
+        "c2-selection-toolbar"
+      ],
       "bulk-actions": [
         "c2-action-bar",
-        "c2-selection-toolbar",
         "c2-confirm-dialog"
       ],
       "optimistic-undo": [
@@ -2750,7 +2752,7 @@
   },
   "realism": {
     "rule": "Real users bring messy data and impatient, unpredictable behaviour. Seed data must vary the way production data does, and every screen must stay correct and usable while the user keeps changing their mind: typing over in-flight searches, switching views before data arrives, double-clicking, going back.",
-    "seedGuidance": "Generate seed and seed:perf data with an open-source generator such as @faker-js/faker (several locales) or Python Faker from a fixed random seed, so every run gets the same data, then add hand-picked edge records for each declared trait. Spread the traits across the whole dataset, not on one demo row; at least 5% of records carry one or more traits, and the first page of every list shows some.",
+    "seedGuidance": "Give each attempt its own identity and partition constrained resources (such as rooms and dates) by project and worker. Restore the original state in teardown. Generate seed and seed:perf data with an open-source generator such as @faker-js/faker (several locales) or Python Faker from a fixed random seed, so every run gets the same data, then add hand-picked edge records for each declared trait. Spread the traits across the whole dataset, not on one demo row; at least 5% of records carry one or more traits, and the first page of every list shows some.",
     "dataTraits": {
       "long-text": "Names, titles and option labels of 80-200 characters, and single words over 40 characters without spaces, shown in grid cells, select and combobox options, chips, breadcrumbs, dialog titles and toasts. Expected: truncation with ellipsis and the full text reachable (tooltip, title, accessible name or detail view), never overlapping or widening the layout.",
       "unicode": "Accented Latin, Vietnamese, CJK, emoji (including multi-code-point sequences) and combining characters. Expected: renders, sorts and searches correctly (case- and accent-insensitive search where the user would expect it).",

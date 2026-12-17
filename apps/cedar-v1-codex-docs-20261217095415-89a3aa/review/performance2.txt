@@ -1,0 +1,101 @@
+
+> test
+> playwright test --reporter=list --project=desktop --output=test-results-perf performance.spec.js
+
+
+Running 1 test using 1 worker
+
+(node:141297) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+P8 locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for getByRole('gridcell').nth(1)
+    - locator resolved to <div tabindex="0" role="gridcell" aria-colindex="2" part="cell cell-title" class=" cell cell--align-start ">…</div>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <c2-sheet open="">…</c2-sheet> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <c2-sheet open="">…</c2-sheet> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    21 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <c2-sheet open="">…</c2-sheet> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+P10 locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('c2-pagination').getByRole('button', { name: /next/i }).first()
+    - locator resolved to <button part="nav" type="button" data-nav="next" aria-label="Next" class="c2-pagination-control c2-pagination-nav">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <c2-action-bar>…</c2-action-bar> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <c2-action-bar>…</c2-action-bar> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    21 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <c2-action-bar>…</c2-action-bar> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+  ✘  1 [desktop] › tests/performance.spec.js:4:1 › performance (3.7m)
+
+
+  1) [desktop] › tests/performance.spec.js:4:1 › performance ───────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "P8",
+    +     "type": "blocked",
+    +   },
+    +   Object {
+    +     "description": "P10",
+    +     "type": "blocked",
+    +   },
+    + ]
+
+      35 |  }
+      36 |  await run('P12',()=>p.keyboard.press('Control+k'),signal('c2-command-item'),async()=>{await p.keyboard.press('Escape');await pause(p)})
+    > 37 |  expect(i.annotations.filter(a=>a.type==='blocked')).toEqual([])
+         |                                                      ^
+      38 | })
+      39 |
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/performance.spec.js:37:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-perf/performance-performance-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-perf/performance-performance-desktop/error-context.md
+
+  1 failed
+    [desktop] › tests/performance.spec.js:4:1 › performance ────────────────────────────────────────

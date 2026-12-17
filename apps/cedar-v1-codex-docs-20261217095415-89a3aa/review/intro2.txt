@@ -1,0 +1,82 @@
+
+> test
+> playwright test --reporter=list --output=test-results/intro intro.spec.js
+
+
+Running 2 tests using 2 workers
+
+(node:152427) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:152428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [mobile-375] › tests/intro.spec.js:6:1 › feedback and dynamic components (8.1s)
+  ✘  1 [desktop] › tests/intro.spec.js:6:1 › feedback and dynamic components (8.2s)
+
+
+  1) [desktop] › tests/intro.spec.js:6:1 › feedback and dynamic components ─────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('c2-beacon').first()
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('c2-beacon').first() with timeout 5000ms
+      - waiting for locator('c2-beacon').first()
+        11 × locator resolved to <c2-beacon>Start with a topic you want to practice.</c2-beacon>
+           - unexpected value "hidden"
+
+
+       8 |  const capture=async (name,tag)=>{
+       9 |  const ctl=p.locator(tag).first()
+    > 10 |  await expect(ctl).toBeVisible()
+         |                    ^
+      11 |  await snap(p,i,'feedback',name)
+      12 |  fs.appendFileSync('../review/moments.jsonl',JSON.stringify({name,width:i.project.name,tags:await renderedComponents(p)})+'\n')
+      13 |  }
+        at capture (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/intro.spec.js:10:20)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/intro.spec.js:21:8
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/intro/intro-feedback-and-dynamic-components-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/intro/intro-feedback-and-dynamic-components-desktop/error-context.md
+
+  2) [mobile-375] › tests/intro.spec.js:6:1 › feedback and dynamic components ──────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('c2-beacon').first()
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('c2-beacon').first() with timeout 5000ms
+      - waiting for locator('c2-beacon').first()
+        12 × locator resolved to <c2-beacon>Start with a topic you want to practice.</c2-beacon>
+           - unexpected value "hidden"
+
+
+       8 |  const capture=async (name,tag)=>{
+       9 |  const ctl=p.locator(tag).first()
+    > 10 |  await expect(ctl).toBeVisible()
+         |                    ^
+      11 |  await snap(p,i,'feedback',name)
+      12 |  fs.appendFileSync('../review/moments.jsonl',JSON.stringify({name,width:i.project.name,tags:await renderedComponents(p)})+'\n')
+      13 |  }
+        at capture (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/intro.spec.js:10:20)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/intro.spec.js:21:8
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/intro/intro-feedback-and-dynamic-components-mobile-375/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/intro/intro-feedback-and-dynamic-components-mobile-375/error-context.md
+
+  2 failed
+    [desktop] › tests/intro.spec.js:6:1 › feedback and dynamic components ──────────────────────────
+    [mobile-375] › tests/intro.spec.js:6:1 › feedback and dynamic components ───────────────────────

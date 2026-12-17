@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: cedar
+    ports: ['127.0.0.1:55372:5432']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 1s
+      retries: 30
+  mail:
+    image: maildev/maildev:2.2.1
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1:1080/email"]
+      interval: 2s
+      retries: 20
+    ports: ['127.0.0.1:11025:1025','127.0.0.1:11080:1080']

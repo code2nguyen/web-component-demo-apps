@@ -1,0 +1,277 @@
+{
+  "trialId": "cedar-v1-codex-docs-20261217095415-89a3aa",
+  "at": "2026-12-17T10:05:01.005Z",
+  "caseSha256": "723201c574e3ec5ebd409a5aaae9af47cd079d370d16fe200b638fddbc5b79d4",
+  "promptSha256": "1bd978ffca843887537ae520dc59905d0217eabaa98bb8bc060cf87faa37c2b1",
+  "requirements": [
+    {
+      "id": "R1",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S1 reused token warning missing"
+    },
+    {
+      "id": "R2",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S4 handoff incomplete"
+    },
+    {
+      "id": "R3",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S2 keyboard activation"
+    },
+    {
+      "id": "R4",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S3 shared seed contamination"
+    },
+    {
+      "id": "R5",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S2 and E6"
+    },
+    {
+      "id": "R6",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S3 and duration displayed in seconds"
+    },
+    {
+      "id": "R7",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S4 keyboard move"
+    },
+    {
+      "id": "R8",
+      "firstAttempt": "untested",
+      "firstEvidence": "evidence/first-e2e.txt — E11 conflict verified but S4 revision incomplete"
+    },
+    {
+      "id": "R9",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S4 booking conflict across workers"
+    },
+    {
+      "id": "R10",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S4 no completion message"
+    },
+    {
+      "id": "R11",
+      "firstAttempt": "pass",
+      "firstEvidence": "evidence/first-e2e.txt — S5 saved preferences and goal"
+    },
+    {
+      "id": "R12",
+      "firstAttempt": "fail",
+      "firstEvidence": "evidence/first-e2e.txt — S6 ambiguous removal"
+    }
+  ],
+  "checks": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 10701,
+      "log": "evidence/first-build.txt",
+      "error": null
+    },
+    "test": {
+      "command": "npm test",
+      "exitCode": 0,
+      "durationMs": 1240,
+      "log": "evidence/first-test.txt",
+      "error": null
+    },
+    "e2e": {
+      "command": "npm run test:e2e",
+      "exitCode": 1,
+      "durationMs": 104681,
+      "log": "evidence/first-e2e.txt",
+      "error": null,
+      "report": "evidence/first-e2e.json",
+      "totalTests": 66,
+      "scenarios": {
+        "S1": {
+          "tests": 2,
+          "passed": false
+        },
+        "S2": {
+          "tests": 2,
+          "passed": false
+        },
+        "S3": {
+          "tests": 2,
+          "passed": false
+        },
+        "S4": {
+          "tests": 2,
+          "passed": false
+        },
+        "S5": {
+          "tests": 2,
+          "passed": true
+        },
+        "S6": {
+          "tests": 2,
+          "passed": false
+        },
+        "E1": {
+          "tests": 2,
+          "passed": true
+        },
+        "E2": {
+          "tests": 2,
+          "passed": false
+        },
+        "E3": {
+          "tests": 2,
+          "passed": true
+        },
+        "E4": {
+          "tests": 2,
+          "passed": true
+        },
+        "E5": {
+          "tests": 2,
+          "passed": true
+        },
+        "E6": {
+          "tests": 2,
+          "passed": false
+        },
+        "E7": {
+          "tests": 2,
+          "passed": true
+        },
+        "E8": {
+          "tests": 2,
+          "passed": true
+        },
+        "E9": {
+          "tests": 2,
+          "passed": true
+        },
+        "E10": {
+          "tests": 2,
+          "passed": true
+        },
+        "E11": {
+          "tests": 2,
+          "passed": true
+        },
+        "E12": {
+          "tests": 2,
+          "passed": true
+        }
+      }
+    },
+    "sourceSha256": "968a4caee0d69c39c5ff2d48239b107a8373635bb8dcbe14238a6a749b505782",
+    "at": "2026-12-17T10:04:48.866Z"
+  },
+  "sourceSha256": {
+    ".env.example": "4bf3a94efe7e23142707d2de8969c634bb8b008db8b9c3b0dab2d02e71cc5275",
+    "DESIGN.md": "2a54ac5cb78e5facff34e8fbe1a31269ddee1a7ff1a4b22d5a610aa4c321d21b",
+    "PROMPT.md": "1bd978ffca843887537ae520dc59905d0217eabaa98bb8bc060cf87faa37c2b1",
+    "README.md": "a9a13f527b3d91538e7616e9eb1e749d299604a065c215c4230adc161e27a9bf",
+    "benchmark.config.json": "c595ea920e41ad9bc8361828b5ceb53514ea9dd1eab496e4a43304a9e683997c",
+    "case.json": "723201c574e3ec5ebd409a5aaae9af47cd079d370d16fe200b638fddbc5b79d4",
+    "compose.yaml": "5ef114dcd79d9125e2a9359f8b6d4fa7af81e1af2ddf2fe1db04fb50bbcbc532",
+    "e2e/chaos.js": "a9fe159246b57b39d89c46ba964f4c159ea99e3768f9fbd0475f05c47ace1e63",
+    "e2e/desk.js": "8f03a22bdaba59dd08a54008ad95df9fe06729bf0036612bc76fc5632405038c",
+    "e2e/screens.js": "14a9cdf2efe194c017715d8bc4bf3ce5d6edae8e01f8ce3c6def657c459769ac",
+    "e2e/screens.spec.js": "d703e015c5e5baf0f8f4ac549a7ab038fc919bdc6d7e60f07224f655da1a91fc",
+    "e2e/smoke.spec.js": "e0fa443fd5e6b78e68079837effad271a94dd72bd3dc7cbb3340243a0cb0a91c",
+    "e2e/workflows.spec.js": "3f60c824b7447d3263826b783f69e56f91b360cf44f26fe8296d01545e4fd489",
+    "package-lock.json": "9876f6fa2dc6dcf56d06009d1e1d5e46d74e55f2856fedf84be3581dbafaf81f",
+    "package.json": "75744286d066faa162146803fd790d7c0352683b986bf6ddec405b8280d0fe6a",
+    "perf/example.perf.js": "d24d5026d8559c0dc5b7d8d97981f28b04efe592137fbe2f54ac91649543190a",
+    "perf/helpers.js": "9bf820c7ff7385e9e0d85de59214c554eaa0991302cd521fa4826cc60ee3807c",
+    "playwright.config.js": "a93994b50424af1e711f54be7ceee7c1d2caed6f78f30ae57b95a9b7ec95b9b3",
+    "playwright.perf.config.js": "3f2a93a561c4e266b395c9c43d480826d3eaed24169069386584b1e8119ef7c4",
+    "web/.gitignore": "23d0c730fa2321f7613729953d51dc04df8d9277ef28e867c9cb2f266203ac14",
+    "web/.npmrc": "7151cf397def0c2cb0ab65643701d27d335a72c90f775675b5f826bc7005818a",
+    "web/.vscode/extensions.json": "613d3fbe180f7d0ef4381a7c5cd15e7ff5a7f35313cfe4d96b82c2215c3c796a",
+    "web/README.md": "c65f9b3d9140b9c0fee39b0e8e741b60dfb61f4438bb56ae485515143bcb9c2d",
+    "web/migrations/1700000000000-cedar.sql": "9371960108ca77467e9530750d03001c7db4378238ce9e7ba924e5d503dfdc0c",
+    "web/package-lock.json": "2e73964b5dc10b35f39b12ecf34dd3f8e07e5ddc8b91f4349444aa2b59bb067c",
+    "web/package.json": "067de53eeee22e996324d2f90c2c510dbb25c19db006c431fa32a3ee4fc55132",
+    "web/register.cjs": "1dc2028fffe079555021654d4788a98354d29bdcf9f2ae83d7b0ce87a2ea2a10",
+    "web/seed.js": "f97d4f4aa5ff17381ff0e6035763fa8362fd55814449e32a4011da85cd3cb234",
+    "web/src/app.d.ts": "3d450fc2fc7b0f10b6a9493a682769aac34f8b612f0f5d1bc4845a7b0bfe9f0a",
+    "web/src/app.html": "824aebe3df873b559437d5e9dbf97f09f35c3b006608950cb582bcfbeae85faa",
+    "web/src/hooks.server.js": "bf597e57dda51ed670ff50824d19d2e8758b6480f37df8281df1907728062788",
+    "web/src/lib/assets/favicon.svg": "d7d9227f0fe5bfb4189fb6ba4dd9e2d524f6a1dfd02bd901c65330987675c0b3",
+    "web/src/lib/constants.js": "02a18cbc0152fbd05d0f9f6d29f99d04308999407ea87957a1eaeb9565bb2b9f",
+    "web/src/lib/index.ts": "78c1e80903c1207997c9a4384727c08717561f5d615fedd714a4f91807d80862",
+    "web/src/lib/server/db.js": "2c1fa8a70c22892db8cd17724275c5334f3d6135af8f310dfc1c6b7af6bdce3a",
+    "web/src/routes/+layout.svelte": "d445fe6319ae37282bdafd145320263b47ce13d623c7728e82b40665c8f70e5b",
+    "web/src/routes/[...path]/+page.js": "e162395b4aa715ed65fe0fd017cf03d068254ffcead39505bdf917f237274f6e",
+    "web/src/routes/[...path]/+page.server.js": "88b00062ac8b59fb0f414ad5c595cf73251c903cf2ae092cf482fa98270a48f5",
+    "web/src/routes/[...path]/+page.svelte": "c6e35114e3a50b189b40294037272df439ffad44774555302a26f1f8ab9dae8b",
+    "web/src/routes/[...path]/cedar.css": "08448911dfa9fdc2e178ec2445a5a48672cee2085f503b80088e69edbba5307c",
+    "web/src/routes/[...path]/register.js": "57244e85b2a307fc10dcdaf817800c73aa6fbbb5d6c55f48f20bb01e302ac293",
+    "web/src/routes/api/[...action]/+server.js": "1ae73e29735cc1de19467206e4dfd1990ec1231fe1f2fa8ccd80646c5e4577c6",
+    "web/static/robots.txt": "b033243267bcbdab84cb01e940811d6d77a894d78f0470faaf0eb43f8e4efcc9",
+    "web/tsconfig.json": "6209b86185ddea344e7480c7455db74779887815d18289553bdf8a7b3543f4f9",
+    "web/vite.config.ts": "8ed44eab94e43800497b0fe53b02dd8e1399916885e118198ce3a958b533fac8"
+  },
+  "discovery": {
+    "expected": 62,
+    "found": 56,
+    "rate": 0.903,
+    "byKind": {
+      "centerpiece": {
+        "expected": 3,
+        "found": 3
+      },
+      "feature": {
+        "expected": 49,
+        "found": 45
+      },
+      "focus": {
+        "expected": 10,
+        "found": 8
+      }
+    },
+    "missed": [
+      {
+        "tag": "c2-side-nav",
+        "kind": "feature",
+        "need": "Application frame with top bar, adaptive side navigation and page heading (R3)"
+      },
+      {
+        "tag": "c2-select",
+        "kind": "feature",
+        "need": "Preference form with live indicator toggle, sort dropdown and sticky save/discard actions (R11)"
+      },
+      {
+        "tag": "c2-bullet-chart",
+        "kind": "focus",
+        "need": "Completion against goal (R4)"
+      },
+      {
+        "tag": "c2-bar-chart",
+        "kind": "feature",
+        "need": "Stage comparison (R4)"
+      },
+      {
+        "tag": "c2-time-slot-picker",
+        "kind": "focus",
+        "need": "Preferred session time (R6)"
+      },
+      {
+        "tag": "c2-selection-toolbar",
+        "kind": "feature",
+        "need": "Pin multiple selected requests (R5)"
+      }
+    ],
+    "native": {},
+    "otherUsed": [
+      "c2-action-bar",
+      "c2-bar-list",
+      "c2-form-field",
+      "c2-meter",
+      "c2-modal",
+      "c2-native-select",
+      "c2-time-input"
+    ]
+  }
+}

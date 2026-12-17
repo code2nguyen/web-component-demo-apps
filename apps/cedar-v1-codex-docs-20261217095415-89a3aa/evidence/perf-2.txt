@@ -1,0 +1,89 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-cedar-v1-codex-docs-20261217095415-89a3aa@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 24 tests using 1 worker
+
+  ✓   1 [desktop] › perf/example.perf.js:13:3 › P1 Cedar (15.0s)
+  ✓   2 [desktop] › perf/example.perf.js:13:3 › P2 Cedar (38.1s)
+  ✓   3 [desktop] › perf/example.perf.js:13:3 › P3 Cedar (28.8s)
+  ✓   4 [desktop] › perf/example.perf.js:13:3 › P4 Cedar (32.7s)
+  ✓   5 [desktop] › perf/example.perf.js:13:3 › P5 Cedar (29.8s)
+  ✓   6 [desktop] › perf/example.perf.js:13:3 › P6 Cedar (20.7s)
+  ✓   7 [desktop] › perf/example.perf.js:13:3 › P7 Cedar (22.8s)
+  ✓   8 [desktop] › perf/example.perf.js:13:3 › P8 Cedar (9.9s)
+  ✓   9 [desktop] › perf/example.perf.js:13:3 › P9 Cedar (13.0s)
+  ✓  10 [desktop] › perf/example.perf.js:13:3 › P10 Cedar (33.1s)
+  ✓  11 [desktop] › perf/example.perf.js:13:3 › P11 Cedar (27.9s)
+  ✓  12 [desktop] › perf/example.perf.js:13:3 › P12 Cedar (29.4s)
+  ✓  13 [mobile-375] › perf/example.perf.js:13:3 › P1 Cedar (12.5s)
+  ✓  14 [mobile-375] › perf/example.perf.js:13:3 › P2 Cedar (39.2s)
+  ✓  15 [mobile-375] › perf/example.perf.js:13:3 › P3 Cedar (29.5s)
+  ✓  16 [mobile-375] › perf/example.perf.js:13:3 › P4 Cedar (33.4s)
+  ✓  17 [mobile-375] › perf/example.perf.js:13:3 › P5 Cedar (32.2s)
+  ✓  18 [mobile-375] › perf/example.perf.js:13:3 › P6 Cedar (27.7s)
+  ✓  19 [mobile-375] › perf/example.perf.js:13:3 › P7 Cedar (26.9s)
+  ✓  20 [mobile-375] › perf/example.perf.js:13:3 › P8 Cedar (10.7s)
+  ✓  21 [mobile-375] › perf/example.perf.js:13:3 › P9 Cedar (12.8s)
+  ✘  22 [mobile-375] › perf/example.perf.js:13:3 › P10 Cedar (10.5s)
+  ✓  23 [mobile-375] › perf/example.perf.js:13:3 › P11 Cedar (29.2s)
+  ✓  24 [mobile-375] › perf/example.perf.js:13:3 › P12 Cedar (28.5s)
+
+
+  1) [mobile-375] › perf/example.perf.js:13:3 › P10 Cedar ──────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByText('★', { exact: true })
+    Expected: 0
+    Received: 2
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByText('★', { exact: true }) with timeout 5000ms
+      - waiting for getByText('★', { exact: true })
+        13 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      135 |           if (i) {
+      136 |             await p.locator('c2-toast').getByText('Undo').click()
+    > 137 |             await expect(p.getByText('★', { exact: true })).toHaveCount(0)
+          |                                                             ^
+      138 |             await p.locator('c2-toast').waitFor()
+      139 |             await p.waitForTimeout(100)
+      140 |           }
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:137:61
+        at sampleRuns (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:228:16)
+        at measureInteraction (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:263:16)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:121:7
+
+    Error Context: test-results/perf/example.perf.js-P10-Cedar-mobile-375/error-context.md
+
+  Slow test file: [desktop] › perf/example.perf.js (5.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [mobile-375] › perf/example.perf.js:13:3 › P10 Cedar ───────────────────────────────────────────
+  23 passed (10.1m)
+[WebServer]  Container cedar89a3aa-mail-1  Running
+[WebServer]  Container cedar89a3aa-db-1  Running
+[WebServer]  Container cedar89a3aa-db-1  Waiting
+[WebServer]  Container cedar89a3aa-mail-1  Waiting
+[WebServer]  Container cedar89a3aa-mail-1  Healthy
+[WebServer]  Container cedar89a3aa-db-1  Healthy
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:105889) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:105977) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:106015) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:115167) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:122319) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

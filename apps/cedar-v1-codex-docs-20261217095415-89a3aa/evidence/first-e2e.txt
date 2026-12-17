@@ -1,0 +1,369 @@
+$ npm run test:e2e
+exit: 1
+
+
+> c2n-trial-cedar-v1-codex-docs-20261217095415-89a3aa@0.1.0 test:e2e
+> playwright test
+
+
+Running 66 tests using 4 workers
+
+  ✓   2 [desktop] › e2e/screens.spec.js:5:40 › screen home (4.6s)
+  ✓   1 [desktop] › e2e/screens.spec.js:5:40 › screen requests (5.1s)
+  ✓   3 [desktop] › e2e/screens.spec.js:5:40 › screen board (4.5s)
+  ✓   4 [desktop] › e2e/screens.spec.js:5:40 › screen new (4.3s)
+  ✓   5 [desktop] › e2e/screens.spec.js:5:40 › screen notes (4.5s)
+  ✓   7 [desktop] › e2e/screens.spec.js:5:40 › screen activity (4.3s)
+  ✓   6 [desktop] › e2e/screens.spec.js:5:40 › screen schedule (5.1s)
+  ✓   8 [desktop] › e2e/screens.spec.js:5:40 › screen inbox (4.9s)
+  ✓  12 [desktop] › e2e/screens.spec.js:5:40 › screen login (2.4s)
+  ✓   9 [desktop] › e2e/screens.spec.js:5:40 › screen settings (4.2s)
+  ✓  10 [desktop] › e2e/screens.spec.js:5:40 › screen admin (4.9s)
+  ✓  11 [desktop] › e2e/screens.spec.js:5:40 › screen help (5.1s)
+  ✓  14 [desktop] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (2.1s)
+  ✓  15 [desktop] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (2.4s)
+  ✓  13 [desktop] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (5.9s)
+  ✓  18 [desktop] › e2e/workflows.spec.js:55:1 › S3 first request (6.2s)
+  ✓  20 [desktop] › e2e/workflows.spec.js:77:1 › S5 preferences and goal (2.7s)
+  ✘  16 [desktop] › e2e/workflows.spec.js:23:1 › S1 account lifecycle (11.1s)
+  ✘  17 [desktop] › e2e/workflows.spec.js:42:1 › S2 queue and command navigation (12.8s)
+  ✘  21 [desktop] › e2e/workflows.spec.js:85:1 › S6 local worksheet (2.9s)
+  ✓  22 [desktop] › e2e/workflows.spec.js:91:33 › E1 queue resilience (4.9s)
+  ✘  19 [desktop] › e2e/workflows.spec.js:61:1 › S4 lesson handoff (14.9s)
+  ✓  23 [desktop] › e2e/workflows.spec.js:91:33 › E2 queue resilience (4.8s)
+  ✓  24 [desktop] › e2e/workflows.spec.js:91:33 › E3 queue resilience (4.8s)
+  ✓  25 [desktop] › e2e/workflows.spec.js:91:33 › E4 queue resilience (4.7s)
+  ✓  28 [desktop] › e2e/workflows.spec.js:91:33 › E10 queue resilience (5.0s)
+  ✓  26 [desktop] › e2e/workflows.spec.js:91:33 › E8 queue resilience (6.7s)
+  ✓  29 [desktop] › e2e/workflows.spec.js:108:27 › E5 submit safely (4.0s)
+  ✓  30 [desktop] › e2e/workflows.spec.js:108:27 › E7 submit safely (3.8s)
+  ✓  32 [desktop] › e2e/workflows.spec.js:108:27 › E12 submit safely (4.4s)
+  ✓  31 [desktop] › e2e/workflows.spec.js:108:27 › E9 submit safely (4.7s)
+  ✘  27 [desktop] › e2e/workflows.spec.js:91:33 › E6 queue resilience (12.8s)
+  ✓  34 [mobile-375] › e2e/screens.spec.js:5:40 › screen home (3.7s)
+  ✓  35 [mobile-375] › e2e/screens.spec.js:5:40 › screen requests (4.4s)
+  ✓  33 [desktop] › e2e/workflows.spec.js:121:1 › E11 simultaneous notes (8.0s)
+  ✓  36 [mobile-375] › e2e/screens.spec.js:5:40 › screen new (3.7s)
+  ✓  37 [mobile-375] › e2e/screens.spec.js:5:40 › screen board (4.1s)
+  ✓  38 [mobile-375] › e2e/screens.spec.js:5:40 › screen notes (3.4s)
+  ✓  39 [mobile-375] › e2e/screens.spec.js:5:40 › screen schedule (4.5s)
+  ✓  42 [mobile-375] › e2e/screens.spec.js:5:40 › screen settings (3.6s)
+  ✓  40 [mobile-375] › e2e/screens.spec.js:5:40 › screen activity (4.5s)
+  ✓  41 [mobile-375] › e2e/screens.spec.js:5:40 › screen inbox (4.1s)
+  ✓  45 [mobile-375] › e2e/screens.spec.js:5:40 › screen login (2.7s)
+  ✓  44 [mobile-375] › e2e/screens.spec.js:5:40 › screen help (4.2s)
+  ✓  47 [mobile-375] › e2e/smoke.spec.js:18:1 › a c2n control is reachable by keyboard (1.2s)
+  ✓  43 [mobile-375] › e2e/screens.spec.js:5:40 › screen admin (4.5s)
+  ✓  46 [mobile-375] › e2e/smoke.spec.js:10:1 › page renders c2n components without serious accessibility violations (4.4s)
+  ✓  50 [mobile-375] › e2e/smoke.spec.js:34:1 › no text overflows or is clipped without a way to read it (2.5s)
+  ✘  51 [mobile-375] › e2e/workflows.spec.js:55:1 › S3 first request (8.4s)
+  ✘  48 [mobile-375] › e2e/workflows.spec.js:23:1 › S1 account lifecycle (12.1s)
+  ✓  53 [mobile-375] › e2e/workflows.spec.js:77:1 › S5 preferences and goal (2.4s)
+  ✘  49 [mobile-375] › e2e/workflows.spec.js:42:1 › S2 queue and command navigation (13.6s)
+  ✘  52 [mobile-375] › e2e/workflows.spec.js:61:1 › S4 lesson handoff (10.8s)
+  ✓  54 [mobile-375] › e2e/workflows.spec.js:91:33 › E1 queue resilience (4.6s)
+  ✘  55 [mobile-375] › e2e/workflows.spec.js:85:1 › S6 local worksheet (5.4s)
+  ✓  58 [mobile-375] › e2e/workflows.spec.js:91:33 › E4 queue resilience (4.7s)
+  ✓  57 [mobile-375] › e2e/workflows.spec.js:91:33 › E3 queue resilience (5.3s)
+  ✓  61 [mobile-375] › e2e/workflows.spec.js:91:33 › E10 queue resilience (3.4s)
+  ✓  60 [mobile-375] › e2e/workflows.spec.js:91:33 › E8 queue resilience (4.4s)
+  ✘  56 [mobile-375] › e2e/workflows.spec.js:91:33 › E2 queue resilience (10.7s)
+  ✓  59 [mobile-375] › e2e/workflows.spec.js:91:33 › E6 queue resilience (6.2s)
+  ✓  62 [mobile-375] › e2e/workflows.spec.js:108:27 › E5 submit safely (2.7s)
+  ✓  63 [mobile-375] › e2e/workflows.spec.js:108:27 › E7 submit safely (4.3s)
+  ✓  64 [mobile-375] › e2e/workflows.spec.js:108:27 › E12 submit safely (6.0s)
+  ✓  66 [mobile-375] › e2e/workflows.spec.js:108:27 › E9 submit safely (4.7s)
+  ✓  65 [mobile-375] › e2e/workflows.spec.js:121:1 › E11 simultaneous notes (8.3s)
+
+
+  1) [desktop] › e2e/workflows.spec.js:23:1 › S1 account lifecycle ─────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('c2-banner')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('c2-banner') with timeout 5000ms
+      - waiting for locator('c2-banner')
+
+
+      34 |  const url=msg.text.match(/http\S+/)[0]
+      35 |  await p.goto(url);await input(p,'password-field').fill('NewPractice123!');await button(p,'Reset password').click();await p.waitForURL('**/login')
+    > 36 |  await p.goto(url);await expect(p.locator('c2-banner')).toBeVisible()
+         |                                                         ^
+      37 |  await login(p,who,'/home','NewPractice123!')
+      38 |  expect((await p.goto('/admin')).status()).toBe(403)
+      39 |  expect((await p.request.get('/api/admin')).status()).toBe(403)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:36:57
+
+    Error Context: test-results/workflows-S1-account-lifecycle-desktop/error-context.md
+
+  2) [desktop] › e2e/workflows.spec.js:42:1 › S2 queue and command navigation ──────────────────────
+
+    TimeoutError: locator.click: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('c2-copy-button')
+
+
+      47 |  await select(p).first().click();await select(p).nth(1).click();await button(p,'Pin selected').click()
+      48 |  await p.getByText('Undo',{exact:true}).first().click();await p.reload();await ready(p)
+    > 49 |  await p.getByRole('gridcell').nth(1).press('Enter');await p.locator('c2-copy-button').click();await p.keyboard.press('Escape')
+         |                                                                                        ^
+      50 |  await p.locator('#commands').hover();await p.locator('#commands').focus()
+      51 |  await failResponses(p,pattern);await button(p,'Refresh').click();await button(p,'Retry').click();await ready(p)
+      52 |  expect((await p.goto('/unknown')).status()).toBe(404)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:49:88
+
+    Error Context: test-results/workflows-S2-queue-and-command-navigation-desktop/error-context.md
+
+  3) [desktop] › e2e/workflows.spec.js:61:1 › S4 lesson handoff ────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('a[href="/requests?id=1"]').first()
+
+
+      72 |  await tutor.goto('/notes?id='+id);await tutor.locator('[contenteditable=true]').first().click();await tutor.keyboard.press('Control+b');await tutor.keyboard.type('Practice');await button(tutor,'Save notes').click()
+      73 |  await tutor.goto('/board');await card.press('Space');await tutor.keyboard.press('ArrowRight');await tutor.keyboard.press('Space')
+    > 74 |  await p.goto('/inbox');await p.locator('a[href="/requests?id='+id+'"]').first().click();await p.goto('/notes?id='+id);await expect(p.getByText('Practice')).toBeVisible()
+         |                                                                                  ^
+      75 |  await tutor.goto('/activity?id='+id);await expect(tutor.locator('c2-timeline')).toContainText('Noor Ali');await tutor.close()
+      76 | })
+      77 | test('S5 preferences and goal',async({page:p})=>{
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:74:82
+
+    Error Context: test-results/workflows-S4-lesson-handoff-desktop/error-context.md
+
+  4) [desktop] › e2e/workflows.spec.js:85:1 › S6 local worksheet ───────────────────────────────────
+
+    Error: locator.click: Error: strict mode violation: locator('c2-attachment').getByRole('button', { name: /remove/i }) resolved to 2 elements:
+        1) <button type="button" part="remove-button" aria-label="Remove study.txt">…</button> aka locator('article').filter({ hasText: 'study.txt 9' }).getByLabel('Remove study.txt')
+        2) <button type="button" part="remove-button" aria-label="Remove study.txt">…</button> aka getByRole('list', { name: 'Selected files' }).getByRole('button', { name: 'Remove study.txt' })
+
+    Call log:
+      - waiting for locator('c2-attachment').getByRole('button', { name: /remove/i })
+
+
+      86 |  await login(p,'iris','/help');await expect(p.locator('c2-math')).toBeVisible()
+      87 |  await p.locator('c2-upload input[type=file]').setInputFiles({name:'study.txt',mimeType:'text/plain',buffer:Buffer.from('Fractions')})
+    > 88 |  await expect(p.locator('pre')).toHaveText('Fractions');await p.locator('c2-attachment').getByRole('button',{name:/remove/i}).click()
+         |                                                                                                                               ^
+      89 |  await expect(p.locator('pre')).toHaveCount(0);await p.goto('/settings');await p.goBack();await p.goForward();await expect(p).toHaveURL(/settings/)
+      90 | })
+      91 | for(const n of [1,2,3,4,6,8,10])test('E'+n+' queue resilience',async({page:p})=>{
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:88:127
+
+    Error Context: test-results/workflows-S6-local-worksheet-desktop/error-context.md
+
+  5) [desktop] › e2e/workflows.spec.js:91:33 › E6 queue resilience ─────────────────────────────────
+
+    Error: expect(locator).toBeChecked() failed
+
+    Locator:  getByRole('checkbox', { name: 'Select row', exact: true }).first()
+    Expected: checked
+    Received: unchecked
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeChecked" getByRole('checkbox', { name: 'Select row', exact: true }).first() with timeout 5000ms
+      - waiting for getByRole('checkbox', { name: 'Select row', exact: true }).first()
+        13 × locator resolved to <input name="" value="on" type="checkbox" aria-label="Select row" class="c2-checkbox-input"/>
+           - unexpected value "unchecked"
+
+
+       99 |  const errors=watchErrors(p),gate=await holdResponses(p,pattern);await button(p,'Refresh').click();await p.goto('/home');gate.release();await p.goBack();await ready(p);errors.expectNone()
+      100 |  }else if(n===4||n===6){
+    > 101 |  await select(p).first().click();await delayResponses(p,pattern,n===6?2200:400);await button(p,'Refresh').click();await expect(p.locator('c2-skeleton')).toBeVisible();await ready(p);await expect(select(p).first()).toBeChecked()
+          |                                                                                                                                                                                                                       ^
+      102 |  }else if(n===8){
+      103 |  await field.fill('cafe');await p.waitForURL(/q=cafe/);await ready(p);await p.getByRole('gridcell').nth(1).click();await p.locator('#subject').waitFor();await p.goBack();await p.goForward();await p.reload();await expect(p.locator('#subject')).toHaveText(/Caf/)
+      104 |  }else{
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:101:215
+
+    Error Context: test-results/workflows-E6-queue-resilience-desktop/error-context.md
+
+  6) [mobile-375] › e2e/workflows.spec.js:23:1 › S1 account lifecycle ──────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('c2-banner')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('c2-banner') with timeout 5000ms
+      - waiting for locator('c2-banner')
+
+
+      34 |  const url=msg.text.match(/http\S+/)[0]
+      35 |  await p.goto(url);await input(p,'password-field').fill('NewPractice123!');await button(p,'Reset password').click();await p.waitForURL('**/login')
+    > 36 |  await p.goto(url);await expect(p.locator('c2-banner')).toBeVisible()
+         |                                                         ^
+      37 |  await login(p,who,'/home','NewPractice123!')
+      38 |  expect((await p.goto('/admin')).status()).toBe(403)
+      39 |  expect((await p.request.get('/api/admin')).status()).toBe(403)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:36:57
+
+    Error Context: test-results/workflows-S1-account-lifecycle-mobile-375/error-context.md
+
+  7) [mobile-375] › e2e/workflows.spec.js:42:1 › S2 queue and command navigation ───────────────────
+
+    TimeoutError: locator.click: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('c2-copy-button')
+
+
+      47 |  await select(p).first().click();await select(p).nth(1).click();await button(p,'Pin selected').click()
+      48 |  await p.getByText('Undo',{exact:true}).first().click();await p.reload();await ready(p)
+    > 49 |  await p.getByRole('gridcell').nth(1).press('Enter');await p.locator('c2-copy-button').click();await p.keyboard.press('Escape')
+         |                                                                                        ^
+      50 |  await p.locator('#commands').hover();await p.locator('#commands').focus()
+      51 |  await failResponses(p,pattern);await button(p,'Refresh').click();await button(p,'Retry').click();await ready(p)
+      52 |  expect((await p.goto('/unknown')).status()).toBe(404)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:49:88
+
+    Error Context: test-results/workflows-S2-queue-and-command-navigation-mobile-375/error-context.md
+
+  8) [mobile-375] › e2e/workflows.spec.js:55:1 › S3 first request ──────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('c2-status-panel')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('c2-status-panel') with timeout 5000ms
+      - waiting for locator('c2-status-panel')
+
+
+      54 | })
+      55 | test('S3 first request',async({page:p})=>{
+    > 56 |  await login(p,'luca');await expect(p.locator('c2-status-panel')).toBeVisible()
+         |                                                                   ^
+      57 |  for(const path of ['requests','inbox']){await p.goto('/'+path);await expect(p.locator('c2-status-panel')).toBeVisible()}
+      58 |  const title='First lesson '+unique()
+      59 |  await request(p,title,'luca',true);await button(p,'Submit request').click();await expect(p.locator('#subject')).toHaveText(title);await p.reload();await expect(p.locator('#subject')).toHaveText(title)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:56:67
+
+    Error Context: test-results/workflows-S3-first-request-mobile-375/error-context.md
+
+  9) [mobile-375] › e2e/workflows.spec.js:61:1 › S4 lesson handoff ─────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('c2-toast')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('c2-toast') with timeout 5000ms
+      - waiting for locator('c2-toast')
+
+
+      66 |  await tutor.locator('a[href="/requests?id='+id+'"]').first().click()
+      67 |  await tutor.getByText('Schedule',{exact:true}).last().click()
+    > 68 |  await button(tutor,'Save booking').click();await expect(tutor.locator('c2-toast')).toBeVisible()
+         |                                                                                     ^
+      69 |  await tutor.goto('/board')
+      70 |  const card=tutor.getByText(await p.locator('#subject').innerText(),{exact:true}).first()
+      71 |  for(let n=0;n<2;n++){await card.press('Space');await tutor.keyboard.press('ArrowRight');await tutor.keyboard.press('Space');await tutor.waitForTimeout(300)}
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:68:85
+
+    Error Context: test-results/workflows-S4-lesson-handoff-mobile-375/error-context.md
+
+  10) [mobile-375] › e2e/workflows.spec.js:85:1 › S6 local worksheet ───────────────────────────────
+
+    Error: locator.click: Error: strict mode violation: locator('c2-attachment').getByRole('button', { name: /remove/i }) resolved to 2 elements:
+        1) <button type="button" part="remove-button" aria-label="Remove study.txt">…</button> aka locator('article').filter({ hasText: 'study.txt 9' }).getByLabel('Remove study.txt')
+        2) <button type="button" part="remove-button" aria-label="Remove study.txt">…</button> aka getByRole('list', { name: 'Selected files' }).getByRole('button', { name: 'Remove study.txt' })
+
+    Call log:
+      - waiting for locator('c2-attachment').getByRole('button', { name: /remove/i })
+
+
+      86 |  await login(p,'iris','/help');await expect(p.locator('c2-math')).toBeVisible()
+      87 |  await p.locator('c2-upload input[type=file]').setInputFiles({name:'study.txt',mimeType:'text/plain',buffer:Buffer.from('Fractions')})
+    > 88 |  await expect(p.locator('pre')).toHaveText('Fractions');await p.locator('c2-attachment').getByRole('button',{name:/remove/i}).click()
+         |                                                                                                                               ^
+      89 |  await expect(p.locator('pre')).toHaveCount(0);await p.goto('/settings');await p.goBack();await p.goForward();await expect(p).toHaveURL(/settings/)
+      90 | })
+      91 | for(const n of [1,2,3,4,6,8,10])test('E'+n+' queue resilience',async({page:p})=>{
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:88:127
+
+    Error Context: test-results/workflows-S6-local-worksheet-mobile-375/error-context.md
+
+  11) [mobile-375] › e2e/workflows.spec.js:91:33 › E2 queue resilience ─────────────────────────────
+
+    TimeoutError: page.waitForURL: Timeout 6000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+      navigated to "http://127.0.0.1:4173/requests?q=proof&order=recent&page=1"
+    ============================================================
+
+      94 |  if(n===1||n===2){
+      95 |  await outOfOrder(p,pattern);await field.fill('proof');await p.waitForTimeout(200);await field.fill('cafe')
+    > 96 |  await p.waitForURL(/q=cafe/);if(n===2){await button(p,'Title').click();await p.waitForURL(/asc/)}
+         |          ^
+      97 |  await expect(p.getByRole('gridcell',{name:/Caf/}).first()).toBeVisible();await expect(p.getByRole('gridcell',{name:/Proof/})).toHaveCount(0)
+      98 |  }else if(n===3){
+      99 |  const errors=watchErrors(p),gate=await holdResponses(p,pattern);await button(p,'Refresh').click();await p.goto('/home');gate.release();await p.goBack();await ready(p);errors.expectNone()
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/e2e/workflows.spec.js:96:10
+
+    Error Context: test-results/workflows-E2-queue-resilience-mobile-375/error-context.md
+
+  11 failed
+    [desktop] › e2e/workflows.spec.js:23:1 › S1 account lifecycle ──────────────────────────────────
+    [desktop] › e2e/workflows.spec.js:42:1 › S2 queue and command navigation ───────────────────────
+    [desktop] › e2e/workflows.spec.js:61:1 › S4 lesson handoff ─────────────────────────────────────
+    [desktop] › e2e/workflows.spec.js:85:1 › S6 local worksheet ────────────────────────────────────
+    [desktop] › e2e/workflows.spec.js:91:33 › E6 queue resilience ──────────────────────────────────
+    [mobile-375] › e2e/workflows.spec.js:23:1 › S1 account lifecycle ───────────────────────────────
+    [mobile-375] › e2e/workflows.spec.js:42:1 › S2 queue and command navigation ────────────────────
+    [mobile-375] › e2e/workflows.spec.js:55:1 › S3 first request ───────────────────────────────────
+    [mobile-375] › e2e/workflows.spec.js:61:1 › S4 lesson handoff ──────────────────────────────────
+    [mobile-375] › e2e/workflows.spec.js:85:1 › S6 local worksheet ─────────────────────────────────
+    [mobile-375] › e2e/workflows.spec.js:91:33 › E2 queue resilience ───────────────────────────────
+  55 passed (1.7m)
+(node:15233) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15231) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15234) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17642) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17910) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18397) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19647) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20083) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21537) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21775) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21959) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21998) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22574) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23131) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

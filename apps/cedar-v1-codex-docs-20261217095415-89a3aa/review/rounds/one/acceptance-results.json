@@ -1,0 +1,2582 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/node_modules/.bin/playwright",
+      "test",
+      "--grep-invert",
+      "direct access|anonymous visitor"
+    ],
+    "configFile": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/playwright.config.js",
+    "rootDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "mobile-375",
+        "name": "mobile-375",
+        "testDir": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../review/acceptance-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 3,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "E1.spec.js",
+      "file": "E1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E1 Sign in and open requests to search cafe",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8200,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /sign in/i }).first()\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:4173/home\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:4173/home\"\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /sign in/i }).first()\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:4173/home\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:4173/home\"\u001b[22m\n\n    at login (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js:13:86)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:44:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js",
+                      "column": 86,
+                      "line": 13
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mdesk.js:13\n\n  11 |  await p.keyboard.press('Enter')\n  12 |  await pause(p)\n> 13 |  if(p.url().endsWith('/login'))await p.getByRole('button',{name:/sign in/i}).first().click()\n     |                                                                                      ^\n  14 |  await p.waitForURL(/home|requests/);await pause(p)\n  15 | }\n  16 | export async function visit(p,path){await p.goto('/'+path);await pause(p)}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js",
+                        "column": 86,
+                        "line": 13
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /sign in/i }).first()\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:4173/home\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:4173/home\"\u001b[22m\n\n\n   at desk.js:13\n\n  11 |  await p.keyboard.press('Enter')\n  12 |  await pause(p)\n> 13 |  if(p.url().endsWith('/login'))await p.getByRole('button',{name:/sign in/i}).first().click()\n     |                                                                                      ^\n  14 |  await p.waitForURL(/home|requests/);await pause(p)\n  15 | }\n  16 | export async function visit(p,path){await p.goto('/'+path);await pause(p)}\n    at login (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js:13:86)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:44:2"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:09.867Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E1-E1-Sign-in-and-open-requests-to-search-cafe-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E1-E1-Sign-in-and-open-requests-to-search-cafe-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js",
+                    "column": 86,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-5f5e93895ec1ed1e0f15",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E1 Sign in and open requests to search cafe",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5792,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:06.847Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E1-E1-Sign-in-and-open-requests-to-search-cafe-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E1-E1-Sign-in-and-open-requests-to-search-cafe-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2eb33d7cb2c94c7c3602-1fc1d6ec7a8317357735",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E10.spec.js",
+      "file": "E10.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E10 Sign in and open a long request drawer",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 8263,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /sign in/i }).first()\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:4173/home\"\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /sign in/i }).first()\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:4173/home\"\u001b[22m\n\n    at login (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js:13:86)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:44:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js",
+                      "column": 86,
+                      "line": 13
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mdesk.js:13\n\n  11 |  await p.keyboard.press('Enter')\n  12 |  await pause(p)\n> 13 |  if(p.url().endsWith('/login'))await p.getByRole('button',{name:/sign in/i}).first().click()\n     |                                                                                      ^\n  14 |  await p.waitForURL(/home|requests/);await pause(p)\n  15 | }\n  16 | export async function visit(p,path){await p.goto('/'+path);await pause(p)}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js",
+                        "column": 86,
+                        "line": 13
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /sign in/i }).first()\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:4173/home\"\u001b[22m\n\n\n   at desk.js:13\n\n  11 |  await p.keyboard.press('Enter')\n  12 |  await pause(p)\n> 13 |  if(p.url().endsWith('/login'))await p.getByRole('button',{name:/sign in/i}).first().click()\n     |                                                                                      ^\n  14 |  await p.waitForURL(/home|requests/);await pause(p)\n  15 | }\n  16 | export async function visit(p,path){await p.goto('/'+path);await pause(p)}\n    at login (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js:13:86)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:44:2"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:09.789Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E10-E10-Sign-in-and-open-a-long-request-drawer-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E10-E10-Sign-in-and-open-a-long-request-drawer-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js",
+                    "column": 86,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "26ee8cf01647d32c66a9-bc7b90c0133edff02461",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E10 Sign in and open a long request drawer",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 3782,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:11.477Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E10-E10-Sign-in-and-open-a-long-request-drawer-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E10-E10-Sign-in-and-open-a-long-request-drawer-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "26ee8cf01647d32c66a9-f42cd9b24f6e7e521271",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E11.spec.js",
+      "file": "E11.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E11 Sign in and open the same lesson notes in two sessions",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 8283,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /sign in/i }).first()\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:4173/home\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:4173/home\"\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /sign in/i }).first()\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:4173/home\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:4173/home\"\u001b[22m\n\n    at login (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js:13:86)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:44:2",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js",
+                      "column": 86,
+                      "line": 13
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mdesk.js:13\n\n  11 |  await p.keyboard.press('Enter')\n  12 |  await pause(p)\n> 13 |  if(p.url().endsWith('/login'))await p.getByRole('button',{name:/sign in/i}).first().click()\n     |                                                                                      ^\n  14 |  await p.waitForURL(/home|requests/);await pause(p)\n  15 | }\n  16 | export async function visit(p,path){await p.goto('/'+path);await pause(p)}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js",
+                        "column": 86,
+                        "line": 13
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /sign in/i }).first()\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:4173/home\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:4173/home\"\u001b[22m\n\n\n   at desk.js:13\n\n  11 |  await p.keyboard.press('Enter')\n  12 |  await pause(p)\n> 13 |  if(p.url().endsWith('/login'))await p.getByRole('button',{name:/sign in/i}).first().click()\n     |                                                                                      ^\n  14 |  await p.waitForURL(/home|requests/);await pause(p)\n  15 | }\n  16 | export async function visit(p,path){await p.goto('/'+path);await pause(p)}\n    at login (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js:13:86)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:44:2"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:09.932Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E11-E11-Sign-in-and-open-t-b7383-esson-notes-in-two-sessions-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E11-E11-Sign-in-and-open-t-b7383-esson-notes-in-two-sessions-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/desk.js",
+                    "column": 86,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0b4380b6061a90bfdef8-baf3cc2f1fb1fba72bc9",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E11 Sign in and open the same lesson notes in two sessions",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8442,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:66:70",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                      "column": 70,
+                      "line": 66
+                    },
+                    "snippet": "  64 |  try{\n  65 |  await login(q);await visit(q,'inbox');await q.getByRole('listitem').filter({hasText:title}).first().getByRole('button').first().click();await q.getByText(title,{exact:false}).first().click()\n> 66 |  const record=new URL(q.url()).searchParams.get('id');expect(record).toBeTruthy()\n     |                                                                      ^\n  67 |  const notes='notes?id='+record\n  68 |  if(id==='S4'){\n  69 |  await visit(q,'schedule?id='+record);await snap(q,i,id,'scheduler');await q.getByRole('button',{name:/book/i}).first().click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 70,
+                        "line": 66
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n\n  64 |  try{\n  65 |  await login(q);await visit(q,'inbox');await q.getByRole('listitem').filter({hasText:title}).first().getByRole('button').first().click();await q.getByText(title,{exact:false}).first().click()\n> 66 |  const record=new URL(q.url()).searchParams.get('id');expect(record).toBeTruthy()\n     |                                                                      ^\n  67 |  const notes='notes?id='+record\n  68 |  if(id==='S4'){\n  69 |  await visit(q,'schedule?id='+record);await snap(q,i,id,'scheduler');await q.getByRole('button',{name:/book/i}).first().click()\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:66:70"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:13.887Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E11-E11-Sign-in-and-open-t-b7383-esson-notes-in-two-sessions-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E11-E11-Sign-in-and-open-t-b7383-esson-notes-in-two-sessions-mobile-375/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E11-E11-Sign-in-and-open-t-b7383-esson-notes-in-two-sessions-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                    "column": 70,
+                    "line": 66
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0b4380b6061a90bfdef8-ffaba9b133408b243f0a",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E12.spec.js",
+      "file": "E12.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E12 Sign in and open new request",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 7628,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:20.012Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E12-E12-Sign-in-and-open-new-request-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E12-E12-Sign-in-and-open-new-request-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01e524ebf50766c0a98e-7b7b8d22174eeab7c3c0",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E12 Sign in and open new request",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 4981,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 401 (Unauthorized)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:16.398Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E12-E12-Sign-in-and-open-new-request-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E12-E12-Sign-in-and-open-new-request-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01e524ebf50766c0a98e-69ffa185dd13a393f196",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E2.spec.js",
+      "file": "E2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E2 Sign in and open requests",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8468,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:19.987Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E2-E2-Sign-in-and-open-requests-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E2-E2-Sign-in-and-open-requests-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-ea171f213ab81c02f78b",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E2 Sign in and open requests",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 21,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 11228,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('gridcell').nth(1)\nTimeout: 5000ms\nExpected pattern: \u001b[32m/caf[eé]/i\u001b[39m\nReceived string:  \u001b[31m\"··········\u001b[39m\n\u001b[31m        Proof by induction for sums\u001b[39m\n\u001b[31m      \"\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('gridcell').nth(1) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('gridcell').nth(1)\u001b[22m\n\u001b[2m    14 × locator resolved to <div tabindex=\"-1\" role=\"gridcell\" aria-colindex=\"2\" part=\"cell cell-title\" class=\" cell cell--align-start \">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m         \u001b[22m\n\u001b[2m        Proof by induction for sums\u001b[22m\n\u001b[2m      \"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('gridcell').nth(1)\nTimeout: 5000ms\nExpected pattern: \u001b[32m/caf[eé]/i\u001b[39m\nReceived string:  \u001b[31m\"··········\u001b[39m\n\u001b[31m        Proof by induction for sums\u001b[39m\n\u001b[31m      \"\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('gridcell').nth(1) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('gridcell').nth(1)\u001b[22m\n\u001b[2m    14 × locator resolved to <div tabindex=\"-1\" role=\"gridcell\" aria-colindex=\"2\" part=\"cell cell-title\" class=\" cell cell--align-start \">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m         \u001b[22m\n\u001b[2m        Proof by induction for sums\u001b[22m\n\u001b[2m      \"\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:102:91",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                      "column": 91,
+                      "line": 102
+                    },
+                    "snippet": "  100 |  const stats=await outOfOrder(p,queue);await search.fill('sum');await pause(p);await search.fill('cafe')\n  101 |  if(id==='E2'){await btn(/Title/).click();await pause(p);await btn(/next/i).click()}\n> 102 |  await p.waitForTimeout(1900);expect(stats.requests).toBeGreaterThan(1);await expect(row).toContainText(/caf[eé]/i);await expect(p).toHaveURL(/cafe/);break}\n      |                                                                                           ^\n  103 |  case 'E3':{const gate=await holdResponses(p,queue);await btn('Refresh').click();await pause(p);await visit(p,'home');gate.release();expect(gate.held).toBeGreaterThan(0);await expect(btn('Goal help')).toBeVisible();await p.goBack();await expect(row).toBeVisible();break}\n  104 |  case 'E4':await pick.check();await btn('Refresh').click();await search.focus();await pause(p);await expect(search).toBeFocused();await expect(pick).toBeChecked();break\n  105 |  case 'E5':{await start();const count=countRequests(p,'**/api/**','POST');await submit.press('Enter');await p.keyboard.press('Enter');await result();expect(count.count).toBe(1);break}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 91,
+                        "line": 102
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('gridcell').nth(1)\nTimeout: 5000ms\nExpected pattern: \u001b[32m/caf[eé]/i\u001b[39m\nReceived string:  \u001b[31m\"··········\u001b[39m\n\u001b[31m        Proof by induction for sums\u001b[39m\n\u001b[31m      \"\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('gridcell').nth(1) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('gridcell').nth(1)\u001b[22m\n\u001b[2m    14 × locator resolved to <div tabindex=\"-1\" role=\"gridcell\" aria-colindex=\"2\" part=\"cell cell-title\" class=\" cell cell--align-start \">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m         \u001b[22m\n\u001b[2m        Proof by induction for sums\u001b[22m\n\u001b[2m      \"\u001b[22m\n\n\n  100 |  const stats=await outOfOrder(p,queue);await search.fill('sum');await pause(p);await search.fill('cafe')\n  101 |  if(id==='E2'){await btn(/Title/).click();await pause(p);await btn(/next/i).click()}\n> 102 |  await p.waitForTimeout(1900);expect(stats.requests).toBeGreaterThan(1);await expect(row).toContainText(/caf[eé]/i);await expect(p).toHaveURL(/cafe/);break}\n      |                                                                                           ^\n  103 |  case 'E3':{const gate=await holdResponses(p,queue);await btn('Refresh').click();await pause(p);await visit(p,'home');gate.release();expect(gate.held).toBeGreaterThan(0);await expect(btn('Goal help')).toBeVisible();await p.goBack();await expect(row).toBeVisible();break}\n  104 |  case 'E4':await pick.check();await btn('Refresh').click();await search.focus();await pause(p);await expect(search).toBeFocused();await expect(pick).toBeChecked();break\n  105 |  case 'E5':{await start();const count=countRequests(p,'**/api/**','POST');await submit.press('Enter');await p.keyboard.press('Enter');await result();expect(count.count).toBe(1);break}\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:102:91"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:22.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E2-E2-Sign-in-and-open-requests-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E2-E2-Sign-in-and-open-requests-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                    "column": 91,
+                    "line": 102
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ff66817efd1b03e8cdfd-0c2653d9bcc24dadb489",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E3.spec.js",
+      "file": "E3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E3 Sign in and open requests then home",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 6554,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:20.178Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E3-E3-Sign-in-and-open-requests-then-home-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E3-E3-Sign-in-and-open-requests-then-home-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-aacda2dafce060933ea4",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E3 Sign in and open requests then home",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 22,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4774,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:24.198Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E3-E3-Sign-in-and-open-requests-then-home-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E3-E3-Sign-in-and-open-requests-then-home-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "62c75844c0cf0fef2e9e-71d0387faf874f708b3d",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E4.spec.js",
+      "file": "E4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E4 Sign in and open requests with selection",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 5709,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:28.321Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E4-E4-Sign-in-and-open-requests-with-selection-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E4-E4-Sign-in-and-open-requests-with-selection-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-d9bc7c6d1e4b9cfd180f",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E4 Sign in and open requests with selection",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 23,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3472,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:30.274Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E4-E4-Sign-in-and-open-requests-with-selection-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E4-E4-Sign-in-and-open-requests-with-selection-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "db10121104e1b2d0043c-d18796e0e01fa1395517",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E5.spec.js",
+      "file": "E5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E5 Sign in and open new request review",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 7192,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:30.478Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E5-E5-Sign-in-and-open-new-request-review-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E5-E5-Sign-in-and-open-new-request-review-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-8d7233111aab70b4e843",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E5 Sign in and open new request review",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 24,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6582,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:35.017Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E5-E5-Sign-in-and-open-new-request-review-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E5-E5-Sign-in-and-open-new-request-review-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f8c4912c64f036a8f15b-7db38b4cac795c3ee559",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E6.spec.js",
+      "file": "E6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E6 Sign in and open requests",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7826,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:31.336Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E6-E6-Sign-in-and-open-requests-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E6-E6-Sign-in-and-open-requests-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-5990575cecb4e0a14cf1",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E6 Sign in and open requests",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 25,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 7886,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:35.654Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E6-E6-Sign-in-and-open-requests-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E6-E6-Sign-in-and-open-requests-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd4a0e91da656afc86d9-a17ce140fe0a5d772f06",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E7.spec.js",
+      "file": "E7.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E7 Sign in and open new request review",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 6806,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:35.655Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E7-E7-Sign-in-and-open-new-request-review-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E7-E7-Sign-in-and-open-new-request-review-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-bd6b1144dcdf40c9a9b3",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E7 Sign in and open new request review",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 26,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 7594,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:35.686Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E7-E7-Sign-in-and-open-new-request-review-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E7-E7-Sign-in-and-open-new-request-review-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01cbfda7b93303b8de85-358ad748eba42c1264ea",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E8.spec.js",
+      "file": "E8.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E8 Sign in and open filtered requests and a detail drawer",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 6293,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:39.064Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E8-E8-Sign-in-and-open-filtered-requests-and-a-detail-drawer-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E8-E8-Sign-in-and-open-filtered-requests-and-a-detail-drawer-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-3b3ab7dd809d0a61b384",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E8 Sign in and open filtered requests and a detail drawer",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 27,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6295,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:43.179Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E8-E8-Sign-in-and-open-filtered-requests-and-a-detail-drawer-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E8-E8-Sign-in-and-open-filtered-requests-and-a-detail-drawer-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "309fe3efa98c23874e0d-8889c76c93cdf292fcd9",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "E9.spec.js",
+      "file": "E9.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E9 Sign in and open new request with a 150-character title and 15 minutes then search requests",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6555,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:41.058Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E9-E9-Sign-in-and-open-new-0391f-inutes-then-search-requests-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E9-E9-Sign-in-and-open-new-0391f-inutes-then-search-requests-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-cb08b6f2a76747989b6c",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "E9 Sign in and open new request with a 150-character title and 15 minutes then search requests",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 28,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 6922,
+                  "error": {
+                    "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                      "column": 95,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mchaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                        "column": 95,
+                        "line": 82
+                      },
+                      "message": "Error: console errors or unhandled exceptions\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at chaos.js:82\n\n  80 |   page.on('console', message => { if (message.type() === 'error' && !expected(message.text())) errors.push(message.text()) })\n  81 |   page.on('pageerror', error => { if (!expected(String(error))) errors.push(String(error)) })\n> 82 |   return { errors, expectNone: () => expect(errors, 'console errors or unhandled exceptions').toEqual([]) }\n     |                                                                                               ^\n  83 | }\n  84 |\n  85 | // Ends the session in the browser, as if it expired or was revoked.\n    at Object.expectNone (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js:82:95)\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:114:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:45.279Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E9-E9-Sign-in-and-open-new-0391f-inutes-then-search-requests-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/E9-E9-Sign-in-and-open-new-0391f-inutes-then-search-requests-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/chaos.js",
+                    "column": 95,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8296677fa6ed97a53ae5-96bff0c3c20748f4628b",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "S1.spec.js",
+      "file": "S1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1 Call the protected list anonymously",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 2,
+                  "status": "timedOut",
+                  "duration": 50361,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 50000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 50000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 50000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 87,
+                        "line": 27
+                      },
+                      "message": "Error: locator.click: Test timeout of 50000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Hide password' }).first()\u001b[22m\n\n\n  25 |  if(id==='S1'){\n  26 |  expect((await request.get('/api/requests')).status()).toBe(401)\n> 27 |  await visit(p,'login');await btn('Show password').click();await btn('Hide password').click()\n     |                                                                                       ^\n  28 |  const email=uid+'@cedar.test'\n  29 |  await field('Email').fill(email);await field('Password').fill(passwordFor('learner'))\n  30 |  await btn('Register').click();await pause(p);await shot('registration')\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:27:87"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:43.584Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S1-S1-Call-the-protected-list-anonymously-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S1-S1-Call-the-protected-list-anonymously-desktop/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-672da13a5d659ddf5577",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "S1 Call the protected list anonymously",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 29,
+                  "parallelIndex": 2,
+                  "status": "timedOut",
+                  "duration": 50551,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 50000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 50000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 50000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 87,
+                        "line": 27
+                      },
+                      "message": "Error: locator.click: Test timeout of 50000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Hide password' }).first()\u001b[22m\n\n\n  25 |  if(id==='S1'){\n  26 |  expect((await request.get('/api/requests')).status()).toBe(401)\n> 27 |  await visit(p,'login');await btn('Show password').click();await expect(btn('Show password')).toHaveAttribute('aria-pressed','true');await btn('Show password').click()\n     |                                                                                       ^\n  28 |  const email=uid+'@cedar.test'\n  29 |  await field('Email').fill(email);await field('Password').fill(passwordFor('learner'))\n  30 |  await btn('Register').click();await pause(p);await shot('registration')\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:27:87"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:45.837Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S1-S1-Call-the-protected-list-anonymously-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S1-S1-Call-the-protected-list-anonymously-mobile-375/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8c5059f3818652a3b35f-169ec2426347c2407f26",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "S2.spec.js",
+      "file": "S2.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2 Open home as Noor and inspect colored totals and target explanation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 7295,
+                  "error": {
+                    "message": "TimeoutError: page.waitForURL: Timeout 4000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                    "stack": "TimeoutError: page.waitForURL: Timeout 4000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:48:135",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                      "column": 135,
+                      "line": 48
+                    },
+                    "snippet": "  46 |  if(id==='S2'){\n  47 |  await btn('Goal help').click();await p.keyboard.press('Escape');await btn('Commands').hover();await btn('Commands').focus()\n> 48 |  await p.keyboard.press('Control+k');await shot('commands');await p.keyboard.type('Requests');await p.keyboard.press('Enter');await p.waitForURL(/requests/,{timeout:4000})\n     |                                                                                                                                       ^\n  49 |  await search.fill('cafe');await expect(row).toContainText(/caf[eé]/i);await btn(/clear/i).click()\n  50 |  await btn(/Title/).click();await p.mouse.wheel(0,800);await btn(/next/i).click()\n  51 |  await pick.check();await p.getByRole('checkbox',{name:'Select row'}).nth(1).check()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 135,
+                        "line": 48
+                      },
+                      "message": "TimeoutError: page.waitForURL: Timeout 4000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n  46 |  if(id==='S2'){\n  47 |  await btn('Goal help').click();await p.keyboard.press('Escape');await btn('Commands').hover();await btn('Commands').focus()\n> 48 |  await p.keyboard.press('Control+k');await shot('commands');await p.keyboard.type('Requests');await p.keyboard.press('Enter');await p.waitForURL(/requests/,{timeout:4000})\n     |                                                                                                                                       ^\n  49 |  await search.fill('cafe');await expect(row).toContainText(/caf[eé]/i);await btn(/clear/i).click()\n  50 |  await btn(/Title/).click();await p.mouse.wheel(0,800);await btn(/next/i).click()\n  51 |  await pick.check();await p.getByRole('checkbox',{name:'Select row'}).nth(1).check()\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:48:135"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:46.471Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S2-S2-Open-home-as-Noor-an-922ac-tals-and-target-explanation-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S2-S2-Open-home-as-Noor-an-922ac-tals-and-target-explanation-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                    "column": 135,
+                    "line": 48
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-73ff6ea45759616a6a4b",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "S2 Open home as Noor and inspect colored totals and target explanation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 30,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6848,
+                  "error": {
+                    "message": "TimeoutError: page.waitForURL: Timeout 4000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                    "stack": "TimeoutError: page.waitForURL: Timeout 4000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:48:135",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                      "column": 135,
+                      "line": 48
+                    },
+                    "snippet": "  46 |  if(id==='S2'){\n  47 |  await btn('Goal help').click();await p.keyboard.press('Escape');await btn('Commands').hover();await btn('Commands').focus()\n> 48 |  await p.keyboard.press('Control+k');await shot('commands');await p.keyboard.type('Requests');await p.keyboard.press('Enter');await p.waitForURL(/requests/,{timeout:4000})\n     |                                                                                                                                       ^\n  49 |  await search.fill('cafe');await expect(row).toContainText(/caf[eé]/i);await btn(/clear/i).click()\n  50 |  await btn(/Title/).click();await p.mouse.wheel(0,800);await btn(/next/i).click()\n  51 |  await pick.check();await p.getByRole('checkbox',{name:'Select row'}).nth(1).check()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 135,
+                        "line": 48
+                      },
+                      "message": "TimeoutError: page.waitForURL: Timeout 4000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n  46 |  if(id==='S2'){\n  47 |  await btn('Goal help').click();await p.keyboard.press('Escape');await btn('Commands').hover();await btn('Commands').focus()\n> 48 |  await p.keyboard.press('Control+k');await shot('commands');await p.keyboard.type('Requests');await p.keyboard.press('Enter');await p.waitForURL(/requests/,{timeout:4000})\n     |                                                                                                                                       ^\n  49 |  await search.fill('cafe');await expect(row).toContainText(/caf[eé]/i);await btn(/clear/i).click()\n  50 |  await btn(/Title/).click();await p.mouse.wheel(0,800);await btn(/next/i).click()\n  51 |  await pick.check();await p.getByRole('checkbox',{name:'Select row'}).nth(1).check()\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:48:135"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:50.528Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S2-S2-Open-home-as-Noor-an-922ac-tals-and-target-explanation-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S2-S2-Open-home-as-Noor-an-922ac-tals-and-target-explanation-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                    "column": 135,
+                    "line": 48
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c620f1c904cab7e5b642-e7495274167a42081feb",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "S3.spec.js",
+      "file": "S3.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S3 Sign in as Luca Marin on a fresh seed or equivalent new learner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7619,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:48.815Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-8dd3cbc3e20d7e7b8d45",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "S3 Sign in as Luca Marin on a fresh seed or equivalent new learner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 31,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7665,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:53.509Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2e573ca4203290eacbc-4163a46156c59facbe52",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "S4.spec.js",
+      "file": "S4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S4 Iris Chen creates a uniquely titled request through the wizard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 8950,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:66:70",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                      "column": 70,
+                      "line": 66
+                    },
+                    "snippet": "  64 |  try{\n  65 |  await login(q);await visit(q,'inbox');await q.getByRole('listitem').filter({hasText:title}).first().getByRole('button').first().click();await q.getByText(title,{exact:false}).first().click()\n> 66 |  const record=new URL(q.url()).searchParams.get('id');expect(record).toBeTruthy()\n     |                                                                      ^\n  67 |  const notes='notes?id='+record\n  68 |  if(id==='S4'){\n  69 |  await visit(q,'schedule?id='+record);await snap(q,i,id,'scheduler');await q.getByRole('button',{name:/book/i}).first().click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 70,
+                        "line": 66
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n\n  64 |  try{\n  65 |  await login(q);await visit(q,'inbox');await q.getByRole('listitem').filter({hasText:title}).first().getByRole('button').first().click();await q.getByText(title,{exact:false}).first().click()\n> 66 |  const record=new URL(q.url()).searchParams.get('id');expect(record).toBeTruthy()\n     |                                                                      ^\n  67 |  const notes='notes?id='+record\n  68 |  if(id==='S4'){\n  69 |  await visit(q,'schedule?id='+record);await snap(q,i,id,'scheduler');await q.getByRole('button',{name:/book/i}).first().click()\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:66:70"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:54.845Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-desktop/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                    "column": 70,
+                    "line": 66
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-25237b6e960df91da353",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "S4 Iris Chen creates a uniquely titled request through the wizard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 32,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8542,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:66:70",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                      "column": 70,
+                      "line": 66
+                    },
+                    "snippet": "  64 |  try{\n  65 |  await login(q);await visit(q,'inbox');await q.getByRole('listitem').filter({hasText:title}).first().getByRole('button').first().click();await q.getByText(title,{exact:false}).first().click()\n> 66 |  const record=new URL(q.url()).searchParams.get('id');expect(record).toBeTruthy()\n     |                                                                      ^\n  67 |  const notes='notes?id='+record\n  68 |  if(id==='S4'){\n  69 |  await visit(q,'schedule?id='+record);await snap(q,i,id,'scheduler');await q.getByRole('button',{name:/book/i}).first().click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 70,
+                        "line": 66
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n\n  64 |  try{\n  65 |  await login(q);await visit(q,'inbox');await q.getByRole('listitem').filter({hasText:title}).first().getByRole('button').first().click();await q.getByText(title,{exact:false}).first().click()\n> 66 |  const record=new URL(q.url()).searchParams.get('id');expect(record).toBeTruthy()\n     |                                                                      ^\n  67 |  const notes='notes?id='+record\n  68 |  if(id==='S4'){\n  69 |  await visit(q,'schedule?id='+record);await snap(q,i,id,'scheduler');await q.getByRole('button',{name:/book/i}).first().click()\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:66:70"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:58.456Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-mobile-375/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S4-S4-Iris-Chen-creates-a--8e0d6--request-through-the-wizard-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                    "column": 70,
+                    "line": 66
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1f0e3bdb26944978bbf8-613a8f9a227e87c36ff9",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "S5.spec.js",
+      "file": "S5.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8728,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Cancel' }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Cancel' }).first()\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:86:22",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                      "column": 22,
+                      "line": 86
+                    },
+                    "snippet": "  84 |  await visit(p,'settings');await p.getByRole('switch').click();await shot('dirty')\n  85 |  await btn('Commands').click();await p.keyboard.type('Home');await p.keyboard.press('Enter');await shot('confirm')\n> 86 |  await btn('Cancel').click();await btn(/discard/i).click();await btn(/^Discard$/).last().click()\n     |                      ^\n  87 |  await visit(p,'settings');await p.getByRole('switch').click();await btn(/save/i).click();await p.reload()\n  88 |  await visit(p,'admin');await btn('Show secret').click();await btn('Copy secret').click();await shot('export');await expect(p.getByText('No data')).toHaveCount(0)\n  89 |  await p.getByRole('spinbutton').fill('89');await field('Rate, tier 1').fill('Review');await btn('Save program').click();await p.reload();await expect(p.getByRole('spinbutton')).toHaveValue('89')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 22,
+                        "line": 86
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Cancel' }).first()\u001b[22m\n\n\n  84 |  await visit(p,'settings');await p.getByRole('switch').click();await shot('dirty')\n  85 |  await btn('Commands').click();await p.keyboard.type('Home');await p.keyboard.press('Enter');await shot('confirm')\n> 86 |  await btn('Cancel').click();await btn(/discard/i).click();await btn(/^Discard$/).last().click()\n     |                      ^\n  87 |  await visit(p,'settings');await p.getByRole('switch').click();await btn(/save/i).click();await p.reload()\n  88 |  await visit(p,'admin');await btn('Show secret').click();await btn('Copy secret').click();await shot('export');await expect(p.getByText('No data')).toHaveCount(0)\n  89 |  await p.getByRole('spinbutton').fill('89');await field('Rate, tier 1').fill('Review');await btn('Save program').click();await p.reload();await expect(p.getByRole('spinbutton')).toHaveValue('89')\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:86:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:24:56.793Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S5-S5-Open-settings-as-Ana-6b23d-iscard-then-confirm-discard-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S5-S5-Open-settings-as-Ana-6b23d-iscard-then-confirm-discard-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                    "column": 22,
+                    "line": 86
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-ace4996c7f1ffce2b476",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "S5 Open settings as Ana Costa, change default sort, attempt navigation and cancel discard then confirm discard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 31,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 8038,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Cancel' }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Cancel' }).first()\u001b[22m\n\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:86:22",
+                    "location": {
+                      "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                      "column": 22,
+                      "line": 86
+                    },
+                    "snippet": "  84 |  await visit(p,'settings');await p.getByRole('switch').click();await shot('dirty')\n  85 |  await btn('Commands').click();await p.keyboard.type('Home');await p.keyboard.press('Enter');await shot('confirm')\n> 86 |  await btn('Cancel').click();await btn(/discard/i).click();await btn(/^Discard$/).last().click()\n     |                      ^\n  87 |  await visit(p,'settings');await p.getByRole('switch').click();await btn(/save/i).click();await p.reload()\n  88 |  await visit(p,'admin');await btn('Show secret').click();await btn('Copy secret').click();await shot('export');await expect(p.getByText('No data')).toHaveCount(0)\n  89 |  await p.getByRole('spinbutton').fill('89');await field('Rate, tier 1').fill('Review');await btn('Save program').click();await p.reload();await expect(p.getByRole('spinbutton')).toHaveValue('89')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                        "column": 22,
+                        "line": 86
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Cancel' }).first()\u001b[22m\n\n\n  84 |  await visit(p,'settings');await p.getByRole('switch').click();await shot('dirty')\n  85 |  await btn('Commands').click();await p.keyboard.type('Home');await p.keyboard.press('Enter');await shot('confirm')\n> 86 |  await btn('Cancel').click();await btn(/discard/i).click();await btn(/^Discard$/).last().click()\n     |                      ^\n  87 |  await visit(p,'settings');await p.getByRole('switch').click();await btn(/save/i).click();await p.reload()\n  88 |  await visit(p,'admin');await btn('Show secret').click();await btn('Copy secret').click();await shot('export');await expect(p.getByText('No data')).toHaveCount(0)\n  89 |  await p.getByRole('spinbutton').fill('89');await field('Rate, tier 1').fill('Review');await btn('Save program').click();await p.reload();await expect(p.getByRole('spinbutton')).toHaveValue('89')\n    at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js:86:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:26:01.553Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S5-S5-Open-settings-as-Ana-6b23d-iscard-then-confirm-discard-mobile-375/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/test-results/S5-S5-Open-settings-as-Ana-6b23d-iscard-then-confirm-discard-mobile-375/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/acceptance/tests/blind.js",
+                    "column": 22,
+                    "line": 86
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b6c209b8c7de5e6ba15b-27964500555268b29e2e",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "S6.spec.js",
+      "file": "S6.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S6 Use mobile menu to open help",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5538,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:25:04.741Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-b6c6071e94230dbbd9f1",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        },
+        {
+          "title": "S6 Use mobile menu to open help",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-375",
+              "projectName": "mobile-375",
+              "results": [
+                {
+                  "workerIndex": 33,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T10:26:08.229Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "decb9ad28327d143c034-88e9b6c0cb21ec499dbb",
+          "file": "blind.js",
+          "line": 9,
+          "column": 2
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T10:24:08.283Z",
+    "duration": 149571.71,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 32,
+    "flaky": 0
+  }
+}

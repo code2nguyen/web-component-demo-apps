@@ -1,0 +1,163 @@
+$ npm run test:perf
+exit: 1
+
+
+> c2n-trial-cedar-v1-codex-docs-20261217095415-89a3aa@0.1.0 test:perf
+> playwright test -c playwright.perf.config.js
+
+
+Running 24 tests using 1 worker
+
+  ✓   1 [desktop] › perf/example.perf.js:5:23 › P1 Cedar (12.7s)
+  ✓   2 [desktop] › perf/example.perf.js:5:23 › P2 Cedar (34.3s)
+  ✓   3 [desktop] › perf/example.perf.js:5:23 › P3 Cedar (26.7s)
+  ✓   4 [desktop] › perf/example.perf.js:5:23 › P4 Cedar (33.6s)
+  ✓   5 [desktop] › perf/example.perf.js:5:23 › P5 Cedar (28.8s)
+  ✘   6 [desktop] › perf/example.perf.js:5:23 › P6 Cedar (5.0s)
+  ✓   7 [desktop] › perf/example.perf.js:5:23 › P7 Cedar (22.0s)
+  ✓   8 [desktop] › perf/example.perf.js:5:23 › P8 Cedar (8.5s)
+  ✓   9 [desktop] › perf/example.perf.js:5:23 › P9 Cedar (12.6s)
+  ✓  10 [desktop] › perf/example.perf.js:5:23 › P10 Cedar (29.4s)
+  ✓  11 [desktop] › perf/example.perf.js:5:23 › P11 Cedar (27.8s)
+  ✘  12 [desktop] › perf/example.perf.js:5:23 › P12 Cedar (15.6s)
+  ✓  13 [mobile-375] › perf/example.perf.js:5:23 › P1 Cedar (12.2s)
+  ✓  14 [mobile-375] › perf/example.perf.js:5:23 › P2 Cedar (33.2s)
+  ✓  15 [mobile-375] › perf/example.perf.js:5:23 › P3 Cedar (26.4s)
+  ✓  16 [mobile-375] › perf/example.perf.js:5:23 › P4 Cedar (31.2s)
+  ✓  17 [mobile-375] › perf/example.perf.js:5:23 › P5 Cedar (28.5s)
+  ✘  18 [mobile-375] › perf/example.perf.js:5:23 › P6 Cedar (16.1s)
+  ✓  19 [mobile-375] › perf/example.perf.js:5:23 › P7 Cedar (23.4s)
+  ✓  20 [mobile-375] › perf/example.perf.js:5:23 › P8 Cedar (8.3s)
+  ✓  21 [mobile-375] › perf/example.perf.js:5:23 › P9 Cedar (11.8s)
+  ✓  22 [mobile-375] › perf/example.perf.js:5:23 › P10 Cedar (28.4s)
+  ✓  23 [mobile-375] › perf/example.perf.js:5:23 › P11 Cedar (27.2s)
+  ✘  24 [mobile-375] › perf/example.perf.js:5:23 › P12 Cedar (15.7s)
+
+
+  1) [desktop] › perf/example.perf.js:5:23 › P6 Cedar ──────────────────────────────────────────────
+
+    Error: locator.click: Error: strict mode violation: locator('a[href="/requests"]') resolved to 2 elements:
+        1) <a href="/requests">…</a> aka getByRole('link', { name: '☷ Requests' })
+        2) <a href="/requests">Open requests →</a> aka getByRole('link', { name: 'Open requests →' })
+
+    Call log:
+      - waiting for locator('a[href="/requests"]')
+
+
+      21 |  if(n===4)await measure(open,visible('#subject'),close)
+      22 |  if(n===5||n===11)await measure(()=>field.press('a'),{selector:'input:valid:not(:placeholder-shown)',shadowPath:[n===11?'c2-text-field':'c2-search-field'],visible:true},async()=>{await field.fill('');await field.focus();await p.waitForTimeout(300)})
+    > 23 |  if(n===6)await load(()=>p.locator('a[href="/home"]').click(),visible('.hero .big'),async()=>{if(!await table.count()){await p.locator('a[href="/requests"]').click();await table.waitFor()}})
+         |                                                                                                                                                               ^
+      24 |  if(n===7)await load(()=>p.locator('c2-pagination').getByRole('button',{name:/next/i}).first().click(),changed,async()=>{if(await p.locator('.queue[data-page="2"]').count()){await p.locator('c2-pagination').getByRole('button',{name:/prev/i}).first().click();await p.locator('.queue[data-ready][data-page="1"]').waitFor()}})
+      25 |  if(n===8)await measureAnimation(p,info,id,{action:open,reset:close,durationMs:800})
+      26 |  if(n===9)await measureScroll(p,info,id,'[part~="viewport"]',{distance:2900})
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:23:159
+        at sampleRuns (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:228:16)
+        at measureDuringLoad (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:275:16)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:23:11
+
+    Error Context: test-results/perf/example.perf.js-P6-Cedar-desktop/error-context.md
+
+  2) [desktop] › perf/example.perf.js:5:23 › P12 Cedar ─────────────────────────────────────────────
+
+    TimeoutError: locator.waitFor: Timeout 12000ms exceeded.
+    Call log:
+      - waiting for locator('c2-modal') to be detached
+        27 × locator resolved to hidden <c2-modal alert="" part="modal" hide-close="" no-backdrop-close="" class="c2-confirm-dialog">…</c2-modal>
+
+
+      30 |  await measure(async()=>{await button(p,'Pin selected').click();await expect(p.locator('[part~=cell-mark]').filter({hasText:'★'})).toHaveCount(2)},{selector:'[part~=cell-mark]',text:'★',minCount:2,shadowPath:['c2-table']},async i=>{if(i){await p.locator('c2-toast').getByText('Undo').click();await expect(p.getByText('★',{exact:true})).toHaveCount(0);await p.locator('c2-toast').waitFor();await p.waitForTimeout(100)}})
+      31 |  }
+    > 32 |  if(n===12)await measure(()=>p.locator('#commands').click(),visible('c2-command-item'),async()=>{if(await p.locator('c2-modal').count()){await p.keyboard.press('Escape');await p.locator('c2-modal').waitFor({state:'detached'})}})
+         |                                                                                                                                                                                                       ^
+      33 | })
+      34 |
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:32:199
+        at sampleRuns (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:228:16)
+        at measureInteraction (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:263:16)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:32:12
+
+    Error Context: test-results/perf/example.perf.js-P12-Cedar-desktop/error-context.md
+
+  3) [mobile-375] › perf/example.perf.js:5:23 › P6 Cedar ───────────────────────────────────────────
+
+    TimeoutError: locator.click: Timeout 12000ms exceeded.
+    Call log:
+      - waiting for locator('a[href="/home"]')
+        - locator resolved to <a href="/home">…</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        22 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+
+
+      21 |  if(n===4)await measure(open,visible('#subject'),close)
+      22 |  if(n===5||n===11)await measure(()=>field.press('a'),{selector:'input:valid:not(:placeholder-shown)',shadowPath:[n===11?'c2-text-field':'c2-search-field'],visible:true},async()=>{await field.fill('');await field.focus();await p.waitForTimeout(300)})
+    > 23 |  if(n===6)await load(()=>p.locator('a[href="/home"]').click(),visible('.hero .big'),async()=>{if(!await table.count()){await p.locator('a[href="/requests"]').click();await table.waitFor()}})
+         |                                                       ^
+      24 |  if(n===7)await load(()=>p.locator('c2-pagination').getByRole('button',{name:/next/i}).first().click(),changed,async()=>{if(await p.locator('.queue[data-page="2"]').count()){await p.locator('c2-pagination').getByRole('button',{name:/prev/i}).first().click();await p.locator('.queue[data-ready][data-page="1"]').waitFor()}})
+      25 |  if(n===8)await measureAnimation(p,info,id,{action:open,reset:close,durationMs:800})
+      26 |  if(n===9)await measureScroll(p,info,id,'[part~="viewport"]',{distance:2900})
+        at action (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:23:55)
+        at sampleRuns (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:231:11)
+        at measureDuringLoad (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:275:16)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:23:11
+
+    Error Context: test-results/perf/example.perf.js-P6-Cedar-mobile-375/error-context.md
+
+  4) [mobile-375] › perf/example.perf.js:5:23 › P12 Cedar ──────────────────────────────────────────
+
+    TimeoutError: locator.waitFor: Timeout 12000ms exceeded.
+    Call log:
+      - waiting for locator('c2-modal') to be detached
+        27 × locator resolved to hidden <c2-modal alert="" part="modal" hide-close="" no-backdrop-close="" class="c2-confirm-dialog">…</c2-modal>
+
+
+      30 |  await measure(async()=>{await button(p,'Pin selected').click();await expect(p.locator('[part~=cell-mark]').filter({hasText:'★'})).toHaveCount(2)},{selector:'[part~=cell-mark]',text:'★',minCount:2,shadowPath:['c2-table']},async i=>{if(i){await p.locator('c2-toast').getByText('Undo').click();await expect(p.getByText('★',{exact:true})).toHaveCount(0);await p.locator('c2-toast').waitFor();await p.waitForTimeout(100)}})
+      31 |  }
+    > 32 |  if(n===12)await measure(()=>p.locator('#commands').click(),visible('c2-command-item'),async()=>{if(await p.locator('c2-modal').count()){await p.keyboard.press('Escape');await p.locator('c2-modal').waitFor({state:'detached'})}})
+         |                                                                                                                                                                                                       ^
+      33 | })
+      34 |
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:32:199
+        at sampleRuns (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:228:16)
+        at measureInteraction (/workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/helpers.js:263:16)
+        at /workspace/web-component-demo-apps/apps/cedar-v1-codex-docs-20261217095415-89a3aa/perf/example.perf.js:32:12
+
+    Error Context: test-results/perf/example.perf.js-P12-Cedar-mobile-375/error-context.md
+
+  4 failed
+    [desktop] › perf/example.perf.js:5:23 › P6 Cedar ───────────────────────────────────────────────
+    [desktop] › perf/example.perf.js:5:23 › P12 Cedar ──────────────────────────────────────────────
+    [mobile-375] › perf/example.perf.js:5:23 › P6 Cedar ────────────────────────────────────────────
+    [mobile-375] › perf/example.perf.js:5:23 › P12 Cedar ───────────────────────────────────────────
+  20 passed (8.8m)
+[WebServer]  Container cedar-v1-codex-docs-20261217095415-89a3aa-db-1  Running
+[WebServer]  Container cedar-v1-codex-docs-20261217095415-89a3aa-mail-1  Running
+[WebServer]  Container cedar-v1-codex-docs-20261217095415-89a3aa-db-1  Waiting
+[WebServer]  Container cedar-v1-codex-docs-20261217095415-89a3aa-mail-1  Waiting
+[WebServer]  Container cedar-v1-codex-docs-20261217095415-89a3aa-mail-1  Healthy
+[WebServer]  Container cedar-v1-codex-docs-20261217095415-89a3aa-db-1  Healthy
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:43819) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:43882) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:43930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48995) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52603) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57310) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

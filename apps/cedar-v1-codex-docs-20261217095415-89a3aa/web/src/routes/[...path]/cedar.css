@@ -1,0 +1,265 @@
+:root {
+  --c2-theme--color-primary: #115e59;
+  --c2-theme--color-primary-hover: #134e4a;
+  --c2-theme--color-primary-container: #ccfbf1;
+  --c2-theme--radius-md: 6px;
+  color-scheme: light;
+  font:
+    16px Arial,
+    sans-serif;
+  color: #334155;
+  background: #f5f7f7;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body,
+p,
+h1,
+h2 {
+  margin: 0;
+}
+body {
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+.big,
+.brand {
+  font:
+    700 28px Georgia,
+    serif;
+  color: #143e3a;
+}
+h2 {
+  font-size: 21px;
+}
+.big {
+  font-size: 44px;
+}
+.brand span,
+.eyebrow {
+  color: #a16207;
+}
+.eyebrow {
+  font: bold 12px Arial;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+a {
+  color: #115e59;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 0;
+}
+a:hover {
+  text-decoration: underline;
+}
+.login {
+  background: linear-gradient(125deg, #d9eee8, #faf7ed);
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.login section {
+  width: min(410px, 100%);
+  padding: 32px;
+}
+.login .brand {
+  font-size: 36px;
+}
+c2-app-shell {
+  height: 100dvh;
+  display: block;
+}
+.page,
+.rail,
+section,
+.identity,
+c2-form {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.page {
+  max-width: 1152px;
+  margin: auto;
+  padding: 32px;
+  grid-template-columns: 100%;
+}
+.rail {
+  gap: 4px;
+  padding: 24px 16px;
+}
+.rail a {
+  padding: 12px 16px;
+  border-radius: 6px;
+  color: #334155;
+}
+.rail a span {
+  display: inline-block;
+  width: 32px;
+  color: #115e59;
+}
+.rail a[aria-current],
+.rail a:hover {
+  background: #e2f3ef;
+  color: #115e59;
+}
+.identity {
+  margin-top: 16px;
+  border-top: 1px solid #d5dfdd;
+  padding: 16px;
+  gap: 6px;
+}
+.line,
+.hero,
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 16px;
+}
+section,
+.hero,
+.queue {
+  padding: 24px;
+  background: white;
+  border: 1px solid #d7dfdf;
+  border-radius: 6px;
+}
+.hero {
+  background: #e0f2ed;
+  gap: 32px;
+}
+.hero > div,
+.stats > div,
+c2-search-field {
+  flex: 1 1 190px;
+}
+.stats > div {
+  border-left: 4px solid;
+  padding: 8px 12px;
+  flex-basis: 108px;
+}
+.stats strong,
+small {
+  display: block;
+}
+.stats strong {
+  font-size: 24px;
+}
+small {
+  font-size: 14px;
+  color: #475569;
+}
+.queue {
+  padding: 0;
+  overflow: hidden;
+  font-size: 14px;
+}
+c2-button {
+  min-height: 44px;
+}
+.primary {
+  justify-self: start;
+}
+c2-form-field {
+  display: block;
+  margin: 8px 0;
+}
+c2-sheet p,
+c2-sheet h2 {
+  margin: 16px 0;
+}
+.scroll,
+pre {
+  overflow: auto;
+  max-width: 100%;
+}
+c2-kanban,
+c2-scheduler {
+  min-width: 820px;
+  display: block;
+}
+c2-rich-text-editor {
+  min-height: 220px;
+}
+@media (max-width: 600px) {
+  .page,
+  section,
+  .hero,
+  .login section {
+    padding: 16px;
+  }
+  .page {
+    gap: 12px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .line {
+    gap: 6px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .line c2-avatar {
+    display: none;
+  }
+}
+
+.page {
+  position: relative;
+}
+.refreshing {
+  position: absolute;
+  inset: 0 12px auto;
+  pointer-events: none;
+}
+
+.hero .eyebrow {
+  color: #804807;
+}
+
+.session {
+  border-left: 4px solid;
+  padding: 8px 16px;
+  background: #f8fafc;
+}
+.session a {
+  display: block;
+}
+
+c2-table::part(stage-Requested) {
+  color: #b45309;
+}
+c2-table::part(stage-Booked) {
+  color: #1d4ed8;
+}
+c2-table::part(stage-Teaching) {
+  color: #7e22ce;
+}
+c2-table::part(stage-Complete) {
+  color: #15803d;
+}
+
+/* Leave room for the sticky bulk actions below the pagination controls. */
+.page:has(c2-action-bar) {
+  padding-bottom: 112px;
+}
+c2-pagination {
+  margin-bottom: 76px;
+}
+
+.queue {
+  contain: layout paint;
+}
