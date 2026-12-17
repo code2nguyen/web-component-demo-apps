@@ -125,10 +125,25 @@ These proposed changes apply to the shared library and future trials. The four r
 | discoveryReview1, skill | proposed | The library table recipe now shows four labeled badge states and distinguishes a live indicator. Verified the generated guide and installer. |
 | discoveryReview2 | app | A searchable selector and persistent branch navigation serve separate needs. The corrected app used both, as recorded in [component coverage](review/component-coverage.md). |
 | discoveryReview3, mcp | proposed | The mobile primary routes query returned Navigation Menu and Side Nav first and second in the library MCP check. Both explain the mobile trigger. |
-| improvementProposals2, budget-P3, budget-P7 | proposed | The sheet locks scrolling before focus. The isolated opening p95 improved, but forced layout and animation still exceeded their budgets. See the [library comparison](#upstream-pull-requests). |
-| improvementProposals3, budget-P2, budget-P5 | proposed | The selector defers row creation and preserves search labels. Cold mounting improved. Selection latency and warm grid reactivation remain unresolved. See the same comparison and [original grid fixture](evidence/grid/README.md). |
-| budget-P4, budget-P6 | deferred | No standalone input or refresh defect was isolated. The [shared harness](../../templates/perf/perf-helpers.js) now supports targeted readiness checks and avoids duplicate scans. A future trial must measure the full draft and refresh paths again. |
+| improvementProposals2 | proposed | The sheet locks scrolling before focus. The isolated opening p95 improved, but forced layout and animation still exceeded their budgets. See the [library comparison](#upstream-pull-requests). |
+| improvementProposals3 | proposed | The selector defers row creation and preserves search labels. Cold mounting improved. Selection latency and warm grid reactivation remain unresolved. See the same comparison and [original grid fixture](evidence/grid/README.md). |
+| budget-P2, budget-P5 | inconclusive | Faster cold mounting did not establish the cause of slow selection or warm navigation. Compare selection with and without replacing rows, then trace warm visibility changes separately. |
+| budget-P3, budget-P7 | inconclusive | The smaller sheet still missed layout and frame budgets. Compare a native dialog with the same content and focus behavior, then add the month grid. |
+| budget-P4 | inconclusive | Title entry varied with readiness checks. Trace draft updates with the same listener on a native input in the full app. |
+| budget-P6 | inconclusive | Refresh probe delay varied with the harness. A long frame remained. Capture a trace with the same response replayed and the loading indicator enabled and disabled. |
 | measurementNotes1 | unsupported | Model build and token counters were unavailable. Bundle and source detector limits remain documented in the frozen metadata. |
 | review1 | deferred | The [independent review](review/issues.md) rejected performance. Isolated component checks cannot resolve the six end-to-end misses. |
 
 The benchmark and review instructions also cover region-scoped locators, strict preview ports, rendered-range readiness, shadow boundaries and separate cold and warm runs. No new component was justified by the repeated patterns review.
+
+### Performance investigation
+
+Foil pinned 1.0.40, the release on library develop at `e51ef24dd`. The comparisons below used Chromium 156.0.8078.79 at 1366×768 with 4× CPU throttling. These are diagnostic samples. No new c2n defect was confirmed and all six budgets remain open.
+
+**Component controls.** Run `C2N_PERF_JSON=repeat.jsonl node bench.mjs` in disposable builds of the [sheet](evidence/sheet/README.md) and [grid](evidence/grid/README.md) fixtures. Comparing 1.0.40 with [PR #642](https://github.com/code2nguyen/web-components/pull/642), selection INP p95 went from 288 to 248 ms and warm navigation probe delay from 85 to 210.3 ms. The latter is a possible regression in eight samples. Repeat alternating builds before attributing it to the selector. Sheet forced layout went from 56.3 to 57.5 ms and animation frame p95 from 66.7 to 50 ms.
+
+In the single-field sheet, mirror the input length to `data-length` on each input event and press `a` 20 times. Completion p95 was 20.1 ms with c2-text-field and 17.9 ms with a native input. The PR build measured 23.9 and 19.4 ms respectively. In the idle grid, ten stamp-only refreshes measured 24.6 ms probe delay p95 with the tree closed and 26.9 ms after opening and dismissing it. The PR build measured 27.5 and 44.5 ms. Neither fixture includes the full draft, request or loading state.
+
+**Full app controls.** In a disposable copy with a dedicated PostgreSQL 17 database, run `npm run seed:perf` for 5,000 records, then `C2N_CHROMIUM_PATH=/usr/bin/chromium C2N_PERF_JSON=result.jsonl npm run test:perf -- --project desktop -g 'P4|P6'`. Keep the original app, 20 keystrokes, ten refreshes and completion attributes. For the selector-only control, return document matches directly in the frozen helper’s `deepAll` for just `c2-sheet c2-text-field` and `#count`. For the shared helper control, import the [updated helper](../../templates/perf/perf-helpers.js) and set `shadowPath: []` on both conditions.
+
+With the original helper, P4 completion p95 was 49.5 ms and P6 probe delay p95 was 108.1 ms. Changing only selector traversal yielded 48.0 and 7.1 ms. The shared helper with document scope yielded 32.5 and 20.3 ms. This implicates full-tree polling in the refresh measurement. The shared helper run also had a 283.4 ms refresh frame against a 100 ms limit. The trials used separate runs, so these results cannot exclude a component contribution or establish a consistent improvement.
