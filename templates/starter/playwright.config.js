@@ -10,6 +10,9 @@ export default defineConfig({
   // Run in parallel: each test creates the records it changes (its own booking,
   // carrier or user, with a unique suffix) instead of consuming shared seed rows,
   // so workers never collide. Do not drop to one worker to hide shared state.
+  // Use a fresh account per attempt, e.g. project.name + randomUUID().
+  // For shared rooms reserve different windows per project and parallelIndex.
+  // Delete reservations in teardown before a worker reuses its window.
   fullyParallel: true,
   workers: process.env.C2N_E2E_WORKERS ? Number(process.env.C2N_E2E_WORKERS) : '50%',
   outputDir: './test-results',

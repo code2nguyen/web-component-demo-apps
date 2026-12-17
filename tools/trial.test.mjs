@@ -833,6 +833,11 @@ test('cases declare messy data and edge cases, and every edge case gets a workfl
     for (const name of ['outOfOrder', 'delayResponses', 'failResponses', 'holdResponses', 'countRequests', 'watchErrors', 'auditOverflow']) assert.match(chaos, new RegExp(`export (async )?(function|const) ${name}`))
     const planned = JSON.parse(run('plan', '--complexity', 'complex').stdout)
     assert.ok(planned.realism.level.requiredEdgeCases.includes('concurrent-edit'))
+    const candidates = planned.components.patternCandidates
+    assert.ok(candidates['bulk-actions'].includes('c2-action-bar'))
+    assert.ok(!candidates['bulk-actions'].includes('c2-selection-toolbar'))
+    assert.ok(candidates['selected-text'].includes('c2-selection-toolbar'))
+    assert.match(prompt, /partition constrained resources/)
   } finally { await rm(root, { recursive: true, force: true }) }
 })
 

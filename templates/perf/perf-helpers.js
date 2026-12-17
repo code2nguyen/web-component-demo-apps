@@ -221,17 +221,21 @@ async function renderCost(page) {
 }
 const costDelta = (before, after) => before && after ? Object.fromEntries(Object.keys(after).map(key => [key, after[key] - before[key]])) : null
 
-async function sampleRuns(page, { action, until, reset, samples, warmup, probe, settleMs }) {
+async function sampleRuns(page, { action, until, reset, cleanup, samples, warmup, probe, settleMs }) {
   samples = quick(samples); warmup = QUICK ? Math.min(warmup, 1) : warmup
   const runs = []
   for (let i = 0; i < samples + warmup; i++) {
-    if (reset) await reset(i)
-    const before = await renderCost(page)
-    await page.evaluate(([cond, options]) => window.__c2nPerf.arm(cond, options), [until, { probe }])
-    await action(i)
-    const sample = await page.evaluate(options => window.__c2nPerf.collect(options), { settleMs })
-    const cost = costDelta(before, await renderCost(page))
-    if (i >= warmup) runs.push({ ...sample, ...(cost ?? {}) })
+    try {
+      if (reset) await reset(i)
+      const before = await renderCost(page)
+      await page.evaluate(([cond, options]) => window.__c2nPerf.arm(cond, options), [until, { probe }])
+      await action(i)
+      const sample = await page.evaluate(options => window.__c2nPerf.collect(options), { settleMs })
+      const cost = costDelta(before, await renderCost(page))
+      if (i >= warmup) runs.push({ ...sample, ...(cost ?? {}) })
+    } finally {
+      if (cleanup) await cleanup(i)
+    }
   }
   return runs
 }
@@ -257,10 +261,13 @@ function summarize(runs) {
  * shadowPath: [] searches only the document. Each entry enters an open shadow root.
  * Omit for recursive interaction search. Load defaults to the document.
  *   { selector, shadowPath?, count | minCount | text | visible | changed: true, attribute?, timeoutMs? }
- * reset(i): optional, restores the starting state between samples (not timed).
+ * reset(i): optional setup before every sample, including warmups (not timed).
+ * cleanup(i): optional teardown after each attempt, even on failure. Make it
+ * safe after partial setup and restore only the records this attempt changed.
+ * Both callbacks also apply to measureDuringLoad.
  */
-export async function measureInteraction(page, testInfo, id, { action, until, reset, samples = 20, warmup = 2, settleMs = 1000 }) {
-  const runs = await sampleRuns(page, { action, until, reset, samples, warmup, probe: false, settleMs })
+export async function measureInteraction(page, testInfo, id, { action, until, reset, cleanup, samples = 20, warmup = 2, settleMs = 1000 }) {
+  const runs = await sampleRuns(page, { action, until, reset, cleanup, samples, warmup, probe: false, settleMs })
   return record({ type: 'interaction', id, ...summarize(runs) }, testInfo)
 }
 
@@ -271,8 +278,8 @@ export async function measureInteraction(page, testInfo, id, { action, until, re
  * clicking refresh); until is the state once the new data is visible.
  * probeDelayP95Ms is how long a click or keypress would have waited while loading.
  */
-export async function measureDuringLoad(page, testInfo, id, { action, until, reset, samples = 10, warmup = 1, settleMs = 1000 }) {
-  const runs = await sampleRuns(page, { action, until, reset, samples, warmup, probe: true, settleMs })
+export async function measureDuringLoad(page, testInfo, id, { action, until, reset, cleanup, samples = 10, warmup = 1, settleMs = 1000 }) {
+  const runs = await sampleRuns(page, { action, until, reset, cleanup, samples, warmup, probe: true, settleMs })
   const delays = runs.flatMap(r => r.probeDelays ?? [])
   return record({ type: 'during-load', id, ...summarize(runs), probeSamples: delays.length, probeDelayP95Ms: percentile(delays, 95), probeDelayMaxMs: percentile(delays, 100) }, testInfo)
 }

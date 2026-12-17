@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { preparePerf } from '../templates/perf/perf-helpers.js'
+import { preparePerf, measureInteraction, measureDuringLoad } from '../templates/perf/perf-helpers.js'
 
 // Exercise the exact script Playwright serializes without requiring a browser install.
 async function harness(document) {
@@ -73,3 +73,21 @@ test('an unmet condition stops the timing probe on timeout', async () => {
   assert.equal(timers.size, 0)
   assert.equal(perf.recording, false)
 })
+
+for (const measure of [measureInteraction, measureDuringLoad]) {
+  test(measure.name + ' restores prior state after warmup, last sample and failure', async () => {
+    const pinned = new Set(['existing'])
+    const page = { evaluate: async () => ({ completeMs: 1 }) }
+    const options = {
+      samples: 2, warmup: 1,
+      reset: () => assert.deepEqual([...pinned], ['existing']),
+      action: i => pinned.add(i),
+      cleanup: i => pinned.delete(i)
+    }
+    const result = await measure(page, null, 'P1', options)
+    assert.equal(result.samples, 2)
+    assert.deepEqual([...pinned], ['existing'])
+    await assert.rejects(measure(page, null, 'P1', { ...options, action(i) { pinned.add(i); throw new Error('partial write') } }), /partial write/)
+    assert.deepEqual([...pinned], ['existing'])
+  })
+}
